@@ -1503,4 +1503,22 @@ describe('AiSetupPanel — onConnected', () => {
       process.off('unhandledRejection', onUnhandled);
     }
   });
+
+  it('awaits the revert flush on a 401 before painting the rejected verdict (no reload race)', async () => {
+    const revertFlush = deferred();
+    const flushSettings = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockImplementationOnce(() => revertFlush.promise);
+    renderPanel({
+      flushSettings,
+      testConnection: vi.fn().mockRejectedValue(requestError('returned 401 Unauthorized', 401)),
+    });
+    saveKey('sk-or-rejected');
+    await waitFor(() => expect(flushSettings).toHaveBeenCalledTimes(2));
+    expect(verdict()).toContain('Testing');
+    revertFlush.resolve();
+    await waitFor(() => expect(verdict()).toContain('rejected'));
+    expect(readSaved().apiKey ?? '').toBe('');
+  });
 });
