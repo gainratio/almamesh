@@ -426,7 +426,7 @@ export function AiSetupPanel({
       // newer WRITE owns memory instead (revertRejectedKey checks that). A network
       // error, 5xx, 429 or out-of-credits says nothing about the key: kept as saved.
       if (kind === 'auth') {
-        void revertRejectedKey(saveWrite, lastDurable);
+        await revertRejectedKey(saveWrite, lastDurable);
       }
       // A superseded probe (the user edited or re-saved) must not overwrite the
       // current verdict; ignore its result.
