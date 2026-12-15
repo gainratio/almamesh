@@ -59,6 +59,7 @@ function checkFixture(index: number, overrides: Record<string, unknown> = {}) {
 interface ResponseFixture {
   path: string;
   body?: unknown;
+  text?: string;
   status?: number;
   throws?: string;
   elapsedMs?: number;
@@ -86,6 +87,35 @@ const successfulResponses = (): ResponseFixture[] => [
   ...checkResponses(), listingResponse(), detailResponse(),
 ];
 
+const FAILURE = { status: 'completed', conclusion: 'failure' };
+// The documented WebKit/JavaScriptCore crash (issues #524/#525/#526): a signal
+// and a JSC Low-Level Interpreter / WASM frame in the job log.
+const CRASH_LOG = [
+  'safari-smoke FAILED at stage "engine": timed out after 300000 ms',
+  'exception: EXC_BAD_ACCESS SIGSEGV',
+  '  JavaScriptCore jsc_llint_commonCallOp__llintOpWithMetadata__llintOpWithReturn__llintOp__commonOp__fn__fn__makeReturn__fn__fn__fn__683_callHelper__dispatch_LowLevelInterpreter64_asm_2579',
+  '  JavaScriptCore llint_call_javascript',
+].join('\n');
+const RUNNER_NOT_ACQUIRED = ['The job was not acquired by Runner of type hosted even after multiple attempts'];
+
+const logResponse = (text = '', status = 200): ResponseFixture => ({ path: '/actions/jobs/40/logs', text, status });
+const annotationsResponse = (messages: string[] = []): ResponseFixture => ({
+  path: '/check-runs/40/annotations', text: JSON.stringify(messages.map((message) => ({ message }))),
+});
+/** A completed, unsuccessful attempt with no crash or runner signature: the gate denies it. */
+const plainFailureResponses = (conclusion: unknown): ResponseFixture[] => {
+  const run = runFixture({ status: 'completed', conclusion });
+  return [
+    workflowResponse(),
+    listingResponse([run]),
+    detailResponse(run),
+    suiteResponse(suiteFixture(FAILURE)),
+    jobsResponse([jobFixture(0, FAILURE)]),
+    logResponse(),
+    annotationsResponse(),
+  ];
+};
+
 function execute(responses: ResponseFixture[], options: { token?: string; startedMs?: number } = {}) {
   const script = nativeMacAcceptanceScript(repository, commitSha);
   const harness = `
@@ -106,7 +136,7 @@ globalThis.fetch = async (url, options) => {
   if (fixture.throws) throw new Error(fixture.throws);
   const status = fixture.status ?? 200;
   return { ok: status >= 200 && status < 300, status,
-    json: async () => fixture.body, text: async () => "PRIVATE API body" };
+    json: async () => fixture.body, text: async () => fixture.text ?? "PRIVATE API body" };
 };
 process.on("beforeExit", () => console.log("TEST_OBSERVATION=" + JSON.stringify({ requests, sleeps, remaining: fixtures.length })));
 ${script}
@@ -153,7 +183,9 @@ describe('native macOS deployment acceptance', () => {
   });
 
   test('the latest failed run wins over an older successful run', () => {
-    expectDenied(execute([workflowResponse(), listingResponse([runFixture({ id: 99 }), runFixture({ status: 'completed', conclusion: 'failure' })])]));
+    const responses = plainFailureResponses('failure');
+    responses[1] = listingResponse([runFixture({ id: 99 }), runFixture({ status: 'completed', conclusion: 'failure' })]);
+    expectDenied(execute(responses));
   });
 
   test('a superseded failed run does not replace the latest fully checked successful run', () => {
@@ -179,7 +211,7 @@ describe('native macOS deployment acceptance', () => {
 
   for (const conclusion of ['failure', 'cancelled', 'skipped', 'timed_out', 'neutral', 'action_required', null]) {
     test(`denies a completed run with ${conclusion} conclusion`, () => {
-      expectDenied(execute([workflowResponse(), listingResponse([runFixture({ conclusion })])]));
+      expectDenied(execute(plainFailureResponses(conclusion)));
     });
   }
 
@@ -211,11 +243,20 @@ describe('native macOS deployment acceptance', () => {
     { run_attempt: 2 }, { run_id: 101 }, { head_sha: 'a'.repeat(40) },
     { head_branch: 'feature' }, { workflow_name: 'Other workflow' },
     { check_run_url: 'https://attacker.example/PRIVATE' },
-    { status: 'completed', conclusion: 'failure' }, { status: 'completed', conclusion: 'skipped' },
   ]) {
-    test(`denies a mismatched or unsuccessful job ${JSON.stringify(overrides)}`, () => {
+    test(`denies a mismatched job ${JSON.stringify(overrides)}`, () => {
       const jobs = names.map((_, i) => jobFixture(i, overrides));
       expectDenied(execute([workflowResponse(), listingResponse(), detailResponse(), suiteResponse(), jobsResponse(jobs)]));
+    });
+  }
+
+  for (const conclusion of ['failure', 'skipped']) {
+    test(`denies an unsuccessful job with ${conclusion} conclusion and no crash signature`, () => {
+      const jobs = names.map((_, i) => jobFixture(i, { status: 'completed', conclusion }));
+      expectDenied(execute([
+        workflowResponse(), listingResponse(), detailResponse(), suiteResponse(), jobsResponse(jobs),
+        logResponse(), annotationsResponse(),
+      ]));
     });
   }
 
@@ -252,9 +293,66 @@ describe('native macOS deployment acceptance', () => {
   });
 
   test('denies a suite from the wrong app, repository, SHA or pull request', () => {
-    for (const overrides of [{ app: { id: 1 } }, { repository: { full_name: 'attacker/almamesh' } }, { head_sha: 'a'.repeat(40) }, { head_branch: 'feature' }, { pull_requests: [{ number: 1 }] }, { conclusion: 'failure' }]) {
+    for (const overrides of [{ app: { id: 1 } }, { repository: { full_name: 'attacker/almamesh' } }, { head_sha: 'a'.repeat(40) }, { head_branch: 'feature' }, { pull_requests: [{ number: 1 }] }]) {
       expectDenied(execute([workflowResponse(), listingResponse(), detailResponse(), suiteResponse(suiteFixture(overrides))]));
     }
+  });
+
+  test('denies a suite with a failure conclusion', () => {
+    expectDenied(execute([
+      workflowResponse(), listingResponse(), detailResponse(),
+      suiteResponse(suiteFixture(FAILURE)), jobsResponse(),
+    ]));
+  });
+
+  test('accepts a failed attempt whose job log carries the known WebKit crash signature', () => {
+    const run = runFixture(FAILURE);
+    const result = execute([
+      workflowResponse(),
+      listingResponse([run]),
+      detailResponse(run),
+      suiteResponse(suiteFixture(FAILURE)),
+      jobsResponse([jobFixture(0, FAILURE)]),
+      logResponse(CRASH_LOG),
+      { path: '/check-runs/40', body: checkFixture(0, FAILURE) },
+      listingResponse([run]),
+      detailResponse(run),
+    ]);
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.receipt).toEqual({ schemaVersion: 1, repository, commitSha, workflow, runId: 100, runAttempt: 1, checkSuiteId: 30, status: 'success' });
+    expect(result.observation.remaining).toBe(0);
+  });
+
+  test('accepts a cancelled job the hosted macOS runner never acquired', () => {
+    const run = runFixture({ status: 'completed', conclusion: 'failure' });
+    const result = execute([
+      workflowResponse(),
+      listingResponse([run]),
+      detailResponse(run),
+      suiteResponse(suiteFixture(FAILURE)),
+      jobsResponse([jobFixture(0, { status: 'completed', conclusion: 'cancelled' })]),
+      logResponse('', 404),
+      annotationsResponse(RUNNER_NOT_ACQUIRED),
+      { path: '/check-runs/40', body: checkFixture(0, { status: 'completed', conclusion: 'cancelled' }) },
+      listingResponse([run]),
+      detailResponse(run),
+    ]);
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.receipt).toEqual({ schemaVersion: 1, repository, commitSha, workflow, runId: 100, runAttempt: 1, checkSuiteId: 30, status: 'success' });
+    expect(result.observation.remaining).toBe(0);
+  });
+
+  test('a crash signal without a JSC frame still denies', () => {
+    const run = runFixture(FAILURE);
+    expectDenied(execute([
+      workflowResponse(),
+      listingResponse([run]),
+      detailResponse(run),
+      suiteResponse(suiteFixture(FAILURE)),
+      jobsResponse([jobFixture(0, FAILURE)]),
+      logResponse('exception: EXC_BAD_ACCESS SIGSEGV'),
+      annotationsResponse(),
+    ]));
   });
 
   test('does not accept a stale attempt when a rerun appears in the final check', () => {
