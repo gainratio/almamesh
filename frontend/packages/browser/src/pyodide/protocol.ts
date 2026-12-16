@@ -5,8 +5,9 @@
 import type { BootFaultKind } from "./bootFaultInjection";
 import type { SiderealChart } from "./chart";
 import type { MatchRole, MeshEdgeContext, MeshRelationship } from "./mesh";
-import type { PredictiveContexts } from "./predictive";
+import type { LifeDomainsContext, PredictiveContexts } from "./predictive";
 import type { RectificationInput, RectificationResultRaw } from "./rectification";
+import type { DomainStrengthReceipt } from "./strengthReceipt";
 
 /** Supported sidereal zero-point conventions (mirrors backend `AyanamsaType`). */
 export type AyanamsaType = "LAHIRI" | "TRUE_CHITRA" | "RAMAN" | "KP" | "FAGAN_BRADLEY";
@@ -146,6 +147,26 @@ export interface ComputePredictiveRequest {
   readonly kind: "computePredictive";
   readonly id: number;
   readonly input: PredictiveInput;
+}
+
+/**
+ * Re-mint the current-boot Avow proof over an ALREADY-COMPUTED domains context
+ * (the persisted `rawContexts.domains_context`). No Python runs: the Worker
+ * only seals each domain's `strength_summary` with this boot's device key, so a
+ * returning visit can restore proof without the ~30s predictive recompute.
+ */
+export interface SealStrengthReceiptsRequest {
+  readonly kind: "sealStrengthReceipts";
+  readonly id: number;
+  readonly domains: LifeDomainsContext;
+}
+
+/** Current-boot proof over a domain-strength snapshot: receipts + signer key. */
+export interface StrengthReceiptsProof {
+  /** Keyed by life domain; one receipt per `domains.forecasts` entry. */
+  readonly receipts: Readonly<Record<string, DomainStrengthReceipt>>;
+  /** The device-local, per-boot signer these receipts were sealed under. */
+  readonly signerPublicKey: string;
 }
 
 /** An event's instant and place; its Moon and lagna sign are read on-device. */
@@ -367,6 +388,7 @@ export type ChartWorkerRequest =
   | BootRequest
   | GenerateChartRequest
   | ComputePredictiveRequest
+  | SealStrengthReceiptsRequest
   | ComputeMoonWindowRequest
   | ComputeMeshEdgeRequest
   | ComputeRectificationRequest
@@ -423,6 +445,14 @@ export interface PredictiveOk {
   readonly predictive: PredictiveContexts;
 }
 
+export interface SealStrengthReceiptsOk {
+  readonly ok: true;
+  readonly kind: "sealStrengthReceipts";
+  readonly id: number;
+  readonly receipts: Readonly<Record<string, DomainStrengthReceipt>>;
+  readonly signerPublicKey: string;
+}
+
 export interface MoonWindowOk {
   readonly ok: true;
   readonly kind: "computeMoonWindow";
@@ -472,6 +502,7 @@ export type ChartWorkerResponse =
   | BootProgressResponse
   | ChartOk
   | PredictiveOk
+  | SealStrengthReceiptsOk
   | MoonWindowOk
   | MeshEdgeOk
   | RectificationOk

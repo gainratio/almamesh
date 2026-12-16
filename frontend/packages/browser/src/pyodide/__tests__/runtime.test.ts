@@ -4,7 +4,7 @@ import { AlmaMeshRuntime } from "../runtime";
 import type { ChartEngine, ChartEnginePort, EnginePort, RuntimeConfig } from "../runtime";
 import type { SiderealChart } from "../chart";
 import type { MeshEdgeContext } from "../mesh";
-import type { PredictiveContexts } from "../predictive";
+import type { LifeDomainsContext, PredictiveContexts } from "../predictive";
 import type {
   BirthInput,
   BootConfig,
@@ -13,6 +13,7 @@ import type {
   MoonWindow,
   MoonWindowInput,
   PredictiveInput,
+  StrengthReceiptsProof,
 } from "../protocol";
 import type { RectificationInput, RectificationResultRaw } from "../rectification";
 import type { SyncProgress, SyncResult } from "@gainratio/browser";
@@ -99,6 +100,7 @@ class FakeChartEngine implements ChartEnginePort {
   public bootCount = 0;
   public chartCalls = 0;
   public predictiveCalls = 0;
+  public sealCalls = 0;
   public readonly prewarmUrls: string[] = [];
   public terminated = false;
 
@@ -125,6 +127,11 @@ class FakeChartEngine implements ChartEnginePort {
     return {
       transit_context: { instant: input.referenceInstant },
     } as unknown as PredictiveContexts;
+  }
+
+  public async sealStrengthReceipts(domains: LifeDomainsContext): Promise<StrengthReceiptsProof> {
+    this.sealCalls += 1;
+    return { receipts: {}, signerPublicKey: `key-${domains.instant}` };
   }
 
   public async computeMoonWindow(input: MoonWindowInput): Promise<MoonWindow> {
@@ -312,6 +319,20 @@ describe("AlmaMeshRuntime.bootstrap", () => {
     });
 
     expect(predictive.transit_context.instant).toBe("2026-06-09T12:00:00+00:00");
+  });
+
+  it("returns an engine that re-seals cached strengths without recomputing predictive", async () => {
+    const { runtime, chart } = makeRuntime();
+
+    const engine = await runtime.bootstrap(CONFIG);
+    const proof = await engine.sealStrengthReceipts({
+      instant: "2026-06-09T12:00:00+00:00",
+      forecasts: {},
+    });
+
+    expect(proof.signerPublicKey).toBe("key-2026-06-09T12:00:00+00:00");
+    expect(chart.sealCalls).toBe(1);
+    expect(chart.predictiveCalls).toBe(0);
   });
 
   it("returns an engine that computes the relational mesh edge on-device", async () => {
@@ -1201,11 +1222,21 @@ describe("AlmaMeshRuntime post-ready failures", () => {
     mode: "window",
   };
   const calls: ReadonlyArray<{
-    method: "generateChart" | "computePredictive" | "computeMoonWindow" | "computeMeshEdge" | "computeRectification";
+    method:
+      | "generateChart"
+      | "computePredictive"
+      | "sealStrengthReceipts"
+      | "computeMoonWindow"
+      | "computeMeshEdge"
+      | "computeRectification";
     run(engine: ChartEngine): Promise<unknown>;
   }> = [
     { method: "generateChart", run: (engine) => engine.generateChart(BIRTH) },
     { method: "computePredictive", run: (engine) => engine.computePredictive(predictive, { retention: "period" }) },
+    {
+      method: "sealStrengthReceipts",
+      run: (engine) => engine.sealStrengthReceipts({ instant: "2026-06-09T12:00:00Z", forecasts: {} }),
+    },
     { method: "computeMoonWindow", run: (engine) => engine.computeMoonWindow(moon) },
     { method: "computeMeshEdge", run: (engine) => engine.computeMeshEdge(mesh) },
     { method: "computeRectification", run: (engine) => engine.computeRectification(rectification) },

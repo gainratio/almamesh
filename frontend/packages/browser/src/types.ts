@@ -50,6 +50,7 @@ export type {
   PredictiveInput,
   PyodideAsset,
   ShashtiamsaAmsa,
+  StrengthReceiptsProof,
   TajakaYoga,
   VargaDetailInput,
   VargaDetailPlacement,
@@ -179,12 +180,13 @@ import type {
   MoonWindowInput,
   PredictiveCallOptions,
   PredictiveInput,
+  StrengthReceiptsProof,
   VargaDetailInput,
   VargaDetailResult,
 } from "./pyodide/protocol";
 import type { SiderealChart } from "./pyodide/chart";
 import type { MeshEdgeContext } from "./pyodide/mesh";
-import type { PredictiveContexts } from "./pyodide/predictive";
+import type { LifeDomainsContext, PredictiveContexts } from "./pyodide/predictive";
 import type { RectificationInput, RectificationResultRaw } from "./pyodide/rectification";
 
 /**
@@ -199,6 +201,8 @@ export interface ChartEngine {
   generateChart(birth: BirthInput): Promise<SiderealChart>;
   /** LAZY predictive payload at an EXPLICIT instant (~35s under Pyodide). */
   computePredictive(input: PredictiveInput, options?: PredictiveCallOptions): Promise<PredictiveContexts>;
+  /** Re-mint the current-boot Avow proof over an already-computed domains context (no Python). */
+  sealStrengthReceipts(domains: LifeDomainsContext): Promise<StrengthReceiptsProof>;
   /** The Moon at the ends of a place's local days, plus an optional event (explicit instants). */
   computeMoonWindow(input: MoonWindowInput): Promise<MoonWindow>;
   /** Relational MESH edge between two birth inputs (explicit instants only). */

@@ -517,6 +517,113 @@ describe('usePredictiveLayer explicit engine recovery', () => {
   });
 });
 
+describe('usePredictiveLayer — automatic Avow proof refresh', () => {
+  const READY_KEY = predictiveRequestKey({
+    profileKey: 'chart-1',
+    datetimeUtc: '1990-03-30T06:30:00Z',
+    latitude: 12.97,
+    longitude: 77.59,
+    referenceInstant: '2026-07-12T00:00:00Z',
+    utcOffsetMinutes: 330,
+  });
+
+  function proofEnsure() {
+    return vi.fn(
+      (
+        _runtime: PredictiveRuntime,
+        _input: EnsurePredictiveInput,
+        _options?: { requireProof?: boolean },
+      ) => Promise.resolve(),
+    );
+  }
+
+  function readyWith(rawContexts: PredictiveContexts): void {
+    usePredictiveStore.setState({
+      status: 'ready',
+      profileKey: 'chart-1',
+      requestKey: READY_KEY,
+      rawContexts,
+    });
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-07-12T12:00:00Z'));
+    useChartLibraryStore.setState({ charts: { 'chart-1': storedChart() }, hydrated: true });
+    useProfilesStore.setState({ activeProfileId: 'chart-1' });
+    usePredictiveStore.getState().reset();
+  });
+  afterEach(() => {
+    vi.clearAllTimers();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('defers and requests the cheap proof refresh exactly once for a cache-matched ready layer', () => {
+    const ensure = proofEnsure();
+    usePredictiveStore.setState({ ensurePredictive: ensure });
+    readyWith({ domains_context: { instant: 'cached' } } as unknown as PredictiveContexts);
+
+    const { rerender } = renderHook(() => usePredictiveLayer({ auto: true }), {
+      wrapper: makeWrapper(engineCtx()),
+    });
+
+    // Deferred: the engine must stay free at mount.
+    expect(ensure).not.toHaveBeenCalled();
+    act(() => {
+      vi.advanceTimersByTime(2_500);
+    });
+    expect(ensure).toHaveBeenCalledTimes(1);
+    expect(ensure.mock.calls[0]?.[2]).toEqual({ requireProof: true });
+
+    // A failed/absent re-seal must not loop: one attempt per request key.
+    rerender();
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+    rerender();
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+    expect(ensure).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not request a proof refresh when the cached receipts and signer are present', () => {
+    const ensure = proofEnsure();
+    usePredictiveStore.setState({ ensurePredictive: ensure });
+    readyWith({
+      domains_context: { instant: 'cached' },
+      domain_strength_receipts: {},
+      strength_signer_public_key: 'current-boot-key',
+    } as unknown as PredictiveContexts);
+
+    renderHook(() => usePredictiveLayer({ auto: true }), {
+      wrapper: makeWrapper(engineCtx()),
+    });
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+
+    expect(ensure).not.toHaveBeenCalled();
+  });
+
+  it('cancels the deferred proof refresh on unmount before it fires', () => {
+    const ensure = proofEnsure();
+    usePredictiveStore.setState({ ensurePredictive: ensure });
+    readyWith({ domains_context: { instant: 'cached' } } as unknown as PredictiveContexts);
+
+    const { unmount } = renderHook(() => usePredictiveLayer({ auto: true }), {
+      wrapper: makeWrapper(engineCtx()),
+    });
+    unmount();
+    act(() => {
+      vi.advanceTimersByTime(2_500);
+    });
+
+    expect(ensure).not.toHaveBeenCalled();
+  });
+});
+
 describe('usePredictiveLayer — raw engine contexts passthrough', () => {
   beforeEach(() => {
     vi.useFakeTimers();

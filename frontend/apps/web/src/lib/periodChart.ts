@@ -88,6 +88,7 @@ function withOneWorkerReboot(initial: ChartEngine, context: ChartEngineContextVa
     meta: () => getCurrent().meta(),
     generateChart: (input) => run((eng) => eng.generateChart(input)),
     computePredictive: (input, options) => run((eng) => eng.computePredictive(input, options)),
+    sealStrengthReceipts: (domains) => run((eng) => eng.sealStrengthReceipts(domains)),
     computeMoonWindow: (input) => run((eng) => eng.computeMoonWindow(input)),
     computeMeshEdge: (input) => run((eng) => eng.computeMeshEdge(input)),
     computeRectification: (input) => run((eng) => eng.computeRectification(input)),

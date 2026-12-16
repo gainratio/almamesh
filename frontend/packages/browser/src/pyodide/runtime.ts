@@ -26,7 +26,7 @@ import type { SiderealChart } from "./chart";
 import { ChartEngineClient } from "./chartEngineClient";
 import { memoizeChartEngine } from "./engineMemo";
 import type { MeshEdgeContext } from "./mesh";
-import type { PredictiveContexts } from "./predictive";
+import type { LifeDomainsContext, PredictiveContexts } from "./predictive";
 import type {
   BirthInput,
   BootConfig,
@@ -37,6 +37,7 @@ import type {
   PredictiveCallOptions,
   PredictiveInput,
   PyodideAsset,
+  StrengthReceiptsProof,
   VargaDetailInput,
   VargaDetailResult,
   VarshaphalaContext,
@@ -98,6 +99,7 @@ export interface ChartEnginePort {
   boot(config: BootConfig, onProgress?: (progress: BootProgress) => void): Promise<void>;
   generateChart(birth: BirthInput): Promise<SiderealChart>;
   computePredictive(input: PredictiveInput): Promise<PredictiveContexts>;
+  sealStrengthReceipts(domains: LifeDomainsContext): Promise<StrengthReceiptsProof>;
   computeMoonWindow(input: MoonWindowInput): Promise<MoonWindow>;
   computeMeshEdge(input: MeshEdgeInput): Promise<MeshEdgeContext>;
   computeRectification(input: RectificationInput): Promise<RectificationResultRaw>;
@@ -135,6 +137,12 @@ export interface ChartEngine {
    * only chooses how the engine memo retains the result (./engineMemo.ts).
    */
   computePredictive(input: PredictiveInput, options?: PredictiveCallOptions): Promise<PredictiveContexts>;
+  /**
+   * Re-mint the current-boot Avow proof over an already-computed domains
+   * context. Cheap (no Python); used to restore a rehydrated cache's proof
+   * without recomputing the predictive superset.
+   */
+  sealStrengthReceipts(domains: LifeDomainsContext): Promise<StrengthReceiptsProof>;
   /**
    * The Moon's sign, nakshatra and tithi at the ends of a place's local days
    * (explicit UTC instants), plus an optional event instant (time travel step C).
@@ -401,6 +409,7 @@ export class AlmaMeshRuntime {
         {
           generateChart: (birth) => booted.generateChart(birth),
           computePredictive: (input) => booted.computePredictive(input),
+          sealStrengthReceipts: (domains) => booted.sealStrengthReceipts(domains),
           computeMoonWindow: (input) => booted.computeMoonWindow(input),
           computeMeshEdge: (input) => booted.computeMeshEdge(input),
           computeRectification: (input) => booted.computeRectification(input),
@@ -428,6 +437,8 @@ export class AlmaMeshRuntime {
         generateChart: (birth) => this.#compute(generation, booted, () => memoized.generateChart(birth)),
         computePredictive: (input, options) =>
           this.#compute(generation, booted, () => memoized.computePredictive(input, options)),
+        sealStrengthReceipts: (domains) =>
+          this.#compute(generation, booted, () => memoized.sealStrengthReceipts(domains)),
         computeMoonWindow: (input) => this.#compute(generation, booted, () => memoized.computeMoonWindow(input)),
         computeMeshEdge: (input) => this.#compute(generation, booted, () => memoized.computeMeshEdge(input)),
         computeRectification: (input) => this.#compute(generation, booted, () => memoized.computeRectification(input)),

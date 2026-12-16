@@ -135,6 +135,9 @@ export function memoizeChartEngine(
         options?.retention ?? "default",
       ),
     computeMoonWindow: (input) => engine.computeMoonWindow(input),
+    // Not memoized: sealing depends on this boot's device key, not just the
+    // deterministic input, and the call is cheap.
+    sealStrengthReceipts: (domains) => engine.sealStrengthReceipts(domains),
     computeMeshEdge: (input) => engine.computeMeshEdge(input),
     computeRectification: (input) => engine.computeRectification(input),
     computeVargaDetail: (input) => engine.computeVargaDetail(input),

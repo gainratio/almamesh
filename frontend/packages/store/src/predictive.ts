@@ -27,9 +27,11 @@ import type {
 } from '@almamesh/shared-types';
 import type {
   AyanamsaType,
+  LifeDomainsContext,
   PredictiveCallOptions,
   PredictiveContexts,
   PredictiveInput,
+  StrengthReceiptsProof,
 } from '@almamesh/browser/types';
 import {
   toDomainsCtx,
@@ -61,6 +63,12 @@ export interface PredictiveRuntime {
   identity?(): string;
   /** `options` only picks the engine memo's retention bound (time-travel periods). */
   computePredictive(input: PredictiveInput, options?: PredictiveCallOptions): Promise<PredictiveContexts>;
+  /**
+   * Re-mint the current-boot Avow proof over an already-computed domains
+   * context, without recomputing. Optional: a runtime without it (or a seal
+   * that fails) falls back to the full `computePredictive`.
+   */
+  sealStrengthReceipts?(domains: LifeDomainsContext): Promise<StrengthReceiptsProof>;
 }
 
 /** Birth + instant input for `ensurePredictive`. `referenceInstant` is REQUIRED. */
@@ -84,7 +92,12 @@ export interface EnsurePredictiveInput {
 
 /** Optional modifiers for `ensurePredictive` (e.g. refreshing per-boot Avow receipts on export). */
 export interface EnsurePredictiveOptions {
-  /** When true, re-runs `computePredictive` if current-boot Ed25519 receipts are absent. */
+  /**
+   * When true, restore current-boot Ed25519 proof if it is absent: re-seals the
+   * cached `domains_context` cheaply when the runtime supports it, and only
+   * falls back to the full `computePredictive` when it does not (or sealing
+   * fails).
+   */
   readonly requireProof?: boolean;
 }
 
@@ -378,6 +391,38 @@ export const predictiveStoreCreator: StateCreator<PredictiveStore> = (set, get) 
           requestKey: key,
         });
       }
+      const runSealOnly = async (): Promise<boolean> => {
+        const domains = get().rawContexts?.domains_context;
+        if (domains === undefined || runtime.sealStrengthReceipts === undefined) {
+          return false;
+        }
+        try {
+          const proof = await runtime.sealStrengthReceipts(domains);
+          if (get().requestKey !== key) {
+            return true; // superseded while sealing; do not recompute for it
+          }
+          const current = get().rawContexts;
+          if (current === undefined) {
+            return true; // nothing left to merge onto
+          }
+          set({
+            status: 'ready',
+            error: undefined,
+            rawContexts: {
+              ...current,
+              domain_strength_receipts: proof.receipts,
+              strength_signer_public_key: proof.signerPublicKey,
+            },
+          });
+          return true;
+        } catch {
+          return false; // fall back to the full recompute
+        }
+      };
+      const runProofRefresh = async (): Promise<void> => {
+        if (await runSealOnly()) return;
+        await runCompute();
+      };
       const runCompute = async (): Promise<void> => {
         try {
           const raw = await runtime.computePredictive({
@@ -417,7 +462,7 @@ export const predictiveStoreCreator: StateCreator<PredictiveStore> = (set, get) 
         }
       };
       if (refreshingProofOnly) {
-        const promise = runCompute().finally(() => {
+        const promise = (needsProofRefresh ? runProofRefresh() : runCompute()).finally(() => {
           if (inFlightProofRefresh?.promise === promise) {
             inFlightProofRefresh = null;
           }
