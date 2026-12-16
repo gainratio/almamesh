@@ -60,7 +60,7 @@
 		"smoke:returning-pair": "bun scripts/serve-returning-pair.ts"
 	},
 	"dependencies": {
-		"@gainratio/browser": "^0.4.2",
+		"@gainratio/browser": "^0.4.6",
 		"@almamesh/browser": "workspace:*",
 		"@almamesh/constants": "workspace:*",
 		"@almamesh/llm": "workspace:*",
