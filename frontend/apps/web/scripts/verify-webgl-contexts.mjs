@@ -37,6 +37,10 @@ function invariant(condition, message) {
 
 /** Track every WebGL context the page creates, weakly, so GC still works. */
 function trackContexts() {
+  // Headless Chromium on the Dagger runner is SwiftShader (no GPU), so the
+  // app's pre-mount GPU gate would drop the scene. This is the context-leak
+  // gate, so force the scene on like a hardware-GPU visitor.
+  window.__ALMAMESH_FORCE_WEBGL__ = true
   const created = []
   const original = window.HTMLCanvasElement.prototype.getContext
   window.HTMLCanvasElement.prototype.getContext = function getContext(type, ...rest) {

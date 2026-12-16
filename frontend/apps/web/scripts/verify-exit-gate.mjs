@@ -102,6 +102,12 @@ const describeError = (error) =>
 async function main() {
   const browser = await chromium.launch({ headless: true })
   const context = await browser.newContext()
+  // Headless Chromium has no GPU (SwiftShader), so the app's real pre-mount GPU
+  // gate would drop the 3D force field. This gate proves the scene renders, so
+  // force it on like a hardware-GPU visitor.
+  await context.addInitScript(() => {
+    window.__ALMAMESH_FORCE_WEBGL__ = true
+  })
   const page = await context.newPage()
 
   const consoleLines = []
