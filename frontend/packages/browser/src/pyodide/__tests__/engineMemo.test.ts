@@ -7,7 +7,7 @@ import { devicePolicy } from "../../deviceTier";
 import type { SiderealChart } from "../chart";
 import { EngineMemo, memoKey, memoizeChartEngine } from "../engineMemo";
 import type { PredictiveContexts } from "../predictive";
-import type { BirthInput, PredictiveInput } from "../protocol";
+import type { BirthInput, PredictiveInput, StrengthReceiptsProof } from "../protocol";
 import type { ChartEngine } from "../runtime";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -34,6 +34,7 @@ const PREDICTIVE: PredictiveInput = {
 class CountingEngine implements ChartEngine {
   public chartCalls = 0;
   public predictiveCalls = 0;
+  public sealCalls = 0;
   public failNext = false;
 
   public async generateChart(birth: BirthInput): Promise<SiderealChart> {
@@ -49,6 +50,11 @@ class CountingEngine implements ChartEngine {
   public async computePredictive(input: PredictiveInput): Promise<PredictiveContexts> {
     this.predictiveCalls += 1;
     return { transit_context: { instant: input.referenceInstant } } as unknown as PredictiveContexts;
+  }
+
+  public async sealStrengthReceipts(): Promise<StrengthReceiptsProof> {
+    this.sealCalls += 1;
+    return { receipts: {}, signerPublicKey: "key" };
   }
 
   public async computeMoonWindow(): Promise<never> {
@@ -98,6 +104,17 @@ describe("memoizeChartEngine — identical input is computed once", () => {
     await cached.computePredictive({ ...PREDICTIVE });
 
     expect(engine.predictiveCalls).toBe(1);
+  });
+
+  it("passes sealing through and never memoizes per-boot proof", async () => {
+    const engine = new CountingEngine();
+    const cached = memoized(engine);
+    const domains = { instant: REFERENCE, forecasts: {} };
+
+    await cached.sealStrengthReceipts(domains);
+    await cached.sealStrengthReceipts(domains);
+
+    expect(engine.sealCalls).toBe(2);
   });
 
   it("treats key order as irrelevant (canonical input)", async () => {

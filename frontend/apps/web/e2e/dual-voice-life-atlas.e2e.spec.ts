@@ -228,8 +228,8 @@ test('A: Life Atlas auto-populates every domain card with no compute button', as
 // and asserts a per-domain badge reaches the VERIFIED state, verifiable against
 // the plumbed per-boot signer key. It MUST FAIL if the badge is not reachable.
 // ===========================================================================
-test('D: the per-domain strength receipt renders a VERIFIED badge in the Domains view', async ({ page }) => {
-  test.setTimeout(360_000);
+test('D: the per-domain strength receipt renders a VERIFIED badge in the Domains view, including after reload', async ({ page }) => {
+  test.setTimeout(600_000);
   await mkdir(OUT_DIR, { recursive: true });
 
   await driveRealOnboarding(page);
@@ -257,7 +257,9 @@ test('D: the per-domain strength receipt renders a VERIFIED badge in the Domains
     .toBe(LIFE_DOMAINS.length);
 
   // SPA-navigate to Sky & Timing -> Domains (preserve the booted engine + the
-  // computed store; a hard reload bounces to onboarding before rehydrate).
+  // computed store for the same-visit badge check). The returning-visit reload
+  // at the end of this test then exercises the persisted cache + per-boot
+  // re-seal on a fresh Worker boot.
   await page.evaluate(() => {
     window.history.pushState({}, '', '/predictive?tab=domains');
     window.dispatchEvent(new PopStateEvent('popstate'));
@@ -284,6 +286,20 @@ test('D: the per-domain strength receipt renders a VERIFIED badge in the Domains
   await page.getByTestId('domains-panel').scrollIntoViewIfNeeded();
   await page.screenshot({ path: resolve(OUT_DIR, 'D-strength-receipts-verified.png'), fullPage: true });
   console.log(`[D] strength receipts: ${LIFE_DOMAINS.length} per-domain VERIFIED badges reachable on the Domains view.`);
+
+  // RETURNING VISIT: hard reload on the Domains deep link. The persisted
+  // predictive cache keeps its calculations but loses its per-boot proof, and
+  // the new Worker boot must re-seal it (cheaply) so the badge verifies again.
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByTestId('predictive-page').waitFor({ state: 'visible', timeout: 120_000 });
+  await page.getByTestId('domains-tab').click();
+  await expect(page.getByTestId('domains-panel')).toBeVisible({ timeout: 120_000 });
+  await expect(verifiedBadge.first()).toBeVisible({ timeout: 120_000 });
+  await expect(verifiedBadge.first()).toContainText('Verified');
+  await expect
+    .poll(async () => verifiedBadge.count(), { timeout: 120_000, intervals: [1_000] })
+    .toBe(LIFE_DOMAINS.length);
+  console.log('[D] returning-visit reload: every Avow badge re-verifies from the re-sealed proof.');
 });
 
 // ===========================================================================

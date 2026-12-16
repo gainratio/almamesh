@@ -111,6 +111,7 @@ export type {
   PredictiveInput,
   PyodideAsset,
   ShashtiamsaAmsa,
+  StrengthReceiptsProof,
   TajakaYoga,
   VargaDetailInput,
   VargaDetailPlacement,

@@ -23,7 +23,11 @@ import {
   openDistCache,
 } from "./pyodideDistCache";
 import type { MeshEdgeContext } from "./mesh";
-import type { EnginePredictiveContexts, PredictiveContexts } from "./predictive";
+import type {
+  EnginePredictiveContexts,
+  LifeDomainsContext,
+  PredictiveContexts,
+} from "./predictive";
 import { composeDomainStrengths } from "./strengthAssay";
 import { sealDomainStrengths } from "./strengthReceipt";
 import type {
@@ -37,6 +41,7 @@ import type {
   MoonWindow,
   MoonWindowInput,
   PredictiveInput,
+  StrengthReceiptsProof,
   VargaDetailInput,
   VargaDetailResult,
   VarshaphalaContext,
@@ -549,6 +554,15 @@ function deviceSeed(): string {
   return deviceSeedHex;
 }
 
+/** Seal every domain's strength summary under THIS boot's device key. */
+async function sealStrengthReceipts(domains: LifeDomainsContext): Promise<StrengthReceiptsProof> {
+  const seed = deviceSeed();
+  return {
+    receipts: await sealDomainStrengths(domains, seed),
+    signerPublicKey: await publicKeyHex(seed),
+  };
+}
+
 /**
  * Compute the predictive superset, then seal every domain's strength summary.
  *
@@ -558,12 +572,12 @@ function deviceSeed(): string {
  */
 async function computeSealedPredictive(input: PredictiveInput): Promise<PredictiveContexts> {
   const engine = computePredictive(input);
-  const seed = deviceSeed();
+  const proof = await sealStrengthReceipts(engine.domains_context);
   return {
     ...engine,
     domain_strength_assays: composeDomainStrengths(engine.domains_context),
-    domain_strength_receipts: await sealDomainStrengths(engine.domains_context, seed),
-    strength_signer_public_key: await publicKeyHex(seed),
+    domain_strength_receipts: proof.receipts,
+    strength_signer_public_key: proof.signerPublicKey,
   };
 }
 
@@ -641,6 +655,16 @@ async function handle(request: ChartWorkerRequest): Promise<ChartWorkerResponse>
         kind: "computePredictive",
         id: request.id,
         predictive: await computeSealedPredictive(request.input),
+      };
+    }
+    if (request.kind === "sealStrengthReceipts") {
+      const proof = await sealStrengthReceipts(request.domains);
+      return {
+        ok: true,
+        kind: "sealStrengthReceipts",
+        id: request.id,
+        receipts: proof.receipts,
+        signerPublicKey: proof.signerPublicKey,
       };
     }
     if (request.kind === "computeMoonWindow") {

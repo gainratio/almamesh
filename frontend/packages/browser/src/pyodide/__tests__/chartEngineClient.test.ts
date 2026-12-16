@@ -7,7 +7,8 @@ import { ChartEngineClient } from "../chartEngineClient";
 import { workerErrorFields } from "../bootFault";
 import type { SiderealChart } from "../chart";
 import type { MeshEdgeContext } from "../mesh";
-import type { PredictiveContexts } from "../predictive";
+import type { LifeDomainsContext, PredictiveContexts } from "../predictive";
+import type { DomainStrengthReceipt } from "../strengthReceipt";
 import type {
   BootConfig,
   BootProgress,
@@ -61,6 +62,15 @@ const PREDICTIVE_INPUT: PredictiveInput = {
 const STUB_PREDICTIVE = {
   transit_context: { instant: "2026-06-09T12:00:00+00:00" },
 } as unknown as PredictiveContexts;
+
+const STUB_DOMAINS = {
+  instant: "2026-06-09T12:00:00+00:00",
+  forecasts: {},
+} as unknown as LifeDomainsContext;
+
+const STUB_RECEIPTS = {
+  career: { payload: { domain: "career" } },
+} as unknown as Readonly<Record<string, DomainStrengthReceipt>>;
 
 const RECTIFICATION_INPUT: RectificationInput = {
   datetimeUtc: "1988-08-08T01:14:00+00:00",
@@ -411,6 +421,30 @@ describe("ChartEngineClient", () => {
     const client = withReply((req) => ({ ok: false, id: req.id, error: "engine not booted" }));
 
     await expect(client.computePredictive(PREDICTIVE_INPUT)).rejects.toThrow("engine not booted");
+  });
+
+  it("re-seals cached domain strengths without requesting a predictive recompute", async () => {
+    const client = withReply((req) => ({
+      ok: true,
+      kind: "sealStrengthReceipts",
+      id: req.id,
+      receipts: STUB_RECEIPTS,
+      signerPublicKey: "fresh-worker-boot-key",
+    }));
+
+    const proof = await client.sealStrengthReceipts(STUB_DOMAINS);
+
+    expect(proof).toEqual({ receipts: STUB_RECEIPTS, signerPublicKey: "fresh-worker-boot-key" });
+    expect(worker.posted[0]).toMatchObject({
+      kind: "sealStrengthReceipts",
+      domains: STUB_DOMAINS,
+    });
+  });
+
+  it("rejects sealStrengthReceipts with the worker's error message", async () => {
+    const client = withReply((req) => ({ ok: false, id: req.id, error: "sealing unavailable" }));
+
+    await expect(client.sealStrengthReceipts(STUB_DOMAINS)).rejects.toThrow("sealing unavailable");
   });
 
   it.each([

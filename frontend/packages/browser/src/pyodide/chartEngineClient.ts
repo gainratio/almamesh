@@ -8,7 +8,7 @@ import { takeArmedBootFault } from "./bootFaultInjection";
 import { verifyChartSnapshot } from "./chartSnapshot";
 import type { SiderealChart } from "./chart";
 import type { MeshEdgeContext } from "./mesh";
-import type { PredictiveContexts } from "./predictive";
+import type { LifeDomainsContext, PredictiveContexts } from "./predictive";
 import type {
   BirthInput,
   BootConfig,
@@ -19,6 +19,7 @@ import type {
   MoonWindow,
   MoonWindowInput,
   PredictiveInput,
+  StrengthReceiptsProof,
   VargaDetailInput,
   VargaDetailResult,
   VarshaphalaContext,
@@ -169,6 +170,20 @@ export class ChartEngineClient {
     const response = await this.#send({ kind: "computePredictive", id: this.#allocId(), input });
     if (response.ok && response.kind === "computePredictive") {
       return response.predictive;
+    }
+    throw response.ok ? new Error("unexpected response kind") : errorFromWorker(response.error, response.errorName);
+  }
+
+  /**
+   * Re-mint the current-boot Avow proof over an ALREADY-COMPUTED domains
+   * context. No Python runs — the Worker seals in TypeScript with this boot's
+   * device key — so a rehydrated cache regains proof without the ~35s
+   * predictive recompute.
+   */
+  public async sealStrengthReceipts(domains: LifeDomainsContext): Promise<StrengthReceiptsProof> {
+    const response = await this.#send({ kind: "sealStrengthReceipts", id: this.#allocId(), domains });
+    if (response.ok && response.kind === "sealStrengthReceipts") {
+      return { receipts: response.receipts, signerPublicKey: response.signerPublicKey };
     }
     throw response.ok ? new Error("unexpected response kind") : errorFromWorker(response.error, response.errorName);
   }

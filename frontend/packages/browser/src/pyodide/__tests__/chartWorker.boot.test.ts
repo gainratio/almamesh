@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LOAD_PACKAGES } from "../loadPackages";
+import type { LifeDomainsContext, StrengthSummary } from "../predictive";
 import type { BirthInput, BootConfig, ChartWorkerRequest, ChartWorkerResponse } from "../protocol";
 
 const { loadPyodide } = vi.hoisted(() => ({ loadPyodide: vi.fn() }));
@@ -26,6 +27,25 @@ const BIRTH: BirthInput = {
   longitude: 77.209,
   referenceDate: "2026-10-12T00:00:00+00:00",
 };
+
+const STRENGTH_SUMMARY: StrengthSummary = {
+  key_graha: "mars",
+  key_graha_rupas: 5.5,
+  key_graha_meets_minimum: true,
+  sav_bindus: 30,
+  band: "strong",
+  shadbala_pct: 72,
+  sav_pct: 65,
+  strength_pct: 65,
+  strength_tier: "model",
+  approximated: false,
+  note: "worker test fixture",
+};
+
+const CACHED_DOMAINS = {
+  instant: "2026-06-09T12:00:00+00:00",
+  forecasts: { career: { strength_summary: STRENGTH_SUMMARY } },
+} as unknown as LifeDomainsContext;
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -193,5 +213,36 @@ describe("chart Worker bootstrap", () => {
     expect(pyodide.loadPackage).toHaveBeenCalledOnce();
     expect(pyodide.runPython).toHaveBeenCalledOnce();
     expect(pyodide.runPythonAsync).not.toHaveBeenCalled();
+  });
+});
+
+describe("chart Worker strength re-seal", () => {
+  it("mints current-boot receipts from cached domains without touching Pyodide", async () => {
+    const { pyodide } = pyodideFixture();
+    const { scope } = await startWorker();
+
+    expect(await scope.request({ kind: "boot", id: 1, config: CONFIG })).toEqual({
+      ok: true,
+      kind: "boot",
+      id: 1,
+    });
+    pyodide.globals.get.mockClear();
+
+    const response = await scope.request({
+      kind: "sealStrengthReceipts",
+      id: 2,
+      domains: CACHED_DOMAINS,
+    });
+    if (!response.ok || response.kind !== "sealStrengthReceipts") {
+      throw new Error(`unexpected response: ${JSON.stringify(response)}`);
+    }
+
+    expect(Object.keys(response.receipts)).toEqual(["career"]);
+    expect(response.receipts.career?.payload).toEqual({
+      domain: "career",
+      summary: STRENGTH_SUMMARY,
+    });
+    expect(response.signerPublicKey).toMatch(/^[0-9a-f]{64}$/);
+    expect(pyodide.globals.get).not.toHaveBeenCalled();
   });
 });

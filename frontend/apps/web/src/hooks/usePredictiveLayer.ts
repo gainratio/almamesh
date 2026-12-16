@@ -13,6 +13,10 @@
  * Life Atlas (dashboard) and the Sky & Timing (/life) panel, which both
  * auto-compute on chart-ready so the domain cards render without any manual
  * button.
+ *
+ * A rehydrated `ready` cache keeps its calculations but lost its per-boot Avow
+ * proof; the hook then schedules one cheap re-seal (see the proof-refresh effect)
+ * so the Avow panel verifies without waiting for a ~30s recompute.
  */
 
 import { useCallback, useEffect, useMemo, useRef } from 'react';
@@ -255,6 +259,58 @@ export function usePredictiveLayer({ auto = false }: UsePredictiveLayerOptions =
     profileKey,
     cacheMatchesInput,
     compute,
+  ]);
+
+  // Per-boot Avow proof refresh. Receipts are minted per Worker boot and the
+  // persisted cache deliberately strips them, so a rehydrated ready layer has
+  // its calculations but no proof — the Avow panel would sit at "Unavailable".
+  // When the engine is ready, ask the store for the CHEAP re-seal (current-boot
+  // key over the cached `domains_context`; no Python), which falls back to a
+  // full recompute only if sealing is unavailable/fails. Deferred and cancelled
+  // on unmount like the auto-kickoff so the serial Pyodide worker stays free,
+  // and guarded to one attempt per request key so a failed seal never loops.
+  const proofRefreshAttempted = useRef<string | null>(null);
+  const pendingProofRefresh = useRef<ScheduledKickoff | null>(null);
+  useEffect(() => {
+    if (!engine || engineCtx?.error || !input || expectedRequestKey === undefined || rectGateActive) {
+      return;
+    }
+    if (!cacheMatchesInput || status !== 'ready' || rawContexts === undefined) {
+      return;
+    }
+    if (
+      rawContexts.domain_strength_receipts !== undefined &&
+      rawContexts.strength_signer_public_key !== undefined
+    ) {
+      return;
+    }
+    if (proofRefreshAttempted.current === expectedRequestKey) {
+      return;
+    }
+    if (pendingProofRefresh.current) {
+      cancelKickoff(pendingProofRefresh.current);
+    }
+    pendingProofRefresh.current = scheduleKickoff(() => {
+      pendingProofRefresh.current = null;
+      proofRefreshAttempted.current = expectedRequestKey;
+      void ensurePredictive(engine, input, { requireProof: true });
+    });
+    return () => {
+      if (pendingProofRefresh.current) {
+        cancelKickoff(pendingProofRefresh.current);
+        pendingProofRefresh.current = null;
+      }
+    };
+  }, [
+    engine,
+    engineCtx?.error,
+    input,
+    expectedRequestKey,
+    rectGateActive,
+    cacheMatchesInput,
+    status,
+    rawContexts,
+    ensurePredictive,
   ]);
 
   return {
