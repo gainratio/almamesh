@@ -843,11 +843,17 @@ async function readPeriod(input: ReadPeriodInput, args: ReadPeriodArgs, context:
   const hadHomeBefore = (input.getHomePlace ? input.getHomePlace() : input.homePlace) !== undefined;
   const where = await resolveChatPlace(args.place, input, context.signal);
   if (where.kind === 'ask') return where.result;
-  const activeZone =
-    where.kind === 'place'
-      ? where.place.timezone
-      : (input.threadPlace?.timezone ?? (input.getHomePlace ? input.getHomePlace() : input.homePlace)?.timezone ?? input.viewerZone());
-  const activeToday = predictiveReferenceInstant(context.now, activeZone).slice(0, 10);
+  // "today" and every relative preset are the viewer's calendar day — the day
+  // the prompt's NOW line and every on-screen "As of" already use
+  // (`viewerTodayDay`). Only a place the call itself names re-bases it to that
+  // place's local day; a saved home city or a pinned trip (which resolve by
+  // default when no place is named) must not, or "today" can resolve to
+  // tomorrow's date (e.g. a UTC viewer's evening vs Asia/Kolkata) while the
+  // prompt still states today is the viewer's day.
+  const activeToday = predictiveReferenceInstant(
+    context.now,
+    args.place !== null && where.kind === 'place' ? where.place.timezone : input.viewerZone(),
+  ).slice(0, 10);
   const span = spanOf(args, activeToday);
   if (preset) {
     const outside = outsideRange(input.birth, span);
