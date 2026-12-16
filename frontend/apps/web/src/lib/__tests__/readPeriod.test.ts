@@ -358,6 +358,24 @@ describe('read_period: places', () => {
     expect(((await read({ start: '2019-06', place: 'Trip' })).result as ReadPeriodReading).place).toEqual({ label: TRIP.label, timezone: TRIP.timezone });
   });
 
+  it('"today" is the viewer\'s calendar day even when the trip or home place is already on the next day', async () => {
+    // 19:28 UTC on the 16th: the viewer (America/Los_Angeles) and the saved home
+    // (Novato) are still on the 16th, while the fixture's trip place (Vadodara /
+    // Asia/Kolkata) is already on the 17th. The prompt's NOW line names the
+    // viewer's day, so a relative preset must resolve to that same day.
+    const at = { now: new Date('2026-12-16T19:28:00.000Z'), signal: new AbortController().signal };
+    const harness = setup();
+    const result = (await harness.tool.execute(harness.tool.input.parse(args({ start: 'today' })), at)) as ReadPeriodReading;
+    expect(result.period).toMatchObject({ start: '2026-12-16', end: '2026-12-16' });
+  });
+
+  it('an explicitly named place resolves "today" in that place\'s own day', async () => {
+    const at = { now: new Date('2026-12-16T19:28:00.000Z'), signal: new AbortController().signal };
+    const harness = setup();
+    const result = (await harness.tool.execute(harness.tool.input.parse(args({ start: 'today', place: 'Pune' })), at)) as ReadPeriodReading;
+    expect(result.period).toMatchObject({ start: '2026-12-17', end: '2026-12-17' });
+  });
+
   it('a city found offline reads there, label and zone only', async () => {
     const { result, lookup } = await read({ start: '2019-06', place: 'Pune' });
     expect(lookup).toHaveBeenCalledWith('Pune');
