@@ -1,7 +1,7 @@
-import { lazy, Suspense, type ReactElement } from 'react';
+import { lazy, Suspense, useMemo, type ReactElement } from 'react';
 import { DEMO_CHART } from '../../../lib/demoChart';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
-import { WebGlGate } from '../../WebGlGate';
+import { supportsWebGl, WebGlGate } from '../../WebGlGate';
 
 /**
  * Lazy-load the Three.js force-field so the headline/CTA paint first and the
@@ -30,6 +30,9 @@ const ForceFieldExperience = lazy(() =>
  */
 export function HeroForceField(): ReactElement {
   const reducedMotion = useReducedMotion();
+  // A software rasterizer (no GPU) is as unavailable as no WebGL at all: do not
+  // mount the 3D scene there either — the landing page keeps its own glow.
+  const webGl = useMemo(() => typeof window !== 'undefined' && supportsWebGl(), []);
 
   if (reducedMotion || typeof window === 'undefined') {
     // Reduced motion (or build-time prerender): skip the animated WebGL scene
@@ -49,8 +52,9 @@ export function HeroForceField(): ReactElement {
       data-testid="hero-forcefield"
       className="pointer-events-none absolute inset-0 flex items-center justify-center [mask-image:radial-gradient(circle_at_50%_42%,#000_0%,#000_45%,transparent_78%)]"
     >
-      {/* No WebGL: keep the landing page and drop only the backdrop. */}
-      <WebGlGate available fallback={null}>
+      {/* No WebGL (or only a software rasterizer): keep the landing page and
+          drop only the backdrop. */}
+      <WebGlGate available={webGl} fallback={null}>
         <Suspense fallback={null}>
           {/* Dialed back from full strength so the animated core reads as a quiet
               backdrop, not a competitor to the headline seated over it. */}
