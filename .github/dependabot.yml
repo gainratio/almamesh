@@ -1,51 +1,13 @@
-# Weekly grouped dependency PRs (ENGINEERING-STANDARDS §4, Published tier).
-# Our own `@gainratio/*` libraries come from npm and must track their newest
-# release, so they get their own DAILY job (below) that opens a bump PR right
-# after each release; the weekly frontend group ignores them. `edge-proc`
-# resolves from PyPI and rides the `uv` group below.
+# Dependabot here is security-updates-only.
+#
+# Third-party version-update PRs are off: routine dependency refreshes happen at
+# release time. Dependabot only tracks our own @gainratio/* libraries (daily,
+# below) and opens security-update PRs; the scheduled Security audits remain the
+# repo-red signal.
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    groups:
-      actions:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-
-  # Python engine + bundle publisher (uv.lock).
-  - package-ecosystem: "uv"
-    directory: "/backend"
-    schedule:
-      interval: "weekly"
-    groups:
-      python:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-
-  # Bun workspace (bun.lock) — dependabot's bun ecosystem.
-  - package-ecosystem: "bun"
-    directory: "/frontend"
-    schedule:
-      interval: "weekly"
-    groups:
-      frontend:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    ignore:
-      - dependency-name: "@gainratio/*"
-      # happy-dom 20.12.0 added Web Animations, but its Animation.cancel()
-      # rejects `finished` without marking it handled (the spec marks it
-      # handled), so every framer-motion cancel in a unit test becomes an
-      # unhandled rejection and fails the gate. Held at 20.11.2 until an
-      # upstream release fixes it (still unfixed in 21.0.1).
-      - dependency-name: "happy-dom"
-        versions: [">=20.12.0"]
-
-  # Own libraries, daily and separate from everything else. Dependabot rejects
-  # two jobs with the same ecosystem + directory + target-branch, so this one
-  # names `target-branch: main` explicitly to be a distinct job on the same branch.
+  # Our own libraries, daily and in their own PR so a release is picked up the
+  # day after it ships.
   - package-ecosystem: "bun"
     directory: "/frontend"
     target-branch: "main"
