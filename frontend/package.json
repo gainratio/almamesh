@@ -60,6 +60,7 @@
   "//overrides.audit-2026-09-16": "Transitive security floors from the reproducible `bun audit --audit-level moderate` gate. Every override stays on the dependency's existing major line except adm-zip, sharp, and fflate, whose vulnerable 0.x lines require the first patched release. The full frontend gate, real Worker parity, onboarding/offline recovery, and real report-PDF journey validate the assembled tree.",
   "//overrides.audit-2026-10-06": "Floors for the 2026-10-06 `bun audit` findings; no direct-parent release fixes any of them yet. sharp >=0.35.5 clears GHSA-wq5f-xc86-pv6w (high; reached via wrangler > miniflare, which pins 0.35.4 exactly, and @huggingface/transformers ^0.35.4 via @almamesh/memory; sharp is Node-only and never ships to the browser). source-map-js >=1.2.2 clears GHSA-68fv-2mgg-jv7q (high; via jsdom > css-tree, postcss, magicast). postcss-selector-parser >=7.1.6 clears GHSA-rj75-hqrm-r3gf (moderate; quadratic selector parsing): the 6.x line has no patched release, so this one floor crosses a major for Tailwind 3 (postcss-nested, @tailwindcss/typography); the compiled Tailwind CSS was diffed before/after and the full gate + production build validate it. braces (GHSA-vfj7-8cjw-p6xm) stays a scoped exception in security/audit-exceptions.json.",
   "//overrides.audit-2026-12-16": "Floors for the 2026-12-16 `bun audit` findings; each stays on the major line the tree already resolves. cross-spawn >=7.1.2 <8 clears GHSA-ghv9-86vm-4v8m (critical) and GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f (high); 8.0.0 exists, but 7.1.2 patches the 7.x line. css-what >=8.1.0 <9 clears GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff (all moderate; reached via vite-prerender-plugin). glob >=14.0.9 <15 clears GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g (moderate; via vite-plugin-pwa). semver >=7.8.6 <8 clears GHSA-rfgr-cjwv-66j6 (moderate ReDoS). minimatch >=11.0.13 <12 clears GHSA-cf2h-pxjq-68xw (high), GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75 (moderate). ws >=8.23.3 <9 clears GHSA-37g9-w4hg-h9qr (high DoS). terser >=5.51.4 <6 clears GHSA-6jpm-p5cq-9q44 (moderate sourcemap leak). react-router >=7.18.7 <8 clears GHSA-2rq8-3rm6-2w8f and GHSA-qhgm-jj2j-75wj (high); react-router 8 exists but this stays on the 7 line, and the direct react-router-dom range is raised to ^7.18.7 to move the floor. No new audit exception is needed: every advisory has a patched release.",
+  "//overrides.parse5": "DEV-CHAIN security floor. parse5 arrives via jsdom (vitest). jsdom declares parse5: ^8.0.1; 8.1.1 clears GHSA-wp8c-jm64-5g84 (high: DoS via incorrect low-surrogate pairing; vulnerable >=7.0.0 <8.1.1). Bounded <9 to stay on the current major.",
   "//overrides.wasm-zstd": "Pin the exact runtime version proven by the standalone @gainratio/browser gate; the consumer lock must not float the browser Lego onto a different WASM payload.",
   "overrides": {
     "caniuse-lite": "^1.0.30001809",
@@ -76,6 +77,7 @@
     "tar": ">=7.5.7 <8",
     "adm-zip": ">=0.6.1 <1",
     "undici": ">=7.30.1 <8",
+    "parse5": ">=8.1.1 <9",
     "zod": ">=4.6.7 <5",
     "serialize-javascript": ">=7.1.4 <8",
     "yaml": ">=1.10.3 <2",
