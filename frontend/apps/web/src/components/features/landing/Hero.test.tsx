@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { useChartLibraryStore, useLanguageStore } from '@almamesh/store';
 
-import '../../../i18n/config';
+import i18n from '../../../i18n/config';
 
 vi.mock('../../../providers/chartEngineContext', () => ({
   useChartEngine: () => ({ startBootstrap: () => {} }),
@@ -34,8 +34,9 @@ function renderHero() {
 }
 
 describe('Hero', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useLanguageStore.setState({ language: 'en' });
+    await i18n.changeLanguage('en');
     setHasChart(false);
   });
 
@@ -44,14 +45,34 @@ describe('Hero', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Vedic astrology and your kundli, computed on your device. Free, forever.',
+        name: 'Your Vedic birth chart, free',
       }),
     ).toBeTruthy();
   });
 
   it('renders the microcopy', () => {
     renderHero();
-    expect(screen.getByText(/Works offline · 4 languages · open engine\./i)).toBeTruthy();
+    expect(screen.getByText('Traditional Indian astrology')).toBeTruthy();
+  });
+
+  it('draws the sample kundli with every planet', () => {
+    renderHero();
+    const sample = screen.getByTestId('hero-sample-chart');
+    expect(sample.querySelectorAll('[data-planet]')).toHaveLength(9);
+  });
+
+  it('shows the years of the period the sample person is in', () => {
+    renderHero();
+    expect(screen.getByTestId('hero-sample-chart').textContent).toContain('Rahu mahadasha2017 – 2035');
+  });
+
+  it('shows the sample card in the language the visitor picked', async () => {
+    await i18n.changeLanguage('hi');
+    renderHero();
+    const sample = screen.getByTestId('hero-sample-chart');
+    expect(sample.textContent).toContain('राहु महादशा');
+    // The whole card used to be hard-coded English.
+    expect(sample.textContent).not.toMatch(/Graha|Nakshatra|Dasha|Chart|Period/i);
   });
 
   describe('first-time visitor (no local chart)', () => {

@@ -45,14 +45,14 @@ describe('getUserFriendlyError', () => {
   it('returns English with the error code in en', async () => {
     await i18n.changeLanguage('en');
     expect(getUserFriendlyError('CHART_GEN_001')).toBe(
-      "Sorry, we're experiencing technical difficulties. Error code: CHART_GEN_001",
+      "Sorry, something went wrong. Error code: CHART_GEN_001",
     );
   });
 
   it('returns Spanish with the error code in es', async () => {
     await i18n.changeLanguage('es');
     const msg = getUserFriendlyError('CHART_GEN_001');
-    expect(msg).toContain('dificultades técnicas');
+    expect(msg).toContain('algo salió mal');
     expect(msg).toContain('CHART_GEN_001');
     expect(msg).not.toContain('technical difficulties');
   });
@@ -88,7 +88,7 @@ describe('getUserFriendlyError', () => {
       };
       const hostileCause = new Proxy(new Error('x'), { get: boom, has: boom, getPrototypeOf: boom });
       expect(getUserFriendlyError('CHART_GEN_001', new Error('outer', { cause: hostileCause }))).toBe(
-        "Sorry, we're experiencing technical difficulties. Error code: CHART_GEN_001",
+        "Sorry, something went wrong. Error code: CHART_GEN_001",
       );
       expect(getUserFriendlyError('CHART_GEN_001', hostileCause)).toContain('CHART_GEN_001');
     });
@@ -123,14 +123,14 @@ describe('getEngineWarmingMessage', () => {
   it('returns English in en', async () => {
     await i18n.changeLanguage('en');
     expect(getEngineWarmingMessage()).toBe(
-      'The astrology engine is still warming up — please try again in a moment.',
+      'The chart program is still getting ready. Please try again in a moment.',
     );
   });
 
   it('returns Spanish in es', async () => {
     await i18n.changeLanguage('es');
     const msg = getEngineWarmingMessage();
-    expect(msg).toContain('motor astrológico');
+    expect(msg).toContain('programa de cálculo');
     expect(msg).not.toContain('astrology engine');
   });
 });

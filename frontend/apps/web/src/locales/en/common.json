@@ -45,8 +45,8 @@
   },
   "loading": "Loading",
   "storage_blocked": {
-    "title": "AlmaMesh can't run until this browser lets it save data",
-    "body": "AlmaMesh needs permission to store data on this device so SQLite can save your chart. Until you allow it, AlmaMesh (including Import and Export) can't run.",
+    "title": "Your browser is stopping AlmaMesh from saving anything",
+    "body": "AlmaMesh keeps your chart here, so it needs permission to store data on this device. Until you allow it, you can't make a chart or open a backup.",
     "reassure": "Allowing it only lets AlmaMesh keep your data here, on this device.",
     "steps_title": "How to allow it in {{browser}}",
     "no_settings_link": "A web page can't open your browser's settings, so this part is up to you. It takes about a minute.",
@@ -102,23 +102,23 @@
     "allow": "Allow storage",
     "check_again": "Check again",
     "checking": "Checking…",
-    "still_blocked": "Still blocked. The browser is still refusing storage for this site. Follow the steps above, then press Check again."
+    "still_blocked": "Your browser is still blocking it. Follow the steps above, then press Check again."
   },
   "engine_other_tab": {
     "title": "AlmaMesh is open in another tab",
-    "body": "Only one AlmaMesh tab can use the chart engine at a time. Close the other AlmaMesh tab, then press Try again.",
+    "body": "AlmaMesh can make charts in only one tab at a time. Close the other AlmaMesh tab, then press Try again.",
     "retry": "Try again"
   },
   "storage_unavailable": {
-    "title": "AlmaMesh cannot access its on-device database",
-    "body": "AlmaMesh could not open or read the local database it needs to load and save your data.",
-    "fix": "Reload this page to try again. If the problem continues, check that you are using a current browser in a normal (not private) window."
+    "title": "AlmaMesh can't open your saved data",
+    "body": "AlmaMesh saves everything on this device, and it could not open that saved data just now.",
+    "fix": "Reload this page to try again. If that does not help, use an up-to-date browser in a normal window, not a private one."
   },
   "storage_in_memory": {
     "title": "This browser is not saving your data.",
-    "body": "It refuses on-device storage here (for example, a private window), so AlmaMesh runs in memory: everything you add disappears when you close or reload this tab.",
+    "body": "This often happens in a private window. You can still make a chart, but everything you add disappears when you close or reload this tab.",
     "export": "Export a backup to keep it.",
-    "engine": "The chart engine is not kept either, so starting again needs an internet connection."
+    "engine": "The chart program is not kept either, so you need an internet connection each time you start."
   },
   "error_boundary": {
     "title": "Something went wrong",
@@ -199,7 +199,7 @@
     "hindi": "हिन्दी"
   },
   "engine_rollback": {
-    "warning": "This server offered an older version of the engine than the one you already have. That can mean someone is tampering with it. Only clear it if you trust this site and your network.",
+    "warning": "This site offered an older version of the chart program than the one you already have. That can mean someone is tampering with it. Only clear it if you trust this site and your network.",
     "confirm_prompt": "Clearing removes this device's protection against the older version. Clear anyway?",
     "confirm": "Yes, clear it",
     "cancel": "Cancel"

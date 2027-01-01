@@ -84,13 +84,13 @@ function calculatorAlternates(
 export const PUBLIC_ROUTE_HEADS: readonly RouteHead[] = [
   route(
     '/',
-    'AlmaMesh — Free Local-First Vedic Astrology in Your Browser',
-    'Free Vedic (sidereal) astrology computed entirely in your browser. No accounts, no server, offline after first load. Open-source engine, honest readings.',
+    'Free Kundli and Vedic Birth Chart, No Sign-up | AlmaMesh',
+    'Enter when and where you were born and see your kundli, your nakshatra and the dasha you are in now. Free, with no sign-up. In 4 languages.',
   ),
   route(
     '/welcome',
-    'Welcome to AlmaMesh — Vedic Astrology That Respects Your Data',
-    'Meet AlmaMesh: authentic Vedic charts — planets, nakshatras, dashas — calculated on your device, free forever. No sign-up, no scams, no data collection.',
+    'What AlmaMesh Is and How It Works: Free Vedic Astrology',
+    'What you get in a free AlmaMesh chart, how your device calculates it, what goes over the internet, and how the calculations are checked.',
   ),
   route(
     '/free-kundli',

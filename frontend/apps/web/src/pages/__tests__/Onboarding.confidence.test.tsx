@@ -184,7 +184,7 @@ describe('Onboarding — honest life-events copy', () => {
     seedAt(5);
     renderPage();
 
-    expect(screen.getByText(/connected AI provider/i)).toBeTruthy();
+    expect(screen.getByText(/sends only this text to your AI provider/i)).toBeTruthy();
   });
 
   it('bounds the narrative sent to a provider or deterministic parser', () => {

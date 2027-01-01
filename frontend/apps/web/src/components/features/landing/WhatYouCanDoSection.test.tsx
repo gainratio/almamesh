@@ -18,24 +18,24 @@ describe('WhatYouCanDoSection', () => {
   it('renders the rectification as a prominent featured card', () => {
     render(<WhatYouCanDoSection />);
     const card = screen.getByTestId('features-rectify');
-    expect(card.textContent).toContain('The honesty point');
-    expect(card.textContent).toContain('Rectify your birth time');
-    expect(card.textContent).toContain('an honest chart needs an honest time');
+    expect(card.textContent).toContain('Not sure of your birth time?');
+    expect(card.textContent).toContain('Check your birth time before you trust the chart');
+    expect(card.textContent).toContain('birth time rectification');
   });
 
   it('renders the four capability items from i18n', () => {
     render(<WhatYouCanDoSection />);
-    expect(screen.getByText('Cast your chart')).toBeTruthy();
-    expect(screen.getByText('Bring your own AI')).toBeTruthy();
-    expect(screen.getByText('Chat with your chart')).toBeTruthy();
-    expect(screen.getByText('See your timing')).toBeTruthy();
+    expect(screen.getByText('Make your chart')).toBeTruthy();
+    expect(screen.getByText('Add AI if you want it')).toBeTruthy();
+    expect(screen.getByText('Ask about your chart')).toBeTruthy();
+    expect(screen.getByText('See your dashas and transits')).toBeTruthy();
     // The four capabilities are a list of one <li> per item.
     const items = screen.getByRole('list').querySelectorAll('li');
     expect(items.length).toBe(4);
   });
 
-  it('keeps the "narrates, never invents" honesty framing', () => {
+  it('says the AI explains the chart and does not calculate it', () => {
     render(<WhatYouCanDoSection />);
-    expect(screen.getByText(/narrates the engine's output, never invents it/)).toBeTruthy();
+    expect(screen.getByText(/The AI explains the chart AlmaMesh calculated. It does not calculate the chart itself\./)).toBeTruthy();
   });
 });

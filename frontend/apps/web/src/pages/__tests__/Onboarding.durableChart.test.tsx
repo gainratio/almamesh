@@ -184,7 +184,7 @@ describe('Onboarding — the chart is durable before the user leaves', () => {
     // chart-less dashboard, so nothing may navigate or clear the draft yet.
     expect(navigateSpy).not.toHaveBeenCalled();
     expect(useOnboardingStore.getState().data.name).toBe('Asha');
-    expect(screen.getByText(/computing your chart/i)).toBeTruthy();
+    expect(screen.getByText(/your chart is being calculated/i)).toBeTruthy();
 
     compute.resolve(fakeSiderealChart);
     await waitFor(() => expect(persisted.calls).toBeGreaterThan(0));

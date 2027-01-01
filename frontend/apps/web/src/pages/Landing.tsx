@@ -8,7 +8,7 @@ import {
   ComparisonSection,
   HowItWorksSection,
   WhoSection,
-  WhereWhenSection,
+  WhereItWorksSection,
   FounderNote,
   TrustSection,
   FinalCta,
@@ -36,7 +36,8 @@ export default function Landing({ variant }: LandingProps): ReactElement {
   useTranslation('landing');
 
   return (
-    <div className="min-h-screen bg-observatory font-sans text-text-primary antialiased">
+    // Wide letter-spacing pulls Devanagari letters off their connecting line.
+    <div className="min-h-screen bg-observatory font-sans text-text-primary antialiased [&:lang(hi)_*]:tracking-normal">
       <LandingNav />
       <main>
         <Hero />
@@ -47,7 +48,7 @@ export default function Landing({ variant }: LandingProps): ReactElement {
             <ComparisonSection />
             <HowItWorksSection />
             <WhoSection />
-            <WhereWhenSection />
+            <WhereItWorksSection />
             <FounderNote />
             <TrustSection />
             <FinalCta />

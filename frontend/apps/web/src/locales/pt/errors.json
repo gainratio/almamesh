@@ -1,8 +1,8 @@
 {
-  "generic": "Desculpe, estamos com dificuldades técnicas. Código de erro: {{code}}",
+  "generic": "Desculpe, algo deu errado. Código de erro: {{code}}",
   "chat": "Desculpe, não foi possível processar sua solicitação. Tente novamente. (Erro: {{code}})",
-  "engine_warming": "O motor astrológico ainda está sendo iniciado — tente novamente em um momento.",
-  "needs_regeneration": "Este mapa precisa ser gerado novamente antes que você possa fazer perguntas sobre ele no dispositivo.",
+  "engine_warming": "O programa de cálculo ainda está se preparando. Tente novamente em um momento.",
+  "needs_regeneration": "Este mapa precisa ser feito de novo antes que você possa fazer perguntas sobre ele.",
   "missing_birth_data": "Dados de nascimento ausentes",
   "missing_timezone": "Fuso horário do local de nascimento ausente",
   "codes": {
@@ -11,6 +11,6 @@
     "RECT_001": "Falha ao salvar os dados de retificação",
     "QA_001": "Falha ao responder à pergunta",
     "UNKNOWN_001": "Ocorreu um erro inesperado",
-    "ENGINE_WARMING": "O motor de mapas ainda está sendo iniciado"
+    "ENGINE_WARMING": "O programa de cálculo ainda está se preparando"
   }
 }

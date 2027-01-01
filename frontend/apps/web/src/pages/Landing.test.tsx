@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { useChartLibraryStore, useLanguageStore } from '@almamesh/store';
 
-import '../i18n/config';
+import i18n from '../i18n/config';
 
 // Prewarm hook reads the engine context; stub it so the landing renders without
 // a real provider and we can assert the CTA wiring in isolation.
@@ -37,8 +37,9 @@ function renderLanding(variant: 'home' | 'welcome' = 'welcome') {
 }
 
 describe('Landing', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useLanguageStore.setState({ language: 'en' });
+    await i18n.changeLanguage('en');
     setHasChart(false);
   });
 
@@ -47,7 +48,7 @@ describe('Landing', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Vedic astrology and your kundli, computed on your device\. Free, forever\./i,
+        name: 'Your Vedic birth chart, free',
       }),
     ).toBeTruthy();
   });
@@ -104,16 +105,23 @@ describe('Landing', () => {
       .getAllByRole('heading', { level: 2 })
       .map((h) => h.textContent);
     expect(headings).toEqual([
-      'What it computes',
+      'What you get',
       'What you can do',
-      "Why we're different",
+      'How this differs from a paid astrology site',
       'How it works',
       "Who it's for",
-      'Where & when',
+      'Where it works',
       'Why I built this',
-      'The engine you can trust',
-      'Generate your chart — free, private, yours.',
+      'How the calculations are checked',
+      'See your free kundli',
     ]);
+  });
+
+  it.each(['es', 'pt', 'hi'] as const)('labels no section in English when the page is in %s', async (language) => {
+    await i18n.changeLanguage(language);
+    renderLanding();
+    const main = screen.getByRole('main');
+    expect(main.textContent).not.toMatch(/The chart|The flow|The engine|Who it's for|Where|When|A note from/);
   });
 
   it('keeps the home variant focused on the brand hero instead of duplicating the explainer', () => {

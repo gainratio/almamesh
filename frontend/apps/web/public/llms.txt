@@ -1,19 +1,24 @@
 # AlmaMesh
 
-> AlmaMesh is a free, local-first Vedic astrology web app. Chart calculation runs in the browser, without an account or a server-side birth-data store.
+> AlmaMesh is a free web app that makes a Vedic birth chart (kundli). People enter when and where they were born and see their kundli, their nakshatra and the dasha they are in now. The browser calculates the chart. There is no sign-up, and AlmaMesh keeps no birth data on a server.
 
 ## Product
 
-- Computes sidereal charts, nakshatras, dashas, and divisional charts on the user's device.
+- Calculates the birth chart, nakshatras, dashas and divisional charts on the user's own device. It uses the sidereal zodiac with the Lahiri ayanamsa.
 - Available in 4 languages: English, Hindi (हिन्दी), Spanish (Español), and Portuguese (Português).
-- Works offline after the engine and signed data bundle have been loaded.
-- Offers optional AI narration configured by the user. Core chart calculation does not require AI.
-- Presents astrology as reflective interpretation, with visible assumptions and uncertainty.
+- Works without internet once the chart program (about 38 MB) has been downloaded.
+- Can explain the chart with optional AI that the user connects. The chart itself does not need AI.
+- Offers astrology for reflection, not as a promise about the future.
 - Tests its readings against dated life events from a licensed research database. They do not pick the month of an event better than chance, so readings are offered for reflection: https://almamesh.com/how-we-test
 
 ## Privacy
 
-Birth details and computed charts remain in the browser. The city search can use Open-Meteo with an offline fallback, optional encrypted cloud drive backup uploads only passphrase-sealed age ciphertext when initiated by the user, and optional AI sends only user-approved context to the endpoint the user configures.
+The birth date, birth time and chart stay in the browser unless the user turns on the optional AI. These things use the network:
+
+- Birthplace search sends the typed place name to Open-Meteo. A built-in city list works offline.
+- Optional AI sends chart data and the user's questions to the AI service the user chose. It does not send the name or birth date, but the planet positions and period dates can reveal the birth date.
+- Optional Google Drive backup uploads a file that is encrypted with the user's password first.
+- Feedback sends what the user writes and the page they were on, when they press send. Opening the feedback form loads Cloudflare Turnstile, a check against bots.
 
 - Privacy: https://almamesh.com/privacy
 - Data deletion: https://almamesh.com/data-deletion

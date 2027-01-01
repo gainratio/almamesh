@@ -1,0 +1,313 @@
+{
+  "ayanamsa_value": 23.7174,
+  "lagna": {
+    "is_near_cusp": true,
+    "lagna_adjacent_sign": "Cancer",
+    "lagna_cusp_distance_deg": 1.181873,
+    "longitude": 88.818127,
+    "nakshatra": "Punarvasu",
+    "nakshatra_lord": "jupiter",
+    "nakshatra_pada": 3,
+    "sign": "Gemini",
+    "sign_degrees": 28.818127,
+    "sign_lord": "mercury"
+  },
+  "planets": {
+    "jupiter": {
+      "combustion_separation_deg": 158.28781,
+      "dignity": "neutral",
+      "distance": 4.229315,
+      "house": 1,
+      "houses_ruled": [
+        7,
+        10
+      ],
+      "is_combust": false,
+      "is_retrograde": true,
+      "is_yogakaraka": false,
+      "latitude": -0.082709,
+      "longitude": 69.648671,
+      "nakshatra": "Ardra",
+      "nakshatra_lord": "rahu",
+      "nakshatra_pada": 1,
+      "name": "jupiter",
+      "sign": "Gemini",
+      "sign_degrees": 9.648671,
+      "sign_lord": "mercury",
+      "speed": -0.116329
+    },
+    "ketu": {
+      "combustion_separation_deg": null,
+      "dignity": "neutral",
+      "distance": 1.0,
+      "house": 2,
+      "houses_ruled": [],
+      "is_combust": false,
+      "is_retrograde": true,
+      "is_yogakaraka": false,
+      "latitude": 0.0,
+      "longitude": 113.972902,
+      "nakshatra": "Ashlesha",
+      "nakshatra_lord": "mercury",
+      "nakshatra_pada": 3,
+      "name": "ketu",
+      "sign": "Cancer",
+      "sign_degrees": 23.972902,
+      "sign_lord": "moon",
+      "speed": -0.052954
+    },
+    "mars": {
+      "combustion_separation_deg": 35.169162,
+      "dignity": "own",
+      "distance": 2.224673,
+      "house": 6,
+      "houses_ruled": [
+        6,
+        11
+      ],
+      "is_combust": false,
+      "is_retrograde": false,
+      "is_yogakaraka": false,
+      "latitude": -0.192079,
+      "longitude": 236.191699,
+      "nakshatra": "Jyeshtha",
+      "nakshatra_lord": "mercury",
+      "nakshatra_pada": 3,
+      "name": "mars",
+      "sign": "Scorpio",
+      "sign_degrees": 26.191699,
+      "sign_lord": "mars",
+      "speed": 0.712257
+    },
+    "mercury": {
+      "combustion_separation_deg": 13.733961,
+      "dignity": "neutral",
+      "distance": 0.708445,
+      "house": 7,
+      "houses_ruled": [
+        1,
+        4
+      ],
+      "is_combust": false,
+      "is_retrograde": true,
+      "is_yogakaraka": false,
+      "latitude": 3.368055,
+      "longitude": 257.6269,
+      "nakshatra": "Purva Ashadha",
+      "nakshatra_lord": "venus",
+      "nakshatra_pada": 2,
+      "name": "mercury",
+      "sign": "Sagittarius",
+      "sign_degrees": 17.6269,
+      "sign_lord": "jupiter",
+      "speed": -0.640617
+    },
+    "moon": {
+      "combustion_separation_deg": 127.577158,
+      "dignity": "neutral",
+      "distance": 0.002632,
+      "house": 3,
+      "houses_ruled": [
+        2
+      ],
+      "is_combust": false,
+      "is_retrograde": false,
+      "is_yogakaraka": false,
+      "latitude": -2.704895,
+      "longitude": 143.783703,
+      "nakshatra": "Purva Phalguni",
+      "nakshatra_lord": "venus",
+      "nakshatra_pada": 4,
+      "name": "moon",
+      "sign": "Leo",
+      "sign_degrees": 23.783703,
+      "sign_lord": "sun",
+      "speed": 12.350661
+    },
+    "rahu": {
+      "combustion_separation_deg": null,
+      "dignity": "neutral",
+      "distance": 1.0,
+      "house": 8,
+      "houses_ruled": [],
+      "is_combust": false,
+      "is_retrograde": true,
+      "is_yogakaraka": false,
+      "latitude": 0.0,
+      "longitude": 293.972902,
+      "nakshatra": "Dhanishta",
+      "nakshatra_lord": "mars",
+      "nakshatra_pada": 1,
+      "name": "rahu",
+      "sign": "Capricorn",
+      "sign_degrees": 23.972902,
+      "sign_lord": "saturn",
+      "speed": -0.052954
+    },
+    "saturn": {
+      "combustion_separation_deg": 7.763779,
+      "dignity": "neutral",
+      "distance": 10.999834,
+      "house": 7,
+      "houses_ruled": [
+        8,
+        9
+      ],
+      "is_combust": true,
+      "is_retrograde": false,
+      "is_yogakaraka": false,
+      "latitude": 0.276842,
+      "longitude": 263.597082,
+      "nakshatra": "Purva Ashadha",
+      "nakshatra_lord": "venus",
+      "nakshatra_pada": 4,
+      "name": "saturn",
+      "sign": "Sagittarius",
+      "sign_degrees": 23.597082,
+      "sign_lord": "jupiter",
+      "speed": 0.117724
+    },
+    "sun": {
+      "combustion_separation_deg": null,
+      "dignity": "neutral",
+      "distance": 0.983654,
+      "house": 8,
+      "houses_ruled": [
+        3
+      ],
+      "is_combust": false,
+      "is_retrograde": false,
+      "is_yogakaraka": false,
+      "latitude": -9.8e-05,
+      "longitude": 271.360861,
+      "nakshatra": "Uttara Ashadha",
+      "nakshatra_lord": "sun",
+      "nakshatra_pada": 2,
+      "name": "sun",
+      "sign": "Capricorn",
+      "sign_degrees": 1.360861,
+      "sign_lord": "saturn",
+      "speed": 1.018201
+    },
+    "venus": {
+      "combustion_separation_deg": 5.60747,
+      "dignity": "neutral",
+      "distance": 0.26836,
+      "house": 8,
+      "houses_ruled": [
+        5,
+        12
+      ],
+      "is_combust": true,
+      "is_retrograde": true,
+      "is_yogakaraka": false,
+      "latitude": 5.406083,
+      "longitude": 276.968331,
+      "nakshatra": "Uttara Ashadha",
+      "nakshatra_lord": "sun",
+      "nakshatra_pada": 4,
+      "name": "venus",
+      "sign": "Capricorn",
+      "sign_degrees": 6.968331,
+      "sign_lord": "saturn",
+      "speed": -0.600281
+    }
+  },
+  "houses": {
+    "1": {
+      "house": 1,
+      "longitude": 60.0,
+      "sign": "Gemini",
+      "sign_lord": "mercury"
+    },
+    "10": {
+      "house": 10,
+      "longitude": 330.0,
+      "sign": "Pisces",
+      "sign_lord": "jupiter"
+    },
+    "11": {
+      "house": 11,
+      "longitude": 0.0,
+      "sign": "Aries",
+      "sign_lord": "mars"
+    },
+    "12": {
+      "house": 12,
+      "longitude": 30.0,
+      "sign": "Taurus",
+      "sign_lord": "venus"
+    },
+    "2": {
+      "house": 2,
+      "longitude": 90.0,
+      "sign": "Cancer",
+      "sign_lord": "moon"
+    },
+    "3": {
+      "house": 3,
+      "longitude": 120.0,
+      "sign": "Leo",
+      "sign_lord": "sun"
+    },
+    "4": {
+      "house": 4,
+      "longitude": 150.0,
+      "sign": "Virgo",
+      "sign_lord": "mercury"
+    },
+    "5": {
+      "house": 5,
+      "longitude": 180.0,
+      "sign": "Libra",
+      "sign_lord": "venus"
+    },
+    "6": {
+      "house": 6,
+      "longitude": 210.0,
+      "sign": "Scorpio",
+      "sign_lord": "mars"
+    },
+    "7": {
+      "house": 7,
+      "longitude": 240.0,
+      "sign": "Sagittarius",
+      "sign_lord": "jupiter"
+    },
+    "8": {
+      "house": 8,
+      "longitude": 270.0,
+      "sign": "Capricorn",
+      "sign_lord": "saturn"
+    },
+    "9": {
+      "house": 9,
+      "longitude": 300.0,
+      "sign": "Aquarius",
+      "sign_lord": "saturn"
+    }
+  },
+  "dashas": {
+    "maha_dasha_sequence": [],
+    "current_maha": {
+      "duration_years": 18.0,
+      "end_date": "2035-05-14T06:05:00.089572Z",
+      "lord": "rahu",
+      "start_date": "2017-05-13T18:05:00.089572Z"
+    },
+    "current_antar": {
+      "duration_years": 2.85,
+      "end_date": "2025-04-25T11:47:00.089572Z",
+      "lord": "saturn",
+      "start_date": "2022-06-19T12:41:00.089572Z"
+    },
+    "current_pratyantar": {
+      "duration_years": 0.38,
+      "end_date": "2025-04-25T11:47:00.089572Z",
+      "lord": "jupiter",
+      "start_date": "2024-12-07T16:42:12.089572Z"
+    }
+  },
+  "yogas": [],
+  "navamsa": null
+}

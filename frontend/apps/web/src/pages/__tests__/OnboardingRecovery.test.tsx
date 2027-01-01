@@ -156,6 +156,8 @@ describe('Onboarding — in-app bootstrap recovery', () => {
 
     // The error card appears with all three recovery actions.
     const resetButton = await screen.findByTestId('reset-app-data-button');
+    // It used to say only "clear the cached engine data", but it deletes charts too.
+    expect(screen.getByText(/deletes everything AlmaMesh has saved in this browser, including any charts/)).toBeTruthy();
     expect(resetButton).toBeTruthy();
     expect(screen.getByTestId('retry-generation-button')).toBeTruthy();
     expect(screen.getByTestId('go-to-dashboard-button')).toBeTruthy();
@@ -226,7 +228,7 @@ describe('Onboarding — in-app bootstrap recovery', () => {
     expect(resetAppDataSpy).not.toHaveBeenCalled();
     expect(navigateSpy).not.toHaveBeenCalled();
     // The error code (not the message) drives a plain-language tampering warning.
-    expect(screen.getByTestId('rollback-warning').textContent).toMatch(/older version of the engine/);
+    expect(screen.getByTestId('rollback-warning').textContent).toMatch(/older version of the chart program/);
 
     // Dropping the rollback floor needs a deliberate two-step confirm.
     fireEvent.click(resetButton);

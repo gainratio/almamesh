@@ -89,15 +89,15 @@ describe('AI settings locale parity', () => {
     ).toMatch(/calculated on-device/i);
   });
 
-  it('landing "Bring your own AI" body states the no-AI default ×3', () => {
+  it('landing "Add AI if you want it" body says AI is off until turned on ×3', () => {
     const bodies = [enLanding, esLanding, ptLanding].map((c) => {
       const features = (c as Catalog).features as Catalog;
       const items = features.items as Array<{ body: string }>;
       return items[1].body;
     });
-    expect(bodies[0]).toMatch(/Default: no AI/);
-    expect(bodies[1]).toMatch(/Por defecto: sin IA/);
-    expect(bodies[2]).toMatch(/Por padrão: sem IA/);
+    expect(bodies[0]).toMatch(/AI is off until you turn it on/);
+    expect(bodies[1]).toMatch(/La IA está apagada hasta que la actives/);
+    expect(bodies[2]).toMatch(/A IA fica desligada até você ativar/);
     // No on-device narration option remains.
     expect(bodies[0]).not.toMatch(/on-device/i);
   });

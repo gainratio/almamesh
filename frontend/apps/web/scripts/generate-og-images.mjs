@@ -43,13 +43,13 @@ const CARDS = [
   {
     slug: 'home',
     kind: 'brand',
-    subtitle: 'Free, local-first Vedic astrology\nin your browser',
+    subtitle: 'Your Vedic birth chart (kundli),\nfree and with no sign-up',
   },
   {
     slug: 'welcome',
     kind: 'page',
-    headline: 'Your real sky.\nComputed on your device.\nFree, forever.',
-    subtitle: 'No account. No email. Your chart is computed in your browser.',
+    headline: 'Your Vedic birth chart,\nfree',
+    subtitle: 'See your kundli, your nakshatra and the dasha you are in now.',
   },
   {
     slug: 'free-kundli',

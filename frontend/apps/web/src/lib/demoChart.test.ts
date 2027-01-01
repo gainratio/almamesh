@@ -1,9 +1,29 @@
 import { describe, it, expect } from 'vitest'
 import { buildEnergyFrame, activeDashaFromChart } from '@almamesh/store'
 
+import golden from '../../../../../backend/tests/fixtures/chart_golden_de421.json'
 import { DEMO_CHART } from './demoChart'
 
+/** The made-up birth behind the sample: 15 January 1990, 12:00 UTC. */
+const engineChart = golden['1990-01-15T12:00:00+00:00']
+
 describe('DEMO_CHART', () => {
+  // It was typed in by hand once, with a Sun in retrograde and a Mercury
+  // 50 degrees from the Sun. Neither can happen.
+  it.each(['ayanamsa_value', 'lagna', 'planets', 'houses'] as const)(
+    'shows the %s the engine computes',
+    (part) => {
+      expect(DEMO_CHART[part]).toEqual(engineChart[part])
+    },
+  )
+
+  it.each(['current_maha', 'current_antar', 'current_pratyantar'] as const)(
+    'shows the %s the engine computes',
+    (period) => {
+      expect(DEMO_CHART.dashas[period]).toEqual(engineChart.dashas[period])
+    },
+  )
+
   it('drives the energy frame with no engine', () => {
     const frame = buildEnergyFrame(DEMO_CHART, 0)
     expect(frame).toBeTruthy()

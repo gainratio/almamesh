@@ -48,8 +48,8 @@
   },
   "loading": "Cargando",
   "storage_blocked": {
-    "title": "AlmaMesh no puede funcionar hasta que este navegador le permita guardar datos",
-    "body": "AlmaMesh necesita permiso para almacenar datos en este dispositivo para que SQLite pueda guardar tu carta. Hasta que lo permitas, AlmaMesh (incluidas Importar y Exportar) no puede funcionar.",
+    "title": "Tu navegador no deja que AlmaMesh guarde nada",
+    "body": "AlmaMesh guarda tu carta en este dispositivo, así que necesita permiso para guardar datos aquí. Hasta que lo permitas, no puedes crear una carta ni abrir una copia de seguridad.",
     "reassure": "Permitirlo solo deja que AlmaMesh guarde tus datos aquí, en este dispositivo.",
     "steps_title": "Cómo permitirlo en {{browser}}",
     "no_settings_link": "Una página web no puede abrir los ajustes de tu navegador, así que este paso te toca a ti. Lleva más o menos un minuto.",
@@ -105,23 +105,23 @@
     "allow": "Permitir almacenamiento",
     "check_again": "Comprobar de nuevo",
     "checking": "Comprobando…",
-    "still_blocked": "Sigue bloqueado. El navegador sigue rechazando el almacenamiento para este sitio. Sigue los pasos de arriba y pulsa Comprobar de nuevo."
+    "still_blocked": "Tu navegador sigue bloqueándolo. Sigue los pasos de arriba y pulsa Comprobar de nuevo."
   },
   "engine_other_tab": {
     "title": "AlmaMesh está abierto en otra pestaña",
-    "body": "Solo una pestaña de AlmaMesh puede usar el motor de cartas a la vez. Cierra la otra pestaña de AlmaMesh y pulsa Intentar de nuevo.",
+    "body": "AlmaMesh solo puede crear cartas en una pestaña a la vez. Cierra la otra pestaña de AlmaMesh y pulsa Intentar de nuevo.",
     "retry": "Intentar de nuevo"
   },
   "storage_unavailable": {
-    "title": "AlmaMesh no puede acceder a su base de datos en el dispositivo",
-    "body": "AlmaMesh no pudo abrir o leer la base de datos local que necesita para cargar y guardar tus datos.",
-    "fix": "Vuelve a cargar esta página para intentarlo de nuevo. Si el problema continúa, comprueba que usas un navegador actualizado en una ventana normal (no privada)."
+    "title": "AlmaMesh no puede abrir tus datos guardados",
+    "body": "AlmaMesh lo guarda todo en este dispositivo, y ahora mismo no ha podido abrir esos datos.",
+    "fix": "Vuelve a cargar esta página para intentarlo de nuevo. Si no funciona, usa un navegador actualizado en una ventana normal, no en una privada."
   },
   "storage_in_memory": {
     "title": "Este navegador no está guardando tus datos.",
-    "body": "Aquí rechaza el almacenamiento en el dispositivo (por ejemplo, en una ventana privada), así que AlmaMesh funciona en memoria: todo lo que añadas desaparece al cerrar o recargar esta pestaña.",
+    "body": "Suele ocurrir en una ventana privada. Puedes crear una carta, pero todo lo que añadas desaparece al cerrar o recargar esta pestaña.",
     "export": "Exporta una copia de seguridad para conservarlo.",
-    "engine": "El motor de cartas tampoco se conserva, así que volver a empezar requiere conexión a internet."
+    "engine": "El programa que calcula la carta tampoco se guarda, así que necesitas conexión a internet cada vez que empieces."
   },
   "error_boundary": {
     "title": "Algo salió mal",
@@ -202,7 +202,7 @@
     "hindi": "हिन्दी"
   },
   "engine_rollback": {
-    "warning": "Este servidor ofreció una versión del motor más antigua que la que ya tienes. Eso puede significar que alguien la está manipulando. Bórrala solo si confías en este sitio y en tu red.",
+    "warning": "Este sitio ofreció una versión del programa más antigua que la que ya tienes. Eso puede significar que alguien la está manipulando. Bórrala solo si confías en este sitio y en tu red.",
     "confirm_prompt": "Al borrarla, este dispositivo pierde la protección frente a la versión antigua. ¿Borrar de todos modos?",
     "confirm": "Sí, borrarla",
     "cancel": "Cancelar"

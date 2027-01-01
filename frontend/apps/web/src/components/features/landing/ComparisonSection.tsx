@@ -21,7 +21,7 @@ export function ComparisonSection(): ReactElement {
       aria-labelledby="why-title"
     >
       <div className="mx-auto w-full max-w-5xl px-5 md:px-8">
-        <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">03 — The difference</p>
+        <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">03</p>
         <h2
           id="why-title"
           className="max-w-3xl font-display text-3xl font-light leading-tight text-text-primary sm:text-4xl"
