@@ -15,6 +15,7 @@ const LOCALES = [
   { lang: 'en', locale: 'en-US', cta: 'Generate my chart' },
   { lang: 'es', locale: 'es-ES', cta: 'Generar mi carta' },
   { lang: 'pt', locale: 'pt-BR', cta: 'Gerar meu mapa' },
+  { lang: 'hi', locale: 'hi-IN', cta: 'मेरी कुंडली बनाएँ' },
 ] as const;
 
 for (const { lang, locale, cta } of LOCALES) {
