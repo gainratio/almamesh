@@ -274,13 +274,14 @@ def test_indirect_activation_when_only_dispositor_or_aspect_fires() -> None:
     ]
 
 
-def test_sidereal_context_populates_dasha_activation_on_every_yoga() -> None:
-    """calculate_sidereal_context attaches dasha_activation to every detected yoga."""
+def test_sidereal_context_says_which_period_activates_each_yoga() -> None:
+    """Every yoga gets an activation, except the overall shape (felt always, BPHS 35.50)."""
     ctx = calculate_sidereal_context(
         datetime(1990, 1, 15, 12, 0, 0, tzinfo=UTC),
         28.6139,
         77.2090,
         reference_date=datetime(2026, 11, 25, 0, 0, 0, tzinfo=UTC),
     )
-    assert len(ctx.yogas) > 0
-    assert all(yoga.dasha_activation is not None for yoga in ctx.yogas)
+    timed = {yoga.category != "nabhasa" for yoga in ctx.yogas if yoga.dasha_activation}
+    untimed = {yoga.category for yoga in ctx.yogas if not yoga.dasha_activation}
+    assert (timed, untimed) == ({True}, {"nabhasa"})

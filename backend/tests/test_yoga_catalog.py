@@ -88,7 +88,7 @@ def test_a_chart_saved_before_the_catalogue_existed_still_loads_and_reads_as_beh
 
 def test_a_yoga_saved_before_the_new_fields_still_loads() -> None:
     yoga = _yogas(make_chart(ZodiacSign.ARIES))[0].model_dump(mode="json")
-    for field in ("key", "nature", "tradition", "cancellations"):
+    for field in ("key", "nature", "tradition"):
         del yoga[field]
     old = YogaData.model_validate(yoga)
-    assert (old.key, old.nature, old.tradition, old.cancellations) == ("", "mixed", "classical", [])
+    assert (old.key, old.nature, old.tradition) == ("", "mixed", "classical")

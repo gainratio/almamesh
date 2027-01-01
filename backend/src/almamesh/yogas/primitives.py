@@ -10,7 +10,6 @@ from almamesh.constants.astrology import SIGN_LORDS, PlanetName, ZodiacSign
 from almamesh.schemas.astrology import (
     PlanetPosition,
     SiderealContext,
-    YogaCancellation,
     YogaData,
     YogaFormationRule,
     YogaNature,
@@ -109,7 +108,6 @@ def make_yoga(
     planets: Iterable[PlanetName],
     houses: Iterable[int],
     formation_rules: list[YogaFormationRule],
-    cancellations: Sequence[YogaCancellation] = (),
 ) -> YogaData:
     """Assemble a fully traced YogaData (grade + factors from real positions)."""
     ordered_planets = sorted(set(planets), key=lambda p: p.value)
@@ -121,7 +119,7 @@ def make_yoga(
         display_name=display_name,
         description=description,
         grade=grade_for(involved, kind.nature),
-        strength_factors=factors_for(involved),
+        strength_factors=factors_for(involved, kind.nature),
         net_marks=net,
         max_favorable=max_favorable,
         max_unfavorable=max_unfavorable,
@@ -130,7 +128,6 @@ def make_yoga(
         houses_involved=ordered_houses,
         planetary_signature=_signature(ordered_planets, ordered_houses),
         formation_rules=formation_rules,
-        cancellations=list(cancellations),
     )
 
 

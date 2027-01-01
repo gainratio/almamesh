@@ -581,15 +581,15 @@ class TestEngineOutputContract:
         assert ranks[-1][0], "every chart has an overall shape"
 
     def test_deleted_pseudo_yogas_never_appear(self) -> None:
-        # Rules deleted in the audit (no faithful classical formation rule)
-        # must not resurface for any of these charts.
+        # Names the old engine printed without a rule any text supports. A name
+        # leaves this list only when a cited rule for it arrives: "Shakti Yoga"
+        # did (BPHS 35.11, four houses from the 7th; see test_yoga_nabhasa.py).
         banned = {
             "Pushkala Yoga",
             "Kahal Yoga",
             "Kesari Yoga",
             "Lakshmi Yoga",
             "Parvati Yoga",
-            "Shakti Yoga",
             "Durga Yoga",
             "Mahabhagya Yoga",
             "Dwi-Panchaka Yoga",

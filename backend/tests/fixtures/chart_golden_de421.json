@@ -975,6 +975,7 @@
       "snapshot_id": "8dbb90ee2ffa6977e52943d344f408e2adfbe0981ddce1ab7fcef671067f5e8c",
       "snapshot_schema": "1"
     },
+    "yoga_catalog_version": 1,
     "yogas": [
       {
         "category": "auspicious",
@@ -1015,9 +1016,11 @@
         "houses_involved": [
           9
         ],
+        "key": "gajakesari",
         "max_favorable": 5,
         "max_unfavorable": 6,
         "name": "Gajakesari Yoga",
+        "nature": "supportive",
         "net_marks": 3,
         "planetary_signature": "jupiter_moon_h9",
         "planets_involved": [
@@ -1055,76 +1058,8 @@
           }
         ],
         "strength_pct": 81.82,
-        "strength_tier": "structural"
-      },
-      {
-        "category": "dosha",
-        "dasha_activation": {
-          "aspect_links": [
-            {
-              "house_offset": 1,
-              "level": "maha",
-              "lord": "jupiter",
-              "target": "moon"
-            },
-            {
-              "house_offset": 1,
-              "level": "antar",
-              "lord": "jupiter",
-              "target": "moon"
-            }
-          ],
-          "direct_lords": [],
-          "dispositor_chains": [],
-          "mitigating_factors": [],
-          "status": "indirect"
-        },
-        "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-        "display_name": "Kemadruma Yoga (No planet (other than the Sun) in the 2nd or 12th from the Moon)",
-        "effects": "An unsupported Moon: struggles unless cancelled elsewhere",
-        "formation_rules": [
-          {
-            "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-            "houses": [
-              9
-            ],
-            "planets": [
-              "moon"
-            ],
-            "rule": "chandra.kemadruma",
-            "source": "BPHS, Chandra-yoga adhyaya (Sunapha/Anapha/Durudhara/Kemadruma)"
-          }
-        ],
-        "grade": "strong",
-        "houses_involved": [
-          9
-        ],
-        "max_favorable": 2,
-        "max_unfavorable": 3,
-        "name": "Kemadruma Yoga",
-        "net_marks": 1,
-        "planetary_signature": "moon_h9",
-        "planets_involved": [
-          "moon"
-        ],
-        "strength_factors": [
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "moon",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": 1,
-            "planet": "moon",
-            "value": "trikona (house 9)"
-          }
-        ],
-        "strength_pct": 80.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -1167,9 +1102,11 @@
           4,
           9
         ],
+        "key": "raja",
         "max_favorable": 5,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": 3,
         "planetary_signature": "jupiter_moon_h4_h9",
         "planets_involved": [
@@ -1207,7 +1144,8 @@
           }
         ],
         "strength_pct": 81.82,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -1271,9 +1209,11 @@
           1,
           7
         ],
+        "key": "raja",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": 3,
         "planetary_signature": "mars_venus_h1_h7",
         "planets_involved": [
@@ -1311,7 +1251,8 @@
           }
         ],
         "strength_pct": 75.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "mahapurusha",
@@ -1360,9 +1301,11 @@
         "houses_involved": [
           1
         ],
+        "key": "ruchaka",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Ruchaka Yoga",
+        "nature": "supportive",
         "net_marks": 2,
         "planetary_signature": "mars_h1",
         "planets_involved": [
@@ -1385,7 +1328,8 @@
           }
         ],
         "strength_pct": 83.33,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "dhana",
@@ -1418,9 +1362,11 @@
           2,
           11
         ],
+        "key": "dhana",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Dhana Yoga",
+        "nature": "supportive",
         "net_marks": 0,
         "planetary_signature": "saturn_h2_h11",
         "planets_involved": [
@@ -1443,7 +1389,8 @@
           }
         ],
         "strength_pct": 50.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "dhana",
@@ -1476,9 +1423,11 @@
           5,
           11
         ],
+        "key": "dhana",
         "max_favorable": 2,
         "max_unfavorable": 2,
         "name": "Dhana Yoga",
+        "nature": "supportive",
         "net_marks": 0,
         "planetary_signature": "sun_h5_h11",
         "planets_involved": [
@@ -1501,7 +1450,8 @@
           }
         ],
         "strength_pct": 50.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -1571,9 +1521,11 @@
           9,
           12
         ],
+        "key": "neecha_bhanga",
         "max_favorable": 9,
         "max_unfavorable": 9,
         "name": "Neecha Bhanga Raja Yoga",
+        "nature": "supportive",
         "net_marks": 1,
         "planetary_signature": "jupiter_mercury_venus_h1_h9_h12",
         "planets_involved": [
@@ -1626,7 +1578,80 @@
           }
         ],
         "strength_pct": 55.56,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "dosha",
+        "dasha_activation": {
+          "aspect_links": [
+            {
+              "house_offset": 1,
+              "level": "maha",
+              "lord": "jupiter",
+              "target": "moon"
+            },
+            {
+              "house_offset": 1,
+              "level": "antar",
+              "lord": "jupiter",
+              "target": "moon"
+            }
+          ],
+          "direct_lords": [],
+          "dispositor_chains": [],
+          "mitigating_factors": [],
+          "status": "indirect"
+        },
+        "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
+        "display_name": "Kemadruma Yoga (No planet (other than the Sun) in the 2nd or 12th from the Moon)",
+        "effects": "An unsupported Moon: struggles unless cancelled elsewhere",
+        "formation_rules": [
+          {
+            "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
+            "houses": [
+              9
+            ],
+            "planets": [
+              "moon"
+            ],
+            "rule": "chandra.kemadruma",
+            "source": "BPHS, Chandra-yoga adhyaya (Sunapha/Anapha/Durudhara/Kemadruma)"
+          }
+        ],
+        "grade": "weak",
+        "houses_involved": [
+          9
+        ],
+        "key": "kemadruma",
+        "max_favorable": 3,
+        "max_unfavorable": 2,
+        "name": "Kemadruma Yoga",
+        "nature": "challenging",
+        "net_marks": -1,
+        "planetary_signature": "moon_h9",
+        "planets_involved": [
+          "moon"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "moon",
+            "value": "trikona (house 9)"
+          }
+        ],
+        "strength_pct": 20.0,
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "surya",
@@ -1660,9 +1685,11 @@
           11,
           12
         ],
+        "key": "vesi",
         "max_favorable": 5,
         "max_unfavorable": 5,
         "name": "Vesi Yoga",
+        "nature": "mixed",
         "net_marks": -2,
         "planetary_signature": "mercury_sun_h11_h12",
         "planets_involved": [
@@ -1700,7 +1727,8 @@
           }
         ],
         "strength_pct": 30.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -1733,9 +1761,11 @@
           6,
           12
         ],
+        "key": "vipareeta_harsha",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Vipareeta Raja Yoga",
+        "nature": "mixed",
         "net_marks": -2,
         "planetary_signature": "mercury_h6_h12",
         "planets_involved": [
@@ -1758,7 +1788,165 @@
           }
         ],
         "strength_pct": 16.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "nabhasa",
+        "dasha_activation": null,
+        "description": "The seven planets fill 5 signs",
+        "display_name": "Pasha Yoga (The seven planets fill 5 signs)",
+        "effects": "Skill and talk, with many ties",
+        "formation_rules": [
+          {
+            "description": "The seven planets fill 5 signs",
+            "houses": [
+              1,
+              2,
+              9,
+              11,
+              12
+            ],
+            "planets": [
+              "jupiter",
+              "mars",
+              "mercury",
+              "moon",
+              "saturn",
+              "sun",
+              "venus"
+            ],
+            "rule": "nabhasa.pasha",
+            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          1,
+          2,
+          9,
+          11,
+          12
+        ],
+        "key": "pasha",
+        "max_favorable": 19,
+        "max_unfavorable": 20,
+        "name": "Pasha Yoga",
+        "nature": "mixed",
+        "net_marks": 4,
+        "planetary_signature": "jupiter_mars_mercury_moon_saturn_sun_venus_h1_h2_h9_h11_h12",
+        "planets_involved": [
+          "jupiter",
+          "mars",
+          "mercury",
+          "moon",
+          "saturn",
+          "sun",
+          "venus"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "own"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "trikona (house 9)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 1,
+            "planet": "mars",
+            "value": "own"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "mars",
+            "value": "kendra (house 1)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": -1,
+            "planet": "mercury",
+            "value": "debilitated"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "mercury",
+            "value": "dusthana (house 12)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "moon",
+            "value": "trikona (house 9)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "neutral (house 2)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "sun",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "sun",
+            "value": "upachaya (house 11)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "venus",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "venus",
+            "value": "kendra (house 1)"
+          }
+        ],
+        "strength_pct": 61.54,
+        "strength_tier": "structural",
+        "tradition": "classical"
       }
     ]
   },
@@ -2750,6 +2938,7 @@
       "snapshot_id": "de708b7b239d69ea24a9be68b8c361d5e7a6924e3720d82cbd25e3c62bf3863e",
       "snapshot_schema": "1"
     },
+    "yoga_catalog_version": 1,
     "yogas": [
       {
         "category": "auspicious",
@@ -2821,9 +3010,11 @@
         "houses_involved": [
           10
         ],
+        "key": "amala",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Amala Yoga",
+        "nature": "supportive",
         "net_marks": 2,
         "planetary_signature": "venus_h10",
         "planets_involved": [
@@ -2846,7 +3037,8 @@
           }
         ],
         "strength_pct": 83.33,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "mahapurusha",
@@ -2918,9 +3110,11 @@
         "houses_involved": [
           10
         ],
+        "key": "malavya",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Malavya Yoga",
+        "nature": "supportive",
         "net_marks": 2,
         "planetary_signature": "venus_h10",
         "planets_involved": [
@@ -2943,7 +3137,8 @@
           }
         ],
         "strength_pct": 83.33,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "chandra",
@@ -3021,9 +3216,11 @@
           2,
           3
         ],
+        "key": "durudhara",
         "max_favorable": 8,
         "max_unfavorable": 9,
         "name": "Durudhara Yoga",
+        "nature": "supportive",
         "net_marks": 3,
         "planetary_signature": "mercury_moon_saturn_h1_h2_h3",
         "planets_involved": [
@@ -3083,7 +3280,8 @@
           }
         ],
         "strength_pct": 70.59,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -3170,9 +3368,11 @@
           9,
           12
         ],
+        "key": "raja",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": -1,
         "planetary_signature": "mars_saturn_h3_h4_h7_h9_h12",
         "planets_involved": [
@@ -3224,7 +3424,8 @@
           }
         ],
         "strength_pct": 41.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "surya",
@@ -3292,9 +3493,11 @@
           1,
           12
         ],
+        "key": "vesi",
         "max_favorable": 5,
         "max_unfavorable": 5,
         "name": "Vesi Yoga",
+        "nature": "mixed",
         "net_marks": 0,
         "planetary_signature": "mercury_sun_h1_h12",
         "planets_involved": [
@@ -3332,7 +3535,8 @@
           }
         ],
         "strength_pct": 50.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -3421,9 +3625,11 @@
           2,
           12
         ],
+        "key": "neecha_bhanga",
         "max_favorable": 5,
         "max_unfavorable": 6,
         "name": "Neecha Bhanga Raja Yoga",
+        "nature": "supportive",
         "net_marks": -3,
         "planetary_signature": "mars_moon_h2_h12",
         "planets_involved": [
@@ -3468,7 +3674,8 @@
           }
         ],
         "strength_pct": 27.27,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -3541,9 +3748,11 @@
           9,
           12
         ],
+        "key": "raja",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": -4,
         "planetary_signature": "jupiter_mars_h4_h5_h6_h9_h12",
         "planets_involved": [
@@ -3595,7 +3804,8 @@
           }
         ],
         "strength_pct": 16.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -3665,9 +3875,11 @@
           6,
           12
         ],
+        "key": "raja",
         "max_favorable": 5,
         "max_unfavorable": 5,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": -2,
         "planetary_signature": "jupiter_sun_h1_h5_h6_h12",
         "planets_involved": [
@@ -3712,7 +3924,8 @@
           }
         ],
         "strength_pct": 30.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -3810,9 +4023,11 @@
           9,
           12
         ],
+        "key": "raja",
         "max_favorable": 5,
         "max_unfavorable": 5,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": -4,
         "planetary_signature": "mars_sun_h1_h4_h9_h12",
         "planets_involved": [
@@ -3857,7 +4072,8 @@
           }
         ],
         "strength_pct": 10.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -3906,9 +4122,11 @@
           6,
           8
         ],
+        "key": "vipareeta_sarala",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Vipareeta Raja Yoga",
+        "nature": "mixed",
         "net_marks": -1,
         "planetary_signature": "jupiter_h6_h8",
         "planets_involved": [
@@ -3938,7 +4156,8 @@
           }
         ],
         "strength_pct": 33.33,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -4015,9 +4234,11 @@
           4,
           9
         ],
+        "key": "yogakaraka",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Yogakaraka",
+        "nature": "supportive",
         "net_marks": -3,
         "planetary_signature": "mars_h4_h9",
         "planets_involved": [
@@ -4047,7 +4268,188 @@
           }
         ],
         "strength_pct": 0.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "nabhasa",
+        "dasha_activation": null,
+        "description": "The seven planets fill 6 signs",
+        "display_name": "Dama Yoga (The seven planets fill 6 signs)",
+        "effects": "Fair earnings and helping others",
+        "formation_rules": [
+          {
+            "description": "The seven planets fill 6 signs",
+            "houses": [
+              1,
+              2,
+              3,
+              6,
+              10,
+              12
+            ],
+            "planets": [
+              "jupiter",
+              "mars",
+              "mercury",
+              "moon",
+              "saturn",
+              "sun",
+              "venus"
+            ],
+            "rule": "nabhasa.dama",
+            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          1,
+          2,
+          3,
+          6,
+          10,
+          12
+        ],
+        "key": "dama",
+        "max_favorable": 19,
+        "max_unfavorable": 20,
+        "name": "Dama Yoga",
+        "nature": "supportive",
+        "net_marks": 0,
+        "planetary_signature": "jupiter_mars_mercury_moon_saturn_sun_venus_h1_h2_h3_h6_h10_h12",
+        "planets_involved": [
+          "jupiter",
+          "mars",
+          "mercury",
+          "moon",
+          "saturn",
+          "sun",
+          "venus"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": -1,
+            "planet": "jupiter",
+            "value": "debilitated"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "jupiter",
+            "value": "dusthana (house 6)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": -1,
+            "planet": "mars",
+            "value": "debilitated"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "mars",
+            "value": "dusthana (house 12)"
+          },
+          {
+            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
+            "factor_type": "combustion",
+            "mark": -1,
+            "planet": "mars",
+            "value": "combust (1.56 deg from the Sun)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "mercury",
+            "value": "kendra (house 1)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral (house 2)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 1,
+            "planet": "saturn",
+            "value": "exalted"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "upachaya (house 3)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": 1,
+            "planet": "saturn",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "sun",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "sun",
+            "value": "dusthana (house 12)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 1,
+            "planet": "venus",
+            "value": "own"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "venus",
+            "value": "kendra (house 10)"
+          }
+        ],
+        "strength_pct": 51.28,
+        "strength_tier": "structural",
+        "tradition": "classical"
       }
     ]
   },
@@ -5027,6 +5429,7 @@
       "snapshot_id": "23158635078ef8d847ce36bb873536b67eb2ecfde9e8a0b344541400222cdcee",
       "snapshot_schema": "1"
     },
+    "yoga_catalog_version": 1,
     "yogas": [
       {
         "category": "auspicious",
@@ -5078,9 +5481,11 @@
         "houses_involved": [
           10
         ],
+        "key": "amala",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Amala Yoga",
+        "nature": "supportive",
         "net_marks": 1,
         "planetary_signature": "jupiter_h10",
         "planets_involved": [
@@ -5103,7 +5508,8 @@
           }
         ],
         "strength_pct": 66.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "chandra",
@@ -5170,9 +5576,11 @@
           11,
           12
         ],
+        "key": "durudhara",
         "max_favorable": 8,
         "max_unfavorable": 9,
         "name": "Durudhara Yoga",
+        "nature": "supportive",
         "net_marks": -1,
         "planetary_signature": "jupiter_mercury_moon_h10_h11_h12",
         "planets_involved": [
@@ -5232,7 +5640,129 @@
           }
         ],
         "strength_pct": 47.06,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "special",
+        "dasha_activation": {
+          "aspect_links": [],
+          "direct_lords": [
+            {
+              "level": "pratyantar",
+              "lord": "moon"
+            }
+          ],
+          "dispositor_chains": [
+            {
+              "chain": [
+                "jupiter",
+                "venus",
+                "mercury"
+              ],
+              "level": "maha",
+              "lord": "jupiter"
+            },
+            {
+              "chain": [
+                "rahu",
+                "saturn",
+                "jupiter",
+                "venus",
+                "mercury"
+              ],
+              "level": "antar",
+              "lord": "rahu"
+            }
+          ],
+          "mitigating_factors": [
+            {
+              "house": null,
+              "kind": "combust",
+              "planet": "mercury"
+            },
+            {
+              "house": null,
+              "kind": "lagna_near_cusp",
+              "planet": null
+            }
+          ],
+          "status": "direct"
+        },
+        "description": "Dainya Parivartana: Moon and Mercury exchange signs (houses 11th and 12th)",
+        "display_name": "Parivartana Yoga (Dainya Parivartana: Moon and Mercury exchange signs (houses 11th and 12th))",
+        "effects": "The two houses' agendas become interlocked and mutually felt",
+        "formation_rules": [
+          {
+            "description": "Dainya Parivartana: Moon and Mercury exchange signs (houses 11th and 12th)",
+            "houses": [
+              11,
+              12
+            ],
+            "planets": [
+              "mercury",
+              "moon"
+            ],
+            "rule": "parivartana.dainya",
+            "source": "Parivartana (exchange) sambandha; Maha/Khala/Dainya per the UK tradition"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          11,
+          12
+        ],
+        "key": "parivartana_dainya",
+        "max_favorable": 6,
+        "max_unfavorable": 5,
+        "name": "Parivartana Yoga",
+        "nature": "challenging",
+        "net_marks": 2,
+        "planetary_signature": "mercury_moon_h11_h12",
+        "planets_involved": [
+          "mercury",
+          "moon"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "mercury",
+            "value": "dusthana (house 12)"
+          },
+          {
+            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
+            "factor_type": "combustion",
+            "mark": 1,
+            "planet": "mercury",
+            "value": "combust (5.27 deg from the Sun)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "moon",
+            "value": "upachaya (house 11)"
+          }
+        ],
+        "strength_pct": 63.64,
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "surya",
@@ -5298,9 +5828,11 @@
           11,
           12
         ],
+        "key": "vasi",
         "max_favorable": 5,
         "max_unfavorable": 5,
         "name": "Vasi Yoga",
+        "nature": "mixed",
         "net_marks": -1,
         "planetary_signature": "sun_venus_h11_h12",
         "planets_involved": [
@@ -5338,7 +5870,8 @@
           }
         ],
         "strength_pct": 40.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "auspicious",
@@ -5410,9 +5943,11 @@
         "houses_involved": [
           12
         ],
+        "key": "budha_aditya",
         "max_favorable": 5,
         "max_unfavorable": 5,
         "name": "Budha-Aditya Yoga",
+        "nature": "supportive",
         "net_marks": -3,
         "planetary_signature": "mercury_sun_h12",
         "planets_involved": [
@@ -5457,87 +5992,152 @@
           }
         ],
         "strength_pct": 20.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
-        "category": "special",
+        "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
-          "direct_lords": [
-            {
-              "level": "pratyantar",
-              "lord": "moon"
-            }
-          ],
-          "dispositor_chains": [
-            {
-              "chain": [
-                "jupiter",
-                "venus",
-                "mercury"
-              ],
-              "level": "maha",
-              "lord": "jupiter"
-            },
-            {
-              "chain": [
-                "rahu",
-                "saturn",
-                "jupiter",
-                "venus",
-                "mercury"
-              ],
-              "level": "antar",
-              "lord": "rahu"
-            }
-          ],
-          "mitigating_factors": [
-            {
-              "house": null,
-              "kind": "combust",
-              "planet": "mercury"
-            },
-            {
-              "house": null,
-              "kind": "lagna_near_cusp",
-              "planet": null
-            }
-          ],
-          "status": "direct"
+          "direct_lords": [],
+          "dispositor_chains": [],
+          "mitigating_factors": [],
+          "status": "dormant"
         },
-        "description": "Dainya Parivartana: Moon and Mercury exchange signs (houses 11th and 12th)",
-        "display_name": "Parivartana Yoga (Dainya Parivartana: Moon and Mercury exchange signs (houses 11th and 12th))",
-        "effects": "The two houses' agendas become interlocked and mutually felt",
+        "description": "Mars lords both a kendra and a trikona (4th and 9th)",
+        "display_name": "Mars is Yogakaraka (Mars lords both a kendra and a trikona (4th and 9th))",
+        "effects": "A single graha empowered to confer rank and fortune",
         "formation_rules": [
           {
-            "description": "Dainya Parivartana: Moon and Mercury exchange signs (houses 11th and 12th)",
+            "description": "Mars lords both a kendra and a trikona (4th and 9th)",
             "houses": [
-              11,
-              12
+              4,
+              9
             ],
             "planets": [
-              "mercury",
-              "moon"
+              "mars"
             ],
-            "rule": "parivartana.dainya",
-            "source": "Parivartana (exchange) sambandha; Maha/Khala/Dainya per the UK tradition"
+            "rule": "yogakaraka.kendra_trikona_lord",
+            "source": "BPHS, Yogakaraka adhyaya: one graha lording a kendra and a trikona"
           }
         ],
         "grade": "weak",
         "houses_involved": [
+          4,
+          9
+        ],
+        "key": "yogakaraka",
+        "max_favorable": 3,
+        "max_unfavorable": 3,
+        "name": "Yogakaraka",
+        "nature": "supportive",
+        "net_marks": -1,
+        "planetary_signature": "mars_h4_h9",
+        "planets_involved": [
+          "mars"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mars",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "mars",
+            "value": "dusthana (house 8)"
+          }
+        ],
+        "strength_pct": 33.33,
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "nabhasa",
+        "dasha_activation": null,
+        "description": "The seven planets fill 5 signs",
+        "display_name": "Pasha Yoga (The seven planets fill 5 signs)",
+        "effects": "Skill and talk, with many ties",
+        "formation_rules": [
+          {
+            "description": "The seven planets fill 5 signs",
+            "houses": [
+              5,
+              8,
+              10,
+              11,
+              12
+            ],
+            "planets": [
+              "jupiter",
+              "mars",
+              "mercury",
+              "moon",
+              "saturn",
+              "sun",
+              "venus"
+            ],
+            "rule": "nabhasa.pasha",
+            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          5,
+          8,
+          10,
           11,
           12
         ],
-        "max_favorable": 5,
-        "max_unfavorable": 6,
-        "name": "Parivartana Yoga",
-        "net_marks": -2,
-        "planetary_signature": "mercury_moon_h11_h12",
+        "key": "pasha",
+        "max_favorable": 19,
+        "max_unfavorable": 20,
+        "name": "Pasha Yoga",
+        "nature": "mixed",
+        "net_marks": -1,
+        "planetary_signature": "jupiter_mars_mercury_moon_saturn_sun_venus_h5_h8_h10_h11_h12",
         "planets_involved": [
+          "jupiter",
+          "mars",
           "mercury",
-          "moon"
+          "moon",
+          "saturn",
+          "sun",
+          "venus"
         ],
         "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "jupiter",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "kendra (house 10)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mars",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "mars",
+            "value": "dusthana (house 8)"
+          },
           {
             "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
             "factor_type": "dignity",
@@ -5572,68 +6172,60 @@
             "mark": 0,
             "planet": "moon",
             "value": "upachaya (house 11)"
-          }
-        ],
-        "strength_pct": 36.36,
-        "strength_tier": "structural"
-      },
-      {
-        "category": "raja",
-        "dasha_activation": {
-          "aspect_links": [],
-          "direct_lords": [],
-          "dispositor_chains": [],
-          "mitigating_factors": [],
-          "status": "dormant"
-        },
-        "description": "Mars lords both a kendra and a trikona (4th and 9th)",
-        "display_name": "Mars is Yogakaraka (Mars lords both a kendra and a trikona (4th and 9th))",
-        "effects": "A single graha empowered to confer rank and fortune",
-        "formation_rules": [
-          {
-            "description": "Mars lords both a kendra and a trikona (4th and 9th)",
-            "houses": [
-              4,
-              9
-            ],
-            "planets": [
-              "mars"
-            ],
-            "rule": "yogakaraka.kendra_trikona_lord",
-            "source": "BPHS, Yogakaraka adhyaya: one graha lording a kendra and a trikona"
-          }
-        ],
-        "grade": "weak",
-        "houses_involved": [
-          4,
-          9
-        ],
-        "max_favorable": 3,
-        "max_unfavorable": 3,
-        "name": "Yogakaraka",
-        "net_marks": -1,
-        "planetary_signature": "mars_h4_h9",
-        "planets_involved": [
-          "mars"
-        ],
-        "strength_factors": [
+          },
           {
             "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
             "factor_type": "dignity",
             "mark": 0,
-            "planet": "mars",
+            "planet": "saturn",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "saturn",
+            "value": "trikona (house 5)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": 1,
+            "planet": "saturn",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "sun",
             "value": "neutral"
           },
           {
             "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
             "factor_type": "house_class",
             "mark": -1,
-            "planet": "mars",
-            "value": "dusthana (house 8)"
+            "planet": "sun",
+            "value": "dusthana (house 12)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "venus",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "venus",
+            "value": "upachaya (house 11)"
           }
         ],
-        "strength_pct": 33.33,
-        "strength_tier": "structural"
+        "strength_pct": 48.72,
+        "strength_tier": "structural",
+        "tradition": "classical"
       }
     ]
   },
@@ -6601,6 +7193,7 @@
       "snapshot_id": "4eeebbf2d7372054e9dd8cc7022f2332306959a96c8398b786fd1f2bf6a5baab",
       "snapshot_schema": "1"
     },
+    "yoga_catalog_version": 1,
     "yogas": [
       {
         "category": "special",
@@ -6686,9 +7279,11 @@
           1,
           7
         ],
+        "key": "parivartana_maha",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Parivartana Yoga",
+        "nature": "supportive",
         "net_marks": 4,
         "planetary_signature": "jupiter_mercury_h1_h7",
         "planets_involved": [
@@ -6740,7 +7335,8 @@
           }
         ],
         "strength_pct": 83.33,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -6830,9 +7426,11 @@
           7,
           10
         ],
+        "key": "raja",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": 4,
         "planetary_signature": "jupiter_mercury_h1_h4_h7_h10",
         "planets_involved": [
@@ -6884,7 +7482,8 @@
           }
         ],
         "strength_pct": 83.33,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "dosha",
@@ -6915,9 +7514,11 @@
         "houses_involved": [
           3
         ],
-        "max_favorable": 2,
-        "max_unfavorable": 3,
+        "key": "kemadruma",
+        "max_favorable": 3,
+        "max_unfavorable": 2,
         "name": "Kemadruma Yoga",
+        "nature": "challenging",
         "net_marks": 0,
         "planetary_signature": "moon_h3",
         "planets_involved": [
@@ -6939,8 +7540,9 @@
             "value": "upachaya (house 3)"
           }
         ],
-        "strength_pct": 60.0,
-        "strength_tier": "structural"
+        "strength_pct": 40.0,
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -7012,9 +7614,11 @@
           9,
           10
         ],
+        "key": "raja",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": 2,
         "planetary_signature": "jupiter_saturn_h1_h7_h9_h10",
         "planets_involved": [
@@ -7066,7 +7670,8 @@
           }
         ],
         "strength_pct": 66.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -7155,9 +7760,11 @@
           7,
           9
         ],
+        "key": "raja",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": 2,
         "planetary_signature": "mercury_saturn_h1_h4_h7_h9",
         "planets_involved": [
@@ -7209,7 +7816,8 @@
           }
         ],
         "strength_pct": 66.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "surya",
@@ -7296,9 +7904,11 @@
           7,
           8
         ],
+        "key": "vasi",
         "max_favorable": 8,
         "max_unfavorable": 8,
         "name": "Vasi Yoga",
+        "nature": "mixed",
         "net_marks": 1,
         "planetary_signature": "mercury_saturn_sun_h7_h8",
         "planets_involved": [
@@ -7365,7 +7975,8 @@
           }
         ],
         "strength_pct": 56.25,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -7396,9 +8007,11 @@
         "houses_involved": [
           6
         ],
+        "key": "vipareeta_harsha",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Vipareeta Raja Yoga",
+        "nature": "mixed",
         "net_marks": 0,
         "planetary_signature": "mars_h6",
         "planets_involved": [
@@ -7421,7 +8034,8 @@
           }
         ],
         "strength_pct": 50.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -7472,9 +8086,11 @@
           8,
           12
         ],
+        "key": "vipareeta_vimala",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Vipareeta Raja Yoga",
+        "nature": "mixed",
         "net_marks": -1,
         "planetary_signature": "venus_h8_h12",
         "planets_involved": [
@@ -7511,7 +8127,200 @@
           }
         ],
         "strength_pct": 33.33,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "nabhasa",
+        "dasha_activation": null,
+        "description": "The seven planets fill 5 signs",
+        "display_name": "Pasha Yoga (The seven planets fill 5 signs)",
+        "effects": "Skill and talk, with many ties",
+        "formation_rules": [
+          {
+            "description": "The seven planets fill 5 signs",
+            "houses": [
+              1,
+              3,
+              6,
+              7,
+              8
+            ],
+            "planets": [
+              "jupiter",
+              "mars",
+              "mercury",
+              "moon",
+              "saturn",
+              "sun",
+              "venus"
+            ],
+            "rule": "nabhasa.pasha",
+            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          1,
+          3,
+          6,
+          7,
+          8
+        ],
+        "key": "pasha",
+        "max_favorable": 19,
+        "max_unfavorable": 20,
+        "name": "Pasha Yoga",
+        "nature": "mixed",
+        "net_marks": 2,
+        "planetary_signature": "jupiter_mars_mercury_moon_saturn_sun_venus_h1_h3_h6_h7_h8",
+        "planets_involved": [
+          "jupiter",
+          "mars",
+          "mercury",
+          "moon",
+          "saturn",
+          "sun",
+          "venus"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "jupiter",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "kendra (house 1)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 1,
+            "planet": "mars",
+            "value": "own"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "mars",
+            "value": "dusthana (house 6)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "mercury",
+            "value": "kendra (house 7)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": 1,
+            "planet": "mercury",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "moon",
+            "value": "upachaya (house 3)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "saturn",
+            "value": "kendra (house 7)"
+          },
+          {
+            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
+            "factor_type": "combustion",
+            "mark": -1,
+            "planet": "saturn",
+            "value": "combust (7.76 deg from the Sun)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "sun",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "sun",
+            "value": "dusthana (house 8)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "venus",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "venus",
+            "value": "dusthana (house 8)"
+          },
+          {
+            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
+            "factor_type": "combustion",
+            "mark": -1,
+            "planet": "venus",
+            "value": "combust (5.61 deg from the Sun)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": 1,
+            "planet": "venus",
+            "value": "retrograde"
+          }
+        ],
+        "strength_pct": 56.41,
+        "strength_tier": "structural",
+        "tradition": "classical"
       }
     ]
   },
@@ -8503,6 +9312,7 @@
       "snapshot_id": "58a230e8815d8d2957cd58d9a34231fe8c1566ca66713c4e8dcd05358ae90ab7",
       "snapshot_schema": "1"
     },
+    "yoga_catalog_version": 1,
     "yogas": [
       {
         "category": "dhana",
@@ -8567,9 +9377,11 @@
           9,
           11
         ],
+        "key": "dhana",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Dhana Yoga",
+        "nature": "supportive",
         "net_marks": 1,
         "planetary_signature": "jupiter_h9_h11",
         "planets_involved": [
@@ -8599,7 +9411,8 @@
           }
         ],
         "strength_pct": 66.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "auspicious",
@@ -8671,9 +9484,11 @@
           8,
           11
         ],
+        "key": "gajakesari",
         "max_favorable": 5,
         "max_unfavorable": 6,
         "name": "Gajakesari Yoga",
+        "nature": "supportive",
         "net_marks": 0,
         "planetary_signature": "jupiter_moon_h8_h11",
         "planets_involved": [
@@ -8718,7 +9533,8 @@
           }
         ],
         "strength_pct": 54.55,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "dosha",
@@ -8756,10 +9572,12 @@
         "houses_involved": [
           8
         ],
-        "max_favorable": 2,
-        "max_unfavorable": 3,
+        "key": "kemadruma",
+        "max_favorable": 3,
+        "max_unfavorable": 2,
         "name": "Kemadruma Yoga",
-        "net_marks": -1,
+        "nature": "challenging",
+        "net_marks": 1,
         "planetary_signature": "moon_h8",
         "planets_involved": [
           "moon"
@@ -8775,13 +9593,14 @@
           {
             "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
             "factor_type": "house_class",
-            "mark": -1,
+            "mark": 1,
             "planet": "moon",
             "value": "dusthana (house 8)"
           }
         ],
-        "strength_pct": 40.0,
-        "strength_tier": "structural"
+        "strength_pct": 60.0,
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "special",
@@ -8847,9 +9666,11 @@
           8,
           11
         ],
+        "key": "parivartana_dainya",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Parivartana Yoga",
+        "nature": "challenging",
         "net_marks": 0,
         "planetary_signature": "saturn_venus_h8_h11",
         "planets_involved": [
@@ -8874,7 +9695,7 @@
           {
             "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
             "factor_type": "retrograde",
-            "mark": 1,
+            "mark": -1,
             "planet": "saturn",
             "value": "retrograde"
           },
@@ -8888,13 +9709,14 @@
           {
             "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
             "factor_type": "house_class",
-            "mark": -1,
+            "mark": 1,
             "planet": "venus",
             "value": "dusthana (house 8)"
           }
         ],
         "strength_pct": 50.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -8960,9 +9782,11 @@
           9,
           11
         ],
+        "key": "raja",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": 2,
         "planetary_signature": "jupiter_saturn_h7_h9_h11",
         "planets_involved": [
@@ -9014,7 +9838,8 @@
           }
         ],
         "strength_pct": 66.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -9047,9 +9872,11 @@
           5,
           10
         ],
+        "key": "yogakaraka",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Yogakaraka",
+        "nature": "supportive",
         "net_marks": 1,
         "planetary_signature": "mars_h5_h10",
         "planets_involved": [
@@ -9072,7 +9899,8 @@
           }
         ],
         "strength_pct": 66.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "auspicious",
@@ -9157,9 +9985,11 @@
         "houses_involved": [
           6
         ],
+        "key": "budha_aditya",
         "max_favorable": 5,
         "max_unfavorable": 5,
         "name": "Budha-Aditya Yoga",
+        "nature": "supportive",
         "net_marks": -3,
         "planetary_signature": "mercury_sun_h6",
         "planets_involved": [
@@ -9204,7 +10034,8 @@
           }
         ],
         "strength_pct": 20.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -9288,9 +10119,11 @@
           4,
           8
         ],
+        "key": "raja",
         "max_favorable": 5,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": -2,
         "planetary_signature": "moon_venus_h1_h4_h8",
         "planets_involved": [
@@ -9328,7 +10161,8 @@
           }
         ],
         "strength_pct": 36.36,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -9397,9 +10231,11 @@
           6,
           12
         ],
+        "key": "vipareeta_vimala",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Vipareeta Raja Yoga",
+        "nature": "mixed",
         "net_marks": -2,
         "planetary_signature": "mercury_h6_h12",
         "planets_involved": [
@@ -9429,7 +10265,184 @@
           }
         ],
         "strength_pct": 16.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "nabhasa",
+        "dasha_activation": null,
+        "description": "The seven planets fill 4 signs",
+        "display_name": "Kedara Yoga (The seven planets fill 4 signs)",
+        "effects": "Being useful to many, work with land",
+        "formation_rules": [
+          {
+            "description": "The seven planets fill 4 signs",
+            "houses": [
+              4,
+              6,
+              8,
+              11
+            ],
+            "planets": [
+              "jupiter",
+              "mars",
+              "mercury",
+              "moon",
+              "saturn",
+              "sun",
+              "venus"
+            ],
+            "rule": "nabhasa.kedara",
+            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          4,
+          6,
+          8,
+          11
+        ],
+        "key": "kedara",
+        "max_favorable": 19,
+        "max_unfavorable": 20,
+        "name": "Kedara Yoga",
+        "nature": "supportive",
+        "net_marks": -2,
+        "planetary_signature": "jupiter_mars_mercury_moon_saturn_sun_venus_h4_h6_h8_h11",
+        "planets_involved": [
+          "jupiter",
+          "mars",
+          "mercury",
+          "moon",
+          "saturn",
+          "sun",
+          "venus"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "jupiter",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "jupiter",
+            "value": "upachaya (house 11)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mars",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "mars",
+            "value": "kendra (house 4)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "mercury",
+            "value": "dusthana (house 6)"
+          },
+          {
+            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
+            "factor_type": "combustion",
+            "mark": -1,
+            "planet": "mercury",
+            "value": "combust (3.64 deg from the Sun)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "moon",
+            "value": "dusthana (house 8)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "upachaya (house 11)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": 1,
+            "planet": "saturn",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "sun",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "sun",
+            "value": "dusthana (house 6)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "venus",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "venus",
+            "value": "dusthana (house 8)"
+          }
+        ],
+        "strength_pct": 46.15,
+        "strength_tier": "structural",
+        "tradition": "classical"
       }
     ]
   },
@@ -10427,6 +11440,7 @@
       "snapshot_id": "740d8af48be2389a8e48def2b32259ad07a469ea70cff08c54360cd1dc7fb2ba",
       "snapshot_schema": "1"
     },
+    "yoga_catalog_version": 1,
     "yogas": [
       {
         "category": "auspicious",
@@ -10482,9 +11496,11 @@
         "houses_involved": [
           4
         ],
+        "key": "amala",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Amala Yoga",
+        "nature": "supportive",
         "net_marks": 1,
         "planetary_signature": "venus_h4",
         "planets_involved": [
@@ -10507,7 +11523,8 @@
           }
         ],
         "strength_pct": 66.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "chandra",
@@ -10566,9 +11583,11 @@
           6,
           7
         ],
+        "key": "anapha",
         "max_favorable": 5,
         "max_unfavorable": 6,
         "name": "Anapha Yoga",
+        "nature": "supportive",
         "net_marks": 0,
         "planetary_signature": "moon_saturn_h6_h7",
         "planets_involved": [
@@ -10606,7 +11625,8 @@
           }
         ],
         "strength_pct": 54.55,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "special",
@@ -10665,9 +11685,11 @@
           4,
           7
         ],
+        "key": "parivartana_maha",
         "max_favorable": 5,
         "max_unfavorable": 6,
         "name": "Parivartana Yoga",
+        "nature": "supportive",
         "net_marks": 2,
         "planetary_signature": "moon_venus_h4_h7",
         "planets_involved": [
@@ -10705,7 +11727,8 @@
           }
         ],
         "strength_pct": 72.73,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -10756,9 +11779,11 @@
           10,
           12
         ],
+        "key": "raja",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": -1,
         "planetary_signature": "jupiter_saturn_h6_h9_h10_h12",
         "planets_involved": [
@@ -10796,7 +11821,8 @@
           }
         ],
         "strength_pct": 41.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "auspicious",
@@ -10849,9 +11875,11 @@
           2,
           12
         ],
+        "key": "shubha_kartari",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Shubha Kartari Yoga",
+        "nature": "supportive",
         "net_marks": -1,
         "planetary_signature": "jupiter_mercury_h2_h12",
         "planets_involved": [
@@ -10896,7 +11924,8 @@
           }
         ],
         "strength_pct": 41.67,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "surya",
@@ -10963,9 +11992,11 @@
           3,
           4
         ],
+        "key": "ubhayachari",
         "max_favorable": 8,
         "max_unfavorable": 8,
         "name": "Ubhayachari Yoga",
+        "nature": "mixed",
         "net_marks": 0,
         "planetary_signature": "mercury_sun_venus_h2_h3_h4",
         "planets_involved": [
@@ -11025,7 +12056,8 @@
           }
         ],
         "strength_pct": 50.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -11069,9 +12101,11 @@
         "houses_involved": [
           12
         ],
+        "key": "vipareeta_vimala",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Vipareeta Raja Yoga",
+        "nature": "mixed",
         "net_marks": 0,
         "planetary_signature": "jupiter_h12",
         "planets_involved": [
@@ -11094,7 +12128,176 @@
           }
         ],
         "strength_pct": 50.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "nabhasa",
+        "dasha_activation": null,
+        "description": "The seven planets fill 7 signs",
+        "display_name": "Veena Yoga (The seven planets fill 7 signs)",
+        "effects": "Love of music and the arts, and leading others",
+        "formation_rules": [
+          {
+            "description": "The seven planets fill 7 signs",
+            "houses": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              12
+            ],
+            "planets": [
+              "jupiter",
+              "mars",
+              "mercury",
+              "moon",
+              "saturn",
+              "sun",
+              "venus"
+            ],
+            "rule": "nabhasa.veena",
+            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12
+        ],
+        "key": "veena",
+        "max_favorable": 19,
+        "max_unfavorable": 20,
+        "name": "Veena Yoga",
+        "nature": "supportive",
+        "net_marks": 1,
+        "planetary_signature": "jupiter_mars_mercury_moon_saturn_sun_venus_h2_h3_h4_h5_h6_h7_h12",
+        "planets_involved": [
+          "jupiter",
+          "mars",
+          "mercury",
+          "moon",
+          "saturn",
+          "sun",
+          "venus"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "own"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "jupiter",
+            "value": "dusthana (house 12)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mars",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "mars",
+            "value": "trikona (house 5)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral (house 2)"
+          },
+          {
+            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
+            "factor_type": "combustion",
+            "mark": -1,
+            "planet": "mercury",
+            "value": "combust (8.20 deg from the Sun)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "moon",
+            "value": "kendra (house 7)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "saturn",
+            "value": "dusthana (house 6)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "sun",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "sun",
+            "value": "upachaya (house 3)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "venus",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "venus",
+            "value": "kendra (house 4)"
+          }
+        ],
+        "strength_pct": 53.85,
+        "strength_tier": "structural",
+        "tradition": "classical"
       }
     ]
   },
@@ -12086,6 +13289,7 @@
       "snapshot_id": "52b1afb354ca618d00e35e6ddeaf703c6b500d306e8f054e77dc65042a05175a",
       "snapshot_schema": "1"
     },
+    "yoga_catalog_version": 1,
     "yogas": [
       {
         "category": "auspicious",
@@ -12141,9 +13345,11 @@
           4,
           7
         ],
+        "key": "gajakesari",
         "max_favorable": 5,
         "max_unfavorable": 6,
         "name": "Gajakesari Yoga",
+        "nature": "supportive",
         "net_marks": 3,
         "planetary_signature": "jupiter_moon_h4_h7",
         "planets_involved": [
@@ -12181,7 +13387,8 @@
           }
         ],
         "strength_pct": 81.82,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "mahapurusha",
@@ -12234,9 +13441,11 @@
         "houses_involved": [
           4
         ],
+        "key": "hamsa",
         "max_favorable": 3,
         "max_unfavorable": 3,
         "name": "Hamsa Yoga",
+        "nature": "supportive",
         "net_marks": 2,
         "planetary_signature": "jupiter_h4",
         "planets_involved": [
@@ -12259,63 +13468,8 @@
           }
         ],
         "strength_pct": 83.33,
-        "strength_tier": "structural"
-      },
-      {
-        "category": "dosha",
-        "dasha_activation": {
-          "aspect_links": [],
-          "direct_lords": [],
-          "dispositor_chains": [],
-          "mitigating_factors": [],
-          "status": "dormant"
-        },
-        "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-        "display_name": "Kemadruma Yoga (No planet (other than the Sun) in the 2nd or 12th from the Moon)",
-        "effects": "An unsupported Moon: struggles unless cancelled elsewhere",
-        "formation_rules": [
-          {
-            "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-            "houses": [
-              7
-            ],
-            "planets": [
-              "moon"
-            ],
-            "rule": "chandra.kemadruma",
-            "source": "BPHS, Chandra-yoga adhyaya (Sunapha/Anapha/Durudhara/Kemadruma)"
-          }
-        ],
-        "grade": "strong",
-        "houses_involved": [
-          7
-        ],
-        "max_favorable": 2,
-        "max_unfavorable": 3,
-        "name": "Kemadruma Yoga",
-        "net_marks": 1,
-        "planetary_signature": "moon_h7",
-        "planets_involved": [
-          "moon"
-        ],
-        "strength_factors": [
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "moon",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": 1,
-            "planet": "moon",
-            "value": "kendra (house 7)"
-          }
-        ],
-        "strength_pct": 80.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -12369,9 +13523,11 @@
           5,
           7
         ],
+        "key": "raja",
         "max_favorable": 6,
         "max_unfavorable": 6,
         "name": "Raja Yoga",
+        "nature": "supportive",
         "net_marks": 3,
         "planetary_signature": "jupiter_saturn_h4_h5_h7",
         "planets_involved": [
@@ -12409,7 +13565,8 @@
           }
         ],
         "strength_pct": 75.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "auspicious",
@@ -12466,9 +13623,11 @@
         "houses_involved": [
           2
         ],
+        "key": "budha_aditya",
         "max_favorable": 5,
         "max_unfavorable": 5,
         "name": "Budha-Aditya Yoga",
+        "nature": "supportive",
         "net_marks": -1,
         "planetary_signature": "mercury_sun_h2",
         "planets_involved": [
@@ -12520,7 +13679,8 @@
           }
         ],
         "strength_pct": 40.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "raja",
@@ -12583,9 +13743,11 @@
           2,
           4
         ],
+        "key": "neecha_bhanga",
         "max_favorable": 5,
         "max_unfavorable": 5,
         "name": "Neecha Bhanga Raja Yoga",
+        "nature": "supportive",
         "net_marks": 0,
         "planetary_signature": "saturn_sun_h2_h4",
         "planets_involved": [
@@ -12623,7 +13785,8 @@
           }
         ],
         "strength_pct": 50.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
       },
       {
         "category": "surya",
@@ -12702,9 +13865,11 @@
           2,
           3
         ],
+        "key": "ubhayachari",
         "max_favorable": 8,
         "max_unfavorable": 8,
         "name": "Ubhayachari Yoga",
+        "nature": "mixed",
         "net_marks": 0,
         "planetary_signature": "mars_sun_venus_h1_h2_h3",
         "planets_involved": [
@@ -12757,7 +13922,238 @@
           }
         ],
         "strength_pct": 50.0,
-        "strength_tier": "structural"
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "dosha",
+        "dasha_activation": {
+          "aspect_links": [],
+          "direct_lords": [],
+          "dispositor_chains": [],
+          "mitigating_factors": [],
+          "status": "dormant"
+        },
+        "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
+        "display_name": "Kemadruma Yoga (No planet (other than the Sun) in the 2nd or 12th from the Moon)",
+        "effects": "An unsupported Moon: struggles unless cancelled elsewhere",
+        "formation_rules": [
+          {
+            "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
+            "houses": [
+              7
+            ],
+            "planets": [
+              "moon"
+            ],
+            "rule": "chandra.kemadruma",
+            "source": "BPHS, Chandra-yoga adhyaya (Sunapha/Anapha/Durudhara/Kemadruma)"
+          }
+        ],
+        "grade": "weak",
+        "houses_involved": [
+          7
+        ],
+        "key": "kemadruma",
+        "max_favorable": 3,
+        "max_unfavorable": 2,
+        "name": "Kemadruma Yoga",
+        "nature": "challenging",
+        "net_marks": -1,
+        "planetary_signature": "moon_h7",
+        "planets_involved": [
+          "moon"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "moon",
+            "value": "kendra (house 7)"
+          }
+        ],
+        "strength_pct": 20.0,
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "category": "nabhasa",
+        "dasha_activation": null,
+        "description": "The seven planets fill 5 signs",
+        "display_name": "Pasha Yoga (The seven planets fill 5 signs)",
+        "effects": "Skill and talk, with many ties",
+        "formation_rules": [
+          {
+            "description": "The seven planets fill 5 signs",
+            "houses": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "planets": [
+              "jupiter",
+              "mars",
+              "mercury",
+              "moon",
+              "saturn",
+              "sun",
+              "venus"
+            ],
+            "rule": "nabhasa.pasha",
+            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "key": "pasha",
+        "max_favorable": 19,
+        "max_unfavorable": 20,
+        "name": "Pasha Yoga",
+        "nature": "mixed",
+        "net_marks": 4,
+        "planetary_signature": "jupiter_mars_mercury_moon_saturn_sun_venus_h1_h2_h3_h4_h7",
+        "planets_involved": [
+          "jupiter",
+          "mars",
+          "mercury",
+          "moon",
+          "saturn",
+          "sun",
+          "venus"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "own"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "jupiter",
+            "value": "kendra (house 4)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mars",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "mars",
+            "value": "kendra (house 1)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral (house 2)"
+          },
+          {
+            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
+            "factor_type": "combustion",
+            "mark": -1,
+            "planet": "mercury",
+            "value": "combust (4.41 deg from the Sun)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": 1,
+            "planet": "mercury",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "moon",
+            "value": "kendra (house 7)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "saturn",
+            "value": "kendra (house 4)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": -1,
+            "planet": "sun",
+            "value": "debilitated"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "sun",
+            "value": "neutral (house 2)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "venus",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "venus",
+            "value": "upachaya (house 3)"
+          }
+        ],
+        "strength_pct": 61.54,
+        "strength_tier": "structural",
+        "tradition": "classical"
       }
     ]
   }

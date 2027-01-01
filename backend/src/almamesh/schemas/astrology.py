@@ -216,12 +216,6 @@ class YogaFormationRule(BaseModel):
     houses: list[int] = []
 
 
-class YogaCancellation(YogaFormationRule):
-    """A condition in the same chart that the texts say undoes or eases a yoga."""
-
-    effect: Literal["cancels", "softens"]
-
-
 # What the texts associate a yoga with. "mixed" = good and hard things together;
 # it is also the honest reading of a yoga stored before this field existed.
 YogaNature = Literal["supportive", "challenging", "mixed"]
@@ -312,7 +306,6 @@ class YogaData(BaseModel):
     houses_involved: list[int] = Field(min_length=1)
     planetary_signature: str
     formation_rules: list[YogaFormationRule] = Field(min_length=1)
-    cancellations: list[YogaCancellation] = Field(default_factory=list)
     dasha_activation: YogaDashaActivation | None = None
 
 
