@@ -161,6 +161,37 @@ async function expectSameYogas(page: Page, text: string): Promise<void> {
   expect(text.match(/\[(?:strong|moderate|weak)\]/g)).toHaveLength(yogas.length);
 }
 
+interface Box {
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+}
+
+/** Where the report page draws its buttons: Download PDF, Download for an AI assistant, Back. */
+async function toolbarButtons(page: Page): Promise<readonly [Box, Box, Box]> {
+  const [first, second, third, ...more] = await page
+    .getByTestId('report-toolbar')
+    .getByRole('button')
+    .evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().toJSON() as Box));
+  if (!first || !second || !third || more.length > 0) throw new Error('the report toolbar must have three buttons');
+  return [first, second, third];
+}
+
+/** One straight column on a phone, one straight row on a desktop, and never over the chart a person is reading. */
+async function expectToolbarInLine(page: Page): Promise<void> {
+  await page.setViewportSize(PHONE);
+  const [top, ...below] = await toolbarButtons(page);
+  for (const { left, right } of below) expect({ left, right }).toEqual({ left: top.left, right: top.right });
+  await page.getByTestId('report-planet-table').scrollIntoViewIfNeeded();
+  await expect(page.getByTestId('report-toolbar')).not.toBeInViewport();
+  await page.getByTestId('report-toolbar').scrollIntoViewIfNeeded();
+
+  await page.setViewportSize(DESKTOP);
+  const [first, second, third] = await toolbarButtons(page);
+  expect([second.top, third.top]).toEqual([first.top, first.top]);
+  expect(third.left - second.right).toBeCloseTo(second.left - first.right);
+}
+
 test('a person can give their chart to an AI assistant without sending it from here', async ({ page, context, baseURL }) => {
   test.setTimeout(480_000);
   await mkdir(OUT_DIR, { recursive: true });
@@ -201,6 +232,7 @@ test('a person can give their chart to an AI assistant without sending it from h
   await expectSamePlanets(page, text);
   await expectSamePeriods(page, text);
   await expectSameYogas(page, text);
+  await expectToolbarInLine(page);
 
   // The report page makes the very same file, with the network on and still nothing sent.
   await page.screenshot({ path: resolve(OUT_DIR, 'assistant-report-desktop.png') });

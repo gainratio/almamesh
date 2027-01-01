@@ -88,19 +88,16 @@
   box-sizing: border-box;
 }
 
-/* ---- Sticky toolbar (screen only) ---------------------------------------- */
+/* ---- Toolbar (screen only) ------------------------------------------------
+ * It scrolls away with the page: the app header stays on top, so a pinned
+ * toolbar would hide its buttons behind that header and cover the report. */
 .report-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
   display: flex;
-  flex-wrap: wrap;
   gap: 12px;
   justify-content: center;
   align-items: flex-start;
   padding: 12px;
   background: rgba(227, 220, 204, 0.9);
-  backdrop-filter: blur(6px);
 }
 
 .report-toolbar-button {
@@ -117,16 +114,17 @@
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
-/* A button with one line of help under it. */
+/* A button with its help under it. */
 .report-toolbar-group {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 4px;
-  max-width: 340px;
 }
 
+/* Wraps to the width of its button, so the gaps between the buttons stay even. */
 .report-toolbar-hint {
+  width: 0;
+  min-width: 100%;
   margin: 0;
   font-family: var(--report-sans);
   font-size: 0.75rem;
@@ -1327,6 +1325,12 @@
 @media (max-width: 640px) {
   .report-screen {
     padding: 16px 8px 56px;
+  }
+
+  /* One column of equal buttons. */
+  .report-toolbar {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .report-document {
