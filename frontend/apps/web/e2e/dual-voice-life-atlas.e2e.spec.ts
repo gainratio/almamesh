@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { LAYMAN_JARGON } from '@almamesh/llm/layman-jargon';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 import { LIFE_DOMAINS } from '../src/lib/lifeAtlas';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { E2E_REAL_MODEL } from './realModel';
 
 const execFileAsync = promisify(execFile);
@@ -304,11 +305,11 @@ test('D: the per-domain strength receipt renders a VERIFIED badge in the Domains
 
 // ===========================================================================
 // CHECK B+C — dual-voice toggle (render-time, no re-call) + dual-voice PDFs.
-// Requires a live OpenRouter key.
+// Requires RUN_PAID_AI_TESTS=1 and a live OpenRouter key.
 // ===========================================================================
 test('B+C: dual-voice summary toggle (no re-call) + jargon-correct PDFs', async ({ page }) => {
-  const KEY = process.env.OPENROUTER_API_KEY;
-  test.skip(!KEY, 'OPENROUTER_API_KEY not set');
+  const KEY = paidAiKey();
+  test.skip(!KEY, PAID_AI_SKIP_REASON);
   test.setTimeout(600_000);
   await mkdir(OUT_DIR, { recursive: true });
 

@@ -16,10 +16,10 @@ const __dirname = resolve(__filename, '..');
  * engine-bootstrap -> Generate -> dashboard journey a real visitor walks.
  *
  * Check A (Life Atlas auto-compute) is deterministic and needs no LLM. Checks
- * B+C (dual-voice toggle + PDFs) self-skip unless OPENROUTER_API_KEY is set in
- * the parent shell (Playwright forwards it; it is NOT a VITE_ var and is never
- * bundled into the app — it is injected at runtime via a localStorage init
- * script seeding the OpenRouter cloud preset).
+ * B+C (dual-voice toggle + PDFs) self-skip unless RUN_PAID_AI_TESTS=1 and
+ * OPENROUTER_API_KEY are set in the parent shell (Playwright forwards them; the
+ * key is NOT a VITE_ var and is never bundled into the app — it is injected at
+ * runtime via a localStorage init script seeding the OpenRouter cloud preset).
  *
  * Run:  bun run test:e2e:dual-voice   (from apps/web)
  */

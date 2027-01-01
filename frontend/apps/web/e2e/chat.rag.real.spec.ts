@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { test, expect, type Request } from '@playwright/test';
 import { bootEngine, LLM_SETTINGS_KEY, seedChart } from './interpretation.helpers';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { E2E_REAL_MODEL, PRODUCT_CHAT_DEFAULT_MODEL } from './realModel';
 import { completionUsage } from './openrouterUsage';
 
@@ -16,7 +17,7 @@ import { completionUsage } from './openrouterUsage';
  * readable [evidence] lines + screenshots under /tmp/almamesh-verify/chat/.
  *
  * Run:  bun run test:e2e:chat:rag:real   (from apps/web)
- *       (set OPENROUTER_API_KEY=... or the test self-skips.)
+ *       (set RUN_PAID_AI_TESTS=1 and OPENROUTER_API_KEY=... or the test self-skips.)
  */
 
 const SHOT = '/tmp/almamesh-verify/chat';
@@ -31,8 +32,8 @@ const CHAT_MODEL = process.env.CHAT_REAL_MODEL ?? PRODUCT_CHAT_DEFAULT_MODEL;
 test('[real] chat: single-pass streaming + self-hosted RAG + persistence + search', async ({
   page,
 }) => {
-  const KEY = process.env.OPENROUTER_API_KEY;
-  test.skip(!KEY, 'OPENROUTER_API_KEY not set');
+  const KEY = paidAiKey();
+  test.skip(!KEY, PAID_AI_SKIP_REASON);
   test.setTimeout(600_000);
 
   // ---- Console + network capture for the whole run --------------------------

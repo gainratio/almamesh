@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { test, expect, type Page } from '@playwright/test';
 import { bootEngine, seedChart, LLM_SETTINGS_KEY } from './interpretation.helpers';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { E2E_REAL_MODEL } from './realModel';
 import { sectionUsageRow, type SectionUsageRow } from './sectionUsage';
 
@@ -23,14 +24,14 @@ const MODEL = process.env.INTERP_REAL_MODEL ?? E2E_REAL_MODEL;
  *
  * Two endpoints, each independently skippable so the suite is safe to run anywhere:
  *   (a) a local Ollama (http://localhost:11434/v1) — skipped if not reachable;
- *   (b) live OpenRouter — skipped unless OPENROUTER_API_KEY is set in the env.
+ *   (b) live OpenRouter — skipped unless RUN_PAID_AI_TESTS=1 and OPENROUTER_API_KEY are set.
  *
  * The API key is read ONLY from process.env (never hardcoded, never a VITE_ var,
  * so it is never bundled into the app); Playwright forwards the parent shell env
  * to this test process automatically.
  *
  * Run:  bun run test:e2e:interp:real
- *       (set OPENROUTER_API_KEY=... to exercise the OpenRouter test;
+ *       (set RUN_PAID_AI_TESTS=1 and OPENROUTER_API_KEY=... to exercise the OpenRouter test;
  *        start `ollama serve` with gemma3:4b pulled to exercise the local test.)
  */
 
@@ -181,11 +182,11 @@ test('[real] interpretation renders against a live local Ollama model', async ({
 
 // ===========================================================================
 // Test (b) — REAL interpretation against live OpenRouter.
-// Skipped unless OPENROUTER_API_KEY is set. The key is read ONLY from the env.
+// Skipped unless RUN_PAID_AI_TESTS=1 and OPENROUTER_API_KEY are set. The key is read ONLY from the env.
 // ===========================================================================
 test('[real] interpretation renders against live OpenRouter', async ({ page }) => {
-  const KEY = process.env.OPENROUTER_API_KEY;
-  test.skip(!KEY, 'OPENROUTER_API_KEY not set');
+  const KEY = paidAiKey();
+  test.skip(!KEY, PAID_AI_SKIP_REASON);
 
   // Cloud endpoint + the verified-working model id (the same default the
   // one-click OpenRouter preset prefills). cloud_premium so the fail-closed

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { bootEngine, seedChart, LLM_SETTINGS_KEY } from './interpretation.helpers';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { PRODUCT_DEFAULT_MODEL } from './realModel';
 import { withRealReadingDiagnostics } from './realReadingDiagnostics';
 
@@ -27,11 +28,11 @@ import { withRealReadingDiagnostics } from './realReadingDiagnostics';
  *   (b) a real reading renders (no "could not be generated");
  *   (c) the console is clean — no 404 / "No endpoints found".
  *
- * The API key is read ONLY from process.env.OPENROUTER_API_KEY (never hardcoded,
- * never a VITE_ var). Skipped when the key is absent so it is safe anywhere.
+ * The API key is read ONLY from the environment (never hardcoded, never a VITE_
+ * var). Skipped unless RUN_PAID_AI_TESTS=1, so it is safe anywhere.
  *
  * Run:  bun run test:e2e:interp:heal:real
- *       (set OPENROUTER_API_KEY=... to exercise it.)
+ *       (set RUN_PAID_AI_TESTS=1 and OPENROUTER_API_KEY=... to exercise it.)
  */
 
 /** The app's own recommended model: the self-heal target this spec asserts. */
@@ -70,8 +71,8 @@ const FORBIDDEN_LLM_ERROR_FRAGMENTS = ['No endpoints found', RETIRED_MODEL, 'Llm
 test('[real][self-heal] stale anthropic/claude-3.5-sonnet self-heals to the recommended reading model (DeepSeek V4.1 Flash) and renders a real reading', async ({
   page,
 }, testInfo) => {
-  const KEY = process.env.OPENROUTER_API_KEY;
-  test.skip(!KEY, 'OPENROUTER_API_KEY not set');
+  const KEY = paidAiKey();
+  test.skip(!KEY, PAID_AI_SKIP_REASON);
 
   // The EXACT blob that bricked the user: an OpenRouter base + their real key,
   // but pinning the long-dead `anthropic/claude-3.5-sonnet` model. cloud_premium

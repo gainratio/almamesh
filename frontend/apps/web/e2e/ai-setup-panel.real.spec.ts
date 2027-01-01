@@ -2,6 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { expect, test, type Request } from '@playwright/test';
 
 import { collectConsoleErrors } from './live/liveJourney';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { E2E_REAL_MODEL } from './realModel';
 
 /**
@@ -9,12 +10,12 @@ import { E2E_REAL_MODEL } from './realModel';
  * and the real connectivity probe reports Connected on the cheapest e2e model.
  * No route stubs. The key comes only from the runner's env (never a VITE_ var).
  *
- * Run:  OPENROUTER_API_KEY=... bun run test:e2e:ai:real
+ * Run:  RUN_PAID_AI_TESTS=1 OPENROUTER_API_KEY=... bun run test:e2e:ai:real
  */
-const KEY = process.env.OPENROUTER_API_KEY ?? '';
+const KEY = paidAiKey() ?? '';
 
 test.describe('AI setup panel — live OpenRouter', () => {
-  test.skip(!KEY, 'OPENROUTER_API_KEY is not set: the live key test needs a real OpenRouter key');
+  test.skip(!KEY, PAID_AI_SKIP_REASON);
 
   test('[real] Settings → AI connects a live key on the e2e model', async ({ page }) => {
     const errors = collectConsoleErrors(page);
