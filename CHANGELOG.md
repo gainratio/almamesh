@@ -25,8 +25,21 @@ All notable changes to AlmaMesh are documented here. Format follows
   that refuses tools altogether gets the plain-prose answer.
 - Each tool row under a chat answer says when, then where, and fits a phone
   screen. The chat code loads only when you first send a message.
+- **The report page's buttons line up**, on phones too. The bar now scrolls away
+  with the page. Before, it slid under the header, where you could not press it.
+- **The facts the app's own AI reads are shorter and plainer.** Figures have two
+  decimals at most, sky events are in words, and each dated change is told once
+  instead of again under every life area.
 
 ### Added
+- **Download your chart for an AI assistant.** A second button next to the PDF
+  export, on the dashboard and the report page, saves your chart as a PDF that
+  you can upload to ChatGPT, Claude or another assistant and ask about. It works
+  offline and with no AI set up, and AlmaMesh does not send the file anywhere.
+  Your name, birth date, time and place are left out unless you tick a box. The
+  planet positions and period dates can still reveal your birth date, and the
+  assistant's company sees everything in the file. The app says so before you
+  download.
 - **Day and place time travel on every device tier.** Phones can compute the
   selected day's dashas and transits without AI. Offline city searches and
   reusable period skies use derived SQLite; one computed period stays in the
@@ -56,6 +69,11 @@ All notable changes to AlmaMesh are documented here. Format follows
   network code yet.
 
 ### Fixed
+- **Spanish and Portuguese words print correctly in PDFs.** "año" came out as
+  "ano", and "à" as "a".
+- **Hindi lines in PDFs no longer lose their last letter** when a word in them
+  ends in "ों", as in "महीनों".
+- The footer text in PDFs no longer touches the line above it.
 - **Historical chat and today's outlook use their own dates.** A historical
   thread no longer substitutes current dasha markers for the selected period,
   and an explicit question about today reads today's facts. Failed answers,
