@@ -164,7 +164,7 @@
     "body": "Technical details, for anyone who wants to check our work.",
     "points": [
       "Planet positions come from NASA's JPL DE421 tables, read with Skyfield, an open-source astronomy library.",
-      "We compare those positions with two independent sources, astropy and JPL Horizons. In our test charts they agree to about 0.05 arcseconds. One degree is 3,600 arcseconds.",
+      "We compare the results with astropy, a separate astronomy library. Across our test charts the biggest difference is about 0.05 arcseconds. One degree is 3,600 arcseconds.",
       "Your browser runs the same Python program you can run on a computer. An automated test checks that both give exactly the same chart.",
       "We also tested whether readings match the dates of real life events better than chance. So far they do not. That is why we offer them for reflection only."
     ]

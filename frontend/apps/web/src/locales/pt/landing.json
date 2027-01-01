@@ -167,7 +167,7 @@
     "body": "Detalhes técnicos, para quem quiser conferir nosso trabalho.",
     "points": [
       "As posições dos planetas vêm das tabelas JPL DE421 da NASA, lidas com o Skyfield, uma biblioteca de astronomia de código aberto.",
-      "Comparamos essas posições com duas fontes independentes, astropy e JPL Horizons. Nos nossos mapas de teste, a diferença é de cerca de 0,05 segundo de arco. Um grau tem 3.600 segundos de arco.",
+      "Comparamos os resultados com o astropy, outra biblioteca de astronomia. Nos nossos mapas de teste, a maior diferença é de cerca de 0,05 segundo de arco. Um grau tem 3.600 segundos de arco.",
       "Seu navegador roda o mesmo programa em Python que você pode rodar em um computador. Um teste automático confere se os dois dão exatamente o mesmo mapa.",
       "Também testamos se as leituras combinam com as datas de acontecimentos reais melhor do que o acaso. Até agora, não. Por isso elas são oferecidas apenas para reflexão."
     ]
