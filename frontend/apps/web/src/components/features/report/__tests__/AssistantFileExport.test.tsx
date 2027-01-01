@@ -14,9 +14,10 @@ import { ASSISTANT_CHART } from '../../../../test/assistantFixtures';
 import { assistantFileText, buildAssistantFile } from '../../../assistant-pdf/assistantFile';
 
 vi.mock('../../../../lib/downloadAssistantPdf', () => ({ downloadAssistantPdf: vi.fn(async () => undefined) }));
-vi.mock('../../../../providers/chartEngineContext', () => ({ useOptionalChartEngine: () => null }));
+vi.mock('../../../../providers/chartEngineContext', () => ({ useOptionalChartEngine: vi.fn() }));
 
 import { downloadAssistantPdf } from '../../../../lib/downloadAssistantPdf';
+import { useOptionalChartEngine, type ChartEngineContextValue } from '../../../../providers/chartEngineContext';
 import { AssistantFileExport } from '../AssistantFileExport';
 
 const {
@@ -68,6 +69,7 @@ async function requestedFile(): Promise<string> {
 describe('AssistantFileExport', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(useOptionalChartEngine).mockReturnValue(null);
     useProfilesStore.setState({ activeProfileId: 'profile-1' });
     useChartLibraryStore.setState({ charts: { 'chart-1': STORED }, hydrated: true });
     usePredictiveStore.getState().reset();
@@ -142,7 +144,10 @@ describe('AssistantFileExport', () => {
     expect(await requestedFile()).toContain('Not in this file: current transits');
   });
 
-  it('includes those facts once this chart has them', async () => {
+  it('includes those facts once this chart has them, without starting the engine again', async () => {
+    const startBootstrap = vi.fn();
+    const engine: Partial<ChartEngineContextValue> = { startBootstrap, whenReady: () => Promise.reject(new Error('not needed')) };
+    vi.mocked(useOptionalChartEngine).mockReturnValue(engine as ChartEngineContextValue);
     const input = buildEnsurePredictiveInput('profile-1', BIRTH, NATAL.snapshot!.reference_date, {}, 'LAHIRI')!;
     usePredictiveStore.setState({
       status: 'ready',
@@ -154,6 +159,7 @@ describe('AssistantFileExport', () => {
     const text = await requestedFile();
     expect(text).toContain('Current transits (Gochara):');
     expect(text).toContain('Sarvashtakavarga bindus:');
+    expect(startBootstrap).not.toHaveBeenCalled();
   });
 
   it('never borrows another chart\'s facts', async () => {
