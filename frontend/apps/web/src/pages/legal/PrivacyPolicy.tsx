@@ -61,6 +61,7 @@ export default function PrivacyPolicy() {
         <li>{t('privacy.s3_li1')}</li>
         <li>{t('privacy.s3_li2')}</li>
         <li>{t('privacy.s3_li3')}</li>
+        <li>{t('privacy.s3_li4')}</li>
       </ul>
 
       <h2>{t('privacy.s4_heading')}</h2>

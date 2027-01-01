@@ -55,6 +55,8 @@ export const SAFE_DIAGNOSTIC_CODES = [
   'rectify.missing_timezone',
   'render.webgl_unavailable',
   'report.evidence_annotation_failed',
+  'report.assistant_pdf_failed',
+  'report.assistant_pdf_sky_facts_missing',
   'report.pdf_generation_failed',
   'storage.hydration_failed',
   'storage.interpretation_quarantined',

@@ -30,7 +30,6 @@ import {
   usePredictiveStore,
   useProfilesStore,
   useRectificationRecordsStore,
-  type EnsurePredictiveInput,
   type LifeEvent,
 } from '@almamesh/store';
 import { safeError } from '@almamesh/shared-types';
@@ -46,12 +45,8 @@ import {
   storedChartAyanamsa,
 } from '../lib/predictive';
 import { storedChartReferenceInstant, viewerTimeZone } from '../lib/analysisInstant';
-import { waitForPredictiveFacts } from '../lib/predictiveWait';
-import { resolveReadyEngine } from '../lib/resolveReadyEngine';
-import {
-  useOptionalChartEngine,
-  type ChartEngineContextValue,
-} from '../providers/chartEngineContext';
+import { ensurePredictiveForExport } from '../lib/predictiveForExport';
+import { useOptionalChartEngine } from '../providers/chartEngineContext';
 import { cuspInfo } from '../lib/lagnaCusp';
 import { rectificationDelta } from '../lib/rectification';
 import { buildOmittedSectionsValue, sectionNumeral } from '../lib/reportSections';
@@ -74,99 +69,6 @@ function isoDate(date: Date): string {
 /** Capitalize a sign name for the cusp lookup (matches the on-screen cover). */
 function titleCaseSign(sign: string): string {
   return sign ? sign.charAt(0).toUpperCase() + sign.slice(1) : '';
-}
-
-/**
- * Wait on an already-in-flight `expectedKey` compute, exiting immediately if
- * the store settles, resets to `'idle'`, or gets preempted by another key.
- */
-async function awaitInFlightKey(expectedKey: string, signal: AbortSignal): Promise<void> {
-  const inFlightState = (): 'pending' | 'ready' | 'error' => {
-    const snap = usePredictiveStore.getState();
-    if (snap.requestKey !== expectedKey || snap.status === 'idle') return 'error';
-    if (snap.status === 'ready') return 'ready';
-    if (snap.status === 'error') return 'error';
-    return 'pending';
-  };
-  await waitForPredictiveFacts({
-    state: inFlightState,
-    subscribe: usePredictiveStore.subscribe,
-    signal,
-    onWaiting: () => {},
-  });
-}
-
-function needsBootProofRefresh(
-  snap: ReturnType<typeof usePredictiveStore.getState>,
-): boolean {
-  return (
-    snap.rawContexts !== undefined &&
-    (!snap.rawContexts.domain_strength_receipts || !snap.rawContexts.strength_signer_public_key)
-  );
-}
-
-/**
- * Ensure the deterministic predictive superset (Sections IX–XII) AND its
- * current-boot Ed25519 Avow receipts are computed for this exact chart +
- * reference instant before assembling the PDF, whenever an on-device engine
- * provider is mounted. Preemption-safe and abort-safe.
- */
-async function ensurePredictiveForExport(
-  engineCtx: ChartEngineContextValue | null,
-  predictiveInput: EnsurePredictiveInput | null,
-  signal: AbortSignal,
-): Promise<void> {
-  if (!predictiveInput || !engineCtx || signal.aborted) return;
-  const expectedKey = predictiveRequestKey(predictiveInput);
-  const initial = usePredictiveStore.getState();
-  if (
-    initial.requestKey === expectedKey &&
-    initial.status === 'ready' &&
-    !needsBootProofRefresh(initial)
-  ) {
-    return;
-  }
-
-  if (initial.requestKey === expectedKey && initial.status === 'loading') {
-    await awaitInFlightKey(expectedKey, signal);
-  }
-  if (signal.aborted) return;
-
-  const afterWait = usePredictiveStore.getState();
-  if (
-    afterWait.requestKey === expectedKey &&
-    (afterWait.status === 'error' ||
-      (afterWait.status === 'ready' && !needsBootProofRefresh(afterWait)))
-  ) {
-    return;
-  }
-
-  engineCtx.startBootstrap?.();
-  const engine = await resolveReadyEngine(engineCtx);
-  if (signal.aborted) return;
-
-  const afterBoot = usePredictiveStore.getState();
-  if (
-    afterBoot.requestKey === expectedKey &&
-    afterBoot.status === 'ready' &&
-    !needsBootProofRefresh(afterBoot)
-  ) {
-    return;
-  }
-  if (afterBoot.requestKey === expectedKey && afterBoot.status === 'loading') {
-    await awaitInFlightKey(expectedKey, signal);
-    const afterSecondWait = usePredictiveStore.getState();
-    if (
-      afterSecondWait.requestKey !== expectedKey ||
-      afterSecondWait.status === 'error' ||
-      (afterSecondWait.status === 'ready' && !needsBootProofRefresh(afterSecondWait))
-    ) {
-      return;
-    }
-  }
-  await usePredictiveStore.getState().ensurePredictive(engine, predictiveInput, {
-    requireProof: true,
-  });
 }
 
 export interface UseReportPdfExportResult {
@@ -279,7 +181,9 @@ export function useReportPdfExport(audience: ReportAudience): UseReportPdfExport
           chartAyanamsa,
         );
         try {
-          await ensurePredictiveForExport(engineCtx, predictiveInput, controller.signal);
+          await ensurePredictiveForExport(engineCtx, predictiveInput, controller.signal, {
+            requireProof: true,
+          });
         } catch {
           // Degrade honestly: export deterministic natal chapters + omitted-sections manifest.
         }

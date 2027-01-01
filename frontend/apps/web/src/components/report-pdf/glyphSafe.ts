@@ -27,16 +27,17 @@ const GLYPH_MAP: ReadonlyArray<readonly [RegExp, string]> = [
   // IAST / Indic transliteration diacritics absent from the latin-subset faces.
   // The captions ("Rāśi", "Navāṁśa") and any Sanskrit term would otherwise render
   // as overlapping tofu. These map to the nearest plain-Latin form (display only).
-  [/[āăà]/g, 'a'],
-  [/[ĀĂÀ]/g, 'A'],
+  // ñ and à are NOT here: every face contains them, and "año" must not print as "ano".
+  [/[āă]/g, 'a'],
+  [/[ĀĂ]/g, 'A'],
   [/[īĭ]/g, 'i'],
   [/[ĪĬ]/g, 'I'],
   [/[ūŭ]/g, 'u'],
   [/[ŪŬ]/g, 'U'],
   [/[ṛṝ]/g, 'r'],
   [/[ṚṜ]/g, 'R'],
-  [/[ṅṇṉñ]/g, 'n'],
-  [/[ṄṆṈÑ]/g, 'N'],
+  [/[ṅṇṉ]/g, 'n'],
+  [/[ṄṆṈ]/g, 'N'],
   [/[śṣ]/g, 's'],
   [/[ŚṢ]/g, 'S'],
   [/[ṭ]/g, 't'],

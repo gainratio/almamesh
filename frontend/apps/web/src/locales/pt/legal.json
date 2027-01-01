@@ -62,7 +62,7 @@
   },
   "privacy": {
     "title": "Política de Privacidade",
-    "last_updated": "4 de outubro de 2026",
+    "last_updated": "1 de janeiro de 2027",
     "intro": "O AlmaMesh (\"nós\", \"nosso\") mantém os dados de mapas e perfis no seu navegador. Não há conta nem backend de dados de mapas. Um formulário opcional de feedback usa uma função Cloudflare da mesma origem e um banco D1. Esta política explica cada caminho de rede e o que permanece local.",
     "s1_heading": "1. Seus Dados Permanecem no Seu Dispositivo",
     "s1_sub1_heading": "O que Você Insere",
@@ -96,6 +96,7 @@
     "s3_li1": "A interpretação e o chat com IA são opcionais e nunca são necessários para gerar um mapa. Eles só funcionam se VOCÊ configurar um endpoint compatível com OpenAI (por exemplo, OpenRouter ou o seu próprio).",
     "s3_li2": "As solicitações de IA derivadas do mapa são enviadas sem o seu nome nem a sua data de nascimento, com bloqueio em caso de falha, antes de chegar ao endpoint que VOCÊ escolheu. Uma narrativa de eventos de vida é enviada como escrita somente após o aviso específico. Essas solicitações seguem a política e os termos desse provedor.",
     "s3_li3": "Se você nunca configurar um endpoint, nenhuma mensagem sai do seu dispositivo. O próprio motor de mapas tem zero saída de dados.",
+    "s3_li4": "O seu mapa como arquivo para um assistente de IA: quando você escolhe \"Baixar para um assistente de IA\", o AlmaMesh cria um PDF no seu dispositivo e não o envia a lugar nenhum. Se você o enviar a um assistente como o ChatGPT ou o Claude, a empresa desse assistente vê tudo o que está no arquivo, conforme os termos e a política de privacidade dela. O seu nome e a data, a hora e o local do seu nascimento ficam de fora, a menos que você marque a caixa para adicioná-los. Mesmo sem eles, as posições dos planetas e as datas dos períodos podem revelar quando você nasceu.",
     "s4_heading": "4. Cookies e Rastreamento",
     "s4_p1": "O AlmaMesh não usa rastreadores de publicidade nem análise. O Cloudflare Turnstile só carrega ao abrir o formulário opcional de feedback e pode processar metadados normais contra bots. Os dados do produto permanecem no armazenamento do navegador descrito acima.",
     "s5_heading": "5. Seus Direitos",

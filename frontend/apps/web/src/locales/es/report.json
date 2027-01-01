@@ -7,6 +7,30 @@
   "pdf_error": "No se pudo generar el PDF. Inténtalo de nuevo — si sigue fallando, recarga la página y vuelve a intentarlo.",
   "narrative_hint": "Genera tu interpretación en el panel para añadir la lectura escrita a este informe. La carta, el kundli, el dasha y los yogas de abajo ya están listos.",
   "pdf_title": "Informe védico de AlmaMesh — {{name}} ({{date}})",
+  "assistant_file": {
+    "button": "Descargar para un asistente de IA",
+    "hint": "Sube este archivo a ChatGPT, Claude, Gemini, Grok, Muse o Codex y pregunta sobre tu carta.",
+    "include_details": "Añadir mi nombre y mi fecha, hora y lugar de nacimiento",
+    "privacy": "AlmaMesh crea el archivo en este dispositivo y no lo envía a ningún sitio. La empresa del asistente verá todo lo que contiene el archivo que subas. Aunque no lleve tu nombre ni tus datos de nacimiento, las posiciones de los planetas y las fechas de los períodos pueden revelar cuándo naciste.",
+    "download": "Descargar el PDF",
+    "preparing": "Creando el archivo…",
+    "error": "No se pudo crear el archivo. Inténtalo de nuevo.",
+    "title": "Carta natal para un asistente de IA",
+    "for_you": "Para ti",
+    "what": "Este archivo contiene tu carta natal, calculada por AlmaMesh, con instrucciones para un asistente de IA.",
+    "how": "Súbelo al asistente que uses, como ChatGPT, Claude, Gemini, Grok, Muse o Codex, y pregunta sobre tu carta. Los datos están en inglés y puedes preguntar en cualquier idioma. Al final del archivo hay preguntas para empezar.",
+    "contents_private": "No incluye tu nombre ni la fecha, la hora y el lugar de tu nacimiento. Aun así, las posiciones de los planetas y las fechas de los períodos pueden revelar cuándo naciste, y la empresa del asistente ve todo lo que hay en este archivo.",
+    "contents_identified": "Incluye tu nombre y la fecha, la hora y el lugar de tu nacimiento porque elegiste añadirlos. La empresa del asistente ve todo lo que hay en este archivo.",
+    "questions_heading": "Preguntas para empezar",
+    "questions": {
+      "work": "¿Qué dice mi carta sobre el tipo de trabajo que va conmigo?",
+      "periods": "¿En qué período mayor y en qué subperíodo estoy ahora, cuándo termina cada uno y qué temas traen?",
+      "yogas": "¿Qué yogas (combinaciones de planetas) tiene mi carta, qué formó cada uno y qué fuerza tiene?",
+      "relationships": "¿Qué dice mi carta sobre mis relaciones cercanas?",
+      "year": "¿Qué cambios con fecha aparecen en los próximos 12 meses y sobre qué podría reflexionar en cada uno?"
+    },
+    "footer": "AlmaMesh · Carta natal para un asistente de IA"
+  },
   "pdf": {
     "subtitle": "Una lectura de carta natal sideral, calculada en tu dispositivo.",
     "birth_details_eyebrow": "Sección I",

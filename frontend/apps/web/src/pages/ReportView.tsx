@@ -52,6 +52,7 @@ import { rectificationDelta } from '../lib/rectification';
 import { domainClaimId, reportStabilityMarkers, yogaClaimId } from '../lib/stability';
 import { useReportPdfExport } from '../hooks/useReportPdfExport';
 import {
+  AssistantFileExport,
   ReportAssumptions,
   ReportChartsPage,
   ReportCover,
@@ -268,6 +269,10 @@ export default function ReportView(): ReactElement {
         >
           {t('download_pdf')}
         </button>
+        <div className="report-toolbar-group">
+          <AssistantFileExport className="report-toolbar-button" />
+          <p className="report-toolbar-hint">{t('assistant_file.hint')}</p>
+        </div>
         <button
           type="button"
           className="report-toolbar-button no-print"

@@ -186,6 +186,17 @@ describe('Dashboard — Export PDF (one click, stored data only)', () => {
     await waitFor(() => expect(downloadReportPdf).toHaveBeenCalledTimes(1));
   });
 
+  it('offers the file for an AI assistant beside it, with no AI set up', async () => {
+    renderDashboard();
+
+    const button = await screen.findByRole<HTMLButtonElement>('button', { name: 'Download for an AI assistant' });
+    expect(button.disabled).toBe(false);
+    expect(screen.getByTestId('print-chart-button').nextElementSibling).toBe(button);
+
+    fireEvent.click(button);
+    expect(screen.getByRole('dialog').textContent).toContain('Upload this file to ChatGPT');
+  });
+
   it('does NOT navigate away — the export happens in place', async () => {
     renderDashboard();
 

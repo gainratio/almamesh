@@ -22,6 +22,8 @@ export interface InspectedPdf {
 
 export interface PdfBoundsOptions {
   readonly footerNote: string;
+  /** The first page with a running footer. Default: 2, because a report opens with a cover. */
+  readonly footerFromPage?: number;
 }
 
 function decodeXml(value: string): string {
@@ -122,12 +124,16 @@ function isFooterLine(lineText: string, footerNote: string): boolean {
   return normalized.includes(note) || /^\d+\s*\/\s*\d+$/.test(normalized);
 }
 
+function firstFooterPage({ footerFromPage = 2 }: PdfBoundsOptions): number {
+  return footerFromPage;
+}
+
 function isRunningFooterWord(
   page: PdfPageBox,
   word: PdfWordBox,
   options: PdfBoundsOptions,
 ): boolean {
-  return page.number > 1 && isFooterLine(word.lineText, options.footerNote);
+  return page.number >= firstFooterPage(options) && isFooterLine(word.lineText, options.footerNote);
 }
 
 function outside(value: number, expected: number, tolerance: number): boolean {
@@ -196,7 +202,7 @@ export function footerGeometryViolations(
   options: PdfBoundsOptions,
 ): readonly string[] {
   const violations: string[] = [];
-  for (const page of pdf.pages.slice(1)) {
+  for (const page of pdf.pages.slice(firstFooterPage(options) - 1)) {
     const { note, counter } = footerWords(page, options);
     if (note.length === 0) violations.push(`page ${page.number}: footer note missing`);
     if (counter.length === 0) violations.push(`page ${page.number}: footer counter missing`);

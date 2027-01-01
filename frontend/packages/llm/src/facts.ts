@@ -16,6 +16,13 @@ import type {
   SanitizedMahaPeriod,
 } from "./sanitize";
 
+const ORDINAL_SUFFIX: Readonly<Record<number, string>> = { 1: "st", 2: "nd", 3: "rd" };
+
+/** "1st house" ... "12th house". Houses stop at 12, so no 21st or 22nd to handle. */
+function ordinalHouse(house: number): string {
+  return `${house}${ORDINAL_SUFFIX[house] ?? "th"} house`;
+}
+
 /**
  * One planet's line:
  * "mars: capricorn 10.50° (10th house), exalted — nakshatra shravana pada 1 (lord moon)".
@@ -30,7 +37,7 @@ import type {
 function planetLine(planet: PlanetPosition): string {
   const degrees =
     typeof planet.sign_degrees === "number" ? ` ${planet.sign_degrees.toFixed(2)}°` : "";
-  const parts = [`${planet.sign}${degrees} (${planet.house}th house)`];
+  const parts = [`${planet.sign}${degrees} (${ordinalHouse(planet.house)})`];
   if (planet.dignity && planet.dignity !== "neutral") {
     parts.push(planet.dignity);
   }
@@ -283,13 +290,13 @@ function navamsaBlock(chart: SanitizedChart): string {
  * contract DOES carry a numeric `strength_pct`, and the report prints it — but
  * this fact sheet deliberately withholds it, so the model can never re-weight or
  * re-derive a number the reader can already check against the engine. The basis
- * is the first formation rule's own description (guarded for older payloads).
+ * lists every formation rule's own description (absent on older payloads).
  */
 function yogaLine(yoga: SanitizedChart["yogas"][number]): string {
   const title = yoga.display_name || yoga.name;
   const planets = yoga.planets_involved.join(", ");
-  const firstRule = yoga.formation_rules[0];
-  const basis = firstRule ? ` — basis: ${firstRule.description}` : "";
+  const conditions = yoga.formation_rules.map((rule) => rule.description).join("; ");
+  const basis = conditions ? ` — basis: ${conditions}` : "";
   return `- ${title} [${yoga.grade}] (planets: ${planets})${basis}`;
 }
 

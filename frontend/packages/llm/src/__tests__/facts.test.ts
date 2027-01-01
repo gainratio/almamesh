@@ -684,3 +684,27 @@ describe("buildChartFactsBlock — engine-dated current + upcoming periods", () 
     expect(buildChartFactsBlock(CHART)).not.toContain("engine-dated");
   });
 });
+
+describe("buildChartFactsBlock - house ordinals", () => {
+  it.each([
+    [1, "1st house"],
+    [2, "2nd house"],
+    [3, "3rd house"],
+    [4, "4th house"],
+    [11, "11th house"],
+    [12, "12th house"],
+  ])("writes house %i as %s", (house, expected) => {
+    const mars = { ...CHART.planets.mars, house };
+    expect(buildChartFactsBlock({ ...CHART, planets: { mars } })).toContain(`(${expected})`);
+  });
+});
+
+describe("buildChartFactsBlock - yogas formed by several conditions", () => {
+  it("states every condition, so none looks like the whole reason", () => {
+    const [yoga] = CHART.yogas;
+    const [rule] = yoga.formation_rules;
+    const twoRules = [rule, { ...rule, description: "Moon is strong in Cancer" }];
+    const block = buildChartFactsBlock({ ...CHART, yogas: [{ ...yoga, formation_rules: twoRules }] });
+    expect(block).toContain("— basis: Jupiter in the 1st from the Moon; Moon is strong in Cancer");
+  });
+});

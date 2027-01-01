@@ -4,6 +4,30 @@
   "pdf_error": "The PDF could not be generated. Please try again — if it keeps failing, reload the page and retry.",
   "narrative_hint": "Generate your interpretation on the dashboard to add the written reading to this report. The chart, kundli, dasha, and yogas below are ready now.",
   "pdf_title": "AlmaMesh Vedic Report — {{name}} ({{date}})",
+  "assistant_file": {
+    "button": "Download for an AI assistant",
+    "hint": "Upload this file to ChatGPT, Claude, Gemini, Grok, Muse or Codex and ask about your chart.",
+    "include_details": "Add my name, birth date, time and place",
+    "privacy": "AlmaMesh makes the file on this device and does not send it anywhere. The company behind the assistant will see everything in the file you upload. Even without your name and birth details, the planet positions and period dates can reveal when you were born.",
+    "download": "Download the PDF",
+    "preparing": "Making the file…",
+    "error": "The file could not be made. Please try again.",
+    "title": "Birth chart for an AI assistant",
+    "for_you": "For you",
+    "what": "This file holds your birth chart, calculated by AlmaMesh, with instructions for an AI assistant.",
+    "how": "Upload it to the assistant you use, such as ChatGPT, Claude, Gemini, Grok, Muse or Codex, and ask about your chart. The facts are in English, and you can ask in any language. The end of the file has questions to start with.",
+    "contents_private": "Your name, birth date, birth time and birth place are left out. The planet positions and period dates can still reveal when you were born, and the company behind the assistant sees everything in this file.",
+    "contents_identified": "Your name, birth date, birth time and birth place are in this file because you chose to add them. The company behind the assistant sees everything in this file.",
+    "questions_heading": "Questions to start with",
+    "questions": {
+      "work": "What does my chart say about the kind of work that suits me?",
+      "periods": "Which major period and sub-period am I in now, when does each one end, and what themes do they bring up?",
+      "yogas": "Which yogas (planet combinations) does my chart have, what formed each one, and how strong is it?",
+      "relationships": "What does my chart say about my close relationships?",
+      "year": "Which dated changes come up in the next 12 months, and what could I reflect on at each one?"
+    },
+    "footer": "AlmaMesh · Birth chart for an AI assistant"
+  },
   "pdf": {
     "subtitle": "A sidereal birth-chart reading, computed on your device.",
     "birth_details_eyebrow": "Section I",

@@ -145,7 +145,12 @@ export {
   INTERP_TOKEN_BUDGET,
   CLOUD_CHAT_BUDGET,
   TOOLS_LINE,
+  GROUNDING_RULE,
+  LAYMAN_CHAT_REGISTER,
+  OUTPUT_DISCIPLINE_RULES,
+  PRIVACY_RULE,
 } from "./prompt";
+export { buildChartFactsBlock } from "./facts";
 export type { ViewMode, ChatRectificationContext, ChatPromptBudget, ThreadFacts, ThreadHome, ThreadTrip } from "./prompt";
 
 export {
@@ -220,7 +225,7 @@ export type {
 export { computeQuarters, quarterTitle } from "./quarters";
 export type { Quarter, QuarterKey } from "./quarters";
 export { extractExplicitCalendarDays, monthsIn, validateTimelineDates } from "./date-guard";
-export { isReadingWithheldText, mergeCleanJsonLeaves, READING_WITHHELD } from "./reflection";
+export { isReadingWithheldText, mergeCleanJsonLeaves, READING_WITHHELD, REFLECTION_RULE } from "./reflection";
 export {
   currentPeriodSlice,
   LIFE_DOMAIN_ORDER,

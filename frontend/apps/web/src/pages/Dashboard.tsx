@@ -40,6 +40,7 @@ import { ContentModeToggle } from "../components/ui/ContentModeToggle";
 import { MarkdownContent } from "../components/ui/MarkdownContent";
 import type { ChatAskInput } from "../components/features/chat/ChatPanel";
 import { FeedbackWidget } from "../components/features/feedback/FeedbackWidget";
+import { AssistantFileExport } from "../components/features/report/AssistantFileExport";
 import { storedChartAnalysisInstant } from "../lib/analysisInstant";
 import { ProvenanceFooter } from "../components/ProvenanceFooter";
 import {
@@ -94,6 +95,10 @@ import { useOptionalChartEngine } from "../providers/chartEngineContext";
 
 /** 44×44 CSS px, the touch-target floor (spec Part 1). Pinned by Dashboard.timeTravel.test.tsx and the @iphone15 box check. */
 const TIME_TRAVEL_BUTTON_SIZE = "min-h-11 min-w-11";
+
+/** The two download buttons sit side by side and look the same. */
+const EXPORT_BUTTON_CLASS =
+  "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md border border-ui-border px-3 py-1.5 text-sm text-text-secondary transition-colors hover:border-accent-gold/40 hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-gold disabled:cursor-not-allowed disabled:border-ui-border/60 disabled:text-text-tertiary disabled:hover:border-ui-border/60";
 
 /** The chat panel is its own chunk; the chat turn behind it loads on the first send (lib/chatTurn.ts). */
 const FloatingChatPanel = lazyWithRetry(() => import("../components/features/chat/FloatingChatPanel"), "FloatingChatPanel");
@@ -815,13 +820,21 @@ export default function DashboardPage() {
                 aria-busy={isExporting || undefined}
                 data-testid="print-chart-button"
                 title={canExport ? t('dashboard:actions.export_pdf_title') : t('dashboard:actions.export_pdf_disabled_title')}
-                className="inline-flex items-center gap-1.5 rounded-md border border-ui-border px-3 py-1.5 text-sm text-text-secondary transition-colors hover:border-accent-gold/40 hover:text-text-primary disabled:cursor-not-allowed disabled:border-ui-border/60 disabled:text-text-tertiary disabled:hover:border-ui-border/60"
+                className={EXPORT_BUTTON_CLASS}
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M4 6h16M4 6a2 2 0 00-2 2v8a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2" />
                 </svg>
                 {t('dashboard:actions.export_pdf')}
               </button>
+              <AssistantFileExport
+                className={EXPORT_BUTTON_CLASS}
+                icon={
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h8M8 14h5m8-2a9 9 0 01-13.4 7.86L3 21l1.14-4.6A9 9 0 1121 12z" />
+                  </svg>
+                }
+              />
               {/* Generate the stable natal reading with the configured AI. Lives
                   in the top actions row (reachable on mobile, unlike the old
                   header slot) and stays present before the first interpretation

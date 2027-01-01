@@ -62,7 +62,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "last_updated": "October 4, 2026",
+    "last_updated": "January 1, 2027",
     "intro": "AlmaMesh (\"we\", \"our\", \"us\") keeps chart and profile data in your browser. There is no account or chart-data backend. An optional feedback form uses a same-origin Cloudflare function and D1 database as described below. This policy explains every runtime network path and what stays local.",
     "s1_heading": "1. Your Data Stays on Your Device",
     "s1_sub1_heading": "What You Enter",
@@ -96,6 +96,7 @@
     "s3_li1": "AI interpretation and chat are optional and are never required to draw a chart. They work only if YOU configure an OpenAI-compatible endpoint (for example, OpenRouter or your own).",
     "s3_li2": "Chart-derived AI prompts are PII-redacted and fail-closed before they reach the endpoint YOU chose. A life-event narrative is sent as written only after its separate disclosure. Those requests are subject to that provider's privacy policy and terms, not ours.",
     "s3_li3": "If you never configure an endpoint, no prompt ever leaves your device. The chart engine itself is zero-egress.",
+    "s3_li4": "Your chart as a file for an AI assistant: when you choose \"Download for an AI assistant\", AlmaMesh makes a PDF on your device and does not send it anywhere. If you upload it to an assistant such as ChatGPT or Claude, the company behind that assistant sees everything in the file, under its own terms and privacy policy. Your name, birth date, birth time and birth place are left out unless you tick the box to add them. Even without them, the planet positions and period dates can reveal when you were born.",
     "s4_heading": "4. Cookies and Tracking",
     "s4_p1": "AlmaMesh uses no advertising or analytics trackers. Cloudflare Turnstile loads only when you open the optional feedback form and may process normal anti-bot request metadata. Product data otherwise stays in the browser storage described above.",
     "s5_heading": "5. Your Rights",
