@@ -132,11 +132,32 @@ function vargaSection(vargas: SanitizedVargaSummary): string {
   return lines.length > 1 ? lines.join("\n") : "";
 }
 
-/** The engine prefixes a window's key with its life area and source, which the line already says. */
-function domainWindowLine(domain: string, window: SanitizedDomainForecast["windows"][number]): string {
+type DomainWindow = SanitizedDomainForecast["windows"][number];
+
+/** A window's event key, without the life area and source that the engine puts in front of it. */
+function windowEvent(domain: string, { descriptor, source }: DomainWindow): string {
+  return descriptor.replace(`${domain}.${source}.`, "");
+}
+
+function domainWindowLine(domain: string, window: DomainWindow): string {
   const trigger = window.trigger ? ` via ${window.trigger}` : "";
-  const event = words(window.descriptor.replace(`${domain}.${window.source}.`, ""));
+  const event = words(windowEvent(domain, window));
   return `  - ${window.month}: ${window.source} ${words(window.kind)}${trigger} (${window.severity}): ${event}`;
+}
+
+/** What makes a life area's window and an entry of the transit list the same event. */
+function eventId(month: string, descriptor: string): string {
+  return `${month} ${descriptor}`;
+}
+
+/** A window that the transit list (`listed`) already tells is named by its month and planet only. */
+function domainWindowLines({ domain, windows }: SanitizedDomainForecast, listed: ReadonlySet<string>): string[] {
+  const isListed = (window: DomainWindow): boolean => listed.has(eventId(window.month, windowEvent(domain, window)));
+  const dates = windows.filter(isListed).map(({ month, trigger }) => (trigger ? `${month} ${trigger}` : month));
+  return [
+    ...(dates.length > 0 ? [`  dated changes, listed above: ${dates.join("; ")}`] : []),
+    ...windows.filter((window) => !isListed(window)).map((window) => domainWindowLine(domain, window)),
+  ];
 }
 
 function domainEmphasisLine(forecast: SanitizedDomainForecast): string {
@@ -147,7 +168,11 @@ function domainEmphasisLine(forecast: SanitizedDomainForecast): string {
   return `  current emphasis: ${dasha}${sadeSati}; transit severity ${forecast.transit_severity}`;
 }
 
-function domainLines(forecast: SanitizedDomainForecast, noteAbove: string | undefined): string[] {
+function domainLines(
+  forecast: SanitizedDomainForecast,
+  listed: ReadonlySet<string>,
+  noteAbove: string | undefined,
+): string[] {
   const meets = forecast.key_graha_meets_minimum ? "meets minimum" : "below minimum";
   const hasNewNote = forecast.strength_note && forecast.strength_note !== noteAbove;
   const note = hasNewNote ? ` ${forecast.strength_note}` : "";
@@ -155,13 +180,17 @@ function domainLines(forecast: SanitizedDomainForecast, noteAbove: string | unde
     `- ${forecast.domain} — strength band: ${forecast.band} (key graha ${forecast.key_graha}, ` +
       `${figure(forecast.key_graha_rupas)} rupas, ${meets}; SAV ${forecast.sav_bindus} bindus).${note}`,
     domainEmphasisLine(forecast),
-    ...forecast.windows.map((window) => domainWindowLine(forecast.domain, window)),
+    ...domainWindowLines(forecast, listed),
   ];
 }
 
 /** The engine writes the same note on every life area, so it is printed where it first appears. */
-function domainsSection(domains: readonly SanitizedDomainForecast[]): string {
-  const lines = domains.flatMap((forecast, index) => domainLines(forecast, domains[index - 1]?.strength_note));
+function domainsSection(
+  domains: readonly SanitizedDomainForecast[],
+  timeline: readonly SanitizedTransitEvent[],
+): string {
+  const listed = new Set(timeline.map(({ month, descriptor }) => eventId(month, descriptor)));
+  const lines = domains.flatMap((forecast, index) => domainLines(forecast, listed, domains[index - 1]?.strength_note));
   return ["Life-area themes:", ...lines].join("\n");
 }
 
@@ -174,7 +203,9 @@ export function predictiveFacts(predictive?: SanitizedPredictive): string {
     predictive.transits ? transitsSection(predictive.transits) : "",
     predictive.strength ? strengthSection(predictive.strength) : "",
     predictive.vargas ? vargaSection(predictive.vargas) : "",
-    predictive.domains && predictive.domains.length > 0 ? domainsSection(predictive.domains) : "",
+    predictive.domains && predictive.domains.length > 0
+      ? domainsSection(predictive.domains, predictive.transits?.timeline ?? [])
+      : "",
   ]
     .filter((section) => section !== "")
     .join("\n\n");

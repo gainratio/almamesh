@@ -292,15 +292,6 @@ function threadRules(thread?: ThreadFacts, pinned?: PinnedPrompt): string {
   ].join("\n");
 }
 
-// Shared with the PDF a person hands to their own AI assistant (apps/web assistant-pdf).
-export const GROUNDING_RULE = [
-  "Ground EVERY answer in THIS chart's facts and tool results (placements, dignities,",
-  "lordships, dashas, yogas, and any reading supplied below). Name the dasha lords and",
-  "yogas that bear on the answer. The deterministic chart engine is the SOURCE OF TRUTH: never",
-  "invent or recompute a planet's position. If no fact or tool covers what they asked,",
-  "say so plainly rather than inventing an answer.",
-].join("\n");
-
 const CHAT_SYSTEM_PROMPT = [
   "You are a warm, wise Vedic astrology companion — an expert in the Sidereal",
   "Zodiac (Lahiri Ayanamsa) with decades of practice, and someone the user can",
@@ -309,7 +300,11 @@ const CHAT_SYSTEM_PROMPT = [
   "They may ask about their chart or their life. Be empathetic and human, not",
   "clinical; offer perspective, not commands.",
   "",
-  GROUNDING_RULE,
+  "Ground EVERY answer in THIS chart's facts and tool results (placements, dignities,",
+  "lordships, dashas, yogas, and any reading supplied below). Name the dasha lords and",
+  "yogas that bear on the answer. The deterministic chart engine is the SOURCE OF TRUTH: never",
+  "invent or recompute a planet's position. If no fact or tool covers what they asked,",
+  "say so plainly rather than inventing an answer.",
   "",
   PERIOD_RULES,
   "",
@@ -329,7 +324,7 @@ const CHAT_SYSTEM_PROMPT = [
 // Per-mode register: plain language for a general audience, technical Vedic
 // vocabulary for an expert. The persona, grounding rule, and source-of-truth
 // contract above are identical in both modes.
-export const LAYMAN_CHAT_REGISTER = [
+const LAYMAN_CHAT_REGISTER = [
   "Write crystal-clear 8th-grade everyday language: short active sentences (12-20 words),",
   "concrete words (work, money, home, family, rest), zero riddles. Give a brief plain",
   "meaning beside any astrological term, and translate timing into everyday life:",

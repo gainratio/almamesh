@@ -422,6 +422,34 @@ describe("predictiveFacts", () => {
     expect(facts).toContain(`2030-03: ${source} sign ingress via saturn (supportive): ${words}`);
   });
 
+  describe("the dates of a life area", () => {
+    const window = { ...CAREER!.windows[0]!, descriptor: "career.transit.saturn.ingress.aries" };
+    const other = { ...window, month: "2031-08", trigger: "jupiter", descriptor: "career.transit.jupiter.ingress.leo" };
+    const timeline = [
+      { ...INGRESS!, descriptor: "saturn.ingress.aries" },
+      { ...INGRESS!, month: "2031-08", graha: "jupiter", descriptor: "jupiter.ingress.leo" },
+    ];
+    const transits = { ...PREDICTIVE.transits!, timeline };
+    const areas = ["career", "family"].map((domain) => ({
+      ...CAREER!,
+      domain,
+      windows: [window, other].map((w) => ({ ...w, descriptor: w.descriptor.replace("career", domain) })),
+    }));
+
+    it("are named by month and planet, because the transit list above tells the event", () => {
+      const facts = predictiveFacts({ transits, domains: areas });
+      expect(facts.match(/^ {2}dated changes, listed above: 2030-03 saturn; 2031-08 jupiter$/gm)).toHaveLength(2);
+      expect(facts.match(/saturn ingress aries/g)).toHaveLength(1);
+      expect(facts.match(/jupiter ingress leo/g)).toHaveLength(1);
+    });
+
+    it("are told in full when that list does not have the event", () => {
+      const facts = predictiveFacts({ transits: { ...transits, timeline: timeline.slice(0, 1) }, domains: areas.slice(0, 1) });
+      expect(facts).toContain("  dated changes, listed above: 2030-03 saturn\n");
+      expect(facts).toContain("  - 2031-08: transit sign ingress via jupiter (supportive): jupiter ingress leo");
+    });
+  });
+
   it.each([
     ["lagna", "jupiter return on natal lagna around"],
     ["natal_saturn", "jupiter return on natal saturn around"],

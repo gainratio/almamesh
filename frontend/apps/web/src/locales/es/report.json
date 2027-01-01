@@ -13,7 +13,7 @@
     "steps": {
       "download": "Descarga el PDF con el botón de abajo.",
       "attach": "Abre ChatGPT, Claude u otro asistente de IA, empieza un chat nuevo y adjunta el PDF. En la mayoría de las aplicaciones se hace con un clip o un signo más junto al cuadro donde escribes.",
-      "ask": "Haz tu pregunta con tus propias palabras. Al final del PDF hay preguntas que puedes copiar."
+      "ask": "Haz tu pregunta con tus propias palabras. En la primera página del PDF hay preguntas que puedes copiar."
     },
     "include_details": "Añadir mi nombre y mi fecha, hora y lugar de nacimiento",
     "privacy": "AlmaMesh crea el archivo en este dispositivo y no lo envía a ningún sitio. La empresa del asistente verá todo lo que contiene el archivo que subas. Aunque no lleve tu nombre ni tus datos de nacimiento, las posiciones de los planetas y las fechas de los períodos pueden revelar cuándo naciste.",
@@ -23,7 +23,7 @@
     "title": "Carta natal para un asistente de IA",
     "for_you": "Para ti",
     "what": "Este archivo contiene tu carta natal, calculada por AlmaMesh, con instrucciones para un asistente de IA.",
-    "how": "Súbelo al asistente que uses, como ChatGPT, Claude, Gemini, Grok, Muse o Codex, y pregunta sobre tu carta. Los datos están en inglés y puedes preguntar en cualquier idioma. Al final del archivo hay preguntas para empezar.",
+    "how": "Súbelo al asistente que uses, como ChatGPT, Claude, Gemini, Grok, Muse o Codex, y pregunta sobre tu carta en cualquier idioma. Abajo hay preguntas para empezar. El resto del archivo está en inglés y es para el asistente.",
     "contents_private": "No incluye tu nombre ni la fecha, la hora y el lugar de tu nacimiento. Aun así, las posiciones de los planetas y las fechas de los períodos pueden revelar cuándo naciste, y la empresa del asistente ve todo lo que hay en este archivo.",
     "contents_identified": "Incluye tu nombre y la fecha, la hora y el lugar de tu nacimiento porque elegiste añadirlos. La empresa del asistente ve todo lo que hay en este archivo.",
     "questions_heading": "Preguntas para empezar",

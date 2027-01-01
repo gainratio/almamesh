@@ -1,6 +1,6 @@
 /**
- * Builds the "PDF for an AI assistant" as plain data: what the person reads, the
- * instructions for the assistant, the chart facts and some first questions.
+ * Builds the "PDF for an AI assistant" as plain data: what the person reads and the
+ * questions they can copy, then the instructions for the assistant and the chart facts.
  * `birthDetails` is the only input that names the person, so a caller that does
  * not pass it cannot put a name or birth detail in the file.
  */
@@ -40,13 +40,13 @@ export function buildAssistantFile({ t, birthDetails, ...facts }: AssistantFileI
         heading: t('assistant_file.for_you'),
         lines: [t('assistant_file.what'), t('assistant_file.how'), t(`assistant_file.${contents}`)],
       },
-      { heading: 'Instructions for the assistant', lines: assistantRules(birthDetails !== undefined) },
-      ...(birthDetails ? [birthDetailsSection(birthDetails)] : []),
-      ...assistantFacts(facts),
       {
         heading: t('assistant_file.questions_heading'),
         lines: QUESTIONS.map((key, index) => `${index + 1}. ${t(`assistant_file.questions.${key}`)}`),
       },
+      { heading: 'Instructions for the assistant', lines: assistantRules(birthDetails !== undefined) },
+      ...(birthDetails ? [birthDetailsSection(birthDetails)] : []),
+      ...assistantFacts(facts),
     ],
   };
 }

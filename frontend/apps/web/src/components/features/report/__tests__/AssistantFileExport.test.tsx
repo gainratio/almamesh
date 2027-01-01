@@ -89,7 +89,7 @@ describe('AssistantFileExport', () => {
     expect(steps.map((step) => step.textContent)).toEqual([
       'Download the PDF with the button below.',
       'Open ChatGPT, Claude or another AI assistant, start a new chat and attach the PDF. In most apps you do this with a paper clip or a plus sign next to the box where you type.',
-      'Ask your question in your own words. The end of the PDF has questions you can copy.',
+      'Ask your question in your own words. The first page of the PDF has questions you can copy.',
     ]);
   });
 

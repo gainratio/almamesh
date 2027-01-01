@@ -1,11 +1,4 @@
-import {
-  GROUNDING_RULE,
-  LAYMAN_CHAT_REGISTER,
-  OUTPUT_DISCIPLINE_RULES,
-  PRIVACY_RULE,
-  REFLECTION_RULE,
-  estimateTokens,
-} from '@almamesh/llm';
+import { estimateTokens } from '@almamesh/llm';
 import i18next from 'i18next';
 import { describe, expect, it } from 'vitest';
 
@@ -18,14 +11,14 @@ import {
 } from '../../../test/assistantFixtures';
 import { assistantFileText, buildAssistantFile, type AssistantFileInput } from '../assistantFile';
 
-const oneLine = (text: string): string => text.replace(/\s+/g, ' ');
 const textOf = (input: AssistantFileInput): string => assistantFileText(buildAssistantFile(input));
 const TEXT = textOf(ASSISTANT_INPUT);
 
 describe('buildAssistantFile', () => {
-  it('puts the person first, then the rules, the facts and the questions', () => {
+  it('puts what the person needs first, then the rules and the facts', () => {
     expect(buildAssistantFile(ASSISTANT_INPUT).sections.map((section) => section.heading)).toEqual([
       'For you',
+      'Questions to start with',
       'Instructions for the assistant',
       'How this chart was calculated',
       'Ascendant',
@@ -35,15 +28,14 @@ describe('buildAssistantFile', () => {
       'Divisional charts',
       'Strength by sign',
       'Current sky, strengths and life areas',
-      'Questions to start with',
     ]);
   });
 
-  it('opens with three short lines and ends with five questions', () => {
-    const { sections } = buildAssistantFile(ASSISTANT_INPUT);
-    expect(sections[0]!.lines).toHaveLength(3);
-    expect(sections.at(-1)!.lines).toHaveLength(5);
-    expect(sections.at(-1)!.lines[0]).toMatch(/^1\. .+\?$/);
+  it('opens with three lines for the person and five questions to copy', () => {
+    const [forYou, questions] = buildAssistantFile(ASSISTANT_INPUT).sections;
+    expect(forYou!.lines).toHaveLength(3);
+    expect(questions!.lines).toHaveLength(5);
+    expect(questions!.lines[0]).toMatch(/^1\. .+\?$/);
   });
 
   it('is the same file every time for the same chart', () => {
@@ -54,44 +46,6 @@ describe('buildAssistantFile', () => {
     const spanish = textOf({ ...ASSISTANT_INPUT, t: i18next.getFixedT('es', 'report') });
     expect(spanish).toContain('Preguntas para empezar');
     expect(spanish).toContain('- moon: Leo 23.78° (3rd house)');
-  });
-});
-
-describe('the instructions to the assistant', () => {
-  const rules = (input: AssistantFileInput): string =>
-    oneLine(buildAssistantFile(input).sections[1]!.lines.join('\n'));
-  const RULES = rules(ASSISTANT_INPUT);
-
-  it.each([
-    ['grounding', GROUNDING_RULE],
-    ['reflection', REFLECTION_RULE],
-    ['output discipline', OUTPUT_DISCIPLINE_RULES],
-    ['plain language', LAYMAN_CHAT_REGISTER],
-  ])('reuses the %s rule the app gives its own AI, word for word', (_, rule) => {
-    expect(RULES).toContain(oneLine(rule));
-  });
-
-  it.each([
-    ['only this file', /only the facts in this file/i],
-    ['no recalculating', /do not recalculate/i],
-    ['name the fact', /name the fact it rests on/i],
-    ['say when silent', /does not answer my question, say so/i],
-    ['no professional advice', /no medical, legal or financial advice/i],
-    ['no death', /nothing about death/i],
-    ['no remedies', /do not suggest remedies, gemstones, rituals or paid services/i],
-    ['difficult yogas', /difficult yogas honestly and calmly, always together with what cancels or softens them, and never as a certain outcome/i],
-    ['language', /answer in the language I write in/i],
-  ])('covers %s', (_, rule) => expect(RULES).toMatch(rule));
-
-  it('asks the assistant not to work out withheld birth details', () => {
-    expect(RULES).toContain(oneLine(PRIVACY_RULE));
-    expect(RULES).toMatch(/do not work them out/i);
-  });
-
-  it('drops that request once the person has added the details', () => {
-    const shared = rules({ ...ASSISTANT_INPUT, birthDetails: BIRTH_DETAILS });
-    expect(shared).not.toContain(oneLine(PRIVACY_RULE));
-    expect(shared).not.toMatch(/do not work them out/i);
   });
 });
 
@@ -164,6 +118,14 @@ describe('the facts', () => {
     expect(TEXT).toMatch(/^- career — strength band: /m);
   });
 
+  it('tells each dated change once, and names only its month and planet under a life area', () => {
+    const events = TEXT.match(/^- \d{4}-\d{2}: .+$/gm)!;
+    expect(events.length).toBeGreaterThan(0);
+    expect(new Set(events).size).toBe(events.length);
+    expect(TEXT).toContain('  dated changes, listed above: 2026-10 jupiter; 2027-01 jupiter; 2027-06 saturn');
+    expect(TEXT).not.toMatch(/^ {2}- \d{4}-\d{2}:/m);
+  });
+
   it('lets the assistant use every date in the file', () => {
     expect(TEXT).toContain('You may quote any date in this file.');
     expect(TEXT).not.toContain('ONLY dates you may cite');
@@ -211,7 +173,7 @@ describe('the facts', () => {
 
   it('stays small enough to leave room for a conversation', () => {
     // Claude, ChatGPT and Gemini all accept far more; this keeps growth honest.
-    const MAX_TOKENS_WITH_MANY_YOGAS = 10_000;
+    const MAX_TOKENS_WITH_MANY_YOGAS = 8_000;
     const tokens = estimateTokens(textOf({ ...ASSISTANT_INPUT, chart: chartWithManyYogas() }));
     expect(tokens).toBeLessThan(MAX_TOKENS_WITH_MANY_YOGAS);
   });

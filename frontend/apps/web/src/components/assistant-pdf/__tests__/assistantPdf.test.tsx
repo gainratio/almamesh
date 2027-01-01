@@ -51,14 +51,18 @@ describe('the assistant PDF', () => {
   it.each(['en', 'es', 'pt'])('gives back every word of the file, in order (%s)', async (language) => {
     const input = { ...ASSISTANT_INPUT, t: i18next.getFixedT(language, 'report') };
     const pdf = await inspectPdfWithPoppler(await render(input));
-    const expected = normalizePdfText(glyphSafe(assistantFileText(buildAssistantFile(input))));
-    expect(bodyText(pdf)).toBe(expected);
+    const file = buildAssistantFile(input);
+    expect(bodyText(pdf)).toBe(normalizePdfText(glyphSafe(assistantFileText(file))));
+
+    const [firstPage] = pdf.pages;
+    const questions = file.sections[1]!;
+    for (const question of questions.lines) expect(bodyText({ ...pdf, pages: [firstPage!] })).toContain(question);
   });
 
   it('keeps the rules and facts whole in the Hindi file, where they stay in English', async () => {
     const input = { ...ASSISTANT_INPUT, t: i18next.getFixedT('hi', 'report') };
     const pdf = await inspectPdfWithPoppler(await render(input));
-    const english = buildAssistantFile(input).sections.slice(1, -1);
+    const english = buildAssistantFile(input).sections.slice(2);
     const body = bodyText(pdf);
     for (const line of english.flatMap((section) => [section.heading, ...section.lines])) {
       expect(body).toContain(normalizePdfText(glyphSafe(line)));
@@ -66,8 +70,8 @@ describe('the assistant PDF', () => {
   });
 
   it.each([
-    ['the engine golden chart', ASSISTANT_CHART, 8],
-    [`a chart with ${MANY_YOGAS} yogas`, chartWithManyYogas(), 11],
+    ['the engine golden chart', ASSISTANT_CHART, 7],
+    [`a chart with ${MANY_YOGAS} yogas`, chartWithManyYogas(), 8],
   ])('lays out %s inside the page, clear of the footer', async (_, chart, maxPages) => {
     const bounds = { footerNote: ASSISTANT_INPUT.t('assistant_file.footer'), footerFromPage: 1 };
     const pdf = await inspectPdfWithPoppler(await render({ ...ASSISTANT_INPUT, chart }));

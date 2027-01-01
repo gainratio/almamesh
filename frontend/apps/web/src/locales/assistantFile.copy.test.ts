@@ -22,6 +22,7 @@ const CATALOGS = [
     companySees: /(?:will see|sees) everything/,
     nothingSent: /does not send it anywhere/,
     attach: /attach the PDF.*paper clip or a plus sign/,
+    firstPage: /first page of the PDF/,
   },
   {
     language: 'es',
@@ -31,6 +32,7 @@ const CATALOGS = [
     companySees: /(?:verá|ve) todo/,
     nothingSent: /no lo envía a ningún sitio/,
     attach: /adjunta el PDF.*clip o un signo más/,
+    firstPage: /primera página del PDF/,
   },
   {
     language: 'pt',
@@ -40,6 +42,7 @@ const CATALOGS = [
     companySees: /(?:verá|vê) tudo/,
     nothingSent: /não o envia a lugar nenhum/,
     attach: /anexe o PDF.*clipe ou um sinal de mais/,
+    firstPage: /primeira página do PDF/,
   },
   {
     language: 'hi',
@@ -49,13 +52,14 @@ const CATALOGS = [
     companySees: /सब कुछ/,
     nothingSent: /कहीं नहीं भेजता/,
     attach: /PDF जोड़ें.*पेपर क्लिप या प्लस/,
+    firstPage: /PDF के पहले पन्ने/,
   },
 ] as const;
 
 const ASSISTANTS = ['ChatGPT', 'Claude', 'Gemini', 'Grok', 'Muse', 'Codex'];
 
 describe.each(CATALOGS)('assistant file copy in $language', (catalog) => {
-  const { copy, policy, revealsBirth, companySees, nothingSent, attach } = catalog;
+  const { copy, policy, revealsBirth, companySees, nothingSent, attach, firstPage } = catalog;
 
   it('names the assistants a person can upload the file to', () => {
     for (const assistant of ASSISTANTS) expect(copy.hint).toContain(assistant);
@@ -65,6 +69,7 @@ describe.each(CATALOGS)('assistant file copy in $language', (catalog) => {
     expect(Object.keys(copy.steps)).toEqual(['download', 'attach', 'ask']);
     expect(copy.steps.attach).toMatch(attach);
     expect(copy.steps.attach).toMatch(/ChatGPT.*Claude/);
+    expect(copy.steps.ask).toMatch(firstPage);
   });
 
   it('says what the company sees and what the chart can reveal, in all three places', () => {

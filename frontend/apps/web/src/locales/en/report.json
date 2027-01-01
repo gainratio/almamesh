@@ -10,7 +10,7 @@
     "steps": {
       "download": "Download the PDF with the button below.",
       "attach": "Open ChatGPT, Claude or another AI assistant, start a new chat and attach the PDF. In most apps you do this with a paper clip or a plus sign next to the box where you type.",
-      "ask": "Ask your question in your own words. The end of the PDF has questions you can copy."
+      "ask": "Ask your question in your own words. The first page of the PDF has questions you can copy."
     },
     "include_details": "Add my name, birth date, time and place",
     "privacy": "AlmaMesh makes the file on this device and does not send it anywhere. The company behind the assistant will see everything in the file you upload. Even without your name and birth details, the planet positions and period dates can reveal when you were born.",
@@ -20,7 +20,7 @@
     "title": "Birth chart for an AI assistant",
     "for_you": "For you",
     "what": "This file holds your birth chart, calculated by AlmaMesh, with instructions for an AI assistant.",
-    "how": "Upload it to the assistant you use, such as ChatGPT, Claude, Gemini, Grok, Muse or Codex, and ask about your chart. The facts are in English, and you can ask in any language. The end of the file has questions to start with.",
+    "how": "Upload it to the assistant you use, such as ChatGPT, Claude, Gemini, Grok, Muse or Codex, and ask about your chart in any language. Below are a few questions to start with. The rest of the file is written for the assistant.",
     "contents_private": "Your name, birth date, birth time and birth place are left out. The planet positions and period dates can still reveal when you were born, and the company behind the assistant sees everything in this file.",
     "contents_identified": "Your name, birth date, birth time and birth place are in this file because you chose to add them. The company behind the assistant sees everything in this file.",
     "questions_heading": "Questions to start with",

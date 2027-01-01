@@ -1,4 +1,4 @@
-/** WebKit can read a download's Blob URL long after the click; freeing it early empties the file. */
+/** FileSaver.js's figure: WebKit can read a download's Blob URL long after the click, and freeing it early empties the file. */
 const BLOB_URL_LIFETIME_MS = 40_000;
 
 /** Save a Blob to the person's device through a temporary link. Nothing leaves the browser. */
