@@ -10,7 +10,7 @@
   },
   "hero": {
     "headline": "Seu mapa astral védico, grátis",
-    "subhead": "Informe quando e onde você nasceu e veja seu kundli, seu nakshatra (estrela de nascimento) e o dasha, ou período planetário, em que você está agora. Sem cadastro. Sua data, hora e mapa de nascimento ficam no seu navegador, a menos que você ative a IA opcional.",
+    "subhead": "Informe quando e onde você nasceu e veja seu kundli (mapa astral), seu nakshatra (estrela de nascimento) e o dasha (período planetário) em que você está agora. Sem cadastro. Sua data, hora e mapa de nascimento ficam no seu navegador, a menos que você ative a IA opcional.",
     "cta": "Gerar meu mapa — grátis",
     "ctaReturning": "Abrir meu mapa",
     "openSource": "Grátis e de código aberto no GitHub",
@@ -133,7 +133,7 @@
         "body": "Leia seu mapa e seus dashas, salve em PDF ou adicione familiares e amigos para comparar os mapas de vocês."
       }
     ],
-    "zeroEgress": "O que passa pela internet: o cálculo do mapa não envia nada. Quando você busca seu local de nascimento, o nome que você digita vai para o Open-Meteo, um serviço gratuito de busca de lugares. Se você ativar a IA opcional, os dados do seu mapa vão para o serviço de IA que você escolheu, sem seu nome nem sua data de nascimento. Mesmo assim, as posições dos planetas e as datas dos períodos podem revelar sua data de nascimento. Se você nos enviar um comentário, recebemos o que você escreveu e a página em que estava.",
+    "zeroEgress": "O que passa pela internet: o cálculo do mapa não envia nada. Quando você busca seu local de nascimento, o nome que você digita vai para o Open-Meteo, um serviço gratuito de busca de lugares. Se você ativar a IA opcional, os dados do seu mapa vão para o serviço de IA que você escolheu, sem seu nome nem sua data de nascimento. Mesmo assim, as posições dos planetas e as datas dos períodos podem revelar sua data de nascimento. Se você nos enviar um comentário, recebemos o que você escreveu e a página em que estava. A lista completa está na política de privacidade.",
     "portability": "Não temos nenhuma cópia dos seus dados, então quem os leva é você. Dá para exportar tudo para um único arquivo protegido por senha e abrir esse arquivo em outro dispositivo, por exemplo para passar do Chrome no notebook para o Safari no iPhone. Você escolhe a senha ao exportar e a digita de novo ao abrir o arquivo. Se perder a senha, não temos como recuperá-la."
   },
   "who": {

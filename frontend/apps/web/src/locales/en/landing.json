@@ -7,7 +7,7 @@
   },
   "hero": {
     "headline": "Your Vedic birth chart, free",
-    "subhead": "Enter when and where you were born and see your kundli, your nakshatra (birth star) and the dasha, or planetary period, you are in now. No sign-up. Your birth date, time, and chart stay in your browser unless you turn on the optional AI.",
+    "subhead": "Enter when and where you were born and see your kundli (birth chart), your nakshatra (birth star) and the dasha (planetary period) you are in now. No sign-up. Your birth date, time, and chart stay in your browser unless you turn on the optional AI.",
     "cta": "Generate my chart — free",
     "ctaReturning": "Open my chart",
     "openSource": "Free & open source on GitHub",
@@ -130,7 +130,7 @@
         "body": "Read your chart and your dashas, save it as a PDF, or add family and friends and compare your charts."
       }
     ],
-    "zeroEgress": "What goes over the internet: calculating the chart sends nothing. When you search for your birthplace, the place name you type goes to Open-Meteo, a free place-lookup service. If you turn on the optional AI, your chart data goes to the AI service you chose, without your name or birth date. Even so, the planet positions and period dates in it can reveal your birth date. If you send us feedback, we get what you wrote and the page you were on.",
+    "zeroEgress": "What goes over the internet: calculating the chart sends nothing. When you search for your birthplace, the place name you type goes to Open-Meteo, a free place-lookup service. If you turn on the optional AI, your chart data goes to the AI service you chose, without your name or birth date. Even so, the planet positions and period dates in it can reveal your birth date. If you send us feedback, we get what you wrote and the page you were on. The privacy policy has the full list.",
     "portability": "We have no copy of your data, so you move it yourself. You can export everything to one password-protected file and open that file on another device, for example to go from Chrome on a laptop to Safari on an iPhone. You choose the password when you export, and type it again when you open the file. We cannot recover a lost password."
   },
   "who": {
@@ -139,7 +139,7 @@
       "You are curious about Vedic astrology and want to see your own chart",
       "You know your rashi and dasha, and want a full kundli without giving out your phone number",
       "You do not want your birth details kept on someone else's server",
-      "You study or practise jyotish and want to check the calculations yourself"
+      "You study or practice jyotish and want to check the calculations yourself"
     ]
   },
   "where": {

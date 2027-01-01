@@ -10,7 +10,7 @@
   },
   "hero": {
     "headline": "Tu carta natal védica, gratis",
-    "subhead": "Escribe cuándo y dónde naciste y mira tu kundli, tu nakshatra (estrella de nacimiento) y el dasha, o periodo planetario, en el que estás ahora. Sin registro. Tu fecha, hora y carta de nacimiento se quedan en tu navegador salvo que actives la IA opcional.",
+    "subhead": "Escribe cuándo y dónde naciste y mira tu kundli (carta natal), tu nakshatra (estrella de nacimiento) y el dasha (periodo planetario) en el que estás ahora. Sin registro. Tu fecha, hora y carta de nacimiento se quedan en tu navegador salvo que actives la IA opcional.",
     "cta": "Generar mi carta — gratis",
     "ctaReturning": "Abrir mi carta",
     "openSource": "Gratis y de código abierto en GitHub",
@@ -133,7 +133,7 @@
         "body": "Lee tu carta y tus dashas, guárdala en PDF o añade a familiares y amigos para comparar las cartas."
       }
     ],
-    "zeroEgress": "Qué pasa por internet: el cálculo de la carta no envía nada. Cuando buscas tu lugar de nacimiento, el nombre que escribes va a Open-Meteo, un servicio gratuito de búsqueda de lugares. Si activas la IA opcional, los datos de tu carta van al servicio de IA que hayas elegido, sin tu nombre ni tu fecha de nacimiento. Aun así, las posiciones de los planetas y las fechas de los periodos pueden revelar tu fecha de nacimiento. Si nos envías comentarios, recibimos lo que escribiste y la página en la que estabas.",
+    "zeroEgress": "Qué pasa por internet: el cálculo de la carta no envía nada. Cuando buscas tu lugar de nacimiento, el nombre que escribes va a Open-Meteo, un servicio gratuito de búsqueda de lugares. Si activas la IA opcional, los datos de tu carta van al servicio de IA que hayas elegido, sin tu nombre ni tu fecha de nacimiento. Aun así, las posiciones de los planetas y las fechas de los periodos pueden revelar tu fecha de nacimiento. Si nos envías comentarios, recibimos lo que escribiste y la página en la que estabas. La lista completa está en la política de privacidad.",
     "portability": "No tenemos ninguna copia de tus datos, así que los mueves tú. Puedes exportar todo a un solo archivo protegido con contraseña y abrirlo en otro dispositivo, por ejemplo para pasar de Chrome en una computadora a Safari en un iPhone. Eliges la contraseña al exportar y la escribes otra vez al abrir el archivo. Si la pierdes, no podemos recuperarla."
   },
   "who": {
