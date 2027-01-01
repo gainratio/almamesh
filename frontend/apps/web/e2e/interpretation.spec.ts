@@ -497,6 +497,8 @@ test('a stalled section times out into a partial-failure notice, never an endles
   await page.clock.install();
   await page.getByTestId('generate-reading').click();
   await expect.poll(() => answered.length, { timeout: 30_000 }).toBe(4);
+  // Sent is not yet read: a reply the page is still reading when the clock jumps hits its own cap too.
+  await expect(page.getByTestId('interpretation-progress').getByText('✓')).toHaveCount(4);
   await expect(page.getByTestId('reading-section')).toHaveCount(0);
 
   await page.clock.fastForward('05:01');
