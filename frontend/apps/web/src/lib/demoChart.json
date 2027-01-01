@@ -288,7 +288,70 @@
     }
   },
   "dashas": {
-    "maha_dasha_sequence": [],
+    "maha_dasha_sequence": [
+      {
+        "antar_sequence": [
+          {
+            "duration_years": 2.133333,
+            "end_date": "2025-06-11T12:57:15.440746Z",
+            "lord": "jupiter",
+            "start_date": "2023-04-24T08:09:15.440746Z"
+          },
+          {
+            "duration_years": 2.533333,
+            "end_date": "2027-12-23T20:09:15.440746Z",
+            "lord": "saturn",
+            "start_date": "2025-06-11T12:57:15.440746Z"
+          },
+          {
+            "duration_years": 2.266667,
+            "end_date": "2030-03-30T17:45:15.440746Z",
+            "lord": "mercury",
+            "start_date": "2027-12-23T20:09:15.440746Z"
+          },
+          {
+            "duration_years": 0.933333,
+            "end_date": "2031-03-06T15:21:15.440746Z",
+            "lord": "ketu",
+            "start_date": "2030-03-30T17:45:15.440746Z"
+          },
+          {
+            "duration_years": 2.666667,
+            "end_date": "2033-11-04T15:21:15.440746Z",
+            "lord": "venus",
+            "start_date": "2031-03-06T15:21:15.440746Z"
+          },
+          {
+            "duration_years": 0.8,
+            "end_date": "2034-08-23T20:09:15.440746Z",
+            "lord": "sun",
+            "start_date": "2033-11-04T15:21:15.440746Z"
+          },
+          {
+            "duration_years": 1.333333,
+            "end_date": "2035-12-23T20:09:15.440746Z",
+            "lord": "moon",
+            "start_date": "2034-08-23T20:09:15.440746Z"
+          },
+          {
+            "duration_years": 0.933333,
+            "end_date": "2036-11-28T17:45:15.440746Z",
+            "lord": "mars",
+            "start_date": "2035-12-23T20:09:15.440746Z"
+          },
+          {
+            "duration_years": 2.4,
+            "end_date": "2039-04-24T08:09:15.440746Z",
+            "lord": "rahu",
+            "start_date": "2036-11-28T17:45:15.440746Z"
+          }
+        ],
+        "duration_years": 16.0,
+        "end_date": "2039-04-24T08:09:15.440746Z",
+        "lord": "jupiter",
+        "start_date": "2023-04-24T08:09:15.440746Z"
+      }
+    ],
     "current_maha": {
       "duration_years": 16.0,
       "end_date": "2039-04-24T08:09:15.440746Z",

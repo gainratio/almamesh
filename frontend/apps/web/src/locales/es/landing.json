@@ -1,5 +1,7 @@
 {
-  "_meta": { "review": "machine-translated" },
+  "_meta": {
+    "review": "machine-translated"
+  },
   "nav": {
     "cta": "Generar mi carta",
     "ctaReturning": "Abrir mi carta",
@@ -12,28 +14,41 @@
     "cta": "Generar mi carta — gratis",
     "ctaReturning": "Abrir mi carta",
     "openSource": "Gratis y de código abierto en GitHub",
-    "microcopy": "Astrología tradicional de la India",
+    "microcopy": "Astrología de la India",
     "sample": {
       "title": "Una carta de ejemplo",
       "madeUp": "Datos de nacimiento inventados",
       "signsTitle": "Tus signos y tu estrella",
       "signs": [
-        { "name": "Signo ascendente (lagna)", "value": "Aries" },
-        { "name": "Signo lunar (rashi)", "value": "Sagitario" },
-        { "name": "Estrella de nacimiento (nakshatra)", "value": "Purva Ashadha" },
-        { "name": "Signo solar", "value": "Acuario" }
+        {
+          "name": "Signo ascendente (lagna)",
+          "value": "Aries"
+        },
+        {
+          "name": "Signo lunar (rashi)",
+          "value": "Sagitario"
+        },
+        {
+          "name": "Estrella de nacimiento (nakshatra)",
+          "value": "Purva Ashadha"
+        },
+        {
+          "name": "Signo solar",
+          "value": "Acuario"
+        }
       ],
       "kundliTitle": "Tu kundli",
       "kundliNote": "Estilo del norte de la India",
       "kundliCaption": "Puedes cambiar al estilo del sur de la India.",
       "periodTitle": "El periodo en el que estás ahora",
-      "period": "Mahadasha de Júpiter",
-      "periodCaption": "Un mahadasha es un periodo largo regido por un planeta. También ves los periodos más cortos que contiene, llamados antardashas, con sus fechas."
+      "mahadasha": "Mahadasha de {{planet}}",
+      "antardasha": "Antardasha de {{planet}}",
+      "periodCaption": "Un mahadasha es un periodo largo regido por un planeta. Un antardasha es un periodo más corto dentro de él."
     }
   },
   "what": {
     "title": "Lo que obtienes",
-    "intro": "Tu carta completa, calculada en tu propio teléfono u ordenador y no en un servidor.",
+    "intro": "Tu carta completa, calculada en tu propio teléfono o computadora y no en un servidor.",
     "items": [
       "Tus planetas, signos y casas",
       "Tu nakshatra (estrella de nacimiento) y su pada (cuarto)",
@@ -58,7 +73,7 @@
       },
       {
         "title": "Añade IA si quieres",
-        "body": "La IA está apagada hasta que la actives, y tu carta no la necesita. Si quieres una lectura escrita, puedes conectar un servicio de IA a través de OpenRouter o un modelo que funcione en tu propio ordenador. El servicio de IA puede cobrarte. AlmaMesh nunca cobra."
+        "body": "La IA está apagada hasta que la actives, y tu carta no la necesita. Si quieres una lectura escrita, puedes conectar un servicio de IA a través de OpenRouter o un modelo que funcione en tu propia computadora. El servicio de IA puede cobrarte. AlmaMesh nunca cobra."
       },
       {
         "title": "Pregunta sobre tu carta",
@@ -115,11 +130,11 @@
       },
       {
         "title": "Explora",
-        "body": "Lee tu carta y tus dashas, guárdala en PDF o añade a familiares y amigos para comparar vuestras cartas."
+        "body": "Lee tu carta y tus dashas, guárdala en PDF o añade a familiares y amigos para comparar las cartas."
       }
     ],
     "zeroEgress": "Qué pasa por internet: el cálculo de la carta no envía nada. Cuando buscas tu lugar de nacimiento, el nombre que escribes va a Open-Meteo, un servicio gratuito de búsqueda de lugares. Si activas la IA opcional, los datos de tu carta van al servicio de IA que hayas elegido, sin tu nombre ni tu fecha de nacimiento. Aun así, las posiciones de los planetas y las fechas de los periodos pueden revelar tu fecha de nacimiento. Si nos envías comentarios, recibimos lo que escribiste y la página en la que estabas.",
-    "portability": "No tenemos ninguna copia de tus datos, así que los mueves tú. Puedes exportar todo a un solo archivo protegido con contraseña y abrirlo en otro dispositivo, por ejemplo para pasar de Chrome en un portátil a Safari en un iPhone. Eliges la contraseña al exportar y la escribes otra vez al abrir el archivo. Si la pierdes, no podemos recuperarla."
+    "portability": "No tenemos ninguna copia de tus datos, así que los mueves tú. Puedes exportar todo a un solo archivo protegido con contraseña y abrirlo en otro dispositivo, por ejemplo para pasar de Chrome en una computadora a Safari en un iPhone. Eliges la contraseña al exportar y la escribes otra vez al abrir el archivo. Si la pierdes, no podemos recuperarla."
   },
   "who": {
     "title": "Para quién es",
@@ -133,7 +148,7 @@
   "where": {
     "title": "Dónde funciona",
     "devicesLabel": "Dispositivos",
-    "devices": "Cualquier navegador moderno en un teléfono, una tableta o un ordenador. También puedes instalarlo como una app. Una vez descargado el programa de cálculo, funciona sin internet.",
+    "devices": "Cualquier navegador moderno en un teléfono, una tableta o una computadora. También puedes instalarlo como una app. Una vez descargado el programa de cálculo, funciona sin internet.",
     "languagesLabel": "Idiomas",
     "languages": "Español, inglés, hindi y portugués."
   },
@@ -153,7 +168,7 @@
     "points": [
       "Las posiciones de los planetas vienen de las tablas JPL DE421 de la NASA, leídas con Skyfield, una biblioteca de astronomía de código abierto.",
       "Comparamos esas posiciones con dos fuentes independientes, astropy y JPL Horizons. En nuestras cartas de prueba coinciden con una diferencia de unos 0,05 segundos de arco. Un grado tiene 3.600 segundos de arco.",
-      "Tu navegador ejecuta el mismo programa de Python que puedes ejecutar en un ordenador. Una prueba automática comprueba que los dos dan exactamente la misma carta.",
+      "Tu navegador ejecuta el mismo programa de Python que puedes ejecutar en una computadora. Una prueba automática comprueba que los dos dan exactamente la misma carta.",
       "También probamos si las lecturas coinciden con las fechas de hechos reales mejor que el azar. Por ahora, no. Por eso las ofrecemos solo para reflexionar."
     ]
   },

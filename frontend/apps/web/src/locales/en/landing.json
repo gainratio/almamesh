@@ -17,17 +17,30 @@
       "madeUp": "Made-up birth details",
       "signsTitle": "Your signs and birth star",
       "signs": [
-        { "name": "Rising sign (lagna)", "value": "Aries" },
-        { "name": "Moon sign (rashi)", "value": "Sagittarius" },
-        { "name": "Birth star (nakshatra)", "value": "Purva Ashadha" },
-        { "name": "Sun sign", "value": "Aquarius" }
+        {
+          "name": "Rising sign (lagna)",
+          "value": "Aries"
+        },
+        {
+          "name": "Moon sign (rashi)",
+          "value": "Sagittarius"
+        },
+        {
+          "name": "Birth star (nakshatra)",
+          "value": "Purva Ashadha"
+        },
+        {
+          "name": "Sun sign",
+          "value": "Aquarius"
+        }
       ],
       "kundliTitle": "Your kundli",
       "kundliNote": "North Indian style",
       "kundliCaption": "You can switch to the South Indian style.",
       "periodTitle": "The period you are in now",
-      "period": "Jupiter mahadasha",
-      "periodCaption": "A mahadasha is a long period ruled by one planet. You also see the shorter periods inside it, called antardashas, with their dates."
+      "mahadasha": "{{planet}} mahadasha",
+      "antardasha": "{{planet}} antardasha",
+      "periodCaption": "A mahadasha is a long period ruled by one planet. An antardasha is a shorter period inside it."
     }
   },
   "what": {

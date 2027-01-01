@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { useChartLibraryStore, useLanguageStore } from '@almamesh/store';
@@ -40,6 +40,10 @@ describe('Hero', () => {
     setHasChart(false);
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('says in the headline what you get, and that it is free', () => {
     renderHero();
     const headline = screen.getByRole('heading', { level: 1 }).textContent;
@@ -61,9 +65,18 @@ describe('Hero', () => {
     expect(sample.querySelectorAll('[data-planet]')).toHaveLength(9);
   });
 
-  it('shows the years of the period the sample person is in', () => {
+  // "The period you are in now" has to be true on the day of the visit.
+  it.each([
+    ['2027-01-01', 'Saturn antardasha', 'Jun 2025 – Dec 2027'],
+    ['2028-06-01', 'Mercury antardasha', 'Dec 2027 – Mar 2030'],
+  ])('on %s it shows the main period and the %s inside it', (today, antardasha, dates) => {
+    vi.useFakeTimers({ now: new Date(today), toFake: ['Date'] });
     renderHero();
-    expect(screen.getByTestId('hero-sample-chart').textContent).toContain('2023 – 2039');
+    const card = screen.getByTestId('hero-sample-chart').textContent;
+    expect(card).toContain('Jupiter mahadasha');
+    expect(card).toContain('Apr 2023 – Apr 2039');
+    expect(card).toContain(antardasha);
+    expect(card).toContain(dates);
   });
 
   // The whole card used to be hard-coded English, whatever the language.

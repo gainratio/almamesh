@@ -57,14 +57,12 @@ describe.each(Object.entries(LANGUAGES))('what a first-time visitor reads (%s)',
   });
 });
 
-it('the example card names the signs, birth star and period of the example chart', () => {
-  const { lagna, planets, dashas } = DEMO_CHART;
-  const { signs, period } = enLanding.hero.sample;
-  expect(signs.map(({ value }) => value)).toEqual([
+it('the example card names the signs and birth star of the example chart', () => {
+  const { lagna, planets } = DEMO_CHART;
+  expect(enLanding.hero.sample.signs.map(({ value }) => value)).toEqual([
     lagna.sign,
     planets.moon.sign,
     planets.moon.nakshatra,
     planets.sun.sign,
   ]);
-  expect(period.toLowerCase()).toBe(`${dashas.current_maha?.lord} mahadasha`);
 });

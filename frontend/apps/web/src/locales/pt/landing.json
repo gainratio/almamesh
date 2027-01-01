@@ -1,5 +1,7 @@
 {
-  "_meta": { "review": "machine-translated" },
+  "_meta": {
+    "review": "machine-translated"
+  },
   "nav": {
     "cta": "Gerar meu mapa",
     "ctaReturning": "Abrir meu mapa",
@@ -12,23 +14,36 @@
     "cta": "Gerar meu mapa — grátis",
     "ctaReturning": "Abrir meu mapa",
     "openSource": "Grátis e de código aberto no GitHub",
-    "microcopy": "Astrologia tradicional da Índia",
+    "microcopy": "Astrologia da Índia",
     "sample": {
       "title": "Um mapa de exemplo",
       "madeUp": "Dados de nascimento inventados",
       "signsTitle": "Seus signos e sua estrela",
       "signs": [
-        { "name": "Signo ascendente (lagna)", "value": "Áries" },
-        { "name": "Signo lunar (rashi)", "value": "Sagitário" },
-        { "name": "Estrela de nascimento (nakshatra)", "value": "Purva Ashadha" },
-        { "name": "Signo solar", "value": "Aquário" }
+        {
+          "name": "Signo ascendente (lagna)",
+          "value": "Áries"
+        },
+        {
+          "name": "Signo lunar (rashi)",
+          "value": "Sagitário"
+        },
+        {
+          "name": "Estrela de nascimento (nakshatra)",
+          "value": "Purva Ashadha"
+        },
+        {
+          "name": "Signo solar",
+          "value": "Aquário"
+        }
       ],
       "kundliTitle": "Seu kundli",
       "kundliNote": "Estilo do norte da Índia",
       "kundliCaption": "Você pode mudar para o estilo do sul da Índia.",
       "periodTitle": "O período em que você está agora",
-      "period": "Mahadasha de Júpiter",
-      "periodCaption": "Um mahadasha é um período longo regido por um planeta. Você também vê os períodos menores dentro dele, chamados antardashas, com as datas."
+      "mahadasha": "Mahadasha de {{planet}}",
+      "antardasha": "Antardasha de {{planet}}",
+      "periodCaption": "Um mahadasha é um período longo regido por um planeta. Um antardasha é um período menor dentro dele."
     }
   },
   "what": {

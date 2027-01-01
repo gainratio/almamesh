@@ -24,6 +24,12 @@ describe('DEMO_CHART', () => {
     },
   )
 
+  it('carries the main period, with the shorter periods inside it, as the engine dates them', () => {
+    expect(engineChart.dashas.maha_dasha_sequence).toContainEqual(
+      DEMO_CHART.dashas.maha_dasha_sequence[0],
+    );
+  });
+
   it('drives the energy frame with no engine', () => {
     const frame = buildEnergyFrame(DEMO_CHART, 0)
     expect(frame).toBeTruthy()
