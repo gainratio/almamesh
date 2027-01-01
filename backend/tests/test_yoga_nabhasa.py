@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import random
 from datetime import UTC, datetime
-from itertools import cycle
 
 import pytest
 
@@ -16,19 +15,9 @@ from almamesh.calculations import calculate_sidereal_context
 from almamesh.constants.astrology import PlanetName, ZodiacSign
 from almamesh.reading.lords import yogas_of
 from almamesh.schemas.astrology import SiderealContext
-from almamesh.yogas.engine import create_yoga_engine
-from almamesh.yogas.lordship import sign_of_house
+from almamesh.yogas.primitives import CLASSICAL_SEVEN
 from tests.yoga_builders import make_chart
-
-SEVEN = (
-    PlanetName.SUN,
-    PlanetName.MOON,
-    PlanetName.MARS,
-    PlanetName.MERCURY,
-    PlanetName.JUPITER,
-    PlanetName.VENUS,
-    PlanetName.SATURN,
-)
+from tests.yoga_witnesses import chart_in_houses, chart_in_signs, yogas_in
 
 AKRITI: dict[str, tuple[set[int], ...]] = {
     "gada": ({1, 4}, {4, 7}, {7, 10}, {10, 1}),
@@ -64,15 +53,8 @@ ASHRAYA = {"rajju", "nabhasa_musala", "nala"}
 DALA = {"maala", "nabhasa_sarpa"}
 
 
-def chart_in_houses(houses: list[int], lagna: ZodiacSign = ZodiacSign.ARIES) -> SiderealContext:
-    """The seven planets dealt round ``houses`` in order, every house used."""
-    deal = zip(SEVEN, cycle(houses), strict=False)
-    return make_chart(lagna, {planet: sign_of_house(house, lagna) for planet, house in deal})
-
-
 def nabhasa_keys(chart: SiderealContext) -> set[str]:
-    yogas = create_yoga_engine(chart).evaluate_all_yogas()
-    return {yoga.key for yoga in yogas if yoga.category == "nabhasa"}
+    return {yoga.key for yoga in yogas_in(chart) if yoga.category == "nabhasa"}
 
 
 SHAPES = [(key, sorted(shape)) for key, shapes in AKRITI.items() for shape in shapes]
@@ -103,8 +85,7 @@ def test_one_planet_outside_the_shape_breaks_it(key: str, houses: list[int]) -> 
 def test_planets_in_one_kind_of_sign_form_an_ashraya_yoga(
     key: str, signs: tuple[ZodiacSign, ...]
 ) -> None:
-    chart = make_chart(signs[0], dict(zip(SEVEN, cycle(signs), strict=False)))
-    assert nabhasa_keys(chart) == {key}
+    assert nabhasa_keys(chart_in_signs(signs)) == {key}
 
 
 def test_ashraya_gives_way_to_a_shape_made_by_the_same_planets() -> None:
@@ -168,7 +149,9 @@ def test_two_signs_form_yuga() -> None:
 
 def _random_chart(rng: random.Random) -> SiderealContext:
     signs = rng.sample(list(ZodiacSign), rng.randint(1, 7))
-    return make_chart(rng.choice(list(ZodiacSign)), {planet: rng.choice(signs) for planet in SEVEN})
+    return make_chart(
+        rng.choice(list(ZodiacSign)), {planet: rng.choice(signs) for planet in CLASSICAL_SEVEN}
+    )
 
 
 def test_nabhasa_groups_never_contradict_each_other() -> None:

@@ -17,8 +17,8 @@ from almamesh.yogas.primitives import (
     sign_distance,
 )
 
-_SRC_NEECHA_BHANGA = "Neecha-bhanga conditions per Phaladeepika and Jataka Parijata"
-_SRC_VIPAREETA = "UK: Vipareeta Raja Yoga (Harsha/Sarala/Vimala - dusthana lords in dusthanas)"
+_SRC_NEECHA_BHANGA = "Phaladeepika 7.26-29; Jataka Parijata 7.13"
+_SRC_VIPAREETA = "Phaladeepika 6.57; 300IC 105-107"
 
 
 _NEECHA_BHANGA = YogaKind(

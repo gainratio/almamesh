@@ -18,7 +18,7 @@ from almamesh.yogas.primitives import (
     occupants_of_sign,
 )
 
-_SRC_SURYA_TRIO = "BPHS, Surya-yoga adhyaya (Vesi/Vasi/Ubhayachari)"
+_SRC_SURYA_TRIO = "BPHS 38.1-4; Phaladeepika 6.8"
 
 
 _SURYA_COUNTABLE = (MARS, MERCURY, JUPITER, VENUS, SATURN)

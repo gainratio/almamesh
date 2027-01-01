@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import hashlib
 import json
-import random
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
 from almamesh.calculations import calculate_sidereal_context
-from almamesh.constants.astrology import PlanetName, ZodiacSign
+from almamesh.constants.astrology import ZodiacSign
 from almamesh.schemas.astrology import SiderealContext, YogaData
 from almamesh.yogas.catalog import CATALOG, CATALOG_VERSION, catalog_document
-from almamesh.yogas.engine import create_yoga_engine
 from tests.yoga_builders import make_chart
+from tests.yoga_witnesses import every_yoga_seen, random_charts, yogas_in
 
 FIXTURE = Path(__file__).parents[2] / "testdata" / "yoga-catalog.json"
 
@@ -22,31 +22,34 @@ FIXTURE = Path(__file__).parents[2] / "testdata" / "yoga-catalog.json"
 PINNED_VERSION = 1
 PINNED_KEYS_DIGEST = "01a0497db205c8bf"
 
-
-def _random_charts(count: int) -> list[SiderealContext]:
-    rng = random.Random(300)
-    signs = list(ZodiacSign)
-    return [
-        make_chart(
-            rng.choice(signs),
-            {planet: (rng.choice(signs), rng.uniform(0, 29.9)) for planet in PlanetName},
-        )
-        for _ in range(count)
-    ]
+# A book and a place in it: "BPHS 35.8", "Phaladeepika 6.1-4", "300IC 24", "BPHS ch. 34".
+CITATION = re.compile(r"(BPHS|Phaladeepika|300IC|Brihat Jataka|Jataka Parijata) (ch\. )?\d+")
 
 
-def _yogas(chart: SiderealContext) -> list[YogaData]:
-    return create_yoga_engine(chart).evaluate_all_yogas()
+def test_every_yoga_in_the_catalogue_can_form() -> None:
+    assert set(every_yoga_seen()) == {kind.key for kind in CATALOG}
 
 
 def test_every_printed_yoga_is_the_catalogue_entry_it_claims_to_be() -> None:
     kinds = {kind.key: kind for kind in CATALOG}
-    for chart in _random_charts(1500):
-        for yoga in _yogas(chart):
-            kind = kinds[yoga.key]
+    for key, examples in every_yoga_seen().items():
+        kind = kinds[key]
+        for yoga in examples:
             assert (yoga.name, yoga.category) == (kind.name, kind.category)
             assert (yoga.nature, yoga.tradition) == (kind.nature, kind.tradition)
             assert yoga.effects == kind.effects
+
+
+def test_every_classical_yoga_says_where_in_which_book_its_rule_is() -> None:
+    uncited = {
+        rule.source
+        for examples in every_yoga_seen().values()
+        for yoga in examples
+        if yoga.tradition == "classical"
+        for rule in yoga.formation_rules
+        if not CITATION.match(rule.source)
+    }
+    assert uncited == set()
 
 
 def test_catalogue_keys_are_unique() -> None:
@@ -55,8 +58,8 @@ def test_catalogue_keys_are_unique() -> None:
 
 
 def test_a_yoga_never_prints_twice_in_one_chart() -> None:
-    for chart in _random_charts(1500):
-        printed = [(yoga.key, yoga.display_name) for yoga in _yogas(chart)]
+    for chart in random_charts():
+        printed = [(yoga.key, yoga.display_name) for yoga in yogas_in(chart)]
         assert len(printed) == len(set(printed))
 
 
@@ -87,7 +90,7 @@ def test_a_chart_saved_before_the_catalogue_existed_still_loads_and_reads_as_beh
 
 
 def test_a_yoga_saved_before_the_new_fields_still_loads() -> None:
-    yoga = _yogas(make_chart(ZodiacSign.ARIES))[0].model_dump(mode="json")
+    yoga = yogas_in(make_chart(ZodiacSign.ARIES))[0].model_dump(mode="json")
     for field in ("key", "nature", "tradition"):
         del yoga[field]
     old = YogaData.model_validate(yoga)

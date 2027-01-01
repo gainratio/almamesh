@@ -15,8 +15,8 @@ from almamesh.yogas.lordship import (
 )
 from almamesh.yogas.primitives import YogaFamily, YogaKind, formation, make_yoga, ordinal, sambandha
 
-_SRC_RAJA = "BPHS, Raja-yoga adhyaya: kendra-lord and trikona-lord in sambandha"
-_SRC_YOGAKARAKA = "BPHS, Yogakaraka adhyaya: one graha lording a kendra and a trikona"
+_SRC_RAJA = "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+_SRC_YOGAKARAKA = "BPHS ch. 34: one graha lording a kendra and a trikona"
 
 
 _RAJA = YogaKind("raja", "Raja Yoga", "raja", "supportive", "Authority, rise and recognition")

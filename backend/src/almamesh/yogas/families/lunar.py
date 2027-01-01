@@ -20,9 +20,10 @@ from almamesh.yogas.primitives import (
     sign_distance,
 )
 
-_SRC_GAJAKESARI = "BPHS, Chandra-yoga adhyaya (Gajakesari)"
-_SRC_CHANDRA_QUARTET = "BPHS, Chandra-yoga adhyaya (Sunapha/Anapha/Durudhara/Kemadruma)"
-_SRC_ADHI = "BPHS, Chandra-yoga adhyaya (Adhi yoga)"
+# BPHS 36.3-4 gives a stricter Gajakesari, which also asks for a benefic link to Jupiter.
+_SRC_GAJAKESARI = "300IC 1; Phaladeepika 6.14 (as Kesari)"
+_SRC_CHANDRA_QUARTET = "Phaladeepika 6.5; BPHS 37.7-13"
+_SRC_ADHI = "BPHS 37.5; Phaladeepika 6.42"
 
 
 _GAJAKESARI = YogaKind(

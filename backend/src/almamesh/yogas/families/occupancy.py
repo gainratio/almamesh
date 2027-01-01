@@ -22,10 +22,10 @@ from almamesh.yogas.primitives import (
     occupants_of_sign,
 )
 
-_SRC_AMALA = "Phaladeepika (Amala yoga); benefic/malefic nature per BPHS ch. 3"
-_SRC_KARTARI = "Phaladeepika (Shubha/Papa Kartari)"
-_SRC_CHATUSSAGARA = "300IC (Chatussagara: all four kendras occupied)"
-_SRC_SARASWATI = "Phaladeepika (Saraswati yoga)"
+_SRC_AMALA = "BPHS 36.5-6; Phaladeepika 6.19"
+_SRC_KARTARI = "Phaladeepika 6.8"
+_SRC_CHATUSSAGARA = "300IC 8"
+_SRC_SARASWATI = "Phaladeepika 6.26; 300IC 161"
 
 
 _AMALA = YogaKind(

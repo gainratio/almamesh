@@ -12,14 +12,13 @@ from almamesh.yogas.primitives import (
     MERCURY,
     MOON,
     SUN,
+    NamedRule,
     YogaFamily,
     YogaKind,
     formation,
     make_yoga,
     ordinal,
 )
-
-_SRC_CONJUNCTION = "Classical two-graha combination (Saravali; 300IC)"
 
 
 def _conjunction_kind(key: str, name: str, nature: YogaNature, effects: str) -> YogaKind:
@@ -49,7 +48,7 @@ _GURU_MANGALA = _conjunction_kind(
 
 
 def _conjunction(
-    chart: SiderealContext, kind: YogaKind, a: PlanetName, b: PlanetName
+    chart: SiderealContext, kind: YogaKind, a: PlanetName, b: PlanetName, source: str
 ) -> list[YogaData]:
     pos_a, pos_b = chart.planets[a], chart.planets[b]
     if pos_a.sign != pos_b.sign:
@@ -67,18 +66,20 @@ def _conjunction(
             description=f"{a.value.capitalize()}-{b.value.capitalize()} conjunction",
             planets=[a, b],
             houses=[pos_a.house],
-            formation_rules=[
-                formation(rule_id, description, _SRC_CONJUNCTION, [a, b], [pos_a.house])
-            ],
+            formation_rules=[formation(rule_id, description, source, [a, b], [pos_a.house])],
         )
     ]
+
+
+def _rule(kind: YogaKind, a: PlanetName, b: PlanetName, source: str) -> NamedRule:
+    return kind.key, partial(_conjunction, kind=kind, a=a, b=b, source=source)
 
 
 FAMILY = YogaFamily(
     kinds=(_BUDHA_ADITYA, _CHANDRA_MANGALA, _GURU_MANGALA),
     rules=(
-        ("budha_aditya", partial(_conjunction, kind=_BUDHA_ADITYA, a=SUN, b=MERCURY)),
-        ("chandra_mangala", partial(_conjunction, kind=_CHANDRA_MANGALA, a=MOON, b=MARS)),
-        ("guru_mangala", partial(_conjunction, kind=_GURU_MANGALA, a=MARS, b=JUPITER)),
+        _rule(_BUDHA_ADITYA, SUN, MERCURY, "300IC 24; Brihat Jataka 14.1"),
+        _rule(_CHANDRA_MANGALA, MOON, MARS, "300IC 6; Brihat Jataka 14.2"),
+        _rule(_GURU_MANGALA, MARS, JUPITER, "Brihat Jataka 14.3"),
     ),
 )

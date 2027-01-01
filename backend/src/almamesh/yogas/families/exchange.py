@@ -17,8 +17,8 @@ from almamesh.yogas.primitives import (
     ordinal,
 )
 
-_SRC_PARIVARTANA = "Parivartana (exchange) sambandha; Maha/Khala/Dainya per the UK tradition"
-_SRC_DHANA = "BPHS, Dhana-yoga adhyaya: associations of the 2nd/5th/9th/11th lords"
+_SRC_PARIVARTANA = "Phaladeepika 6.32"
+_SRC_DHANA = "300IC 133 (notes): contact between the lords of the 2nd, 5th, 9th and 11th"
 
 
 def _parivartana_kind(key: str, nature: YogaNature) -> YogaKind:
