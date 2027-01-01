@@ -270,8 +270,7 @@ export default function ReportView(): ReactElement {
           {t('download_pdf')}
         </button>
         <div className="report-toolbar-group">
-          <AssistantFileExport className="report-toolbar-button" />
-          <p className="report-toolbar-hint">{t('assistant_file.hint')}</p>
+          <AssistantFileExport className="report-toolbar-button" hintClassName="report-toolbar-hint" />
         </div>
         <button
           type="button"

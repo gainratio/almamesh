@@ -24,7 +24,7 @@ import { ensurePredictiveForExport, predictiveContextsFor } from '../lib/predict
 import { useOptionalChartEngine } from '../providers/chartEngineContext';
 import { useDailyReferenceInstant } from './useDailyReferenceInstant';
 
-export type AssistantPdfStatus = 'idle' | 'working' | 'failed';
+type AssistantPdfStatus = 'idle' | 'working' | 'failed';
 
 export interface UseAssistantPdfExportResult {
   /** Make and save the file. Resolves true once it is saved, false if it failed or the page closed. */

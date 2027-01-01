@@ -192,9 +192,12 @@ describe('Dashboard — Export PDF (one click, stored data only)', () => {
     const button = await screen.findByRole<HTMLButtonElement>('button', { name: 'Download for an AI assistant' });
     expect(button.disabled).toBe(false);
     expect(screen.getByTestId('print-chart-button').nextElementSibling).toBe(button);
+    expect(button.nextElementSibling?.textContent).toBe(
+      'Upload this file to ChatGPT, Claude, Gemini, Grok, Muse or Codex and ask about your chart.',
+    );
 
     fireEvent.click(button);
-    expect(screen.getByRole('dialog').textContent).toContain('Upload this file to ChatGPT');
+    expect(screen.getByRole('dialog').textContent).toContain('Download the PDF');
   });
 
   it('does NOT navigate away — the export happens in place', async () => {

@@ -9,9 +9,11 @@ import type { SiderealChart } from '@almamesh/browser/types';
 import { TIME_CONFIDENCE, timeConfidenceMargin, type TimeConfidence } from '@almamesh/constants';
 import {
   buildChartFactsBlock,
+  predictiveFacts,
   sanitizeChartForLlm,
   type AnalysisInstant,
   type SanitizedChart,
+  type SanitizedMahaPeriod,
 } from '@almamesh/llm';
 
 import { cuspInfo } from '../../lib/lagnaCusp';
@@ -95,6 +97,17 @@ function houseLine(house: SiderealChart['houses'][string], planets: SanitizedCha
   return `- House ${house.house}: ${house.sign}, lord ${lord}, planets: ${occupants.join(', ') || 'none'}`;
 }
 
+/** The facts block without its timing part, which the in-app AI gets inside a frame of its own. */
+function birthChartSection(facts: SanitizedChart): AssistantSection {
+  const { predictive: _timing, ...natal } = facts;
+  return { heading: 'Planets, periods and yogas', lines: buildChartFactsBlock(natal).split('\n') };
+}
+
+function timingSection({ predictive }: SanitizedChart): AssistantSection | null {
+  const facts = predictiveFacts(predictive);
+  return facts ? { heading: 'Current sky, strengths and life areas', lines: facts.split('\n') } : null;
+}
+
 function housesSection({ houses, planets }: SanitizedChart): AssistantSection {
   return { heading: 'Houses', lines: Object.values(houses).map((house) => houseLine(house, planets)) };
 }
@@ -103,6 +116,11 @@ type Period = { readonly lord: string; readonly start_month?: string; readonly e
 
 function span({ start_month: start, end_month: end }: Period): string {
   return start && end ? `${start} -> ${end}` : '';
+}
+
+/** "past", "current" or "future". The rounded years after it would compete with the dates beside it. */
+function stage({ status }: SanitizedMahaPeriod): string {
+  return status.replace(/ \(.*\)$/, '');
 }
 
 function majorPeriodsSection({ dashas }: SanitizedChart): AssistantSection | null {
@@ -116,7 +134,7 @@ function majorPeriodsSection({ dashas }: SanitizedChart): AssistantSection | nul
     heading: 'All major periods',
     lines: [
       'Major periods (mahadasha) in order. Past ones have no dates, so that they do not give away the birth date.',
-      ...rows.map((row) => `- ${row.lord}: ${[span(row), row.status].filter(Boolean).join(', ')}`),
+      ...rows.map((row) => `- ${row.lord}: ${[span(row), stage(row)].filter(Boolean).join(', ')}`),
       ...(subPeriods ? [`Sub-periods (antardasha) of the ${current?.lord} major period: ${subPeriods}`] : []),
     ],
   };
@@ -149,10 +167,11 @@ export function assistantFacts(input: AssistantFactsInput): readonly AssistantSe
   return [
     methodSection(input, facts),
     ascendantSection(facts),
-    { heading: 'Planets, periods and yogas', lines: buildChartFactsBlock(facts).split('\n') },
+    birthChartSection(facts),
     housesSection(facts),
     majorPeriodsSection(facts),
     divisionalChartsSection(input.chart),
     signStrengthSection(input.chart),
+    timingSection(facts),
   ].filter((section) => section !== null);
 }

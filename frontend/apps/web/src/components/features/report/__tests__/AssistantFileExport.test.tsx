@@ -5,7 +5,7 @@
  * needed, and an error the person can act on.
  */
 import { predictiveRequestKey, useChartLibraryStore, usePredictiveStore, useProfilesStore, type StoredChart } from '@almamesh/store';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import '../../../../i18n/config';
@@ -73,9 +73,28 @@ describe('AssistantFileExport', () => {
     usePredictiveStore.getState().reset();
   });
 
-  it('explains the file, and what it can reveal, before anything is downloaded', () => {
+  it('says under the button what the file is for, before anyone clicks', () => {
+    render(<AssistantFileExport />);
+    const hint = screen.getByText(
+      'Upload this file to ChatGPT, Claude, Gemini, Grok, Muse or Codex and ask about your chart.',
+    );
+    const button = screen.getByRole('button', { name: 'Download for an AI assistant' });
+    expect(button.nextElementSibling).toBe(hint);
+    expect(button.getAttribute('aria-describedby')).toBe(hint.id);
+  });
+
+  it('walks a first-time user through it: download, attach, ask', () => {
     openDialog();
-    expect(screen.getByText(/Upload this file to ChatGPT, Claude, Gemini, Grok, Muse or Codex/)).toBeTruthy();
+    const steps = within(screen.getByRole('dialog')).getAllByRole('listitem');
+    expect(steps.map((step) => step.textContent)).toEqual([
+      'Download the PDF with the button below.',
+      'Open ChatGPT, Claude or another AI assistant, start a new chat and attach the PDF. In most apps you do this with a paper clip or a plus sign next to the box where you type.',
+      'Ask your question in your own words. The end of the PDF has questions you can copy.',
+    ]);
+  });
+
+  it('says what the file can reveal before anything is downloaded', () => {
+    openDialog();
     expect(screen.getByText(/does not send it anywhere.*can reveal when you were born/)).toBeTruthy();
     expect(downloadAssistantPdf).not.toHaveBeenCalled();
   });

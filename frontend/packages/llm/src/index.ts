@@ -37,6 +37,7 @@ export type {
 
 export {
   buildPredictiveFactsBlock,
+  predictiveFacts,
   PREDICTIVE_BLOCK_START,
   PREDICTIVE_BLOCK_END,
   buildReportFactsBlock,

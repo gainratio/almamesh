@@ -10,6 +10,11 @@
   "assistant_file": {
     "button": "Descargar para un asistente de IA",
     "hint": "Sube este archivo a ChatGPT, Claude, Gemini, Grok, Muse o Codex y pregunta sobre tu carta.",
+    "steps": {
+      "download": "Descarga el PDF con el botón de abajo.",
+      "attach": "Abre ChatGPT, Claude u otro asistente de IA, empieza un chat nuevo y adjunta el PDF. En la mayoría de las aplicaciones se hace con un clip o un signo más junto al cuadro donde escribes.",
+      "ask": "Haz tu pregunta con tus propias palabras. Al final del PDF hay preguntas que puedes copiar."
+    },
     "include_details": "Añadir mi nombre y mi fecha, hora y lugar de nacimiento",
     "privacy": "AlmaMesh crea el archivo en este dispositivo y no lo envía a ningún sitio. La empresa del asistente verá todo lo que contiene el archivo que subas. Aunque no lleve tu nombre ni tus datos de nacimiento, las posiciones de los planetas y las fechas de los períodos pueden revelar cuándo naciste.",
     "download": "Descargar el PDF",

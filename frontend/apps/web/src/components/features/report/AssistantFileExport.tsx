@@ -1,23 +1,29 @@
 /**
- * The control for the "PDF for an AI assistant": a button, and a dialog that says
- * what the file is and what it can reveal before anything is saved. One component
- * serves every page, so the wording and the private default cannot differ.
+ * The control for the "PDF for an AI assistant": a button with one line under it,
+ * and a dialog that says how to use the file and what it can reveal before
+ * anything is saved. One component serves every page, so the wording and the
+ * private default cannot differ.
  */
-import { useState, type ReactElement, type ReactNode } from 'react';
+import { useId, useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useAssistantPdfExport } from '../../../hooks/useAssistantPdfExport';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
 
+/** What a person does with the file, in order. */
+const STEPS = ['download', 'attach', 'ask'] as const;
+
 export interface AssistantFileExportProps {
-  /** Style of the button that opens the dialog; each page has its own toolbar look. */
+  /** Styles of the button and of the line under it; each page has its own toolbar look. */
   readonly className?: string;
+  readonly hintClassName?: string;
   readonly icon?: ReactNode;
 }
 
-export function AssistantFileExport({ className, icon }: AssistantFileExportProps): ReactElement {
+export function AssistantFileExport({ className, hintClassName, icon }: AssistantFileExportProps): ReactElement {
   const { t } = useTranslation('report');
+  const hintId = useId();
   const { exportAssistantPdf, status, canExport } = useAssistantPdfExport();
   const [open, setOpen] = useState(false);
   const [includeDetails, setIncludeDetails] = useState(false);
@@ -39,15 +45,23 @@ export function AssistantFileExport({ className, icon }: AssistantFileExportProp
         className={className}
         disabled={!canExport}
         aria-haspopup="dialog"
+        aria-describedby={hintId}
         data-testid="assistant-file-button"
         onClick={() => setOpen(true)}
       >
         {icon}
         {t('assistant_file.button')}
       </button>
+      <p id={hintId} className={hintClassName}>
+        {t('assistant_file.hint')}
+      </p>
       <Dialog open={open} onClose={close} title={t('assistant_file.button')}>
         <div className="space-y-4 text-sm text-text-secondary" data-testid="assistant-file-dialog">
-          <p className="text-base text-text-primary">{t('assistant_file.hint')}</p>
+          <ol className="list-decimal space-y-2 pl-5 text-text-primary">
+            {STEPS.map((step) => (
+              <li key={step}>{t(`assistant_file.steps.${step}`)}</li>
+            ))}
+          </ol>
           <label className="flex cursor-pointer items-start gap-3 text-text-primary">
             <input
               type="checkbox"

@@ -34,6 +34,7 @@ describe('buildAssistantFile', () => {
       'All major periods',
       'Divisional charts',
       'Strength by sign',
+      'Current sky, strengths and life areas',
       'Questions to start with',
     ]);
   });
@@ -151,6 +152,27 @@ describe('the facts', () => {
     expect(TEXT).toContain('- venus: past');
     expect(TEXT).toContain('Sub-periods (antardasha) of the rahu major period: rahu 2017-05 -> 2020-01;');
     expect(TEXT).toContain('mercury 2025-04 -> 2027-11;');
+  });
+
+  it('gives each period its dates only, with no second, rounded count of the years left', () => {
+    expect(TEXT).not.toMatch(/years remaining|starts in \d+ years/);
+  });
+
+  it('covers the current sky, strengths and life areas', () => {
+    expect(TEXT).toContain('Current transits (Gochara):');
+    expect(TEXT).toMatch(/^- Shadbala: jupiter 9\.78 rupas \(required 6\.5, meets minimum\)/m);
+    expect(TEXT).toMatch(/^- career — strength band: /m);
+  });
+
+  it('lets the assistant use every date in the file', () => {
+    expect(TEXT).toContain('You may quote any date in this file.');
+    expect(TEXT).not.toContain('ONLY dates you may cite');
+    expect(TEXT).not.toContain('ENGINE TIMING CONTEXT');
+  });
+
+  it('shows no raw engine figure or key', () => {
+    expect(TEXT).not.toMatch(/\d\.\d{3}/);
+    expect(TEXT).not.toMatch(/\b(?:dasha|ingress|natal|sade_sati|sign|station|transit)[._][a-z]/);
   });
 
   it('lists the other divisional charts and the bindus of all twelve signs', () => {

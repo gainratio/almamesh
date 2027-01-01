@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildChartFactsBlock, hasUpcomingRoadAheadWindows } from "../facts";
+import { buildPredictiveFactsBlock, predictiveFacts } from "../predictive-facts";
 import type { SanitizedChart, SanitizedPredictive } from "../sanitize";
 
 // A hand-built SanitizedChart fixture carrying ONLY the astrological fields the
@@ -369,6 +370,82 @@ describe("buildChartFactsBlock — engine predictive context", () => {
   it("emits NO predictive block when the chart carries none (graceful absence)", () => {
     const block = buildChartFactsBlock(CHART);
     expect(block).not.toContain("ENGINE TIMING CONTEXT");
+  });
+});
+
+describe("predictiveFacts", () => {
+  const [SATURN] = PREDICTIVE.strength!.shadbala;
+  const [CAREER] = PREDICTIVE.domains!;
+  const [INGRESS] = PREDICTIVE.transits!.timeline;
+
+  it("is the block's own facts, without the frame meant for the in-app AI", () => {
+    const facts = predictiveFacts(PREDICTIVE);
+    expect(buildPredictiveFactsBlock(PREDICTIVE)).toContain(facts);
+    expect(facts).toContain("Sade Sati: ACTIVE");
+    expect(facts).not.toContain("ENGINE TIMING CONTEXT");
+    expect(facts).not.toMatch(/only dates you may cite/i);
+  });
+
+  it("is empty when nothing was calculated", () => {
+    expect(predictiveFacts(undefined)).toBe("");
+    expect(predictiveFacts({})).toBe("");
+  });
+
+  it("prints figures with two decimals at most, as the screens do", () => {
+    const facts = predictiveFacts({
+      strength: { sav_total: 337, shadbala: [{ ...SATURN!, total_rupas: 8.61135483580618, required_rupas: 6.5 }] },
+      domains: [{ ...CAREER!, key_graha_rupas: 8.61135483580618 }],
+    });
+    expect(facts).toContain("saturn 8.61 rupas (required 6.5, meets minimum)");
+    expect(facts).toContain("key graha saturn, 8.61 rupas");
+    expect(facts).not.toContain("8.611");
+  });
+
+  it.each([
+    ["mars.station.retrograde", "mars station retrograde"],
+    ["dasha.antar.mercury_to_ketu", "dasha antar mercury to ketu"],
+    ["sade_sati.peak.start", "sade sati peak start"],
+  ])("reads the engine's event key %s out as words", (descriptor, words) => {
+    const transits = { ...PREDICTIVE.transits!, timeline: [{ ...INGRESS!, descriptor }] };
+    const facts = predictiveFacts({ transits });
+    expect(facts).toContain(`: ${words}`);
+    expect(facts).not.toContain(descriptor);
+    expect(facts).toContain("2030-03: sign ingress");
+  });
+
+  it.each([
+    ["transit", "career.transit.saturn.ingress.aries", "saturn ingress aries"],
+    ["dasha", "career.dasha.dasha.antar.mercury_to_ketu", "dasha antar mercury to ketu"],
+  ])("says the life area and the %s source once, not again in the event words", (source, descriptor, words) => {
+    const window = { ...CAREER!.windows[0]!, source, descriptor };
+    const facts = predictiveFacts({ domains: [{ ...CAREER!, windows: [window] }] });
+    expect(facts).toContain(`2030-03: ${source} sign ingress via saturn (supportive): ${words}`);
+  });
+
+  it.each([
+    ["lagna", "jupiter return on natal lagna around"],
+    ["natal_saturn", "jupiter return on natal saturn around"],
+  ])("names the natal point %s in words", (natal_point, words) => {
+    const transits = { ...PREDICTIVE.transits!, slow_hits: [{ ...PREDICTIVE.transits!.slow_hits[0]!, natal_point }] };
+    expect(predictiveFacts({ transits })).toContain(words);
+  });
+
+  it("leaves out planets that are in their own sign in no chart", () => {
+    const none = { graha: "sun", own_sign_count: 0, charts_in_own_sign: [] };
+    const vargas = PREDICTIVE.vargas!;
+    const facts = predictiveFacts({
+      vargas: { ...vargas, shadvarga_own_sign: [none, ...vargas.shadvarga_own_sign] },
+    });
+    expect(facts).toContain("jupiter in own sign in 3 charts (D1, D9, D12)");
+    expect(facts).not.toContain("sun in own sign");
+  });
+
+  it("says a note that several life areas share only once", () => {
+    const facts = predictiveFacts({
+      domains: [CAREER!, { ...CAREER!, domain: "family" }, { ...CAREER!, domain: "health", strength_note: "Another note." }],
+    });
+    expect(facts.match(/Saturn meets its Shadbala minimum\./g)).toHaveLength(1);
+    expect(facts).toContain("Another note.");
   });
 });
 

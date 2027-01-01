@@ -829,6 +829,7 @@ export default function DashboardPage() {
               </button>
               <AssistantFileExport
                 className={EXPORT_BUTTON_CLASS}
+                hintClassName="-mt-1.5 basis-full text-xs text-text-secondary sm:text-right"
                 icon={
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h8M8 14h5m8-2a9 9 0 01-13.4 7.86L3 21l1.14-4.6A9 9 0 1121 12z" />

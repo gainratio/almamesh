@@ -32,6 +32,16 @@ const PREDICTIVE_GUARD = [
   "transit. Where this block is silent, say nothing.",
 ].join("\n");
 
+/** Two decimals at most, as on screen; the engine's own floats print up to 15 digits. */
+function figure(value: number): string {
+  return String(Number(value.toFixed(2)));
+}
+
+/** An engine key as words: "mars.station.retrograde" -> "mars station retrograde". */
+function words(key: string): string {
+  return key.replaceAll(/[._]/g, " ");
+}
+
 /** "saturn: pisces — house 12 from Lagna, house 8 from Moon, retrograde". */
 function gocharaLine(p: SanitizedGocharaPlacement): string {
   const retro = p.is_retrograde ? ", retrograde" : "";
@@ -58,15 +68,17 @@ function fusionLine(f: SanitizedFusion): string {
   );
 }
 
+/** The engine names a natal point "moon", "lagna" or "natal_<planet>". */
 function slowHitLine(hit: SanitizedSlowHit): string {
-  return `- ${hit.graha} ${hit.kind} on natal ${hit.natal_point} around ${hit.month} (${hit.severity})`;
+  const point = hit.natal_point.replace("natal_", "");
+  return `- ${hit.graha} ${words(hit.kind)} on natal ${point} around ${hit.month} (${hit.severity})`;
 }
 
 function timelineLine(event: SanitizedTransitEvent): string {
   const graha = event.graha ? ` — ${event.graha}` : "";
   const signs =
     event.from_sign && event.to_sign ? ` ${event.from_sign} -> ${event.to_sign}` : "";
-  return `- ${event.month}: ${event.kind}${graha}${signs} (${event.severity}): ${event.descriptor}`;
+  return `- ${event.month}: ${words(event.kind)}${graha}${signs} (${event.severity}): ${words(event.descriptor)}`;
 }
 
 function transitsSection(transits: SanitizedTransits): string {
@@ -86,7 +98,7 @@ function transitsSection(transits: SanitizedTransits): string {
 
 function shadbalaLine(line: SanitizedStrength["shadbala"][number]): string {
   const meets = line.meets_minimum ? "meets minimum" : "below minimum";
-  return `${line.planet} ${line.total_rupas} rupas (required ${line.required_rupas}, ${meets})`;
+  return `${line.planet} ${figure(line.total_rupas)} rupas (required ${figure(line.required_rupas)}, ${meets})`;
 }
 
 function strengthSection(strength: SanitizedStrength): string {
@@ -106,7 +118,7 @@ function vargaSection(vargas: SanitizedVargaSummary): string {
     const flags = vargas.vargottama.map((v) => `${v.point} in ${v.sign}`).join("; ");
     lines.push(`- Vargottama (same sign in D1 and D9): ${flags}`);
   }
-  for (const own of vargas.shadvarga_own_sign) {
+  for (const own of vargas.shadvarga_own_sign.filter((row) => row.own_sign_count > 0)) {
     lines.push(
       `- Shadvarga own-sign: ${own.graha} in own sign in ${own.own_sign_count} charts (${own.charts_in_own_sign.join(", ")})`,
     );
@@ -120,9 +132,11 @@ function vargaSection(vargas: SanitizedVargaSummary): string {
   return lines.length > 1 ? lines.join("\n") : "";
 }
 
-function domainWindowLine(window: SanitizedDomainForecast["windows"][number]): string {
+/** The engine prefixes a window's key with its life area and source, which the line already says. */
+function domainWindowLine(domain: string, window: SanitizedDomainForecast["windows"][number]): string {
   const trigger = window.trigger ? ` via ${window.trigger}` : "";
-  return `  - ${window.month}: ${window.source} ${window.kind}${trigger} (${window.severity}): ${window.descriptor}`;
+  const event = words(window.descriptor.replace(`${domain}.${window.source}.`, ""));
+  return `  - ${window.month}: ${window.source} ${words(window.kind)}${trigger} (${window.severity}): ${event}`;
 }
 
 function domainEmphasisLine(forecast: SanitizedDomainForecast): string {
@@ -133,44 +147,49 @@ function domainEmphasisLine(forecast: SanitizedDomainForecast): string {
   return `  current emphasis: ${dasha}${sadeSati}; transit severity ${forecast.transit_severity}`;
 }
 
-function domainLines(forecast: SanitizedDomainForecast): string[] {
+function domainLines(forecast: SanitizedDomainForecast, noteAbove: string | undefined): string[] {
   const meets = forecast.key_graha_meets_minimum ? "meets minimum" : "below minimum";
-  const note = forecast.strength_note ? ` ${forecast.strength_note}` : "";
+  const hasNewNote = forecast.strength_note && forecast.strength_note !== noteAbove;
+  const note = hasNewNote ? ` ${forecast.strength_note}` : "";
   return [
     `- ${forecast.domain} — strength band: ${forecast.band} (key graha ${forecast.key_graha}, ` +
-      `${forecast.key_graha_rupas} rupas, ${meets}; SAV ${forecast.sav_bindus} bindus).${note}`,
+      `${figure(forecast.key_graha_rupas)} rupas, ${meets}; SAV ${forecast.sav_bindus} bindus).${note}`,
     domainEmphasisLine(forecast),
-    ...forecast.windows.map(domainWindowLine),
+    ...forecast.windows.map((window) => domainWindowLine(forecast.domain, window)),
   ];
 }
 
+/** The engine writes the same note on every life area, so it is printed where it first appears. */
 function domainsSection(domains: readonly SanitizedDomainForecast[]): string {
-  return ["Life-area themes:", ...domains.flatMap(domainLines)].join("\n");
+  const lines = domains.flatMap((forecast, index) => domainLines(forecast, domains[index - 1]?.strength_note));
+  return ["Life-area themes:", ...lines].join("\n");
 }
 
-/**
- * Serialize the sanitized predictive contexts into ONE delimited facts block,
- * or "" when none are present — so prompts without predictive data stay
- * byte-identical to the pre-predictive output.
- */
-export function buildPredictiveFactsBlock(predictive?: SanitizedPredictive): string {
+/** The sky, strength and life-area facts themselves, or "" when none were calculated. */
+export function predictiveFacts(predictive?: SanitizedPredictive): string {
   if (!predictive) {
     return "";
   }
-  const sections = [
+  return [
     predictive.transits ? transitsSection(predictive.transits) : "",
     predictive.strength ? strengthSection(predictive.strength) : "",
     predictive.vargas ? vargaSection(predictive.vargas) : "",
-    predictive.domains && predictive.domains.length > 0
-      ? domainsSection(predictive.domains)
-      : "",
-  ].filter((section) => section !== "");
-  if (sections.length === 0) {
-    return "";
-  }
-  return [PREDICTIVE_BLOCK_START, PREDICTIVE_GUARD, "", sections.join("\n\n"), PREDICTIVE_BLOCK_END].join(
-    "\n",
-  );
+    predictive.domains && predictive.domains.length > 0 ? domainsSection(predictive.domains) : "",
+  ]
+    .filter((section) => section !== "")
+    .join("\n\n");
+}
+
+/**
+ * The same facts as ONE delimited, narrate-only block for the in-app AI, or ""
+ * when none are present — so prompts without predictive data stay byte-identical
+ * to the pre-predictive output.
+ */
+export function buildPredictiveFactsBlock(predictive?: SanitizedPredictive): string {
+  const facts = predictiveFacts(predictive);
+  return facts === ""
+    ? ""
+    : [PREDICTIVE_BLOCK_START, PREDICTIVE_GUARD, "", facts, PREDICTIVE_BLOCK_END].join("\n");
 }
 
 export const REPORT_FACTS_START = "=== ENGINE REPORT FACTS (deterministic engine output) ===";

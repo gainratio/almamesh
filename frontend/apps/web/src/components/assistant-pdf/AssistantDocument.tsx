@@ -21,6 +21,8 @@ import type { AssistantFile } from './types';
 
 /** Points a heading or label needs under it, so it never sits alone at the foot of a page. */
 const KEEP_WITH_NEXT = 40;
+/** A label ends in a colon and fits on one line; anything longer is a sentence. */
+const LABEL_MAX_CHARS = 90;
 
 const styles = StyleSheet.create({
   title: { fontFamily: FONT_DISPLAY, fontSize: typeScale.h2, marginBottom: space.xs, color: palette.inkSoft },
@@ -64,7 +66,7 @@ function indentOf(text: string): readonly TextStyle[] {
 
 function Line({ text }: { readonly text: string }): ReactElement {
   if (text === '') return <Text style={styles.gap}> </Text>;
-  const isLabel = text.endsWith(':');
+  const isLabel = text.endsWith(':') && text.length <= LABEL_MAX_CHARS;
   const style = [styles.line, ...indentOf(text), ...(isLabel ? [styles.label] : [])];
   return <Words text={text} style={style} keepWithNext={isLabel} />;
 }
