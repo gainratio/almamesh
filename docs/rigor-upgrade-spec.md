@@ -178,11 +178,14 @@ A percentage ships only if it is:
 
 ### A.1 Calibration table (one row per quantity)
 
-For yoga and life domains, Percentage and qualitative band are parallel explainable outputs;
+For life domains, Percentage and qualitative band are parallel explainable outputs;
 neither is derived from the other. The percentage normalizes auditable evidence, while the existing
 qualitative rule retains its own engine contract.
 
-Yoga grade remains `net ≥ 2` strong · `net ≤ −1` weak · otherwise moderate.
+**Yogas changed after this was written.** The yoga word is now read from the yoga percentage: 75% and up is
+strong, 40% and up is moderate, and the rest is weak. For a challenging yoga every mark counts the other way,
+so strong means the pattern shows clearly. The yoga row below is the original design. The current rule is in
+`yogas/factors.py` and [YOGAS.md](YOGAS.md).
 Domain band remains both signals strong → strong · both weak → weak · otherwise moderate.
 
 | Quantity (raw, file:line) | 0% / 100% anchor + classical citation | Transform (+ why) | Qualitative rule (parallel) | Known-strong fixture → target | Known-weak fixture → target | Tier |
@@ -209,9 +212,8 @@ honor that (house contributes at most +1). The anchor `M⁺/M⁻` is *computed f
 planet set* (not a global constant), because a two-planet yoga simply cannot reach the same raw net
 as a four-planet one — normalizing by the achievable range is what makes the % chart-invariant
 rather than yoga-size-dependent. Because the mark lattice is the *model structure* (§0.2), this %
-is Tier **S** and must be labelled "structural estimate," never "measured." The qualitative grade
-still comes directly from `net` (`≥2` strong, `≤−1` weak, otherwise moderate); it is not bucketed
-from the normalized percentage, whose achievable range changes with the involved planet set.
+is Tier **S** and must be labelled "structural estimate," never "measured." In this
+design the grade came directly from `net`. It is now read from the percentage (see the note above the table).
 
 **Life-domain strength (Tier M).** Two independent classical signals, kept independent in the
 ledger and combined only at the headline. The Shadbala axis anchors on `required_rupas` — a *real*

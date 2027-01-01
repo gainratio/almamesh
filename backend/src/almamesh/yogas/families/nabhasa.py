@@ -40,7 +40,7 @@ from almamesh.yogas.primitives import (
     positions,
 )
 
-_SRC_AKRITI = "BPHS 35.9-15 (Akriti group); Brihat Jataka ch. 12"
+_SRC_AKRITI = "BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9"
 _SRC_DALA = "BPHS 35.8 (Dala group); Brihat Jataka 12.2"
 _SRC_ASHRAYA = "BPHS 35.7 (Ashraya group); Brihat Jataka 12.2"
 _SRC_SANKHYA = "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"

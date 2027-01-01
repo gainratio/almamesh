@@ -27,6 +27,18 @@ All notable changes to AlmaMesh are documented here. Format follows
   screen. The chat code loads only when you first send a message.
 
 ### Added
+- **30 more yogas, and a page that lists them all.** A yoga is a pattern the
+  planets make in a birth chart. AlmaMesh now looks for 63 yogas, up from 33.
+  The new ones are the Nabhasa yogas, which describe the shape all seven planets
+  make together, so every chart has at least one. [docs/YOGAS.md](docs/YOGAS.md)
+  gives the exact rule and the book and verse for every yoga, and says which
+  ones we leave out and why.
+- **Each yoga says whether it is supportive, mixed or challenging.** The
+  dashboard, the report and the PDF now show yogas in the same three groups:
+  the main ones, "Patterns that ask for care", and the overall shape of the
+  chart.
+- **Saved charts get the new yogas too.** The app works them out again on your
+  device from the birth details you saved. Your readings and chats are kept.
 - **Day and place time travel on every device tier.** Phones can compute the
   selected day's dashas and transits without AI. Offline city searches and
   reusable period skies use derived SQLite; one computed period stays in the
@@ -56,6 +68,14 @@ All notable changes to AlmaMesh are documented here. Format follows
   network code yet.
 
 ### Fixed
+- **"Strong" now means the right thing for a difficult yoga.** Planets in good
+  condition used to raise the strength of every yoga, so a comfortable Moon could
+  make Kemadruma Yoga "strong". Good condition now lowers the strength of a
+  challenging yoga. Strong means the pattern shows clearly, never that the
+  planets are doing well.
+- **Yoga sources you can look up.** Every yoga from the old books now names the
+  chapter and verse. Three pointed to the wrong place: Gajakesari, Parivartana
+  and Dhana.
 - **Historical chat and today's outlook use their own dates.** A historical
   thread no longer substitutes current dasha markers for the selected period,
   and an explicit question about today reads today's facts. Failed answers,

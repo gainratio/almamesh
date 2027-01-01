@@ -18,7 +18,7 @@ from almamesh.yogas.primitives import (
     ordinal,
 )
 
-_SRC_MAHAPURUSHA = "Phaladeepika 6.1-4; 300IC 19-23; BPHS, Pancha-Mahapurusha adhyaya"
+_SRC_MAHAPURUSHA = "Phaladeepika 6.1-4; 300IC 19-23"
 
 
 def _kind(key: str, name: str, effects: str) -> YogaKind:
