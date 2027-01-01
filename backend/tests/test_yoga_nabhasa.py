@@ -17,7 +17,13 @@ from almamesh.reading.lords import yogas_of
 from almamesh.schemas.astrology import SiderealContext
 from almamesh.yogas.primitives import CLASSICAL_SEVEN
 from tests.yoga_builders import make_chart
-from tests.yoga_witnesses import chart_in_houses, chart_in_signs, yogas_in
+from tests.yoga_witnesses import (
+    REAL_BIRTHS,
+    chart_in_houses,
+    chart_in_signs,
+    real_chart,
+    yogas_in,
+)
 
 AKRITI: dict[str, tuple[set[int], ...]] = {
     "gada": ({1, 4}, {4, 7}, {7, 10}, {10, 1}),
@@ -55,6 +61,15 @@ DALA = {"maala", "nabhasa_sarpa"}
 
 def nabhasa_keys(chart: SiderealContext) -> set[str]:
     return {yoga.key for yoga in yogas_in(chart) if yoga.category == "nabhasa"}
+
+
+def test_there_is_a_real_birth_for_every_nabhasa_yoga() -> None:
+    assert set(REAL_BIRTHS) == {*AKRITI, *ASHRAYA, *DALA, *SANKHYA.values()}
+
+
+@pytest.mark.parametrize("key", REAL_BIRTHS)
+def test_the_real_sky_can_make_every_shape(key: str) -> None:
+    assert key in nabhasa_keys(real_chart(key))
 
 
 SHAPES = [(key, sorted(shape)) for key, shapes in AKRITI.items() for shape in shapes]

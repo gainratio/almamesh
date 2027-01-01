@@ -1,16 +1,19 @@
 """Charts that, between them, form every yoga in the catalogue.
 
-Random charts find the common yogas; the Nabhasa shapes are dealt out by hand
-because some of them (all seven planets in one sign) almost never come up.
+Random charts find the common yogas. Some Nabhasa shapes come up once in 400,000
+births, so each of those has a real moment here instead. That also shows the sky
+can make them: no rule is waiting for a position the planets never take.
 """
 
 from __future__ import annotations
 
 import random
 from collections import defaultdict
+from datetime import UTC, datetime
 from functools import cache
 from itertools import cycle
 
+from almamesh.calculations import calculate_sidereal_context
 from almamesh.constants.astrology import PlanetName, ZodiacSign
 from almamesh.schemas.astrology import SiderealContext, YogaData
 from almamesh.yogas.engine import create_yoga_engine
@@ -20,35 +23,46 @@ from tests.yoga_builders import make_chart
 
 RANDOM_CHARTS = 1500
 
-# Each list of houses makes one Nabhasa shape when the seven planets fill it in turn.
-SHAPE_HOUSES: tuple[tuple[int, ...], ...] = (
-    (1, 4),
-    (1, 7),
-    (4, 10),
-    (1, 5, 9),
-    (2, 6, 10),
-    (1, 4, 7, 10),
-    (2, 5, 8, 11),
-    (1, 2, 3, 4),
-    (4, 5, 6, 7),
-    (7, 8, 9, 10),
-    (10, 11, 12, 1),
-    (1, 2, 3, 4, 5, 6, 7),
-    (4, 5, 6, 7, 8, 9, 10),
-    (7, 8, 9, 10, 11, 12, 1),
-    (10, 11, 12, 1, 2, 3, 4),
-    (2, 3, 4, 5, 6, 7, 8),
-    (1, 3, 5, 7, 9, 11),
-    (2, 4, 6, 8, 10, 12),
-    (1,),
-    (2, 3),
-    (2, 3, 5),
-)
-ONE_KIND_OF_SIGN = (
-    (ZodiacSign.ARIES, ZodiacSign.CANCER, ZodiacSign.LIBRA),
-    (ZodiacSign.TAURUS, ZodiacSign.LEO, ZodiacSign.AQUARIUS),
-    (ZodiacSign.GEMINI, ZodiacSign.SAGITTARIUS, ZodiacSign.PISCES),
-)
+# One birth for each Nabhasa yoga, all at 20 degrees north: the moment and the longitude.
+LATITUDE = 20.0
+REAL_BIRTHS: dict[str, tuple[datetime, float]] = {
+    "ardha_chandra": (datetime(1984, 3, 28, 6, tzinfo=UTC), -170.0),
+    "chakra": (datetime(2012, 1, 9, 12, tzinfo=UTC), -170.0),
+    "dama": (datetime(1984, 12, 17, 12, tzinfo=UTC), -170.0),
+    "danda": (datetime(1984, 12, 28, 18, tzinfo=UTC), -120.0),
+    "gada": (datetime(1995, 11, 22, 6, tzinfo=UTC), -170.0),
+    "gola": (datetime(1962, 2, 5, 12, tzinfo=UTC), -170.0),
+    "hala": (datetime(1974, 11, 14, 0, tzinfo=UTC), -140.0),
+    "ishu": (datetime(1984, 12, 28, 18, tzinfo=UTC), 50.0),
+    "kamala": (datetime(2016, 3, 13, 12, tzinfo=UTC), -170.0),
+    "kedara": (datetime(1985, 1, 1, 0, tzinfo=UTC), -170.0),
+    "koota": (datetime(1984, 3, 28, 6, tzinfo=UTC), 110.0),
+    "maala": (datetime(1993, 5, 29, 18, tzinfo=UTC), -170.0),
+    "nabhasa_chapa": (datetime(1984, 3, 28, 6, tzinfo=UTC), -60.0),
+    "nabhasa_chhatra": (datetime(1984, 3, 28, 6, tzinfo=UTC), 20.0),
+    "nabhasa_musala": (datetime(1986, 2, 16, 12, tzinfo=UTC), -170.0),
+    "nabhasa_sarpa": (datetime(1988, 7, 1, 6, tzinfo=UTC), -170.0),
+    "nabhasa_shakata": (datetime(1981, 4, 5, 6, tzinfo=UTC), -170.0),
+    "nala": (datetime(1981, 4, 11, 12, tzinfo=UTC), -170.0),
+    "nauka": (datetime(1984, 3, 28, 6, tzinfo=UTC), -160.0),
+    "pasha": (datetime(1984, 12, 29, 12, tzinfo=UTC), -170.0),
+    "rajju": (datetime(1969, 11, 15, 18, tzinfo=UTC), -170.0),
+    "samudra": (datetime(2012, 1, 9, 12, tzinfo=UTC), -130.0),
+    "shakti": (datetime(1984, 12, 28, 18, tzinfo=UTC), -50.0),
+    "shringataka": (datetime(1974, 11, 14, 0, tzinfo=UTC), -170.0),
+    "shula": (datetime(1984, 10, 30, 6, tzinfo=UTC), -170.0),
+    "vapi": (datetime(2016, 3, 13, 12, tzinfo=UTC), -160.0),
+    "veena": (datetime(1986, 4, 21, 18, tzinfo=UTC), -170.0),
+    "vihaga": (datetime(1981, 4, 5, 6, tzinfo=UTC), -100.0),
+    "yuga": (datetime(1982, 11, 13, 18, tzinfo=UTC), -170.0),
+    "yupa": (datetime(1984, 12, 28, 18, tzinfo=UTC), 150.0),
+}
+
+
+def real_chart(key: str) -> SiderealContext:
+    """The chart of the real birth listed for this yoga."""
+    moment, longitude = REAL_BIRTHS[key]
+    return calculate_sidereal_context(moment, LATITUDE, longitude, reference_date=moment)
 
 
 def yogas_in(chart: SiderealContext) -> list[YogaData]:
@@ -84,10 +98,8 @@ def random_charts(count: int = RANDOM_CHARTS) -> tuple[SiderealContext, ...]:
 @cache
 def every_yoga_seen() -> dict[str, list[YogaData]]:
     """Catalogue key -> every example of that yoga the witness charts formed."""
-    shapes = [chart_in_houses(houses) for houses in SHAPE_HOUSES]
-    shapes += [chart_in_signs(signs) for signs in ONE_KIND_OF_SIGN]
     seen: dict[str, list[YogaData]] = defaultdict(list)
-    for chart in (*random_charts(), *shapes):
+    for chart in (*random_charts(), *map(real_chart, REAL_BIRTHS)):
         for yoga in yogas_in(chart):
             seen[yoga.key].append(yoga)
     return dict(seen)
