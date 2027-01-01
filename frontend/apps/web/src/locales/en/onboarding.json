@@ -12,8 +12,8 @@
   },
   "name": {
     "title": "What's your name?",
-    "subtitle": "This will be used to personalize your readings",
-    "placeholder": "Enter your full name"
+    "subtitle": "This is the name on your chart. A nickname is fine.",
+    "placeholder": "Your name"
   },
   "birth_date": {
     "title": "When were you born?",
@@ -91,7 +91,7 @@
     "engine_download": "Downloading the chart program: {{done}} of {{total}} MB",
     "engine_retry": "The connection dropped. Trying again…",
     "engine_verify": "Checking the download…",
-    "engine_runtime": "Opening the chart program: {{done}} MB",
+    "engine_runtime": "Downloading the second part: {{done}} MB so far",
     "engine_boot": "Starting the chart program…",
     "steps": {
       "positions": "Finding where the planets were",

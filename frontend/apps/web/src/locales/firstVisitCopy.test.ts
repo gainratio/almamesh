@@ -25,6 +25,8 @@ const firstVisitCopy = (
   onboarding: typeof enOnboarding | typeof esOnboarding,
 ) => ({
   'first screen': landing.hero,
+  'name and birth questions': [onboarding.name, onboarding.birth_date, onboarding.location, onboarding.birth_time],
+  'birthplace search': common.location,
   'progress messages': onboarding.generating,
   'failed chart': onboarding.error,
   'blocked storage': common.storage_blocked,
@@ -47,6 +49,7 @@ const ENGINEERING_TERMS = new RegExp(
     'deterministic|sidereal|ayanamsa|runtime|cached?\\b|server call',
     '\\bengine\\b|\\bmotor\\b|इंजन|रनटाइम',
     'database|base de datos|banco de dados|डेटाबेस',
+    'HTTPS|metadata|metadatos|metadados|मेटाडेटा',
   ].join('|'),
   'i',
 );

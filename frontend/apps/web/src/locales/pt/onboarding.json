@@ -13,8 +13,8 @@
   },
   "name": {
     "title": "Qual é o seu nome?",
-    "subtitle": "Vamos usá-lo para personalizar suas leituras",
-    "placeholder": "Digite seu nome completo"
+    "subtitle": "É o nome que aparece no seu mapa. Pode ser um apelido.",
+    "placeholder": "Seu nome"
   },
   "birth_date": {
     "title": "Quando você nasceu?",
@@ -92,7 +92,7 @@
     "engine_download": "Baixando o programa de cálculo: {{done}} de {{total}} MB",
     "engine_retry": "A conexão caiu. Tentando de novo…",
     "engine_verify": "Conferindo o download…",
-    "engine_runtime": "Abrindo o programa de cálculo: {{done}} MB",
+    "engine_runtime": "Baixando a segunda parte: {{done}} MB até agora",
     "engine_boot": "Iniciando o programa de cálculo…",
     "steps": {
       "positions": "Achando onde os planetas estavam",

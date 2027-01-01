@@ -13,8 +13,8 @@
   },
   "name": {
     "title": "¿Cómo te llamas?",
-    "subtitle": "Lo usaremos para personalizar tus lecturas",
-    "placeholder": "Escribe tu nombre completo"
+    "subtitle": "Es el nombre que verás en tu carta. Puedes usar un apodo.",
+    "placeholder": "Tu nombre"
   },
   "birth_date": {
     "title": "¿Cuándo naciste?",
@@ -92,7 +92,7 @@
     "engine_download": "Descargando el programa de cálculo: {{done}} de {{total}} MB",
     "engine_retry": "Se cortó la conexión. Intentándolo de nuevo…",
     "engine_verify": "Comprobando la descarga…",
-    "engine_runtime": "Abriendo el programa de cálculo: {{done}} MB",
+    "engine_runtime": "Descargando la segunda parte: {{done}} MB hasta ahora",
     "engine_boot": "Iniciando el programa de cálculo…",
     "steps": {
       "positions": "Buscando dónde estaban los planetas",
