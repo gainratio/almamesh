@@ -24,17 +24,17 @@ import {
 } from '../../report-pdf/__tests__/pdfPoppler';
 import { assistantFileText, buildAssistantFile, type AssistantFileInput } from '../assistantFile';
 import { renderAssistantPdf } from '../renderAssistantPdf';
+import type { AssistantFile } from '../types';
 
 const CREATED = new Date('2026-06-09T12:00:00Z');
 
-async function render(input: AssistantFileInput): Promise<Uint8Array> {
-  const blob = await renderAssistantPdf({
-    file: buildAssistantFile(input),
-    footerNote: input.t('assistant_file.footer'),
-    creationDate: CREATED,
-  });
+async function renderFile(file: AssistantFile, footerNote: string): Promise<Uint8Array> {
+  const blob = await renderAssistantPdf({ file, footerNote, creationDate: CREATED });
   return new Uint8Array(await blob.arrayBuffer());
 }
+
+const render = (input: AssistantFileInput): Promise<Uint8Array> =>
+  renderFile(buildAssistantFile(input), input.t('assistant_file.footer'));
 
 /** Where the running footer starts, in points from the top of an A4 page. */
 const FOOTER_TOP = 790;
@@ -45,7 +45,11 @@ function bodyText(pdf: InspectedPdf): string {
   return normalizePdfText(words.map((word) => word.text).join(' '));
 }
 
-beforeAll(() => registerReportFonts('public/fonts'));
+beforeAll(async () => {
+  registerReportFonts('public/fonts');
+  // The Hindi font stays loaded and remembers the words of the first PDF, so start as if another one was saved before.
+  await renderFile({ title: 'वर्तमान', sections: [] }, '');
+});
 
 describe('the assistant PDF', () => {
   it.each(['en', 'es', 'pt'])('gives back every word of the file, in order (%s)', async (language) => {
@@ -67,6 +71,13 @@ describe('the assistant PDF', () => {
     for (const line of english.flatMap((section) => [section.heading, ...section.lines])) {
       expect(body).toContain(normalizePdfText(glyphSafe(line)));
     }
+  });
+
+  it('keeps the end of every Hindi sentence', async () => {
+    const input = { ...ASSISTANT_INPUT, t: i18next.getFixedT('hi', 'report') };
+    const body = bodyText(await inspectPdfWithPoppler(await render(input)));
+    const sentenceEnds = /[?।]/g;
+    expect(body.match(sentenceEnds)).toEqual(assistantFileText(buildAssistantFile(input)).match(sentenceEnds));
   });
 
   it.each([

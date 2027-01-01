@@ -186,6 +186,8 @@ function footerWords(
   };
 }
 
+const topOf = (words: readonly PdfWordBox[]): number => Math.min(...words.map((word) => word.yMin));
+
 function footerContentOverlap(
   page: PdfPageBox,
   footer: readonly PdfWordBox[],
@@ -193,8 +195,7 @@ function footerContentOverlap(
 ): boolean {
   const content = page.words.filter((word) => !isRunningFooterWord(page, word, options));
   const contentBottom = Math.max(...content.map((word) => word.yMax));
-  const footerTop = Math.min(...footer.map((word) => word.yMin));
-  return contentBottom >= footerTop;
+  return contentBottom >= topOf(footer);
 }
 
 export function footerGeometryViolations(
@@ -212,6 +213,9 @@ export function footerGeometryViolations(
     const counterLeft = Math.min(...counter.map((word) => word.xMin));
     if (noteRight + FOOTER_COLUMN_GAP > counterLeft) {
       violations.push(`page ${page.number}: footer note and counter overlap`);
+    }
+    if (outside(topOf(note), topOf(counter), CONTENT_TOLERANCE)) {
+      violations.push(`page ${page.number}: footer note and counter are not level`);
     }
     if (footerContentOverlap(page, [...note, ...counter], options)) {
       violations.push(`page ${page.number}: content overlaps footer text`);

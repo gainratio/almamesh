@@ -50,6 +50,9 @@ const GLYPH_MAP: ReadonlyArray<readonly [RegExp, string]> = [
   [/[Ḥ]/g, 'H'],
   [/[ḷ]/g, 'l'],
   [/[Ḷ]/g, 'L'],
+  // Hindi vowel sign O + anusvara, as in "महीनों" → vowel signs AA + E + anusvara. The Hindi font draws the two
+  // alike, but the PDF library counts one character too many for the first and cuts that much off the line's end.
+  [/\u094B\u0902/g, '\u093E\u0947\u0902'],
 ];
 
 const DEVANAGARI_RE = /[\u0900-\u097F]/;
