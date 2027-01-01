@@ -17,16 +17,16 @@
       "madeUp": "Made-up birth details",
       "signsTitle": "Your signs and birth star",
       "signs": [
-        { "name": "Rising sign (lagna)", "value": "Gemini" },
-        { "name": "Moon sign (rashi)", "value": "Leo" },
-        { "name": "Birth star (nakshatra)", "value": "Purva Phalguni" },
-        { "name": "Sun sign", "value": "Capricorn" }
+        { "name": "Rising sign (lagna)", "value": "Aries" },
+        { "name": "Moon sign (rashi)", "value": "Sagittarius" },
+        { "name": "Birth star (nakshatra)", "value": "Purva Ashadha" },
+        { "name": "Sun sign", "value": "Aquarius" }
       ],
       "kundliTitle": "Your kundli",
       "kundliNote": "North Indian style",
       "kundliCaption": "You can switch to the South Indian style.",
       "periodTitle": "The period you are in now",
-      "period": "Rahu mahadasha",
+      "period": "Jupiter mahadasha",
       "periodCaption": "A mahadasha is a long period ruled by one planet. You also see the shorter periods inside it, called antardashas, with their dates."
     }
   },
@@ -88,7 +88,7 @@
         "b": "You sign up with an email or phone number"
       },
       {
-        "a": "Your birth date, time and chart stay in your browser unless you turn on AI",
+        "a": "We never see your birth date, birth time or chart",
         "b": "They keep your birth details"
       },
       {
@@ -117,7 +117,7 @@
         "body": "Read your chart and your dashas, save it as a PDF, or add family and friends and compare your charts."
       }
     ],
-    "zeroEgress": "What goes over the internet: calculating the chart sends nothing. When you search for your birthplace, the place name you type goes to Open-Meteo, a free place-lookup service. If you turn on the optional AI, your chart data goes to the AI service you chose, without your name or birth date. Even so, the planet positions and period dates in it can reveal your birth date. Feedback and Google Drive backup send something only when you use them.",
+    "zeroEgress": "What goes over the internet: calculating the chart sends nothing. When you search for your birthplace, the place name you type goes to Open-Meteo, a free place-lookup service. If you turn on the optional AI, your chart data goes to the AI service you chose, without your name or birth date. Even so, the planet positions and period dates in it can reveal your birth date. If you send us feedback, we get what you wrote and the page you were on.",
     "portability": "We have no copy of your data, so you move it yourself. You can export everything to one password-protected file and open that file on another device, for example to go from Chrome on a laptop to Safari on an iPhone. You choose the password when you export, and type it again when you open the file. We cannot recover a lost password."
   },
   "who": {

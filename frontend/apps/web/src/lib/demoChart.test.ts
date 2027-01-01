@@ -4,8 +4,8 @@ import { buildEnergyFrame, activeDashaFromChart } from '@almamesh/store'
 import golden from '../../../../../backend/tests/fixtures/chart_golden_de421.json'
 import { DEMO_CHART } from './demoChart'
 
-/** The made-up birth behind the sample: 15 January 1990, 12:00 UTC. */
-const engineChart = golden['1990-01-15T12:00:00+00:00']
+/** The made-up birth behind the sample: 10 March 1972, 08:15 UTC. */
+const engineChart = golden['1972-03-10T08:15:00+00:00']
 
 describe('DEMO_CHART', () => {
   // It was typed in by hand once, with a Sun in retrograde and a Mercury

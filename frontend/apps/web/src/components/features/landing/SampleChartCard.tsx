@@ -11,8 +11,8 @@ interface SignRow {
 
 const PANEL = 'rounded-xl border border-ui-border/60 bg-background-primary/65 p-4';
 
-/** Drawn at this width so the planet labels keep a readable size in the card. */
-const KUNDLI_SIZE_PX = 264;
+/** Wide enough that no planet label is cut off; the card scales it to fit. */
+const KUNDLI_SIZE_PX = 300;
 
 const SAMPLE_KUNDLI = buildChartGeometry(DEMO_CHART);
 

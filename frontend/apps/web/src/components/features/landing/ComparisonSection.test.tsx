@@ -17,12 +17,11 @@ describe('ComparisonSection', () => {
     );
   });
 
-  it('renders all six comparison rows (AlmaMesh vs the paid pattern)', () => {
+  it('compares six points, starting with the price', () => {
     render(<ComparisonSection />);
-    expect(screen.getByText('Free. There is no paid version.')).toBeTruthy();
-    expect(screen.getByText(/A subscription, or a fee/)).toBeTruthy();
-    // The two-column ledger is a list of one <li> per row.
     const rows = screen.getByRole('list').querySelectorAll('li');
-    expect(rows.length).toBe(6);
+    expect(rows).toHaveLength(6);
+    expect(rows[0]?.textContent).toMatch(/Free/);
+    expect(rows[0]?.textContent).toMatch(/subscription/i);
   });
 });

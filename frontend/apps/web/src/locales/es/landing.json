@@ -18,16 +18,16 @@
       "madeUp": "Datos de nacimiento inventados",
       "signsTitle": "Tus signos y tu estrella",
       "signs": [
-        { "name": "Signo ascendente (lagna)", "value": "Géminis" },
-        { "name": "Signo lunar (rashi)", "value": "Leo" },
-        { "name": "Estrella de nacimiento (nakshatra)", "value": "Purva Phalguni" },
-        { "name": "Signo solar", "value": "Capricornio" }
+        { "name": "Signo ascendente (lagna)", "value": "Aries" },
+        { "name": "Signo lunar (rashi)", "value": "Sagitario" },
+        { "name": "Estrella de nacimiento (nakshatra)", "value": "Purva Ashadha" },
+        { "name": "Signo solar", "value": "Acuario" }
       ],
       "kundliTitle": "Tu kundli",
       "kundliNote": "Estilo del norte de la India",
       "kundliCaption": "Puedes cambiar al estilo del sur de la India.",
       "periodTitle": "El periodo en el que estás ahora",
-      "period": "Mahadasha de Rahu",
+      "period": "Mahadasha de Júpiter",
       "periodCaption": "Un mahadasha es un periodo largo regido por un planeta. También ves los periodos más cortos que contiene, llamados antardashas, con sus fechas."
     }
   },
@@ -89,7 +89,7 @@
         "b": "Te registras con un correo o un número de teléfono"
       },
       {
-        "a": "Tu fecha, hora y carta de nacimiento se quedan en tu navegador salvo que actives la IA",
+        "a": "Nunca vemos tu fecha de nacimiento, tu hora ni tu carta",
         "b": "Guardan tus datos de nacimiento"
       },
       {
@@ -118,7 +118,7 @@
         "body": "Lee tu carta y tus dashas, guárdala en PDF o añade a familiares y amigos para comparar vuestras cartas."
       }
     ],
-    "zeroEgress": "Qué pasa por internet: el cálculo de la carta no envía nada. Cuando buscas tu lugar de nacimiento, el nombre que escribes va a Open-Meteo, un servicio gratuito de búsqueda de lugares. Si activas la IA opcional, los datos de tu carta van al servicio de IA que hayas elegido, sin tu nombre ni tu fecha de nacimiento. Aun así, las posiciones de los planetas y las fechas de los periodos pueden revelar tu fecha de nacimiento. Los comentarios y la copia en Google Drive solo envían algo cuando los usas.",
+    "zeroEgress": "Qué pasa por internet: el cálculo de la carta no envía nada. Cuando buscas tu lugar de nacimiento, el nombre que escribes va a Open-Meteo, un servicio gratuito de búsqueda de lugares. Si activas la IA opcional, los datos de tu carta van al servicio de IA que hayas elegido, sin tu nombre ni tu fecha de nacimiento. Aun así, las posiciones de los planetas y las fechas de los periodos pueden revelar tu fecha de nacimiento. Si nos envías comentarios, recibimos lo que escribiste y la página en la que estabas.",
     "portability": "No tenemos ninguna copia de tus datos, así que los mueves tú. Puedes exportar todo a un solo archivo protegido con contraseña y abrirlo en otro dispositivo, por ejemplo para pasar de Chrome en un portátil a Safari en un iPhone. Eliges la contraseña al exportar y la escribes otra vez al abrir el archivo. Si la pierdes, no podemos recuperarla."
   },
   "who": {

@@ -17,7 +17,6 @@ The birth date, birth time and chart stay in the browser unless the user turns o
 
 - Birthplace search sends the typed place name to Open-Meteo. A built-in city list works offline.
 - Optional AI sends chart data and the user's questions to the AI service the user chose. It does not send the name or birth date, but the planet positions and period dates can reveal the birth date.
-- Optional Google Drive backup uploads a file that is encrypted with the user's password first.
 - Feedback sends what the user writes and the page they were on, when they press send. Opening the feedback form loads Cloudflare Turnstile, a check against bots.
 
 - Privacy: https://almamesh.com/privacy

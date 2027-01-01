@@ -3,8 +3,8 @@
  * and the example card, so the page shows a real chart without downloading the
  * ~38 MB engine.
  *
- * `demoChart.json` is the engine's own output for a made-up birth (15 January
- * 1990, 12:00 UTC). `demoChart.test.ts` holds it to the backend's golden file.
+ * `demoChart.json` is the engine's own output for a made-up birth (10 March
+ * 1972, 08:15 UTC). `demoChart.test.ts` holds it to the backend's golden file.
  *
  * The engine import below is types only and is erased at build time.
  */

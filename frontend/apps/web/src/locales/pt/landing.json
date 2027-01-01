@@ -18,16 +18,16 @@
       "madeUp": "Dados de nascimento inventados",
       "signsTitle": "Seus signos e sua estrela",
       "signs": [
-        { "name": "Signo ascendente (lagna)", "value": "Gêmeos" },
-        { "name": "Signo lunar (rashi)", "value": "Leão" },
-        { "name": "Estrela de nascimento (nakshatra)", "value": "Purva Phalguni" },
-        { "name": "Signo solar", "value": "Capricórnio" }
+        { "name": "Signo ascendente (lagna)", "value": "Áries" },
+        { "name": "Signo lunar (rashi)", "value": "Sagitário" },
+        { "name": "Estrela de nascimento (nakshatra)", "value": "Purva Ashadha" },
+        { "name": "Signo solar", "value": "Aquário" }
       ],
       "kundliTitle": "Seu kundli",
       "kundliNote": "Estilo do norte da Índia",
       "kundliCaption": "Você pode mudar para o estilo do sul da Índia.",
       "periodTitle": "O período em que você está agora",
-      "period": "Mahadasha de Rahu",
+      "period": "Mahadasha de Júpiter",
       "periodCaption": "Um mahadasha é um período longo regido por um planeta. Você também vê os períodos menores dentro dele, chamados antardashas, com as datas."
     }
   },
@@ -89,7 +89,7 @@
         "b": "Você se cadastra com e-mail ou número de telefone"
       },
       {
-        "a": "Sua data, hora e mapa de nascimento ficam no seu navegador, a menos que você ative a IA",
+        "a": "Nunca vemos sua data de nascimento, sua hora nem seu mapa",
         "b": "Eles guardam seus dados de nascimento"
       },
       {
@@ -118,7 +118,7 @@
         "body": "Leia seu mapa e seus dashas, salve em PDF ou adicione familiares e amigos para comparar os mapas de vocês."
       }
     ],
-    "zeroEgress": "O que passa pela internet: o cálculo do mapa não envia nada. Quando você busca seu local de nascimento, o nome que você digita vai para o Open-Meteo, um serviço gratuito de busca de lugares. Se você ativar a IA opcional, os dados do seu mapa vão para o serviço de IA que você escolheu, sem seu nome nem sua data de nascimento. Mesmo assim, as posições dos planetas e as datas dos períodos podem revelar sua data de nascimento. O envio de comentários e o backup no Google Drive só enviam algo quando você os usa.",
+    "zeroEgress": "O que passa pela internet: o cálculo do mapa não envia nada. Quando você busca seu local de nascimento, o nome que você digita vai para o Open-Meteo, um serviço gratuito de busca de lugares. Se você ativar a IA opcional, os dados do seu mapa vão para o serviço de IA que você escolheu, sem seu nome nem sua data de nascimento. Mesmo assim, as posições dos planetas e as datas dos períodos podem revelar sua data de nascimento. Se você nos enviar um comentário, recebemos o que você escreveu e a página em que estava.",
     "portability": "Não temos nenhuma cópia dos seus dados, então quem os leva é você. Dá para exportar tudo para um único arquivo protegido por senha e abrir esse arquivo em outro dispositivo, por exemplo para passar do Chrome no notebook para o Safari no iPhone. Você escolhe a senha ao exportar e a digita de novo ao abrir o arquivo. Se perder a senha, não temos como recuperá-la."
   },
   "who": {

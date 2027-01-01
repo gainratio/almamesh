@@ -40,19 +40,19 @@ describe('Hero', () => {
     setHasChart(false);
   });
 
-  it('renders the approved headline', () => {
+  it('says in the headline what you get, and that it is free', () => {
     renderHero();
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: 'Your Vedic birth chart, free',
-      }),
-    ).toBeTruthy();
+    const headline = screen.getByRole('heading', { level: 1 }).textContent;
+    expect(headline).toMatch(/Vedic birth chart/i);
+    expect(headline).toMatch(/free/i);
   });
 
-  it('renders the microcopy', () => {
+  it('says what to enter, what you will see, and that there is no sign-up', () => {
     renderHero();
-    expect(screen.getByText('Traditional Indian astrology')).toBeTruthy();
+    const intro = screen.getByText(/when and where you were born/i).textContent;
+    for (const promise of [/kundli/i, /nakshatra/i, /dasha.*you are in now/i, /no sign-up/i]) {
+      expect(intro).toMatch(promise);
+    }
   });
 
   it('draws the sample kundli with every planet', () => {
@@ -63,16 +63,17 @@ describe('Hero', () => {
 
   it('shows the years of the period the sample person is in', () => {
     renderHero();
-    expect(screen.getByTestId('hero-sample-chart').textContent).toContain('Rahu mahadasha2017 – 2035');
+    expect(screen.getByTestId('hero-sample-chart').textContent).toContain('2023 – 2039');
   });
 
+  // The whole card used to be hard-coded English, whatever the language.
   it('shows the sample card in the language the visitor picked', async () => {
     await i18n.changeLanguage('hi');
     renderHero();
-    const sample = screen.getByTestId('hero-sample-chart');
-    expect(sample.textContent).toContain('राहु महादशा');
-    // The whole card used to be hard-coded English.
-    expect(sample.textContent).not.toMatch(/Graha|Nakshatra|Dasha|Chart|Period/i);
+    const card = screen.getByTestId('hero-sample-chart').textContent;
+    expect(card).toContain('महादशा');
+    // No Latin words: only the chart's own two-letter planet labels ("La", "Ma").
+    expect(card).not.toMatch(/[A-Za-z]{5}/);
   });
 
   describe('first-time visitor (no local chart)', () => {

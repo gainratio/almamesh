@@ -10,32 +10,27 @@ describe('WhatYouCanDoSection', () => {
     useLanguageStore.setState({ language: 'en' });
   });
 
-  it('renders the section title', () => {
+  it('gives an unsure birth time its own card, and says it can be checked', () => {
     render(<WhatYouCanDoSection />);
-    expect(screen.getByRole('heading', { name: 'What you can do' })).toBeTruthy();
+    const card = screen.getByTestId('features-rectify').textContent;
+    expect(card).toMatch(/not sure of your birth time/i);
+    expect(card).toMatch(/birth times fit/i);
+    expect(card).toMatch(/rectification/i);
   });
 
-  it('renders the rectification as a prominent featured card', () => {
+  it('lists four things you can do', () => {
     render(<WhatYouCanDoSection />);
-    const card = screen.getByTestId('features-rectify');
-    expect(card.textContent).toContain('Not sure of your birth time?');
-    expect(card.textContent).toContain('Check your birth time before you trust the chart');
-    expect(card.textContent).toContain('birth time rectification');
-  });
-
-  it('renders the four capability items from i18n', () => {
-    render(<WhatYouCanDoSection />);
-    expect(screen.getByText('Make your chart')).toBeTruthy();
-    expect(screen.getByText('Add AI if you want it')).toBeTruthy();
-    expect(screen.getByText('Ask about your chart')).toBeTruthy();
-    expect(screen.getByText('See your dashas and transits')).toBeTruthy();
-    // The four capabilities are a list of one <li> per item.
-    const items = screen.getByRole('list').querySelectorAll('li');
-    expect(items.length).toBe(4);
+    expect(screen.getByRole('list').querySelectorAll('li')).toHaveLength(4);
   });
 
   it('says the AI explains the chart and does not calculate it', () => {
     render(<WhatYouCanDoSection />);
-    expect(screen.getByText(/The AI explains the chart AlmaMesh calculated. It does not calculate the chart itself\./)).toBeTruthy();
+    expect(screen.getByText(/The AI explains the chart .* does not calculate/i)).toBeTruthy();
+  });
+
+  it('says AI is off at first, and that the AI service may charge', () => {
+    render(<WhatYouCanDoSection />);
+    const body = screen.getByText(/AI is off until you turn it on/i).textContent;
+    expect(body).toMatch(/AI service may charge/i);
   });
 });
