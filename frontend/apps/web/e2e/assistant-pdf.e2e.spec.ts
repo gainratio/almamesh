@@ -161,23 +161,32 @@ async function expectSameYogas(page: Page, text: string): Promise<void> {
   expect(text.match(/\[(?:strong|moderate|weak)\]/g)).toHaveLength(yogas.length);
 }
 
-interface Box {
+interface DrawnButton {
   readonly left: number;
   readonly right: number;
   readonly top: number;
+  /** From the button's edge to its words. */
+  readonly inset: number;
 }
 
 /** Where the report page draws its buttons: Download PDF, Download for an AI assistant, Back. */
-async function toolbarButtons(page: Page): Promise<readonly [Box, Box, Box]> {
+async function toolbarButtons(page: Page): Promise<readonly [DrawnButton, DrawnButton, DrawnButton]> {
   const [first, second, third, ...more] = await page
     .getByTestId('report-toolbar')
     .getByRole('button')
-    .evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().toJSON() as Box));
+    .evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const words = document.createRange();
+        words.selectNodeContents(button);
+        const { left, right, top } = button.getBoundingClientRect();
+        return { left, right, top, inset: words.getBoundingClientRect().left - left };
+      }),
+    );
   if (!first || !second || !third || more.length > 0) throw new Error('the report toolbar must have three buttons');
   return [first, second, third];
 }
 
-/** One straight column on a phone, one straight row on a desktop, and never over the chart a person is reading. */
+/** One straight column on a phone, one straight row of equal buttons on a desktop, and never over the chart a person is reading. */
 async function expectToolbarInLine(page: Page): Promise<void> {
   await page.setViewportSize(PHONE);
   const [top, ...below] = await toolbarButtons(page);
@@ -188,7 +197,10 @@ async function expectToolbarInLine(page: Page): Promise<void> {
 
   await page.setViewportSize(DESKTOP);
   const [first, second, third] = await toolbarButtons(page);
-  expect([second.top, third.top]).toEqual([first.top, first.top]);
+  for (const { top, inset } of [second, third]) {
+    expect(top).toBe(first.top);
+    expect(inset, 'a button is as wide as its own words, not as its help line').toBeCloseTo(first.inset, 1);
+  }
   expect(third.left - second.right).toBeCloseTo(second.left - first.right);
 }
 

@@ -6,7 +6,7 @@
  */
 import { predictiveRequestKey, useChartLibraryStore, usePredictiveStore, useProfilesStore, type StoredChart } from '@almamesh/store';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import '../../../../i18n/config';
 import { buildEnsurePredictiveInput } from '../../../../lib/predictive';
@@ -75,6 +75,8 @@ describe('AssistantFileExport', () => {
     usePredictiveStore.getState().reset();
   });
 
+  afterEach(() => void vi.unstubAllEnvs());
+
   it('says under the button what the file is for, before anyone clicks', () => {
     render(<AssistantFileExport />);
     const hint = screen.getByText(
@@ -131,10 +133,13 @@ describe('AssistantFileExport', () => {
     expect(screen.getByRole<HTMLInputElement>('checkbox').checked).toBe(false);
   });
 
-  it('names the file without naming the person', async () => {
+  it('names the file by the day printed in it, never by the person, even when UTC is already a day ahead', async () => {
+    vi.stubEnv('TZ', 'America/Los_Angeles');
+    const snapshot = { ...NATAL.snapshot!, reference_date: '2026-06-10T03:00:00Z' };
+    useChartLibraryStore.setState({ charts: { 'chart-1': { ...STORED, sidereal_chart: { ...NATAL, snapshot } } } });
     openDialog();
     download();
-    await requestedFile();
+    expect(await requestedFile()).toContain('As-of date: 2026-06-09.');
     expect(vi.mocked(downloadAssistantPdf).mock.calls[0]![0].fileBaseName).toBe('almamesh-chart-for-ai-2026-06-09');
   });
 

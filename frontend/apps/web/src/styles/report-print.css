@@ -121,7 +121,7 @@
   gap: 4px;
 }
 
-/* Wraps to the width of its button, so the gaps between the buttons stay even. */
+/* Wraps to the width of its button. Without the two width lines the button would grow to the length of its help. */
 .report-toolbar-hint {
   width: 0;
   min-width: 100%;

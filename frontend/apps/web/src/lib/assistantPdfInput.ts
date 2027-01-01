@@ -4,8 +4,9 @@ import type { StoredChart } from '@almamesh/store';
 import type { TFunction } from 'i18next';
 
 import type { AssistantBirthDetails } from '../components/assistant-pdf/types';
-import { storedChartAnalysisInstant } from './analysisInstant';
+import { storedChartAnalysisInstant, viewerTimeZone } from './analysisInstant';
 import type { DownloadAssistantPdfInput } from './downloadAssistantPdf';
+import { predictiveReferenceInstant } from './predictive';
 import { rectificationDelta } from './rectification';
 import { ayanamsaDisplayName, buildPlaceString } from './reportData';
 
@@ -35,6 +36,8 @@ export interface AssistantPdfSource {
 export function assistantPdfInput(source: AssistantPdfSource): DownloadAssistantPdfInput {
   const { stored, birth, chart, ayanamsa, includeBirthDetails, t } = source;
   const asOf = storedChartAnalysisInstant(stored);
+  // The viewer's calendar day, like the as-of date in the file. In UTC, an evening's file would be named for tomorrow.
+  const day = predictiveReferenceInstant(asOf.instant, viewerTimeZone()).slice(0, 'YYYY-MM-DD'.length);
   return {
     chart,
     asOf,
@@ -42,6 +45,6 @@ export function assistantPdfInput(source: AssistantPdfSource): DownloadAssistant
     birthTime: { confidence: birth.birth_time_confidence, rectified: rectificationDelta(birth) !== null },
     ...(includeBirthDetails ? { birthDetails: birthDetailsOf(stored, birth) } : {}),
     t,
-    fileBaseName: `almamesh-chart-for-ai-${asOf.instant.toISOString().slice(0, 'YYYY-MM-DD'.length)}`,
+    fileBaseName: `almamesh-chart-for-ai-${day}`,
   };
 }
