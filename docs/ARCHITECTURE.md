@@ -170,9 +170,11 @@ runs in memory for that tab, the engine's bundle cache does too, and a notice
 says plainly that nothing is kept after the tab closes or reloads, with a link
 to export a backup. It never falls back to IndexedDB or localStorage. When the
 browser blocks site storage entirely (Safari "Block all cookies") or the OPFS
-probe never answers, AlmaMesh shows a storage block screen with the steps for
-that browser, an "Allow storage" button (`navigator.storage.persist()`), and
-"Check again", which re-probes OPFS and continues into the app without a reload.
+probe never answers, the public pages still open: the landing page, the
+calculator pages and the legal pages work without storage. Any page that needs a
+chart shows a storage block screen instead, with the steps for that browser, an
+"Allow storage" button (`navigator.storage.persist()`), and "Check again", which
+re-probes OPFS and continues into the app without a reload.
 
 The key portability path is deliberately browser-independent: Chrome exports
 one encrypted `.almamesh` file, the user transfers it to an iPhone, and iOS

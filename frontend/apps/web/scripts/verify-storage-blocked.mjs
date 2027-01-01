@@ -13,9 +13,10 @@
  * WebKit allows storage by default, so the existing WebKit lane never saw it.
  *
  * This script reproduces that browser state with an init script, then
- * requires: no uncaught page error on /welcome or /onboarding, and a visible
- * explanation on /onboarding and /dashboard. A control pass with storage
- * allowed requires the normal onboarding form, no notice, and no page errors.
+ * requires: no uncaught page error anywhere, the public pages rendered as
+ * usual, and a visible explanation on /onboarding and /dashboard and after
+ * "Generate my chart". A control pass with storage allowed requires the normal
+ * onboarding form, no notice, and no page errors.
  *
  * `--journey` additionally onboards for real and requires the dashboard chart
  * (persistent profile). Dagger passes it to the Chromium run only: Linux
@@ -29,7 +30,8 @@
  * 2026-10-11: the app runs on SQLite in memory there and says so (no block
  * screen, never IndexedDB). --journey also requires the dashboard chart.
  *
- * STORAGE_BLOCKED_SCREENSHOT_DIR=<dir> saves both block screens as PNGs.
+ * STORAGE_BLOCKED_SCREENSHOT_DIR=<dir> saves the landing page and both block
+ * screens as PNGs.
  *
  * Usage:
  *   node scripts/verify-storage-blocked.mjs http://127.0.0.1:4200 --browser=webkit
@@ -94,6 +96,18 @@ const PERMISSION_COPY = /permission to store data on this device/i
 
 /** How long the block screen (or, OPFS refused, the in-memory notice) may take to appear. */
 const BLOCK_SCREEN_BUDGET_MS = 20_000
+
+/** They need no storage, so they must render while it is blocked. */
+const PUBLIC_PATHS = ['/', '/welcome', '/free-kundli', '/privacy']
+
+/** React rendered the page. The prerendered HTML it replaces has no React keys. */
+async function waitForReact(page) {
+  await page.waitForFunction(
+    () => Object.keys(document.querySelector('h1') ?? {}).some((key) => key.startsWith('__react')),
+    undefined,
+    { timeout: BLOCK_SCREEN_BUDGET_MS },
+  )
+}
 
 /** Assert the block screen is the whole story: clear copy, numbered steps, both buttons. */
 async function expectBlockScreen(page, label) {
@@ -161,10 +175,23 @@ try {
   const blocked = await browser.newContext({ serviceWorkers: 'block' })
   await blocked.addInitScript(blockSiteStorage)
 
-  const welcome = await visit(blocked, '/welcome')
-  await welcome.page.getByRole('heading', { level: 1 }).waitFor({ timeout: 15_000 })
-  await welcome.page.waitForTimeout(2_000)
-  invariant(welcome.pageErrors.length === 0, `blocked storage threw on /welcome: ${welcome.pageErrors.join(' | ')}`)
+  for (const path of PUBLIC_PATHS) {
+    const visited = await visit(blocked, path)
+    await waitForReact(visited.page)
+    invariant(visited.pageErrors.length === 0, `blocked storage threw on ${path}: ${visited.pageErrors.join(' | ')}`)
+    invariant(!(await visited.page.getByTestId('storage-blocked-notice').isVisible()), `${path} showed the block screen instead of the page`)
+    if (process.env.STORAGE_BLOCKED_SCREENSHOT_DIR && path === '/') {
+      await visited.page.screenshot({
+        path: join(process.env.STORAGE_BLOCKED_SCREENSHOT_DIR, `block-all-landing-${BROWSER_NAME}.png`),
+      })
+    }
+  }
+
+  const landing = await visit(blocked, '/')
+  await waitForReact(landing.page)
+  await landing.page.getByTestId('hero-cta').click()
+  await expectBlockScreen(landing.page, 'block-all: starting a chart from /')
+  invariant(landing.pageErrors.length === 0, `blocked storage threw when starting a chart: ${landing.pageErrors.join(' | ')}`)
 
   for (const path of ['/onboarding', '/dashboard']) {
     const visited = await visit(blocked, path)
@@ -257,7 +284,7 @@ try {
     console.log('storage-blocked: skipped Linux WebKit durable-storage control (nested-Worker OPFS unsupported)')
   }
 
-  console.log(`storage-blocked: ${BROWSER_NAME} renders /welcome, explains /onboarding + /dashboard when blocked, ${canProveDurableStorage ? (RUN_JOURNEY ? 'renders the dashboard chart' : 'renders onboarding') : 'leaves durable-storage proof to a supported engine'}, no page errors`)
+  console.log(`storage-blocked: ${BROWSER_NAME} renders ${PUBLIC_PATHS.join(' ')}, explains /onboarding + /dashboard when blocked, ${canProveDurableStorage ? (RUN_JOURNEY ? 'renders the dashboard chart' : 'renders onboarding') : 'leaves durable-storage proof to a supported engine'}, no page errors`)
 } finally {
   await browser.close()
 }

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useChartEngine } from '../providers/chartEngineContext'
+import { useOptionalChartEngine } from '../providers/chartEngineContext'
 
 /**
  * Handlers that prewarm the in-browser engine the moment a visitor shows intent.
@@ -16,6 +16,9 @@ import { useChartEngine } from '../providers/chartEngineContext'
  * Each handler calls the context's idempotent `startBootstrap()`, so the boot
  * begins on the FIRST sign of intent (hover, keyboard focus, or click) and any
  * later intent is a no-op — the bundle sync is launched at most once.
+ *
+ * Outside the runtime provider (the build-time prerender, or a browser that
+ * refuses storage) there is no engine to warm, and the handlers do nothing.
  */
 export interface PrewarmEngineHandlers {
   /** Bind to `onPointerEnter` — warm on hover (the earliest, cheapest signal). */
@@ -27,13 +30,9 @@ export interface PrewarmEngineHandlers {
 }
 
 export function usePrewarmEngineOnIntent(): PrewarmEngineHandlers {
-  const { startBootstrap } = useChartEngine()
-  return useMemo(
-    () => ({
-      onPointerEnter: () => startBootstrap(),
-      onFocus: () => startBootstrap(),
-      onClick: () => startBootstrap(),
-    }),
-    [startBootstrap],
-  )
+  const startBootstrap = useOptionalChartEngine()?.startBootstrap
+  return useMemo(() => {
+    const prewarm = (): void => startBootstrap?.()
+    return { onPointerEnter: prewarm, onFocus: prewarm, onClick: prewarm }
+  }, [startBootstrap])
 }

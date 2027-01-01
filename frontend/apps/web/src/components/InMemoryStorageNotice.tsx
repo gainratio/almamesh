@@ -1,7 +1,7 @@
-import { useSyncExternalStore, type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { portableStatePersistence, subscribePortableStatePersistence } from '@almamesh/store'
+import { usePortablePersistence } from '../hooks/usePortablePersistence'
 
 /**
  * The browser refuses on-device storage (Safari Private Browsing), so the app
@@ -10,11 +10,7 @@ import { portableStatePersistence, subscribePortableStatePersistence } from '@al
  */
 export function InMemoryStorageNotice(): ReactElement | null {
   const { t } = useTranslation()
-  const persistence = useSyncExternalStore(
-    subscribePortableStatePersistence,
-    portableStatePersistence,
-    portableStatePersistence,
-  )
+  const persistence = usePortablePersistence()
   if (persistence !== 'memory') return null
   return (
     <div

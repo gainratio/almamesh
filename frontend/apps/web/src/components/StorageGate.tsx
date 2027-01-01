@@ -1,5 +1,5 @@
-import { useSyncExternalStore, type ReactNode } from 'react';
-import { portableStatePersistence, subscribePortableStatePersistence } from '@almamesh/store';
+import type { ReactNode } from 'react';
+import { usePortablePersistence } from '../hooks/usePortablePersistence';
 import { DatabaseUnavailableCard, StorageBlockedScreen } from './storage/StorageBlockedScreen';
 import { useStorageRecheck } from './storage/useStorageRecheck';
 
@@ -19,11 +19,7 @@ interface StorageGateProps {
 }
 
 export function StorageGate({ children }: StorageGateProps) {
-  const persistence = useSyncExternalStore(
-    subscribePortableStatePersistence,
-    portableStatePersistence,
-    portableStatePersistence,
-  );
+  const persistence = usePortablePersistence();
   const recheck = useStorageRecheck();
   if (recheck.siteBlocked) return <StorageBlockedScreen reason="site-storage-blocked" recheck={recheck} />;
   if (persistence === 'blocked') return <StorageBlockedScreen reason="storage-blocked" recheck={recheck} />;

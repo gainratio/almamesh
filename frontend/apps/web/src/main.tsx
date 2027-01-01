@@ -91,8 +91,8 @@ async function bootstrap(): Promise<void> {
   const root = ReactDOM.createRoot(document.getElementById('root')!)
   const hydration = initializePortableState()
   // SQLite on OPFS is the only store. While the browser refuses it, hydration
-  // waits for "Check again"; render the block screen now instead of a blank
-  // page, and render the app once the user has allowed storage (no reload).
+  // waits for "Check again"; show the public pages (and the storage message on
+  // the chart pages) now, and the app once storage is allowed (no reload).
   if ((await startupOutcome(hydration)) === 'blocked') {
     root.render(
       <Shell>

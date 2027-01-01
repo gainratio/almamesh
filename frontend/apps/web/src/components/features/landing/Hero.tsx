@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cn, buttonVariants } from '../../ui';
 import { useChartCta } from '../../../hooks/useChartCta';
+import { usePortablePersistence } from '../../../hooks/usePortablePersistence';
 import { HeroForceField } from './HeroForceField';
 import { GITHUB_URL, GithubMark } from './LandingFooter';
 import { lazyWithRetry } from '../../../lib/lazyWithRetry';
@@ -24,11 +25,14 @@ const RestoreFromBackup = lazyWithRetry(async () => {
  * with a saved chart gets "Open my chart" → straight to the dashboard.
  *
  * A first-time visitor also gets "Restore from a backup": someone moving to a
- * new phone restores their file here instead of creating a chart first.
+ * new phone restores their file here instead of creating a chart first. While
+ * the browser refuses storage a restore could not be saved, so it is not offered.
  */
 export function Hero(): ReactElement {
   const { t } = useTranslation('landing');
   const { to, labelKey, intentProps } = useChartCta();
+  const persistence = usePortablePersistence();
+  const canSave = persistence !== 'blocked' && persistence !== 'unavailable';
 
   const whatItems = t('what.items', { returnObjects: true }) as string[];
 
@@ -91,7 +95,7 @@ export function Hero(): ReactElement {
             {t(`hero.${labelKey}`)}
           </Link>
 
-          {labelKey === 'cta' && (
+          {labelKey === 'cta' && canSave && (
             <Suspense fallback={null}>
               <RestoreFromBackup />
             </Suspense>

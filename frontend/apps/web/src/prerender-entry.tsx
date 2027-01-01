@@ -10,9 +10,7 @@
  *
  * It deliberately does NOT render `App.tsx` / `AppLayout` / the runtime
  * provider: the engine, workers, and OPFS are browser-only and the private
- * routes stay client-rendered. `usePrewarmEngineOnIntent` (landing CTAs) needs
- * a ChartEngineContext, so a no-op stub is provided — type-only imports keep
- * `@almamesh/browser` runtime code OUT of this graph.
+ * routes stay client-rendered.
  *
  * Hydration is intentionally NOT used: `main.tsx` keeps `createRoot().render()`
  * which replaces the prerendered markup once React mounts (every page sits
@@ -34,10 +32,6 @@ import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 
 import i18n from './i18n/config';
-import {
-  ChartEngineContext,
-  type ChartEngineContextValue,
-} from './providers/chartEngineContext';
 import Landing from './pages/Landing';
 import FreeKundli from './pages/FreeKundli';
 import BirthChart from './pages/BirthChart';
@@ -55,17 +49,6 @@ import {
   headElementsFor,
   type HeadElement,
 } from './seo/routeHead';
-
-/** No-op engine context: prerendering never boots (or needs) the engine. */
-const engineStub: ChartEngineContextValue = {
-  engine: null,
-  stage: null,
-  error: null,
-  meta: null,
-  reboot: () => Promise.reject(new Error('engine unavailable during build-time prerender')),
-  whenReady: () => Promise.reject(new Error('engine unavailable during build-time prerender')),
-  startBootstrap: () => {},
-};
 
 function HomeLanding(): ReactElement {
   return <Landing variant="home" />;
@@ -124,11 +107,9 @@ export async function prerender(data: { url: string }): Promise<PrerenderResult>
 
   const html = renderToString(
     <I18nextProvider i18n={i18n}>
-      <ChartEngineContext.Provider value={engineStub}>
-        <MemoryRouter initialEntries={[path]}>
-          <Page />
-        </MemoryRouter>
-      </ChartEngineContext.Provider>
+      <MemoryRouter initialEntries={[path]}>
+        <Page />
+      </MemoryRouter>
     </I18nextProvider>,
   );
 
