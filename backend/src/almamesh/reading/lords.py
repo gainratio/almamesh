@@ -9,6 +9,7 @@ from almamesh.reading.common import sign_index_of, sign_key
 from almamesh.reading.functional import functional_nature
 from almamesh.schemas.reading import NatalLord
 from almamesh.schemas.vargas import DivisionalChart
+from almamesh.yogas.primitives import is_overall_shape
 
 if TYPE_CHECKING:
     from almamesh.reading.classical import ChartLords
@@ -22,9 +23,13 @@ def _varga_sign(vargas: VargaContext, chart: DivisionalChart, graha: PlanetName)
     return sign_key(sign_index_of(vargas.charts[chart].placements[graha].sign))
 
 
-def _yogas_of(natal: SiderealContext, graha: PlanetName) -> list[str]:
-    """Names of the natal yogas that involve ``graha``, first occurrence order."""
-    return list(dict.fromkeys(y.name for y in natal.yogas if graha in y.planets_involved))
+def yogas_of(natal: SiderealContext, graha: PlanetName) -> list[str]:
+    """Names of the natal yogas that involve ``graha``, first occurrence order.
+
+    The overall shape of the chart involves every planet, so it says nothing about one.
+    """
+    own = (y for y in natal.yogas if graha in y.planets_involved and not is_overall_shape(y))
+    return list(dict.fromkeys(yoga.name for yoga in own))
 
 
 def _natal_lord(
@@ -45,7 +50,7 @@ def _natal_lord(
         d9_sign=_varga_sign(vargas, DivisionalChart.D9, graha),
         d10_sign=_varga_sign(vargas, DivisionalChart.D10, graha),
         vargottama=graha.value in vargottama,
-        yogas=_yogas_of(natal, graha),
+        yogas=yogas_of(natal, graha),
     )
 
 
@@ -55,4 +60,4 @@ def natal_lords(lords: ChartLords, vargas: VargaContext) -> dict[PlanetName, Nat
     return {graha: _natal_lord(lords, vargas, graha, vargottama) for graha in PlanetName}
 
 
-__all__ = ["natal_lords"]
+__all__ = ["natal_lords", "yogas_of"]

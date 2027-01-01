@@ -5,10 +5,12 @@ from __future__ import annotations
 from itertools import combinations
 
 from almamesh.constants.astrology import PlanetName
-from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData
+from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaNature
 from almamesh.yogas.lordship import DUSTHANA_HOUSES, house_lord
 from almamesh.yogas.primitives import (
     CLASSICAL_SEVEN,
+    YogaFamily,
+    YogaKind,
     formation,
     in_exchange,
     make_yoga,
@@ -19,12 +21,26 @@ _SRC_PARIVARTANA = "Parivartana (exchange) sambandha; Maha/Khala/Dainya per the 
 _SRC_DHANA = "BPHS, Dhana-yoga adhyaya: associations of the 2nd/5th/9th/11th lords"
 
 
-def _parivartana_subtype(houses: set[int]) -> tuple[str, str]:
+def _parivartana_kind(key: str, nature: YogaNature) -> YogaKind:
+    effects = "The two houses' agendas become interlocked and mutually felt"
+    return YogaKind(key, "Parivartana Yoga", "special", nature, effects)
+
+
+# Natures per Phaladeepika 6.32-34: Maha helps, Khala swings, Dainya troubles.
+_MAHA = _parivartana_kind("parivartana_maha", "supportive")
+_KHALA = _parivartana_kind("parivartana_khala", "mixed")
+_DAINYA = _parivartana_kind("parivartana_dainya", "challenging")
+_DHANA = YogaKind(
+    "dhana", "Dhana Yoga", "dhana", "supportive", "Wealth accumulation through the linked houses"
+)
+
+
+def _parivartana_subtype(houses: set[int]) -> tuple[YogaKind, str]:
     if houses & DUSTHANA_HOUSES:
-        return "dainya", "Dainya"
+        return _DAINYA, "dainya"
     if 3 in houses:
-        return "khala", "Khala"
-    return "maha", "Maha"
+        return _KHALA, "khala"
+    return _MAHA, "maha"
 
 
 def rule_parivartana(chart: SiderealContext) -> list[YogaData]:
@@ -38,23 +54,22 @@ def rule_parivartana(chart: SiderealContext) -> list[YogaData]:
 
 def _parivartana_yoga(chart: SiderealContext, a: PlanetPosition, b: PlanetPosition) -> YogaData:
     houses = {a.house, b.house}
-    rule_key, label = _parivartana_subtype(houses)
+    kind, subtype = _parivartana_subtype(houses)
     description = (
-        f"{label} Parivartana: {a.name.value.capitalize()} and {b.name.value.capitalize()} "
-        f"exchange signs (houses {' and '.join(ordinal(h) for h in sorted(houses))})"
+        f"{subtype.capitalize()} Parivartana: {a.name.value.capitalize()} and "
+        f"{b.name.value.capitalize()} exchange signs "
+        f"(houses {' and '.join(ordinal(h) for h in sorted(houses))})"
     )
     return make_yoga(
         chart,
-        name="Parivartana Yoga",
+        kind,
         display_name=f"Parivartana Yoga ({description})",
-        category="special",
         description=description,
-        effects="The two houses' agendas become interlocked and mutually felt",
         planets=[a.name, b.name],
         houses=sorted(houses),
         formation_rules=[
             formation(
-                f"parivartana.{rule_key}",
+                f"parivartana.{subtype}",
                 description,
                 _SRC_PARIVARTANA,
                 [a.name, b.name],
@@ -133,12 +148,16 @@ def _dhana_yoga(
 ) -> YogaData:
     return make_yoga(
         chart,
-        name="Dhana Yoga",
+        _DHANA,
         display_name=f"Dhana Yoga ({detail})",
-        category="dhana",
         description=detail,
-        effects="Wealth accumulation through the linked houses",
         planets=planets,
         houses=houses,
         formation_rules=[formation(rule_id, detail, _SRC_DHANA, planets, houses)],
     )
+
+
+FAMILY = YogaFamily(
+    kinds=(_MAHA, _KHALA, _DAINYA, _DHANA),
+    rules=(("parivartana", rule_parivartana), ("dhana", rule_dhana)),
+)

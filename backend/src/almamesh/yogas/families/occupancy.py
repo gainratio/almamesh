@@ -13,6 +13,8 @@ from almamesh.yogas.primitives import (
     MOON,
     SUN,
     VENUS,
+    YogaFamily,
+    YogaKind,
     formation,
     hemming_kind,
     make_yoga,
@@ -24,6 +26,43 @@ _SRC_AMALA = "Phaladeepika (Amala yoga); benefic/malefic nature per BPHS ch. 3"
 _SRC_KARTARI = "Phaladeepika (Shubha/Papa Kartari)"
 _SRC_CHATUSSAGARA = "300IC (Chatussagara: all four kendras occupied)"
 _SRC_SARASWATI = "Phaladeepika (Saraswati yoga)"
+
+
+_AMALA = YogaKind(
+    "amala",
+    "Amala Yoga",
+    "auspicious",
+    "supportive",
+    "Lasting, unblemished reputation through righteous deeds",
+)
+_SHUBHA_KARTARI = YogaKind(
+    "shubha_kartari",
+    "Shubha Kartari Yoga",
+    "auspicious",
+    "supportive",
+    "Protection and support around the self",
+)
+_PAPA_KARTARI = YogaKind(
+    "papa_kartari",
+    "Papa Kartari Yoga",
+    "dosha",
+    "challenging",
+    "Pressure and constraint around the self",
+)
+_CHATUSSAGARA = YogaKind(
+    "chatussagara",
+    "Chatussagara Yoga",
+    "special",
+    "supportive",
+    "Stability and renown spanning the four quarters",
+)
+_SARASWATI = YogaKind(
+    "saraswati",
+    "Saraswati Yoga",
+    "auspicious",
+    "supportive",
+    "Learning, eloquence and creative intelligence",
+)
 
 
 def _benefic_only_tenth(
@@ -61,11 +100,9 @@ def _amala_yoga(
 ) -> YogaData:
     return make_yoga(
         chart,
-        name="Amala Yoga",
+        _AMALA,
         display_name="Amala Yoga (a stainless 10th: benefics only)",
-        category="auspicious",
         description="The 10th from Lagna or Moon occupied by benefics alone",
-        effects="Lasting, unblemished reputation through righteous deeds",
         planets=[p.name for p in involved],
         houses=[p.house for p in involved],
         formation_rules=fired,
@@ -99,41 +136,22 @@ def rule_kartari(chart: SiderealContext) -> list[YogaData]:
     return [_kartari_yoga(chart, twelfth + second, shubha=kind)]
 
 
-# (name, occupant kind, category, rule id, effects) for the two hemmings.
-_KARTARI_SPECS: dict[bool, tuple[str, str, str, str, str]] = {
-    True: (
-        "Shubha Kartari Yoga",
-        "benefics",
-        "auspicious",
-        "kartari.shubha",
-        "Protection and support around the self",
-    ),
-    False: (
-        "Papa Kartari Yoga",
-        "malefics",
-        "dosha",
-        "kartari.papa",
-        "Pressure and constraint around the self",
-    ),
-}
-
-
 def _kartari_yoga(
     chart: SiderealContext, occupants: list[PlanetPosition], *, shubha: bool
 ) -> YogaData:
-    name, kind, category, rule_id, effects = _KARTARI_SPECS[shubha]
-    description = f"The lagna hemmed: only {kind} occupy the 12th and 2nd"
+    kind = _SHUBHA_KARTARI if shubha else _PAPA_KARTARI
+    side = "shubha" if shubha else "papa"
+    hemmed_by = "benefics" if shubha else "malefics"
+    description = f"The lagna hemmed: only {hemmed_by} occupy the 12th and 2nd"
     planets = [p.name for p in occupants]
     return make_yoga(
         chart,
-        name=name,
-        display_name=f"{name} ({description})",
-        category=category,
+        kind,
+        display_name=f"{kind.name} ({description})",
         description=description,
-        effects=effects,
         planets=planets,
         houses=[2, 12],
-        formation_rules=[formation(rule_id, description, _SRC_KARTARI, planets, [2, 12])],
+        formation_rules=[formation(f"kartari.{side}", description, _SRC_KARTARI, planets, [2, 12])],
     )
 
 
@@ -151,11 +169,9 @@ def rule_chatussagara(chart: SiderealContext) -> list[YogaData]:
     return [
         make_yoga(
             chart,
-            name="Chatussagara Yoga",
+            _CHATUSSAGARA,
             display_name=f"Chatussagara Yoga ({description})",
-            category="special",
             description=description,
-            effects="Stability and renown spanning the four quarters",
             planets=planets,
             houses=sorted(KENDRA_HOUSES),
             formation_rules=[
@@ -206,11 +222,9 @@ def rule_saraswati(chart: SiderealContext) -> list[YogaData]:
     return [
         make_yoga(
             chart,
-            name="Saraswati Yoga",
+            _SARASWATI,
             display_name=f"Saraswati Yoga ({description})",
-            category="auspicious",
             description=description,
-            effects="Learning, eloquence and creative intelligence",
             planets=planets,
             houses=houses,
             formation_rules=[
@@ -224,3 +238,14 @@ def rule_saraswati(chart: SiderealContext) -> list[YogaData]:
             ],
         )
     ]
+
+
+FAMILY = YogaFamily(
+    kinds=(_AMALA, _SHUBHA_KARTARI, _PAPA_KARTARI, _CHATUSSAGARA, _SARASWATI),
+    rules=(
+        ("amala", rule_amala),
+        ("kartari", rule_kartari),
+        ("chatussagara", rule_chatussagara),
+        ("saraswati", rule_saraswati),
+    ),
+)

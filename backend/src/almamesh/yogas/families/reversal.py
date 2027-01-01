@@ -8,6 +8,8 @@ from almamesh.yogas.lordship import DUSTHANA_HOUSES, KENDRA_HOUSES, house_lord
 from almamesh.yogas.primitives import (
     CLASSICAL_SEVEN,
     MOON,
+    YogaFamily,
+    YogaKind,
     formation,
     make_yoga,
     ordinal,
@@ -17,6 +19,33 @@ from almamesh.yogas.primitives import (
 
 _SRC_NEECHA_BHANGA = "Neecha-bhanga conditions per Phaladeepika and Jataka Parijata"
 _SRC_VIPAREETA = "UK: Vipareeta Raja Yoga (Harsha/Sarala/Vimala - dusthana lords in dusthanas)"
+
+
+_NEECHA_BHANGA = YogaKind(
+    "neecha_bhanga",
+    "Neecha Bhanga Raja Yoga",
+    "raja",
+    "supportive",
+    "Weakness transformed into eventual rise",
+)
+
+
+def _vipareeta_kind(key: str) -> YogaKind:
+    return YogaKind(
+        key,
+        "Vipareeta Raja Yoga",
+        "raja",
+        "mixed",
+        "Rise precipitated through adversity and its reversal",
+    )
+
+
+# The Phaladeepika 6.57 names for the 6th, 8th and 12th lords in a dusthana.
+_VIPAREETA_SUBTYPES = (
+    (6, "harsha", _vipareeta_kind("vipareeta_harsha")),
+    (8, "sarala", _vipareeta_kind("vipareeta_sarala")),
+    (12, "vimala", _vipareeta_kind("vipareeta_vimala")),
+)
 
 
 def _in_kendra_from(chart: SiderealContext, pos: PlanetPosition) -> list[str]:
@@ -119,53 +148,46 @@ def _neecha_bhanga_yoga(
     houses = sorted({house for rule in conditions for house in rule.houses})
     return make_yoga(
         chart,
-        name="Neecha Bhanga Raja Yoga",
+        _NEECHA_BHANGA,
         display_name=(
             f"Neecha Bhanga Raja Yoga (debilitated {deb.name.value.capitalize()} cancelled: "
             f"{len(conditions)} condition(s))"
         ),
-        category="raja",
         description=f"Debilitation of {deb.name.value.capitalize()} is cancelled",
-        effects="Weakness transformed into eventual rise",
         planets=planets,
         houses=houses,
         formation_rules=conditions,
     )
 
 
-_VIPAREETA_SUBTYPES = ((6, "harsha", "Harsha"), (8, "sarala", "Sarala"), (12, "vimala", "Vimala"))
-
-
 def rule_vipareeta(chart: SiderealContext) -> list[YogaData]:
     """Dusthana lords placed in dusthanas: Harsha/Sarala/Vimala (UK)."""
     out: list[YogaData] = []
-    for house, rule_key, label in _VIPAREETA_SUBTYPES:
+    for house, subtype, kind in _VIPAREETA_SUBTYPES:
         lord = chart.planets[house_lord(house, chart.lagna.sign)]
         if lord.house not in DUSTHANA_HOUSES:
             continue
-        out.append(_vipareeta_yoga(chart, house, rule_key, label, lord))
+        out.append(_vipareeta_yoga(chart, kind, subtype, house, lord))
     return out
 
 
 def _vipareeta_yoga(
-    chart: SiderealContext, house: int, rule_key: str, label: str, lord: PlanetPosition
+    chart: SiderealContext, kind: YogaKind, subtype: str, house: int, lord: PlanetPosition
 ) -> YogaData:
     description = (
-        f"{label}: the {ordinal(house)} lord {lord.name.value.capitalize()} "
+        f"{subtype.capitalize()}: the {ordinal(house)} lord {lord.name.value.capitalize()} "
         f"placed in the {ordinal(lord.house)} (dusthana)"
     )
     return make_yoga(
         chart,
-        name="Vipareeta Raja Yoga",
+        kind,
         display_name=f"Vipareeta Raja Yoga ({description})",
-        category="raja",
         description=description,
-        effects="Rise precipitated through adversity and its reversal",
         planets=[lord.name],
         houses=[house, lord.house],
         formation_rules=[
             formation(
-                f"vipareeta.{rule_key}",
+                f"vipareeta.{subtype}",
                 description,
                 _SRC_VIPAREETA,
                 [lord.name],
@@ -173,3 +195,12 @@ def _vipareeta_yoga(
             )
         ],
     )
+
+
+FAMILY = YogaFamily(
+    kinds=(_NEECHA_BHANGA, *(kind for _, _, kind in _VIPAREETA_SUBTYPES)),
+    rules=(
+        ("neecha_bhanga", rule_neecha_bhanga),
+        ("vipareeta", rule_vipareeta),
+    ),
+)

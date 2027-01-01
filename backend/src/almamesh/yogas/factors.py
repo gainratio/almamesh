@@ -24,6 +24,12 @@ Strength rule (documented, not tunable) — ONE rule, applied once:
 3. grade = a bucketing of that same percentage: strong >= 75%, moderate >= 40%,
    else weak (``band_for_pct``).
 
+Strength answers one question for every yoga: how firmly does this pattern show?
+The marks describe the planets. A supportive yoga shows more when its planets are
+in good shape. A challenging yoga shows more when they are in poor shape, so step 2
+reads the same scale from the other end: 100 * (max_favorable - net) / (span).
+"Strong" on a challenging yoga therefore means "pronounced", never "good news".
+
 The word is derived from the number, never computed alongside it. A yoga can
 therefore never print "45% . weak": see ``tests/test_yoga_grade_band_agreement``,
 which enumerates the achievable lattice and asserts agreement at every point.
@@ -35,6 +41,7 @@ from almamesh.constants.astrology import Dignity, PlanetName
 from almamesh.schemas.astrology import (
     PlanetPosition,
     YogaGrade,
+    YogaNature,
     YogaStrengthFactor,
 )
 from almamesh.yogas.combustion import COMBUSTION_ORBS_DEG
@@ -204,29 +211,31 @@ def _max_unfavorable(pos: PlanetPosition) -> int:
     return 2 + int(pos.name in _CAN_COMBUST)
 
 
-def _strength_pct(net: int, max_favorable: int, max_unfavorable: int) -> float:
-    """Linear map of net marks onto [0, 100] over the achievable [-M-, +M+] range.
+def _strength_pct(marks: int, span: int) -> float:
+    """Linear map of ``marks`` out of an achievable ``span`` onto [0, 100].
 
     Linear (not log) because the mark lattice is small, bounded, and every mark
     is defined equal — there is no diminishing-returns structure to honor.
     """
-    span = max_favorable + max_unfavorable
     if span <= 0:  # unreachable for a non-empty planet set; guarded, not silent
         return 50.0
-    raw = 100.0 * (net + max_unfavorable) / span
-    return round(min(100.0, max(0.0, raw)), 2)
+    return round(min(100.0, max(0.0, 100.0 * marks / span)), 2)
 
 
-def favorability(positions: list[PlanetPosition]) -> tuple[int, int, int, float]:
+def favorability(
+    positions: list[PlanetPosition], nature: YogaNature = "supportive"
+) -> tuple[int, int, int, float]:
     """Signed net marks, the yoga's own max-favorable/max-unfavorable range, and
     the calibrated structural strength %.
 
-    Returns ``(net, max_favorable, max_unfavorable, strength_pct)``.
+    Returns ``(net, max_favorable, max_unfavorable, strength_pct)``. ``nature``
+    changes only the percentage: see the module docstring.
     """
     net = sum(_net_marks(pos) for pos in positions)
     max_favorable = sum(_max_favorable(pos) for pos in positions)
     max_unfavorable = sum(_max_unfavorable(pos) for pos in positions)
-    pct = _strength_pct(net, max_favorable, max_unfavorable)
+    marks = max_favorable - net if nature == "challenging" else net + max_unfavorable
+    pct = _strength_pct(marks, max_favorable + max_unfavorable)
     return net, max_favorable, max_unfavorable, pct
 
 
@@ -244,11 +253,11 @@ def band_for_pct(pct: float) -> YogaGrade:
     return "weak"
 
 
-def grade_for(positions: list[PlanetPosition]) -> YogaGrade:
+def grade_for(positions: list[PlanetPosition], nature: YogaNature = "supportive") -> YogaGrade:
     """The qualitative grade, derived from the SAME number the report prints.
 
     The word is a bucketing of ``strength_pct`` and nothing else, so "45% · weak"
     is unreachable by construction (see ``tests/test_yoga_grade_band_agreement``,
     which enumerates the achievable lattice and asserts it at every point).
     """
-    return band_for_pct(favorability(positions)[3])
+    return band_for_pct(favorability(positions, nature)[3])

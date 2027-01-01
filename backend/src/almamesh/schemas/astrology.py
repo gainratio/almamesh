@@ -216,6 +216,18 @@ class YogaFormationRule(BaseModel):
     houses: list[int] = []
 
 
+class YogaCancellation(YogaFormationRule):
+    """A condition in the same chart that the texts say undoes or eases a yoga."""
+
+    effect: Literal["cancels", "softens"]
+
+
+# What the texts associate a yoga with. "mixed" = good and hard things together;
+# it is also the honest reading of a yoga stored before this field existed.
+YogaNature = Literal["supportive", "challenging", "mixed"]
+# "modern" = a name in popular use that the classical texts do not contain.
+YogaTradition = Literal["classical", "modern"]
+
 YogaDashaLevel = Literal["maha", "antar", "pratyantar"]
 YogaActivationStatus = Literal["direct", "indirect", "dormant"]
 YogaMitigationKind = Literal["combust", "debilitated", "dusthana", "lagna_near_cusp"]
@@ -270,9 +282,13 @@ class YogaData(BaseModel):
     empty-Neechabhanga bug) impossible at the schema level — fail loud.
     """
 
+    # Stable id of the yoga in ``almamesh.yogas.catalog``; "" on older stored payloads.
+    key: str = ""
     name: str
     display_name: str
     category: str
+    nature: YogaNature = "mixed"
+    tradition: YogaTradition = "classical"
     description: str
     effects: str
     grade: YogaGrade
@@ -283,7 +299,8 @@ class YogaData(BaseModel):
     # ``max_favorable``/``max_unfavorable`` are the yoga's OWN achievable range
     # (per-planet dignity/house/retrograde-or-combust where applicable), so the %
     # is chart-invariant rather than yoga-size-dependent. ``strength_pct`` is the
-    # linear anchor 100·(net + max_unfavorable)/(max_favorable + max_unfavorable).
+    # linear anchor 100·(net + max_unfavorable)/(max_favorable + max_unfavorable),
+    # read from the other end for a challenging yoga (``almamesh.yogas.factors``).
     # ``strength_tier`` is always "structural": a Layer-2 MODEL output over the
     # uniform ±1 mark lattice, NEVER an empirically-measured fact. ---
     net_marks: int = 0
@@ -295,6 +312,7 @@ class YogaData(BaseModel):
     houses_involved: list[int] = Field(min_length=1)
     planetary_signature: str
     formation_rules: list[YogaFormationRule] = Field(min_length=1)
+    cancellations: list[YogaCancellation] = Field(default_factory=list)
     dasha_activation: YogaDashaActivation | None = None
 
 
@@ -336,6 +354,9 @@ class SiderealContext(BaseModel):
     houses: dict[int, HouseCuspData]
     dashas: VimshottariDashaData
     yogas: list[YogaData]
+    # Which yoga catalogue (``almamesh.yogas.catalog``) produced ``yogas``. 0 = saved
+    # before catalogues had versions; a lower value than today's means "recompute".
+    yoga_catalog_version: int = 0
     # D9 Navamsa divisional chart (additive; D1 fields stay byte-stable).
     navamsa: NavamsaChart | None = None
 

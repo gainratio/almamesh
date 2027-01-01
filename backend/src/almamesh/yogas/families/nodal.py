@@ -4,9 +4,20 @@ from __future__ import annotations
 
 from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import SiderealContext, YogaData
-from almamesh.yogas.primitives import CLASSICAL_SEVEN, formation, make_yoga
+from almamesh.yogas.primitives import CLASSICAL_SEVEN, YogaFamily, YogaKind, formation, make_yoga
 
 _SRC_KALA_SARPA = "Traditional dosha (post-BPHS nibandha): all grahas hemmed by the nodal axis"
+
+
+# No classical text in our sources names this yoga, hence "modern".
+_KALA_SARPA = YogaKind(
+    "kala_sarpa",
+    "Kala Sarpa Yoga",
+    "dosha",
+    "challenging",
+    "Concentrated karmic pressure along the nodal axis",
+    "modern",
+)
 
 
 def _strictly_within_arc(longitude: float, start: float, end: float) -> bool:
@@ -38,11 +49,9 @@ def rule_kala_sarpa(chart: SiderealContext) -> list[YogaData]:
     return [
         make_yoga(
             chart,
-            name="Kala Sarpa Yoga",
+            _KALA_SARPA,
             display_name=f"Kala Sarpa Yoga ({description})",
-            category="dosha",
             description=description,
-            effects="Concentrated karmic pressure along the nodal axis",
             planets=[PlanetName.RAHU, PlanetName.KETU],
             houses=[rahu.house, ketu.house],
             formation_rules=[
@@ -56,3 +65,6 @@ def rule_kala_sarpa(chart: SiderealContext) -> list[YogaData]:
             ],
         )
     ]
+
+
+FAMILY = YogaFamily(kinds=(_KALA_SARPA,), rules=(("kala_sarpa", rule_kala_sarpa),))

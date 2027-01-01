@@ -11,6 +11,8 @@ from almamesh.yogas.primitives import (
     MERCURY,
     SATURN,
     VENUS,
+    YogaFamily,
+    YogaKind,
     formation,
     make_yoga,
     ordinal,
@@ -19,43 +21,37 @@ from almamesh.yogas.primitives import (
 _SRC_MAHAPURUSHA = "BPHS, Pancha-Mahapurusha-yoga adhyaya; Phaladeepika 6.1-2"
 
 
-_MAHAPURUSHA_NAMES: dict[PlanetName, str] = {
-    MARS: "Ruchaka Yoga",
-    MERCURY: "Bhadra Yoga",
-    JUPITER: "Hamsa Yoga",
-    VENUS: "Malavya Yoga",
-    SATURN: "Sasa Yoga",
-}
+def _kind(key: str, name: str, effects: str) -> YogaKind:
+    return YogaKind(key, name, "mahapurusha", "supportive", effects)
 
-_MAHAPURUSHA_EFFECTS: dict[PlanetName, str] = {
-    MARS: "Courage, command and martial accomplishment",
-    MERCURY: "Intellect, learning and eloquence",
-    JUPITER: "Wisdom, virtue and respect",
-    VENUS: "Refinement, comforts and artistic grace",
-    SATURN: "Discipline, authority and endurance",
+
+_KIND_OF: dict[PlanetName, YogaKind] = {
+    MARS: _kind("ruchaka", "Ruchaka Yoga", "Courage, command and martial accomplishment"),
+    MERCURY: _kind("bhadra", "Bhadra Yoga", "Intellect, learning and eloquence"),
+    JUPITER: _kind("hamsa", "Hamsa Yoga", "Wisdom, virtue and respect"),
+    VENUS: _kind("malavya", "Malavya Yoga", "Refinement, comforts and artistic grace"),
+    SATURN: _kind("sasa", "Sasa Yoga", "Discipline, authority and endurance"),
 }
 
 
 def rule_pancha_mahapurusha(chart: SiderealContext) -> list[YogaData]:
     """Planet in a kendra FROM LAGNA in own or exaltation sign (BPHS)."""
     out: list[YogaData] = []
-    for planet, yoga_name in _MAHAPURUSHA_NAMES.items():
+    for planet, kind in _KIND_OF.items():
         pos = chart.planets[planet]
         if pos.house not in KENDRA_HOUSES or pos.dignity not in (Dignity.OWN, Dignity.EXALTED):
             continue
-        out.append(_mahapurusha_yoga(chart, yoga_name, pos))
+        out.append(_mahapurusha_yoga(chart, kind, pos))
     return out
 
 
-def _mahapurusha_yoga(chart: SiderealContext, yoga_name: str, pos: PlanetPosition) -> YogaData:
+def _mahapurusha_yoga(chart: SiderealContext, kind: YogaKind, pos: PlanetPosition) -> YogaData:
     where = f"{pos.name.value.capitalize()} {pos.dignity.value} in the {ordinal(pos.house)}"
     return make_yoga(
         chart,
-        name=yoga_name,
-        display_name=f"{yoga_name} ({where})",
-        category="mahapurusha",
+        kind,
+        display_name=f"{kind.name} ({where})",
         description="Pancha Mahapurusha: the graha in a kendra from lagna in own/exaltation sign",
-        effects=_MAHAPURUSHA_EFFECTS[pos.name],
         planets=[pos.name],
         houses=[pos.house],
         formation_rules=[
@@ -68,3 +64,8 @@ def _mahapurusha_yoga(chart: SiderealContext, yoga_name: str, pos: PlanetPositio
             )
         ],
     )
+
+
+FAMILY = YogaFamily(
+    kinds=tuple(_KIND_OF.values()), rules=(("pancha_mahapurusha", rule_pancha_mahapurusha),)
+)

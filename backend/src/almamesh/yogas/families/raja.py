@@ -13,10 +13,20 @@ from almamesh.yogas.lordship import (
     houses_ruled,
     yogakaraka_planet,
 )
-from almamesh.yogas.primitives import formation, make_yoga, ordinal, sambandha
+from almamesh.yogas.primitives import YogaFamily, YogaKind, formation, make_yoga, ordinal, sambandha
 
 _SRC_RAJA = "BPHS, Raja-yoga adhyaya: kendra-lord and trikona-lord in sambandha"
 _SRC_YOGAKARAKA = "BPHS, Yogakaraka adhyaya: one graha lording a kendra and a trikona"
+
+
+_RAJA = YogaKind("raja", "Raja Yoga", "raja", "supportive", "Authority, rise and recognition")
+_YOGAKARAKA = YogaKind(
+    "yogakaraka",
+    "Yogakaraka",
+    "raja",
+    "supportive",
+    "A single graha empowered to confer rank and fortune",
+)
 
 
 def _is_raja_pair(kendra: int, trikona: int, k_lord: PlanetName, t_lord: PlanetName) -> bool:
@@ -50,11 +60,9 @@ def _raja_yoga(chart: SiderealContext, k_lord: PlanetName, t_lord: PlanetName) -
     )
     return make_yoga(
         chart,
-        name="Raja Yoga",
+        _RAJA,
         display_name=f"Raja Yoga ({description})",
-        category="raja",
         description="A kendra lord and a trikona lord in sambandha",
-        effects="Authority, rise and recognition",
         planets=[k_lord, t_lord],
         houses=houses + placement,
         formation_rules=[
@@ -92,11 +100,9 @@ def rule_yogakaraka(chart: SiderealContext) -> list[YogaData]:
     return [
         make_yoga(
             chart,
-            name="Yogakaraka",
+            _YOGAKARAKA,
             display_name=f"{planet.value.capitalize()} is Yogakaraka ({description})",
-            category="raja",
             description=description,
-            effects="A single graha empowered to confer rank and fortune",
             planets=[planet],
             houses=houses,
             formation_rules=[
@@ -110,3 +116,12 @@ def rule_yogakaraka(chart: SiderealContext) -> list[YogaData]:
             ],
         )
     ]
+
+
+FAMILY = YogaFamily(
+    kinds=(_RAJA, _YOGAKARAKA),
+    rules=(
+        ("raja_kendra_trikona", rule_raja_kendra_trikona),
+        ("yogakaraka", rule_yogakaraka),
+    ),
+)

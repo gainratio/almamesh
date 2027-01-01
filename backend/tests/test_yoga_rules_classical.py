@@ -573,11 +573,12 @@ class TestEngineOutputContract:
                 assert yoga.grade in {"strong", "moderate", "weak"}
                 assert all(r.source for r in yoga.formation_rules)
 
-    def test_output_is_sorted_strong_first_then_by_name(self) -> None:
+    def test_output_is_strong_first_with_the_overall_shape_of_the_chart_last(self) -> None:
         order = {"strong": 0, "moderate": 1, "weak": 2}
         yogas = yogas_for(ARIES, {JUPITER: CANCER, MOON: CAPRICORN})
-        ranks = [order[y.grade] for y in yogas]
+        ranks = [(y.category == "nabhasa", order[y.grade]) for y in yogas]
         assert ranks == sorted(ranks)
+        assert ranks[-1][0], "every chart has an overall shape"
 
     def test_deleted_pseudo_yogas_never_appear(self) -> None:
         # Rules deleted in the audit (no faithful classical formation rule)

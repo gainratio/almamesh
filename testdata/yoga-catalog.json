@@ -1,0 +1,509 @@
+{
+  "version": 1,
+  "yogas": [
+    {
+      "key": "ruchaka",
+      "name": "Ruchaka Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "Courage, command and martial accomplishment",
+      "tradition": "classical"
+    },
+    {
+      "key": "bhadra",
+      "name": "Bhadra Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "Intellect, learning and eloquence",
+      "tradition": "classical"
+    },
+    {
+      "key": "hamsa",
+      "name": "Hamsa Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "Wisdom, virtue and respect",
+      "tradition": "classical"
+    },
+    {
+      "key": "malavya",
+      "name": "Malavya Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "Refinement, comforts and artistic grace",
+      "tradition": "classical"
+    },
+    {
+      "key": "sasa",
+      "name": "Sasa Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "Discipline, authority and endurance",
+      "tradition": "classical"
+    },
+    {
+      "key": "gajakesari",
+      "name": "Gajakesari Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Lasting reputation, intelligence and virtuous standing",
+      "tradition": "classical"
+    },
+    {
+      "key": "sunapha",
+      "name": "Sunapha Yoga",
+      "category": "chandra",
+      "nature": "supportive",
+      "effects": "Self-earned prosperity and standing",
+      "tradition": "classical"
+    },
+    {
+      "key": "anapha",
+      "name": "Anapha Yoga",
+      "category": "chandra",
+      "nature": "supportive",
+      "effects": "Health, character and renown",
+      "tradition": "classical"
+    },
+    {
+      "key": "durudhara",
+      "name": "Durudhara Yoga",
+      "category": "chandra",
+      "nature": "supportive",
+      "effects": "Resources and supportive company on both sides",
+      "tradition": "classical"
+    },
+    {
+      "key": "kemadruma",
+      "name": "Kemadruma Yoga",
+      "category": "dosha",
+      "nature": "challenging",
+      "effects": "An unsupported Moon: struggles unless cancelled elsewhere",
+      "tradition": "classical"
+    },
+    {
+      "key": "adhi",
+      "name": "Adhi Yoga",
+      "category": "special",
+      "nature": "supportive",
+      "effects": "Leadership, prosperity and the defeat of opposition",
+      "tradition": "classical"
+    },
+    {
+      "key": "budha_aditya",
+      "name": "Budha-Aditya Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Sharp intellect, administrative and communicative skill",
+      "tradition": "classical"
+    },
+    {
+      "key": "chandra_mangala",
+      "name": "Chandra-Mangala Yoga",
+      "category": "auspicious",
+      "nature": "mixed",
+      "effects": "Earning drive and material enterprise",
+      "tradition": "classical"
+    },
+    {
+      "key": "guru_mangala",
+      "name": "Guru-Mangala Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Energetic righteousness: courage guided by wisdom",
+      "tradition": "classical"
+    },
+    {
+      "key": "vesi",
+      "name": "Vesi Yoga",
+      "category": "surya",
+      "nature": "mixed",
+      "effects": "Balanced fortunes, eloquence and supportive circumstances",
+      "tradition": "classical"
+    },
+    {
+      "key": "vasi",
+      "name": "Vasi Yoga",
+      "category": "surya",
+      "nature": "mixed",
+      "effects": "Balanced fortunes, eloquence and supportive circumstances",
+      "tradition": "classical"
+    },
+    {
+      "key": "ubhayachari",
+      "name": "Ubhayachari Yoga",
+      "category": "surya",
+      "nature": "mixed",
+      "effects": "Balanced fortunes, eloquence and supportive circumstances",
+      "tradition": "classical"
+    },
+    {
+      "key": "amala",
+      "name": "Amala Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Lasting, unblemished reputation through righteous deeds",
+      "tradition": "classical"
+    },
+    {
+      "key": "shubha_kartari",
+      "name": "Shubha Kartari Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Protection and support around the self",
+      "tradition": "classical"
+    },
+    {
+      "key": "papa_kartari",
+      "name": "Papa Kartari Yoga",
+      "category": "dosha",
+      "nature": "challenging",
+      "effects": "Pressure and constraint around the self",
+      "tradition": "classical"
+    },
+    {
+      "key": "chatussagara",
+      "name": "Chatussagara Yoga",
+      "category": "special",
+      "nature": "supportive",
+      "effects": "Stability and renown spanning the four quarters",
+      "tradition": "classical"
+    },
+    {
+      "key": "saraswati",
+      "name": "Saraswati Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Learning, eloquence and creative intelligence",
+      "tradition": "classical"
+    },
+    {
+      "key": "raja",
+      "name": "Raja Yoga",
+      "category": "raja",
+      "nature": "supportive",
+      "effects": "Authority, rise and recognition",
+      "tradition": "classical"
+    },
+    {
+      "key": "yogakaraka",
+      "name": "Yogakaraka",
+      "category": "raja",
+      "nature": "supportive",
+      "effects": "A single graha empowered to confer rank and fortune",
+      "tradition": "classical"
+    },
+    {
+      "key": "neecha_bhanga",
+      "name": "Neecha Bhanga Raja Yoga",
+      "category": "raja",
+      "nature": "supportive",
+      "effects": "Weakness transformed into eventual rise",
+      "tradition": "classical"
+    },
+    {
+      "key": "vipareeta_harsha",
+      "name": "Vipareeta Raja Yoga",
+      "category": "raja",
+      "nature": "mixed",
+      "effects": "Rise precipitated through adversity and its reversal",
+      "tradition": "classical"
+    },
+    {
+      "key": "vipareeta_sarala",
+      "name": "Vipareeta Raja Yoga",
+      "category": "raja",
+      "nature": "mixed",
+      "effects": "Rise precipitated through adversity and its reversal",
+      "tradition": "classical"
+    },
+    {
+      "key": "vipareeta_vimala",
+      "name": "Vipareeta Raja Yoga",
+      "category": "raja",
+      "nature": "mixed",
+      "effects": "Rise precipitated through adversity and its reversal",
+      "tradition": "classical"
+    },
+    {
+      "key": "parivartana_maha",
+      "name": "Parivartana Yoga",
+      "category": "special",
+      "nature": "supportive",
+      "effects": "The two houses' agendas become interlocked and mutually felt",
+      "tradition": "classical"
+    },
+    {
+      "key": "parivartana_khala",
+      "name": "Parivartana Yoga",
+      "category": "special",
+      "nature": "mixed",
+      "effects": "The two houses' agendas become interlocked and mutually felt",
+      "tradition": "classical"
+    },
+    {
+      "key": "parivartana_dainya",
+      "name": "Parivartana Yoga",
+      "category": "special",
+      "nature": "challenging",
+      "effects": "The two houses' agendas become interlocked and mutually felt",
+      "tradition": "classical"
+    },
+    {
+      "key": "dhana",
+      "name": "Dhana Yoga",
+      "category": "dhana",
+      "nature": "supportive",
+      "effects": "Wealth accumulation through the linked houses",
+      "tradition": "classical"
+    },
+    {
+      "key": "kala_sarpa",
+      "name": "Kala Sarpa Yoga",
+      "category": "dosha",
+      "nature": "challenging",
+      "effects": "Concentrated karmic pressure along the nodal axis",
+      "tradition": "modern"
+    },
+    {
+      "key": "gada",
+      "name": "Gada Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Steady effort to earn, and learning",
+      "tradition": "classical"
+    },
+    {
+      "key": "nabhasa_shakata",
+      "name": "Nabhasa Shakata Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Ups and downs in work",
+      "tradition": "classical"
+    },
+    {
+      "key": "vihaga",
+      "name": "Vihaga Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "A life on the move, carrying messages",
+      "tradition": "classical"
+    },
+    {
+      "key": "shringataka",
+      "name": "Shringataka Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "A fighting spirit and later comfort",
+      "tradition": "classical"
+    },
+    {
+      "key": "hala",
+      "name": "Hala Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Hard physical work for modest returns",
+      "tradition": "classical"
+    },
+    {
+      "key": "kamala",
+      "name": "Kamala Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Wealth, virtue and a wide name",
+      "tradition": "classical"
+    },
+    {
+      "key": "vapi",
+      "name": "Vapi Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Gathering and keeping wealth",
+      "tradition": "classical"
+    },
+    {
+      "key": "yupa",
+      "name": "Yupa Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "A giving, religious turn of mind",
+      "tradition": "classical"
+    },
+    {
+      "key": "ishu",
+      "name": "Ishu Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Hard trades, guarding and enforcing",
+      "tradition": "classical"
+    },
+    {
+      "key": "shakti",
+      "name": "Shakti Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Money slow to come, skill in a fight",
+      "tradition": "classical"
+    },
+    {
+      "key": "danda",
+      "name": "Danda Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Serving others, far from one's own",
+      "tradition": "classical"
+    },
+    {
+      "key": "nauka",
+      "name": "Nauka Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "A living from water, fame, a tight purse",
+      "tradition": "classical"
+    },
+    {
+      "key": "koota",
+      "name": "Koota Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Hard places and guarded dealings",
+      "tradition": "classical"
+    },
+    {
+      "key": "nabhasa_chhatra",
+      "name": "Nabhasa Chhatra Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Sheltering one's own people",
+      "tradition": "classical"
+    },
+    {
+      "key": "nabhasa_chapa",
+      "name": "Nabhasa Chapa Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Keeping secrets, happiest in mid-life",
+      "tradition": "classical"
+    },
+    {
+      "key": "ardha_chandra",
+      "name": "Ardha Chandra Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Leading people and being liked",
+      "tradition": "classical"
+    },
+    {
+      "key": "chakra",
+      "name": "Chakra Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "High standing among others",
+      "tradition": "classical"
+    },
+    {
+      "key": "samudra",
+      "name": "Samudra Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Lasting wealth and affection",
+      "tradition": "classical"
+    },
+    {
+      "key": "rajju",
+      "name": "Rajju Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Travel, and earning away from home",
+      "tradition": "classical"
+    },
+    {
+      "key": "nabhasa_musala",
+      "name": "Nabhasa Musala Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Standing and firmness",
+      "tradition": "classical"
+    },
+    {
+      "key": "nala",
+      "name": "Nala Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Skill, charm and care with money",
+      "tradition": "classical"
+    },
+    {
+      "key": "maala",
+      "name": "Maala Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Comfort and ease",
+      "tradition": "classical"
+    },
+    {
+      "key": "nabhasa_sarpa",
+      "name": "Nabhasa Sarpa Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Hardship and leaning on others",
+      "tradition": "classical"
+    },
+    {
+      "key": "gola",
+      "name": "Gola Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Strength with little to spend",
+      "tradition": "classical"
+    },
+    {
+      "key": "yuga",
+      "name": "Yuga Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Going one's own way, at a cost",
+      "tradition": "classical"
+    },
+    {
+      "key": "shula",
+      "name": "Shula Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "A sharp, brave and restless nature",
+      "tradition": "classical"
+    },
+    {
+      "key": "kedara",
+      "name": "Kedara Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Being useful to many, work with land",
+      "tradition": "classical"
+    },
+    {
+      "key": "pasha",
+      "name": "Pasha Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Skill and talk, with many ties",
+      "tradition": "classical"
+    },
+    {
+      "key": "dama",
+      "name": "Dama Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Fair earnings and helping others",
+      "tradition": "classical"
+    },
+    {
+      "key": "veena",
+      "name": "Veena Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Love of music and the arts, and leading others",
+      "tradition": "classical"
+    }
+  ]
+}

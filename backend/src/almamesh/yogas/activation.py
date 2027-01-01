@@ -28,6 +28,7 @@ from almamesh.schemas.astrology import (
 )
 from almamesh.transits.aspects import drishti_offsets
 from almamesh.transits.natal import sign_index
+from almamesh.yogas.primitives import is_overall_shape
 
 if TYPE_CHECKING:
     from almamesh.schemas.astrology import SiderealContext
@@ -192,15 +193,14 @@ def compute_yoga_dasha_activation(
     )
 
 
+def _with_activation(yoga: YogaData, context: SiderealContext) -> YogaData:
+    activation = compute_yoga_dasha_activation(yoga, context.planets, context.dashas, context.lagna)
+    return yoga.model_copy(update={"dasha_activation": activation})
+
+
 def attach_yoga_activations(yogas: list[YogaData], context: SiderealContext) -> list[YogaData]:
-    """Return ``yogas`` enriched with deterministic ``dasha_activation``."""
-    return [
-        yoga.model_copy(
-            update={
-                "dasha_activation": compute_yoga_dasha_activation(
-                    yoga, context.planets, context.dashas, context.lagna
-                )
-            }
-        )
-        for yoga in yogas
-    ]
+    """Return ``yogas`` enriched with deterministic ``dasha_activation``.
+
+    The overall shape of a chart belongs to no single period, so it gets none.
+    """
+    return [yoga if is_overall_shape(yoga) else _with_activation(yoga, context) for yoga in yogas]
