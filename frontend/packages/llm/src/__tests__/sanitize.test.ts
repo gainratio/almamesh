@@ -479,7 +479,11 @@ describe("sanitizeChartForLlm — what an AI is told about a yoga", () => {
       planets_involved: ["mars"],
       houses_involved: [1],
       formation_rules: [
-        { description: "Mars is in its own sign in the 1st house.", source: "Phaladeepika 6.1-4; 300IC 19-23" },
+        {
+          description: "Mars is in its own sign in the 1st house.",
+          source:
+            "Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23",
+        },
       ],
     });
   });

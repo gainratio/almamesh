@@ -146,7 +146,7 @@ export interface YogaFormationRule {
   readonly rule: string;
   /** The engine's plain English sentence, made from `facts`. */
   readonly description: string;
-  /** Book and verse, e.g. "Phaladeepika 6.5". */
+  /** Book and place, e.g. "Phaladeepika, chapter 6, verse 5". */
   readonly source: string;
   readonly planets: readonly string[];
   readonly houses: readonly number[];
