@@ -1,4 +1,4 @@
-"""Yogas read from the Moon: Gajakesari, Sunapha/Anapha/Durudhara/Kemadruma, Adhi.
+"""Yogas read from the Moon: Gajakesari, Shakata, Sunapha/Anapha/Durudhara/Kemadruma, Adhi.
 
 The texts disagree on what stops Kemadruma. BPHS 37.11-13 asks that no planet be
 with the Moon or in an angle of the chart. Phaladeepika 6.5 reports that others
@@ -10,12 +10,20 @@ each with its own source.
 from __future__ import annotations
 
 from collections.abc import Iterable
+from functools import partial
 
 from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaFact
-from almamesh.yogas.books import bphs, brihat_jataka, cite, phaladeepika, raman
+from almamesh.yogas.books import (
+    bphs,
+    brihat_jataka,
+    cite,
+    jataka_parijata,
+    phaladeepika,
+    raman,
+)
 from almamesh.yogas.facts import counted_from, in_angles, in_angles_from, on_either_side, placed
-from almamesh.yogas.lordship import KENDRA_HOUSES, sign_of_house
+from almamesh.yogas.lordship import DUSTHANA_HOUSES, KENDRA_HOUSES, sign_of_house
 from almamesh.yogas.primitives import (
     JUPITER,
     MARS,
@@ -36,6 +44,9 @@ from almamesh.yogas.primitives import (
 # Phaladeepika calls it Kesari. BPHS 36.3-4 gives a stricter form, which also asks for a
 # benefic link to Jupiter.
 _SRC_GAJAKESARI = cite(raman("1"), phaladeepika(6, "14"))
+# The Jataka Parijata leaves out the 12th. Another Shakata, all seven planets in the 1st and
+# the 7th house, is a Nabhasa yoga.
+_SRC_SHAKATA = cite(phaladeepika(6, "14"), raman("12"))
 _SRC_BESIDE_MOON = cite(phaladeepika(6, "5"), bphs(37, "7-10"))
 _SRC_KEMADRUMA = cite(phaladeepika(6, "5"), bphs(37, "11-13"))
 _SRC_ADHI = cite(bphs(37, "5"), phaladeepika(6, "42"))
@@ -85,9 +96,12 @@ def _someone_in_angle_from_moon(chart: SiderealContext) -> list[YogaFact]:
     return [in_angles_from(who, chart.planets[MOON])] if who else []
 
 
-def _moon_in_angle(chart: SiderealContext) -> list[YogaFact]:
-    moon = chart.planets[MOON]
-    return [in_angles([moon])] if moon.house in KENDRA_HOUSES else []
+def _in_angle(name: PlanetName, chart: SiderealContext) -> list[YogaFact]:
+    planet = chart.planets[name]
+    return [in_angles([planet])] if planet.house in KENDRA_HOUSES else []
+
+
+_moon_in_angle = partial(_in_angle, MOON)
 
 
 def _counted_from_moon(
@@ -131,6 +145,22 @@ _KEMADRUMA = YogaKind(
         ),
     ),
 )
+_SHAKATA = YogaKind(
+    "shakata",
+    "Shakata Yoga",
+    "dosha",
+    "challenging",
+    "Luck that comes and goes, and worry. What is lost can come back",
+    weakeners=(
+        Weakener("shakata.moon_in_angle", "cancels", phaladeepika(6, "14"), _moon_in_angle),
+        Weakener(
+            "shakata.jupiter_in_angle",
+            "cancels",
+            jataka_parijata(7, "108"),
+            partial(_in_angle, JUPITER),
+        ),
+    ),
+)
 _ADHI = YogaKind(
     "adhi",
     "Adhi Yoga",
@@ -150,6 +180,16 @@ def rule_gajakesari(chart: SiderealContext) -> list[YogaData]:
     rule = "gajakesari.jupiter_kendra_from_moon"
     why = formation(rule, _SRC_GAJAKESARI, [fact], [moon, jupiter])
     return [make_yoga(chart, _GAJAKESARI, [why])]
+
+
+def rule_shakata(chart: SiderealContext) -> list[YogaData]:
+    """The Moon in the 6th, 8th or 12th sign from Jupiter."""
+    moon, jupiter = chart.planets[MOON], chart.planets[JUPITER]
+    if sign_distance(jupiter.sign, moon.sign) not in DUSTHANA_HOUSES:
+        return []
+    fact = counted_from([moon], jupiter)
+    why = formation("shakata.moon_from_jupiter", _SRC_SHAKATA, [fact], [moon, jupiter])
+    return [make_yoga(chart, _SHAKATA, [why])]
 
 
 def rule_chandra_yogas(chart: SiderealContext) -> list[YogaData]:
@@ -198,9 +238,10 @@ def rule_adhi(chart: SiderealContext) -> list[YogaData]:
 
 
 FAMILY = YogaFamily(
-    kinds=(_GAJAKESARI, _SUNAPHA, _ANAPHA, _DURUDHARA, _KEMADRUMA, _ADHI),
+    kinds=(_GAJAKESARI, _SHAKATA, _SUNAPHA, _ANAPHA, _DURUDHARA, _KEMADRUMA, _ADHI),
     rules=(
         ("gajakesari", rule_gajakesari),
+        ("shakata", rule_shakata),
         ("chandra_yogas", rule_chandra_yogas),
         ("adhi", rule_adhi),
     ),

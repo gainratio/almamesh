@@ -3,6 +3,7 @@
 from almamesh.yogas.families import (
     conjunctions,
     exchange,
+    house_rulers,
     lunar,
     mahapurusha,
     nabhasa,
@@ -23,6 +24,7 @@ FAMILIES = (
     raja.FAMILY,
     reversal.FAMILY,
     exchange.FAMILY,
+    house_rulers.FAMILY,
     penury.FAMILY,
     nodal.FAMILY,
     nabhasa.FAMILY,

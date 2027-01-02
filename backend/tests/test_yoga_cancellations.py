@@ -33,7 +33,7 @@ _LONELY_MOON: dict[PlanetName, Placement] = {
     SUN: Z.LEO,
     MARS: Z.LEO,
     MERCURY: Z.LEO,
-    JUPITER: Z.SCORPIO,
+    JUPITER: Z.LEO,
     VENUS: Z.LEO,
     SATURN: Z.AQUARIUS,
     RAHU: Z.LEO,
@@ -76,6 +76,35 @@ def test_the_moon_in_an_angle_of_the_chart_cancels_kemadruma() -> None:
 
 def test_the_sun_and_the_nodes_do_not_cancel_kemadruma() -> None:
     assert _said(_kemadruma(sun=Z.GEMINI, rahu=Z.LIBRA, ketu=Z.ARIES)) == []
+
+
+# --- Shakata: Phaladeepika 6.14; Jataka Parijata 7.108; Raman 12 ---------------------------
+
+
+def _shakata(moon: ZodiacSign, jupiter: ZodiacSign, lagna: ZodiacSign = Z.ARIES) -> list[YogaData]:
+    chart = make_chart(lagna, {MOON: moon, JUPITER: jupiter})
+    return [yoga for yoga in yogas_in(chart) if yoga.key == "shakata"]
+
+
+def test_shakata_is_the_moon_in_the_6th_8th_or_12th_sign_from_jupiter() -> None:
+    from_jupiter_in_gemini = {sign for sign in Z if _shakata(moon=sign, jupiter=Z.GEMINI)}
+    assert from_jupiter_in_gemini == {Z.SCORPIO, Z.CAPRICORN, Z.TAURUS}
+
+
+def test_shakata_says_where_the_moon_is_and_stands_away_from_the_angles() -> None:
+    (yoga,) = _shakata(moon=Z.SCORPIO, jupiter=Z.GEMINI)
+    assert yoga.description == "The Moon is in the 6th sign from Jupiter."
+    assert _said(yoga) == []
+
+
+def test_the_moon_in_an_angle_of_the_chart_cancels_shakata() -> None:
+    (yoga,) = _shakata(moon=Z.CAPRICORN, jupiter=Z.GEMINI)
+    assert _said(yoga) == [("cancels", "The Moon is in an angle of the chart (the 10th house).")]
+
+
+def test_jupiter_in_an_angle_of_the_chart_cancels_shakata() -> None:
+    (yoga,) = _shakata(moon=Z.VIRGO, jupiter=Z.LIBRA)
+    assert _said(yoga) == [("cancels", "Jupiter is in an angle of the chart (the 7th house).")]
 
 
 # --- Kala Sarpa: Raman, Appendix I --------------------------------------------------------
