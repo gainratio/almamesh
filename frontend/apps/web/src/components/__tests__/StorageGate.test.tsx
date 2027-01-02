@@ -112,13 +112,12 @@ describe('StorageGate blocks the app when on-device storage is refused', () => {
     expect(screen.queryByTestId('ephemeral-storage-notice')).toBeNull();
   });
 
-  it('says plainly that AlmaMesh needs permission and cannot run without it', () => {
+  it('says plainly that AlmaMesh needs permission, and what you cannot do without it', () => {
     store.persistence = 'blocked';
     renderGate();
-    const notice = screen.getByTestId('storage-blocked-notice');
-    expect(notice.textContent).toContain(
-      "AlmaMesh needs permission to store data on this device so SQLite can save your chart. Until you allow it, AlmaMesh (including Import and Export) can't run.",
-    );
+    const notice = screen.getByTestId('storage-blocked-notice').textContent;
+    expect(notice).toMatch(/needs permission to store data on this device/i);
+    expect(notice).toMatch(/can't make a chart or open a backup/i);
   });
 
   it('never claims AlmaMesh uses cookies or can open browser settings', () => {
@@ -217,7 +216,7 @@ describe('StorageGate lets the user fix it in place', () => {
     await act(async () => {
       fireEvent.click(screen.getByTestId('storage-check-again-button'));
     });
-    expect(screen.getByTestId('storage-still-blocked').textContent).toContain('Still blocked');
+    expect(screen.getByTestId('storage-still-blocked').textContent).toContain('still blocking it');
     expect(screen.queryByText('dashboard chart')).toBeNull();
   });
 
@@ -284,7 +283,7 @@ describe('StorageGate when SQLite cannot run at all', () => {
     renderGate();
     const notice = screen.getByTestId('storage-blocked-notice');
     expect(notice.getAttribute('data-reason')).toBe('database-unavailable');
-    expect(notice.textContent).toContain('cannot access its on-device database');
+    expect(notice.textContent).toContain("can't open your saved data");
     expect(screen.queryByTestId('storage-steps')).toBeNull();
     expect(screen.queryByText('dashboard chart')).toBeNull();
   });

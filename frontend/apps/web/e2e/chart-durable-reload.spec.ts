@@ -85,7 +85,7 @@ async function onboard(page: Page, confidence: "exact" | "unknown"): Promise<voi
   await typeSections(page, "birth-time-input", "0644", "a");
   await page.getByTestId(`confidence-option-${confidence}`).click();
   await page.getByTestId("next-button").click();
-  await page.getByTestId("skip-life-events-button").click();
+  if (confidence === "unknown") await page.getByTestId("skip-life-events-button").click();
 }
 
 async function reloadAfter(page: Page, delayMs: number): Promise<void> {

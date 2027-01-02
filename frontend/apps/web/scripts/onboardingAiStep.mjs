@@ -2,10 +2,10 @@
  * The onboarding AI step, as seen by the browser gates.
  *
  * Since 2026-10-15 a fresh chart with no AI set up lands on `/onboarding/ai`
- * ("Connect AI" / "Not now") instead of going straight to `/dashboard`. Gates
- * that drive real onboarding and then test the dashboard call this to take the
- * "Not now" path. With AI already set up the step is skipped and this just waits
- * for the dashboard. Resolves to which way the journey went.
+ * ("See my chart" / "Connect AI") instead of going straight to `/dashboard`.
+ * Gates that drive real onboarding and then test the dashboard call this to
+ * press "See my chart". With AI already set up the step is skipped and this just
+ * waits for the dashboard. Resolves to which way the journey went.
  */
 
 export const ONBOARDING_AI_PATH = '/onboarding/ai'

@@ -7,7 +7,7 @@ import { usePrewarmEngineOnIntent, type PrewarmEngineHandlers } from './usePrewa
  * engine-prewarm behaviour.
  *
  * - First-time visitor (no local chart): route to `/onboarding`, show the
- *   "Generate my chart" label, and carry `usePrewarmEngineOnIntent()` so the
+ *   "Make my chart" label, and carry `usePrewarmEngineOnIntent()` so the
  *   ~38 MB engine starts syncing on the first sign of intent (hover/focus/click).
  * - Returning visitor (a chart already exists locally): route straight to
  *   `/dashboard` to open the existing chart, show the "Open my chart" label, and

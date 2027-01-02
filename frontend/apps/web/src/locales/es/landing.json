@@ -1,87 +1,105 @@
 {
-  "_meta": { "review": "machine-translated" },
+  "_meta": {
+    "review": "machine-translated"
+  },
   "nav": {
-    "cta": "Generar mi carta",
+    "cta": "Crear mi carta",
     "ctaReturning": "Abrir mi carta",
     "languageLabel": "Idioma",
-    "github": "Estrella en GitHub"
+    "github": "Ver el código"
   },
   "hero": {
-    "headline": "Tu cielo real. Calculado en tu dispositivo. Gratis, para siempre.",
-    "subhead": "Una carta védica (sideral) fiel — planetas, nakshatras, dashas — calculada en tu navegador. Un experimento honesto, no un adivino. Sin cuenta. Sin correo. Tu fecha, hora y carta de nacimiento se quedan en tu navegador salvo que actives la IA opcional.",
-    "cta": "Generar mi carta — gratis",
+    "headline": "Tu carta natal védica, gratis",
+    "subhead": "Escribe cuándo y dónde naciste y mira tu kundli (carta natal), tu nakshatra (estrella de nacimiento) y el dasha (periodo planetario) en el que estás ahora. Sin registro. Tu fecha y hora de nacimiento y tu carta se quedan en tu navegador salvo que actives la IA opcional.",
+    "cta": "Crear mi carta gratis",
     "ctaReturning": "Abrir mi carta",
-    "openSource": "Gratis y de código abierto en GitHub",
-    "microcopy": "Funciona sin conexión · 4 idiomas · motor abierto."
+    "openSource": "Gratis, y el código es público",
+    "microcopy": "Astrología de la India",
+    "sample": {
+      "title": "Una carta de ejemplo",
+      "madeUp": "Datos de nacimiento inventados",
+      "signsTitle": "Tus signos y tu estrella",
+      "rising": "Signo ascendente (lagna)",
+      "moon": "Signo lunar (rashi)",
+      "star": "Estrella de nacimiento (nakshatra)",
+      "starName": "Purva Ashadha",
+      "sun": "Signo solar",
+      "kundliTitle": "Tu kundli",
+      "kundliNote": "Estilo del norte de la India",
+      "kundliCaption": "La app puede mostrarla al estilo del norte o del sur de la India.",
+      "periodTitle": "El periodo en el que estás ahora",
+      "mahadasha": "Mahadasha de {{planet}}",
+      "antardasha": "Antardasha de {{planet}}",
+      "periodCaption": "Un mahadasha es un periodo largo regido por un planeta. Un antardasha es un periodo más corto dentro de él."
+    }
   },
   "what": {
-    "title": "Lo que calcula",
-    "intro": "Resultados védicos reales, calculados en tu propio dispositivo — nunca en un servidor.",
+    "title": "Lo que obtienes",
+    "intro": "Tu carta completa, calculada en tu propio teléfono o computadora y no en un servidor.",
     "items": [
-      "Planetas, signos y casas",
-      "Nakshatras con padas",
-      "Dasha Vimshottari — maha, antar, pratyantar",
-      "Cartas divisionales D1–D60",
-      "Tránsitos y Gochara",
-      "Ashtakavarga y Shadbala"
+      "Tus planetas, signos y casas",
+      "Tu nakshatra (estrella de nacimiento) y su pada (una de sus cuatro partes)",
+      "Tus dashas, con fechas de inicio y fin",
+      "La Navamsa (D9), que se lee para el matrimonio, y las demás cartas divisionales",
+      "Gochar: dónde están los planetas ahora",
+      "La fuerza de cada planeta (shadbala y ashtakavarga)"
     ]
   },
   "features": {
     "title": "Lo que puedes hacer",
-    "intro": "Calcula, rectifica, narra y reflexiona — cada paso se ejecuta en tu dispositivo, fundamentado en las matemáticas del motor.",
+    "intro": "Crea tu carta, corrige una hora de nacimiento dudosa, recorre tus dashas y, si quieres, haz preguntas.",
     "rectify": {
-      "badge": "El punto de honestidad",
-      "title": "Rectifica tu hora de nacimiento — el dato que lo define todo.",
-      "body": "Unos pocos minutos pueden mover tu Ascendente al siguiente signo y cambiar con él cada casa y cada lectura de periodo. La mayoría de las personas no conocen su hora al minuto. Así que, en lugar de fingir certeza sobre una hora aproximada como hacen los sitios de pago, AlmaMesh te ayuda a rectificarla a partir de eventos reales de tu vida — una carta honesta necesita una hora honesta."
+      "badge": "¿No sabes bien tu hora de nacimiento?",
+      "title": "Comprueba tu hora de nacimiento antes de confiar en la carta",
+      "body": "Unos minutos de diferencia bastan para que tu lagna (signo ascendente) caiga en el signo siguiente, y eso cambia todas las casas de la carta. Mucha gente solo conoce su hora de forma aproximada. Puedes anotar eventos de tu vida con su fecha, como una boda o un trabajo nuevo, y AlmaMesh te muestra qué horas de nacimiento encajan mejor con ellos. Si dos horas encajan casi igual de bien, te lo dice. Los astrólogos llaman a esto rectificación de la hora de nacimiento."
     },
     "items": [
       {
-        "title": "Calcula tu carta",
-        "body": "Gratis, en tu dispositivo, en segundos."
+        "title": "Crea tu carta",
+        "body": "Es gratis y funciona en tu propio dispositivo. La primera vez, el navegador descarga el programa que calcula la carta, unos 36 MB. Después, cada carta nueva tarda unos segundos."
       },
       {
-        "title": "Usa tu propia IA",
-        "body": "Por defecto: sin IA — tu carta es puro cálculo y nunca sale de tu dispositivo. Opcional: añade narración con cualquier modelo compatible con OpenAI (OpenRouter o tu propio endpoint)."
+        "title": "Añade IA si quieres",
+        "body": "La IA está apagada hasta que la actives, y tu carta no la necesita. Si quieres una lectura escrita, puedes conectar un servicio de IA a través de OpenRouter o un modelo que funcione en tu propia computadora. El servicio de IA puede cobrarte. AlmaMesh nunca cobra."
       },
       {
-        "title": "Conversa con tu carta",
-        "body": "Pregunta en lenguaje sencillo; la IA narra la salida del motor, nunca la inventa."
+        "title": "Pregunta sobre tu carta",
+        "body": "Con la IA activada, puedes preguntar con tus propias palabras. La IA explica la carta que AlmaMesh ha calculado. No la calcula ella."
       },
       {
-        "title": "Observa tu timing",
-        "body": "Tránsitos, dashas, todas las cartas divisionales (D1–D60), Ashtakavarga y Shadbala, y temas por ámbito de vida con ventanas fechadas. Concreto, fundamentado en las matemáticas y ofrecido para la reflexión."
+        "title": "Mira tus dashas y tránsitos",
+        "body": "Descubre en qué dasha estás, dónde están los planetas ahora y qué áreas de la vida asocia tu carta a cada periodo, con fechas. Úsalo para reflexionar, no como una promesa sobre el futuro."
       }
     ]
   },
   "why": {
-    "anchor": "Estas tradiciones se transmitieron para el beneficio de todos — un regalo, no un negocio.",
-    "title": "Por qué somos diferentes",
+    "title": "En qué se diferencia de un sitio de astrología de pago",
     "colA": "AlmaMesh",
-    "colB": "El típico sitio de astrología de pago",
+    "colB": "Un sitio de astrología de pago típico",
     "rows": [
       {
-        "a": "Gratis, para siempre — sin muro de pago",
-        "b": "Suscripciones y \"desbloquea tu lectura completa\""
+        "a": "Gratis. No hay versión de pago.",
+        "b": "Una suscripción, o un pago para ver la lectura completa"
       },
       {
-        "a": "Funciona en tu dispositivo, en tu navegador",
-        "b": "Funciona en sus servidores"
+        "a": "Tu carta se calcula en tu propio dispositivo",
+        "b": "Tu carta se calcula en sus servidores"
       },
       {
-        "a": "Sin cuenta, sin correo",
-        "b": "Requiere registro y correo electrónico"
+        "a": "Sin cuenta y sin correo",
+        "b": "Te registras con un correo o un número de teléfono"
       },
       {
-        "a": "Tu fecha, hora y carta de nacimiento se quedan en tu navegador (salvo que actives la IA)",
-        "b": "Datos de nacimiento almacenados, perfilados, monetizados"
+        "a": "Nunca vemos tu fecha de nacimiento, tu hora ni tu carta",
+        "b": "Guardan tus datos de nacimiento"
       },
       {
-        "a": "Motor abierto, idéntico byte a byte a CPython — verificable",
-        "b": "Lecturas de caja negra vendidas como destino"
+        "a": "El código es público, así que cualquiera puede comprobar cómo se calcula una carta",
+        "b": "No puedes ver cómo llegaron al resultado"
       },
       {
-        "a": "Indicadores honestos (una banda es una convención, nunca un veredicto)",
-        "b": "Certeza vaga, ventas adicionales basadas en el miedo"
+        "a": "El puntaje de guna milan (compatibilidad de pareja) se muestra como una tradición. No te dice con quién casarte.",
+        "b": "Resultados que asustan y, después, remedios de pago"
       }
     ]
   },
@@ -89,68 +107,80 @@
     "title": "Cómo funciona",
     "steps": [
       {
-        "title": "Introduce tus datos de nacimiento",
-        "body": "Tu fecha, hora y lugar de nacimiento — nada más. Sin cuenta, sin correo."
+        "title": "Escribe tus datos de nacimiento",
+        "body": "Un nombre para la carta y tu fecha, hora y lugar de nacimiento. Sin cuenta y sin correo."
       },
       {
-        "title": "El motor calcula tu carta localmente",
-        "body": "La carta sideral completa se calcula directamente en tu navegador, en tu dispositivo."
+        "title": "Tu dispositivo calcula la carta",
+        "body": "El trabajo lo hace tu navegador. No nos envía tu fecha ni tu hora de nacimiento."
       },
       {
-        "title": "Explora carta, tiempos y relaciones",
-        "body": "Sumérgete en tu carta, tus dashas y la malla — con una IA opcional que solo narra, nunca inventa."
+        "title": "Explora",
+        "body": "Lee tu carta y tus dashas, guárdala en PDF o añade a familiares y amigos para comparar las cartas."
       }
     ],
-    "zeroEgress": "El motor de cartas no hace llamadas de red. Dos cosas usan la red: el lugar de nacimiento que buscas y (solo si activas la IA opcional) los datos de tu carta, sin tu nombre. A la IA no se le envía tu fecha de nacimiento, pero las posiciones planetarias y las fechas de los periodos que recibe pueden revelarla.",
-    "portability": "No hay ningún servidor que guarde tus datos, así que son tuyos para llevar: exporta todo el estado SQLite a un archivo cifrado y restáuralo en otro navegador o dispositivo, por ejemplo, de Chrome a Safari de iOS. La contraseña del archivo se usa una vez al importarlo; los inicios normales no la necesitan. Nada se sube; solo tú puedes moverlo."
+    "zeroEgress": "Qué se envía por internet: el cálculo de la carta no envía nada. Cuando buscas tu lugar de nacimiento, el nombre del lugar va a Open-Meteo, un servicio gratuito de búsqueda de lugares, junto con el idioma de la página. Si activas la IA opcional, los datos de tu carta van al servicio de IA que hayas elegido, sin tu nombre ni tu fecha de nacimiento. Aun así, las posiciones de los planetas y las fechas de los periodos pueden revelar tu fecha de nacimiento. Si nos envías comentarios, recibimos lo que escribiste y la página en la que estabas. La lista completa está en la política de privacidad.",
+    "portability": "No tenemos ninguna copia de tus datos, así que los mueves tú. Puedes exportar todo a un solo archivo protegido con contraseña y abrirlo en otro dispositivo, por ejemplo para pasar de Chrome en una computadora a Safari en un iPhone. Eliges la contraseña al exportar y la escribes otra vez al abrir el archivo. Si la pierdes, no podemos recuperarla."
   },
   "who": {
     "title": "Para quién es",
     "items": [
-      "Los curiosos, que exploran la astrología védica por primera vez",
-      "Quienes valoran su privacidad y no quieren que nada se guarde ni se venda",
-      "Los escépticos que quieren un motor verificable, no una caja negra",
-      "Los profesionales que quieren una herramienta de nivel profesional, gratis"
+      "Sientes curiosidad por la astrología védica y quieres ver tu propia carta",
+      "Ya conoces tu rashi y tu dasha, y quieres un kundli completo sin dar tu número de teléfono",
+      "No quieres que tus datos de nacimiento se queden en el servidor de otra persona",
+      "Estudias o practicas jyotish (astrología védica) y quieres comprobar los cálculos por tu cuenta"
     ]
   },
-  "whereWhen": {
-    "title": "Dónde y cuándo",
-    "where": "Cualquier sistema operativo, en cualquier navegador moderno. Instálalo como una app y funciona sin conexión tras la primera carga.",
-    "when": "Disponible ahora — gratis, sin lista de espera, sin registro."
+  "where": {
+    "title": "Dónde funciona",
+    "devicesLabel": "Dispositivos",
+    "devices": "Cualquier navegador moderno en un teléfono, una tableta o una computadora. También puedes instalarlo como una app. Una vez descargado el programa que calcula tu carta, funciona sin internet.",
+    "languagesLabel": "Idiomas",
+    "languages": "Español, inglés, hindi y portugués."
   },
   "founder": {
     "title": "Por qué creé esto",
     "body": [
-      "Me ha atraído la astrología védica durante mucho tiempo. No creo que sea una ciencia exacta — y no voy a fingir que lo es. Pero seguía notando correlaciones demasiado interesantes para descartarlas.",
-      "También creo que estas tradiciones — la astrología, el yoga, toda la herencia — se transmitieron para el beneficio de todos. Eran un regalo, no un negocio. Encerrarlas tras suscripciones y ventas adicionales es justo lo contrario.",
-      "Así que AlmaMesh es, sinceramente, un experimento: si calculas la carta con rigor — el cielo real, los mejores métodos, sin atajos, sin espectáculo — ¿puede hacerlo notablemente mejor que lanzar una moneda, de forma constante?",
-      "Todavía no lo sé. Ese es el punto. También por eso esto es gratis, funciona en tu propio dispositivo y nunca pide tus datos — un experimento honesto no puede ser un embudo de ventas, y un regalo no debería tener un muro de pago. Las matemáticas tienen que ser impecables, y deberías poder comprobarlo tú mismo."
+      "La astrología védica me atrae desde hace mucho tiempo. No creo que sea una ciencia exacta, y no voy a fingir que lo es. Pero seguía viendo coincidencias demasiado interesantes como para ignorarlas.",
+      "También creo que estas tradiciones, la astrología, el yoga y las demás, se transmitieron para todos. Fueron un regalo. Venderlas por suscripción es justo lo contrario.",
+      "Por eso AlmaMesh es un experimento. Si calculas la carta con cuidado, a partir del cielo real, ¿puede acertar más que una moneda al aire? Hasta ahora, no. La probé con las fechas de hechos de la vida real, y no acertó más que el azar. Lo publico, y voy a seguir probando.",
+      "Por eso también es gratis y funciona en tu propio dispositivo. Puedes comprobar los cálculos por tu cuenta."
     ],
     "signature": "— Harish"
   },
   "trust": {
-    "title": "El motor en el que puedes confiar",
-    "body": "Las matemáticas son la fuente de la verdad; la IA solo las explica.",
+    "title": "Cómo se comprueban los cálculos",
+    "body": "Detalles técnicos, para quien quiera revisar nuestro trabajo.",
     "points": [
-      "Skyfield + la efeméride DE421 para las posiciones reales del cielo",
-      "Validado externamente con precisión de subsegundo de arco frente a astropy + JPL Horizons",
-      "Determinista e idéntico byte a byte en CPython y en tu navegador",
-      "El motor es la fuente de la verdad — la IA narra, nunca inventa"
+      "Las posiciones de los planetas vienen de las tablas JPL DE421 de la NASA, leídas con Skyfield, una biblioteca de astronomía de código abierto.",
+      "Comparamos las posiciones de los planetas con astropy, otra biblioteca de astronomía. En nuestras cartas de prueba, la mayor diferencia es de unos 0,05 segundos de arco. Un grado tiene 3.600 segundos de arco.",
+      "Tu navegador ejecuta el mismo programa de Python que puedes ejecutar en una computadora. Una prueba automática comprueba que los dos dan exactamente la misma carta.",
+      "También probamos si las lecturas coinciden con las fechas de hechos reales mejor que el azar. Hasta ahora, no. Por eso las ofrecemos solo para reflexionar."
     ]
   },
   "finalCta": {
-    "title": "Genera tu carta — gratis, privada, tuya.",
-    "cta": "Generar mi carta — gratis",
+    "title": "Mira tu kundli gratis",
+    "cta": "Crear mi carta gratis",
     "ctaReturning": "Abrir mi carta",
-    "installPwa": "Instalar como app",
-    "viewSource": "Ver el código en GitHub"
+    "installPwa": "Puedes instalarlo como app",
+    "viewSource": "Ver el código"
   },
   "footer": {
-    "tagline": "Astrología védica gratis y en tu dispositivo. Un experimento honesto — tu fecha, hora y carta de nacimiento se quedan en tu navegador salvo que actives la IA opcional.",
+    "tagline": "Astrología védica gratis, para reflexionar y no para adivinar el futuro. Tu fecha y hora de nacimiento y tu carta se quedan en tu navegador salvo que actives la IA opcional.",
+    "menu": "Más páginas",
+    "pages": {
+      "free-kundli": "Kundli gratis",
+      "birth-chart": "Carta natal gratis",
+      "nakshatra": "Nakshatra",
+      "dasha": "Dasha",
+      "kundli-matching": "Compatibilidad de kundli",
+      "muhurta": "Muhurta"
+    },
     "privacy": "Política de privacidad",
     "terms": "Términos del servicio",
     "dataDeletion": "Eliminación de datos",
     "howWeTest": "Cómo lo comprobamos",
+    "openSource": "Nuestros proyectos de código abierto",
     "github": "GitHub"
   }
 }

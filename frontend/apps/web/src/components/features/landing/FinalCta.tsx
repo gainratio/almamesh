@@ -8,7 +8,7 @@ import { GITHUB_URL, GithubMark } from './LandingFooter';
 /**
  * The closing call — the committing primary CTA plus quieter secondary actions
  * (install as a PWA, view the source). The CTA is adaptive (`useChartCta`):
- * "Generate my chart" → onboarding for a first-time visitor (prewarming the
+ * "Make my chart" → onboarding for a first-time visitor (prewarming the
  * engine on intent), or "Open my chart" → the dashboard for a returning one.
  */
 export function FinalCta(): ReactElement {

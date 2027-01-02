@@ -10,19 +10,11 @@ describe('ComparisonSection', () => {
     useLanguageStore.setState({ language: 'en' });
   });
 
-  it('renders the "gift, not a scheme" anchor line', () => {
+  it('compares six points, starting with the price', () => {
     render(<ComparisonSection />);
-    expect(screen.getByTestId('why-anchor').textContent).toContain(
-      'handed down for the benefit of all — a gift, not a scheme',
-    );
-  });
-
-  it('renders all six comparison rows (AlmaMesh vs the paid pattern)', () => {
-    render(<ComparisonSection />);
-    expect(screen.getByText('Free, forever — no paywall')).toBeTruthy();
-    expect(screen.getByText(/Subscriptions/)).toBeTruthy();
-    // The two-column ledger is a list of one <li> per row.
     const rows = screen.getByRole('list').querySelectorAll('li');
-    expect(rows.length).toBe(6);
+    expect(rows).toHaveLength(6);
+    expect(rows[0]?.textContent).toMatch(/Free/);
+    expect(rows[0]?.textContent).toMatch(/subscription/i);
   });
 });

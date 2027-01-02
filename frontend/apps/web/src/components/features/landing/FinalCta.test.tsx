@@ -35,11 +35,11 @@ describe('FinalCta', () => {
   });
 
   describe('adaptive CTA', () => {
-    it('routes a first-time visitor to /onboarding with the generate label', () => {
+    it('routes a first-time visitor to /onboarding with the first-chart label', () => {
       renderFinalCta();
       const cta = screen.getByTestId('final-cta');
       expect(cta.getAttribute('href')).toBe('/onboarding');
-      expect(cta.textContent).toContain('Generate my chart — free');
+      expect(cta.textContent).toBe('Make my free chart');
     });
 
     it('routes a returning visitor straight to /dashboard with the returning label', () => {
@@ -53,7 +53,7 @@ describe('FinalCta', () => {
 
   it('links to the source with an inline octocat SVG', () => {
     renderFinalCta();
-    const source = screen.getByRole('link', { name: /view source on github/i });
+    const source = screen.getByRole('link', { name: 'See the code' });
     expect(source.getAttribute('href')).toBe(GITHUB_URL);
     expect(source.querySelector('svg')).toBeTruthy();
   });

@@ -1,7 +1,8 @@
 {
   "app_name": "AlmaMesh",
   "accessibility": {
-    "reduced_motion": "Reduced motion"
+    "reduced_motion": "Reduced motion",
+    "planet_view": "3D picture of the planets in this chart. Planetary periods (dashas), longest first: {{periods}}."
   },
   "profiles": {
     "add_person": "Add person",
@@ -30,8 +31,10 @@
     "close": "Close",
     "back": "Back",
     "continue": "Continue",
-    "retry": "Retry"
+    "retry": "Retry",
+    "see_chart": "See my chart"
   },
+  "sign_note": "Your signs here may not match a magazine horoscope. Indian astrology measures the sky from the stars, so many signs come out one earlier: Pisces becomes Aquarius, for example.",
   "nav": {
     "dashboard": "Dashboard",
     "astrologer_view": "Astrologer View",
@@ -45,8 +48,8 @@
   },
   "loading": "Loading",
   "storage_blocked": {
-    "title": "AlmaMesh can't run until this browser lets it save data",
-    "body": "AlmaMesh needs permission to store data on this device so SQLite can save your chart. Until you allow it, AlmaMesh (including Import and Export) can't run.",
+    "title": "Your browser is stopping AlmaMesh from saving anything",
+    "body": "AlmaMesh keeps your chart here, so it needs permission to store data on this device. Until you allow it, you can't make a chart or open a backup.",
     "reassure": "Allowing it only lets AlmaMesh keep your data here, on this device.",
     "steps_title": "How to allow it in {{browser}}",
     "no_settings_link": "A web page can't open your browser's settings, so this part is up to you. It takes about a minute.",
@@ -102,23 +105,23 @@
     "allow": "Allow storage",
     "check_again": "Check again",
     "checking": "Checking…",
-    "still_blocked": "Still blocked. The browser is still refusing storage for this site. Follow the steps above, then press Check again."
+    "still_blocked": "Your browser is still blocking it. Follow the steps above, then press Check again."
   },
   "engine_other_tab": {
     "title": "AlmaMesh is open in another tab",
-    "body": "Only one AlmaMesh tab can use the chart engine at a time. Close the other AlmaMesh tab, then press Try again.",
+    "body": "AlmaMesh can make charts in only one tab at a time. Close the other AlmaMesh tab, then press Try again.",
     "retry": "Try again"
   },
   "storage_unavailable": {
-    "title": "AlmaMesh cannot access its on-device database",
-    "body": "AlmaMesh could not open or read the local database it needs to load and save your data.",
-    "fix": "Reload this page to try again. If the problem continues, check that you are using a current browser in a normal (not private) window."
+    "title": "AlmaMesh can't open your saved data",
+    "body": "AlmaMesh saves everything on this device, and it could not open that saved data just now.",
+    "fix": "Reload this page to try again. If that does not help, use an up-to-date browser in a normal window, not a private one."
   },
   "storage_in_memory": {
     "title": "This browser is not saving your data.",
-    "body": "It refuses on-device storage here (for example, a private window), so AlmaMesh runs in memory: everything you add disappears when you close or reload this tab.",
+    "body": "This often happens in a private window. You can still make a chart, but everything you add disappears when you close or reload this tab.",
     "export": "Export a backup to keep it.",
-    "engine": "The chart engine is not kept either, so starting again needs an internet connection."
+    "engine": "The chart program is not kept either, so you need an internet connection each time you start."
   },
   "error_boundary": {
     "title": "Something went wrong",
@@ -128,7 +131,7 @@
     "details": "Error details (dev only)",
     "warning_aria": "warning",
     "reset_app_data": "Reset app data",
-    "reset_hint": "Still stuck after an update? This clears cached data and reloads a fresh copy. Your saved charts may be cleared.",
+    "reset_hint": "Still stuck? This deletes everything AlmaMesh has saved in this browser, including your charts, and starts again.",
     "update_title": "Updating to the latest version",
     "update_body": "A new version of AlmaMesh is available. Reloading now — your saved charts stay on this device.",
     "update_reload": "Reload now"
@@ -155,7 +158,7 @@
   "location": {
     "search_placeholder": "Search for a city...",
     "no_results": "No matching cities found",
-    "offline_hint": "City name + ordinary HTTPS request metadata are sent · works offline too",
+    "offline_hint": "When you are online, what you type here goes to Open-Meteo, a free place-search service, which can also see your IP address. When you are offline, AlmaMesh uses its own list of cities.",
     "memory_notice": "This browser won't let AlmaMesh keep the offline city list on this device, so it is held in memory for this visit only.",
     "search_aria": "Search for a city",
     "clear_aria": "Clear location search",
@@ -199,9 +202,9 @@
     "hindi": "हिन्दी"
   },
   "engine_rollback": {
-    "warning": "This server offered an older version of the engine than the one you already have. That can mean someone is tampering with it. Only clear it if you trust this site and your network.",
-    "confirm_prompt": "Clearing removes this device's protection against the older version. Clear anyway?",
-    "confirm": "Yes, clear it",
+    "warning": "This site offered an older version of the chart program than the one you already have. That can mean someone is tampering with it. Only delete the version you already have if you trust this site and your network.",
+    "confirm_prompt": "If you delete it, this device can no longer refuse the older version. Delete it anyway?",
+    "confirm": "Yes, delete it",
     "cancel": "Cancel"
   },
   "storage": {
