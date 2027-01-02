@@ -58,6 +58,7 @@ asymmetric −0.25/−0.15 weights and the clamp.
 
 from __future__ import annotations
 
+from calendar import monthrange
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, date, datetime, timedelta
@@ -144,8 +145,7 @@ MISS_SILENT = 0.15  # per strong-but-silent antar signature (form 2)
 SILENT_MISSES_PER_CATEGORY = 2  # form-2 cap per event category
 PENALTY_CLAMP_RATIO = 0.5
 MISS_UNEXPLAINED_KEY = "miss_unexplained"
-# Reporting coverage window lead: 6 months before the earliest reported event
-# (same 182-day half-year convention as the YEAR precision grid).
+# Reporting coverage window lead: half a year before the earliest reported event.
 _COVERAGE_LEAD = timedelta(days=182)
 
 # --- Honest-confidence constants (Task 8) --------------------------------------
@@ -185,14 +185,10 @@ _SIGN_INDEX: dict[ZodiacSign, int] = {sign: i for i, sign in enumerate(ZodiacSig
 _PeriodT = TypeVar("_PeriodT", bound=DashaPeriod)
 
 # --- Per-precision instant grid constants (Task 2) ----------------------------
-# Half-width in days for each precision level; EXACT collapses to a single point.
-_PRECISION_HALF_DAYS: dict[EventDatePrecision, int] = {
-    EventDatePrecision.EXACT: 0,
-    EventDatePrecision.MONTH: 15,
-    EventDatePrecision.YEAR: 182,
-    EventDatePrecision.APPROX: 730,
-}
-# Number of evenly-spaced noon-UTC samples (inclusive of both endpoints).
+# An APPROX date may be wrong by two years either way.
+_APPROX_TOLERANCE = timedelta(days=730)
+# Number of evenly-spaced noon-UTC samples (inclusive of both endpoints). Always odd,
+# so the middle sample is the middle of the window.
 _PRECISION_SAMPLES: dict[EventDatePrecision, int] = {
     EventDatePrecision.EXACT: 1,
     EventDatePrecision.MONTH: 3,
@@ -206,15 +202,35 @@ def _event_instant(event_date: date) -> datetime:
     return datetime(event_date.year, event_date.month, event_date.day, 12, tzinfo=UTC)
 
 
+def _event_window(event_date: date, precision: EventDatePrecision) -> tuple[date, date]:
+    """First and last day the event can fall on. YEAR and MONTH mean that calendar year
+    or month, whatever day is stored: the app saves "2018" as 2018-01-01."""
+    match precision:
+        case EventDatePrecision.EXACT:
+            return event_date, event_date
+        case EventDatePrecision.MONTH:
+            _, last_day = monthrange(event_date.year, event_date.month)
+            return event_date.replace(day=1), event_date.replace(day=last_day)
+        case EventDatePrecision.YEAR:
+            return date(event_date.year, 1, 1), date(event_date.year, 12, 31)
+        case EventDatePrecision.APPROX:
+            return event_date - _APPROX_TOLERANCE, event_date + _APPROX_TOLERANCE
+
+
 def _event_instants(event_date: date, precision: EventDatePrecision) -> tuple[datetime, ...]:
-    """Evenly-spaced noon-UTC instants spanning the precision window (inclusive)."""
-    half = _PRECISION_HALF_DAYS[precision]
+    """Evenly-spaced noon-UTC instants spanning the event's window (inclusive)."""
+    first, last = _event_window(event_date, precision)
     count = _PRECISION_SAMPLES[precision]
     if count == 1:
-        return (_event_instant(event_date),)
-    step = (2 * half) / (count - 1)
-    offsets = [round(step * i) - half for i in range(count)]
-    return tuple(_event_instant(event_date + timedelta(days=o)) for o in offsets)
+        return (_event_instant(first),)
+    step = (last - first).days / (count - 1)
+    return tuple(_event_instant(first + timedelta(days=round(step * i))) for i in range(count))
+
+
+def _event_midpoint(event: RectificationEventInput) -> datetime:
+    """The middle of the event's window (an EXACT or APPROX event's own stored day)."""
+    instants = _event_instants(event.date, event.precision)
+    return instants[len(instants) // 2]
 
 
 def _period_containing(periods: Sequence[_PeriodT], when: datetime) -> _PeriodT | None:
@@ -567,12 +583,11 @@ def _decorrelate_by_category(pairs: Iterable[tuple[EventType, float]]) -> float:
 def _period_explained(
     antar: DashaPeriod, category_events: Sequence[RectificationEventInput]
 ) -> bool:
-    """True when any reported same-category event (± its precision tolerance)
-    overlaps the antar period — the activation is then accounted for."""
+    """True when the window of any reported same-category event overlaps the
+    antar period — the activation is then accounted for."""
     for event in category_events:
-        half = timedelta(days=_PRECISION_HALF_DAYS[event.precision])
-        instant = _event_instant(event.date)
-        if instant - half < antar.end_date and instant + half >= antar.start_date:
+        first, last = _event_window(event.date, event.precision)
+        if _event_instant(first) < antar.end_date and _event_instant(last) >= antar.start_date:
             return True
     return False
 
@@ -612,13 +627,15 @@ def silent_activation_misses(
 
     Only categories the user actually reported are examined (absence in a life
     area the user never mentioned is not evidence), only within the reporting
-    coverage window [min(event dates) − 6 months, max(event dates)]. Enumerated
-    from the already-dated 81-row antar tree — zero new astronomy.
+    coverage window [earliest event − 6 months, latest event], where an imprecise
+    event counts at its midpoint. Enumerated from the already-dated 81-row antar
+    tree — zero new astronomy.
     """
     if not events:
         return []
-    window_start = min(_event_instant(e.date) for e in events) - _COVERAGE_LEAD
-    window_end = max(_event_instant(e.date) for e in events)
+    midpoints = [_event_midpoint(event) for event in events]
+    window_start = min(midpoints) - _COVERAGE_LEAD
+    window_end = max(midpoints)
     antars = [
         antar
         for maha in context.dashas.maha_dasha_sequence

@@ -459,10 +459,42 @@ def test_event_instants_counts_and_span() -> None:
     year = _event_instants(d, EventDatePrecision.YEAR)
     assert len(year) == 13
     assert all(t.tzinfo == UTC and t.hour == 12 for t in year)
-    # inclusive span = ±182 days
-    assert year[0].date() == d - timedelta(days=182)
-    assert year[-1].date() == d + timedelta(days=182)
+    # inclusive span = the calendar year, not ±182 days around the stored day
+    assert year[0].date() == date(2005, 1, 1)
+    assert year[-1].date() == date(2005, 12, 31)
     assert len(_event_instants(d, EventDatePrecision.APPROX)) == 25
+
+
+def _first_and_last_day(stored: date, precision: EventDatePrecision) -> tuple[date, date]:
+    instants = _event_instants(stored, precision)
+    return instants[0].date(), instants[-1].date()
+
+
+@pytest.mark.parametrize("stored", [date(2018, 1, 1), date(2018, 6, 15), date(2018, 12, 31)])
+def test_year_only_means_that_calendar_year_whatever_day_is_stored(stored: date) -> None:
+    # The app saves "2018" as 2018-01-01. A wedding in November 2018 must be inside.
+    window = _first_and_last_day(stored, EventDatePrecision.YEAR)
+    assert window == (date(2018, 1, 1), date(2018, 12, 31))
+
+
+@pytest.mark.parametrize(
+    ("stored", "first", "last"),
+    [
+        (date(2018, 11, 1), date(2018, 11, 1), date(2018, 11, 30)),
+        (date(2018, 12, 31), date(2018, 12, 1), date(2018, 12, 31)),
+        (date(2019, 2, 28), date(2019, 2, 1), date(2019, 2, 28)),
+        (date(2020, 2, 10), date(2020, 2, 1), date(2020, 2, 29)),  # leap year
+    ],
+)
+def test_month_only_means_that_calendar_month_whatever_day_is_stored(
+    stored: date, first: date, last: date
+) -> None:
+    assert _first_and_last_day(stored, EventDatePrecision.MONTH) == (first, last)
+
+
+def test_approximate_stays_two_years_either_side_of_the_stored_day() -> None:
+    window = _first_and_last_day(date(2010, 1, 1), EventDatePrecision.APPROX)
+    assert window == (date(2008, 1, 2), date(2012, 1, 1))
 
 
 def test_event_instants_are_sorted_and_deterministic() -> None:
@@ -961,6 +993,43 @@ def test_unexplained_month_precision_marginalizes_misses() -> None:
     assert evidence.contribution == pytest.approx(-MISS_UNEXPLAINED)
 
 
+def _known_only_as(year: int, category: EventType) -> RectificationEventInput:
+    """An event the way the app saves "I only know the year": 1 January, year precision."""
+    return RectificationEventInput(
+        date=date(year, 1, 1), category=category, precision=EventDatePrecision.YEAR
+    )
+
+
+def test_year_only_event_gets_no_credit_for_the_year_before() -> None:
+    # Venus (lord of h7, marriage) is active until the end of 2017 and never in 2018.
+    dashas = _mk_dashas(
+        PlanetName.SUN,
+        [
+            (PlanetName.VENUS, _Y(2017, 1, 1, tzinfo=UTC), _Y(2018, 1, 1, tzinfo=UTC)),
+            (PlanetName.MOON, _Y(2018, 1, 1, tzinfo=UTC), _Y(2020, 1, 1, tzinfo=UTC)),
+        ],
+    )
+    evidence = _score_one(
+        _mk_context(ZodiacSign.ARIES, dashas), _known_only_as(2018, EventType.MARRIAGE)
+    )
+    assert evidence.contribution == pytest.approx(-MISS_UNEXPLAINED)
+
+
+def test_year_only_event_gets_credit_for_the_end_of_its_own_year() -> None:
+    # Venus takes over on 1 October 2018: 4 of the 13 days looked at fire, 9 stay silent.
+    dashas = _mk_dashas(
+        PlanetName.SUN,
+        [
+            (PlanetName.SATURN, _Y(2014, 1, 1, tzinfo=UTC), _Y(2018, 10, 1, tzinfo=UTC)),
+            (PlanetName.VENUS, _Y(2018, 10, 1, tzinfo=UTC), _Y(2019, 10, 1, tzinfo=UTC)),
+        ],
+    )
+    evidence = _score_one(
+        _mk_context(ZodiacSign.ARIES, dashas), _known_only_as(2018, EventType.MARRIAGE)
+    )
+    assert evidence.contribution == pytest.approx((4 * W_ANTAR - 9 * MISS_UNEXPLAINED) / 13)
+
+
 # ------------------- E4.2: silent-activation miss penalties -------------------
 
 
@@ -1005,8 +1074,8 @@ def test_silent_activation_requires_rules_and_occupies() -> None:
 
 
 def test_silent_activation_respects_event_precision_tolerance() -> None:
-    # A YEAR-precision marriage dated 2015-01-01 (±182d) overlaps the 2014-06 →
-    # 2015-06 Venus antar, explaining it; only the later antars stay silent.
+    # A YEAR-precision marriage in 2015 overlaps the 2014-06 → 2015-06 Venus
+    # antar, explaining it; only the later antars stay silent.
     ctx = _venus_h7_context(7, _SILENT_ANTARS)
     events = [
         *_SILENT_EVENTS,
@@ -1021,6 +1090,52 @@ def test_silent_activation_respects_event_precision_tolerance() -> None:
         (EventType.MARRIAGE, "miss_silent_marriage_h7"),
         (EventType.MARRIAGE, "miss_silent_marriage_h7"),
     ]
+
+
+def _marriage_misses(
+    venus_period: tuple[datetime, datetime], events: list[RectificationEventInput]
+) -> list[tuple[EventType, str]]:
+    """Silent marriage activations when Venus is strong for h7 in one single period."""
+    ctx = _venus_h7_context(7, [(PlanetName.VENUS, *venus_period)])
+    return silent_activation_misses(ctx, events)
+
+
+def test_year_only_event_explains_a_period_late_in_its_own_year() -> None:
+    events = [
+        _known_only_as(2018, EventType.MARRIAGE),
+        RectificationEventInput(date=date(2021, 6, 1), category=EventType.CAREER_CHANGE),
+    ]
+    november_on = (_Y(2018, 11, 1, tzinfo=UTC), _Y(2019, 6, 1, tzinfo=UTC))
+    assert _marriage_misses(november_on, events) == []
+
+
+def test_year_only_event_does_not_explain_a_period_of_the_year_before() -> None:
+    events = [
+        RectificationEventInput(date=date(2015, 6, 1), category=EventType.CAREER_CHANGE),
+        _known_only_as(2018, EventType.MARRIAGE),
+    ]
+    late_2017 = (_Y(2017, 8, 1, tzinfo=UTC), _Y(2017, 12, 1, tzinfo=UTC))
+    assert _marriage_misses(late_2017, events) == [(EventType.MARRIAGE, "miss_silent_marriage_h7")]
+
+
+@pytest.mark.parametrize("stored", [date(2018, 1, 1), date(2018, 6, 15), date(2018, 12, 31)])
+@pytest.mark.parametrize(
+    ("period_start", "silent_count"),
+    [(datetime(2018, 3, 1, tzinfo=UTC), 1), (datetime(2018, 9, 1, tzinfo=UTC), 0)],
+)
+def test_the_stored_day_of_a_year_only_event_changes_nothing(
+    stored: date, period_start: datetime, silent_count: int
+) -> None:
+    # The last reported event is known only as "2018", so the reports are taken to
+    # reach the middle of 2018, wherever in the year the stored day happens to fall.
+    events = [
+        RectificationEventInput(date=date(2012, 6, 1), category=EventType.MARRIAGE),
+        RectificationEventInput(
+            date=stored, category=EventType.CAREER_CHANGE, precision=EventDatePrecision.YEAR
+        ),
+    ]
+    misses = _marriage_misses((period_start, _Y(2019, 6, 1, tzinfo=UTC)), events)
+    assert len(misses) == silent_count
 
 
 def test_silent_activation_ignores_periods_outside_coverage_window() -> None:

@@ -1955,25 +1955,62 @@
     "band": "near_tie",
     "candidates": [
       {
+        "ascendant_sign": "Pisces",
+        "fit_score": 3.287077,
+        "is_near_cusp": false,
+        "lagna_cusp_distance_deg": 12.666427,
+        "lagna_longitude_deg": 347.333573,
+        "misses": [],
+        "navamsa_lagna_sign": "Sagittarius",
+        "penalty_total": 0.0,
+        "positive_total": 3.287077,
+        "prior_bonus": 0.0,
+        "representative_time_local": "04:15",
+        "supporting_events": [
+          {
+            "category": "relocation",
+            "contribution": 2.123077,
+            "date": "2010-01-01",
+            "event_index": 0,
+            "signals": [
+              "pd_lord_rules_h4",
+              "md_lord_in_h4",
+              "ad_lord_rules_h12"
+            ]
+          },
+          {
+            "category": "marriage",
+            "contribution": 1.164,
+            "date": "2012-01-01",
+            "event_index": 1,
+            "signals": [
+              "d9_lord_in_d9_h7",
+              "d9_lord_is_d9_lagna_lord"
+            ]
+          }
+        ]
+      },
+      {
         "ascendant_sign": "Sagittarius",
-        "fit_score": 2.895385,
+        "fit_score": 3.087692,
         "is_near_cusp": false,
         "lagna_cusp_distance_deg": 13.082022,
         "lagna_longitude_deg": 256.917978,
         "misses": [],
         "navamsa_lagna_sign": "Virgo",
         "penalty_total": 0.0,
-        "positive_total": 2.895385,
+        "positive_total": 3.087692,
         "prior_bonus": 0.0,
         "representative_time_local": "23:45",
         "supporting_events": [
           {
             "category": "relocation",
-            "contribution": 1.115385,
+            "contribution": 1.307692,
             "date": "2010-01-01",
             "event_index": 0,
             "signals": [
-              "ad_lord_rules_h4"
+              "ad_lord_rules_h4",
+              "slow_transit_h4"
             ]
           },
           {
@@ -1991,61 +2028,25 @@
         ]
       },
       {
-        "ascendant_sign": "Pisces",
-        "fit_score": 2.887077,
-        "is_near_cusp": false,
-        "lagna_cusp_distance_deg": 12.666427,
-        "lagna_longitude_deg": 347.333573,
-        "misses": [],
-        "navamsa_lagna_sign": "Sagittarius",
-        "penalty_total": 0.0,
-        "positive_total": 2.887077,
-        "prior_bonus": 0.0,
-        "representative_time_local": "04:15",
-        "supporting_events": [
-          {
-            "category": "relocation",
-            "contribution": 1.723077,
-            "date": "2010-01-01",
-            "event_index": 0,
-            "signals": [
-              "md_lord_in_h4",
-              "pd_lord_rules_h12",
-              "slow_transit_h12"
-            ]
-          },
-          {
-            "category": "marriage",
-            "contribution": 1.164,
-            "date": "2012-01-01",
-            "event_index": 1,
-            "signals": [
-              "d9_lord_in_d9_h7",
-              "d9_lord_is_d9_lagna_lord"
-            ]
-          }
-        ]
-      },
-      {
         "ascendant_sign": "Libra",
-        "fit_score": 2.260692,
+        "fit_score": 2.029923,
         "is_near_cusp": false,
         "lagna_cusp_distance_deg": 14.253722,
         "lagna_longitude_deg": 195.746278,
         "misses": [],
         "navamsa_lagna_sign": "Aquarius",
         "penalty_total": 0.07,
-        "positive_total": 2.330692,
+        "positive_total": 2.099923,
         "prior_bonus": 0.0,
         "representative_time_local": "19:00",
         "supporting_events": [
           {
             "category": "relocation",
-            "contribution": 1.807692,
+            "contribution": 1.576923,
             "date": "2010-01-01",
             "event_index": 0,
             "signals": [
-              "pd_lord_in_h4",
+              "md_lord_in_h4",
               "slow_transit_h12"
             ]
           },
@@ -2061,21 +2062,91 @@
         ]
       },
       {
+        "ascendant_sign": "Aries",
+        "fit_score": 1.552615,
+        "is_near_cusp": false,
+        "lagna_cusp_distance_deg": 9.788655,
+        "lagna_longitude_deg": 20.211345,
+        "misses": [],
+        "navamsa_lagna_sign": "Libra",
+        "penalty_total": 0.18,
+        "positive_total": 1.732615,
+        "prior_bonus": 0.0,
+        "representative_time_local": "05:45",
+        "supporting_events": [
+          {
+            "category": "relocation",
+            "contribution": 1.384615,
+            "date": "2010-01-01",
+            "event_index": 0,
+            "signals": [
+              "md_lord_rules_h12",
+              "slow_transit_h12"
+            ]
+          },
+          {
+            "category": "marriage",
+            "contribution": 0.168,
+            "date": "2012-01-01",
+            "event_index": 1,
+            "signals": [
+              "pd_lord_rules_h7",
+              "d9_lord_in_d9_h7",
+              "d9_lord_is_d9_lagna_lord"
+            ]
+          }
+        ]
+      },
+      {
+        "ascendant_sign": "Taurus",
+        "fit_score": 1.536769,
+        "is_near_cusp": false,
+        "lagna_cusp_distance_deg": 13.087707,
+        "lagna_longitude_deg": 46.912293,
+        "misses": [],
+        "navamsa_lagna_sign": "Gemini",
+        "penalty_total": 0.057692,
+        "positive_total": 1.594462,
+        "prior_bonus": 0.0,
+        "representative_time_local": "07:15",
+        "supporting_events": [
+          {
+            "category": "relocation",
+            "contribution": 0.480769,
+            "date": "2010-01-01",
+            "event_index": 0,
+            "signals": [
+              "pd_lord_in_h12"
+            ]
+          },
+          {
+            "category": "marriage",
+            "contribution": 1.056,
+            "date": "2012-01-01",
+            "event_index": 1,
+            "signals": [
+              "d9_lord_rules_d9_h7",
+              "d9_lord_is_d9_lagna_lord"
+            ]
+          }
+        ]
+      },
+      {
         "ascendant_sign": "Cancer",
-        "fit_score": 1.595538,
+        "fit_score": 1.522462,
         "is_near_cusp": false,
         "lagna_cusp_distance_deg": 13.988681,
         "lagna_longitude_deg": 106.011319,
         "misses": [],
         "navamsa_lagna_sign": "Scorpio",
-        "penalty_total": 0.184615,
-        "positive_total": 1.780154,
+        "penalty_total": 0.203846,
+        "positive_total": 1.726308,
         "prior_bonus": 0.0,
         "representative_time_local": "11:45",
         "supporting_events": [
           {
             "category": "relocation",
-            "contribution": 0.111538,
+            "contribution": 0.038462,
             "date": "2010-01-01",
             "event_index": 0,
             "signals": [
@@ -2095,89 +2166,21 @@
         ]
       },
       {
-        "ascendant_sign": "Capricorn",
-        "fit_score": 1.542308,
-        "is_near_cusp": false,
-        "lagna_cusp_distance_deg": 13.816779,
-        "lagna_longitude_deg": 286.183221,
-        "misses": [],
-        "navamsa_lagna_sign": "Taurus",
-        "penalty_total": 0.09,
-        "positive_total": 1.632308,
-        "prior_bonus": 0.0,
-        "representative_time_local": "01:30",
-        "supporting_events": [
-          {
-            "category": "relocation",
-            "contribution": 1.192308,
-            "date": "2010-01-01",
-            "event_index": 0,
-            "signals": [
-              "ad_lord_rules_h12"
-            ]
-          },
-          {
-            "category": "marriage",
-            "contribution": 0.35,
-            "date": "2012-01-01",
-            "event_index": 1,
-            "signals": [
-              "d9_lord_is_d9_lagna_lord"
-            ]
-          }
-        ]
-      },
-      {
-        "ascendant_sign": "Aries",
-        "fit_score": 1.437231,
-        "is_near_cusp": false,
-        "lagna_cusp_distance_deg": 9.788655,
-        "lagna_longitude_deg": 20.211345,
-        "misses": [],
-        "navamsa_lagna_sign": "Libra",
-        "penalty_total": 0.18,
-        "positive_total": 1.617231,
-        "prior_bonus": 0.0,
-        "representative_time_local": "05:45",
-        "supporting_events": [
-          {
-            "category": "relocation",
-            "contribution": 1.269231,
-            "date": "2010-01-01",
-            "event_index": 0,
-            "signals": [
-              "md_lord_rules_h12"
-            ]
-          },
-          {
-            "category": "marriage",
-            "contribution": 0.168,
-            "date": "2012-01-01",
-            "event_index": 1,
-            "signals": [
-              "pd_lord_rules_h7",
-              "d9_lord_in_d9_h7",
-              "d9_lord_is_d9_lagna_lord"
-            ]
-          }
-        ]
-      },
-      {
         "ascendant_sign": "Leo",
-        "fit_score": 1.299923,
+        "fit_score": 1.461462,
         "is_near_cusp": false,
         "lagna_cusp_distance_deg": 13.256578,
         "lagna_longitude_deg": 136.743422,
         "misses": [],
         "navamsa_lagna_sign": "Virgo",
-        "penalty_total": 0.068462,
-        "positive_total": 1.368385,
+        "penalty_total": 0.03,
+        "positive_total": 1.491462,
         "prior_bonus": 0.0,
         "representative_time_local": "14:15",
         "supporting_events": [
           {
             "category": "relocation",
-            "contribution": 0.576923,
+            "contribution": 0.738462,
             "date": "2010-01-01",
             "event_index": 0,
             "signals": [
@@ -2197,34 +2200,67 @@
         ]
       },
       {
-        "ascendant_sign": "Taurus",
-        "fit_score": 1.271385,
+        "ascendant_sign": "Capricorn",
+        "fit_score": 1.426923,
         "is_near_cusp": false,
-        "lagna_cusp_distance_deg": 13.087707,
-        "lagna_longitude_deg": 46.912293,
+        "lagna_cusp_distance_deg": 13.816779,
+        "lagna_longitude_deg": 286.183221,
         "misses": [],
-        "navamsa_lagna_sign": "Gemini",
-        "penalty_total": 0.115385,
-        "positive_total": 1.386769,
+        "navamsa_lagna_sign": "Taurus",
+        "penalty_total": 0.09,
+        "positive_total": 1.516923,
         "prior_bonus": 0.0,
-        "representative_time_local": "07:15",
+        "representative_time_local": "01:30",
         "supporting_events": [
           {
             "category": "relocation",
-            "contribution": 0.215385,
+            "contribution": 1.076923,
             "date": "2010-01-01",
             "event_index": 0,
             "signals": [
-              "miss_unexplained"
+              "ad_lord_rules_h12"
             ]
           },
           {
             "category": "marriage",
-            "contribution": 1.056,
+            "contribution": 0.35,
             "date": "2012-01-01",
             "event_index": 1,
             "signals": [
-              "d9_lord_rules_d9_h7",
+              "d9_lord_is_d9_lagna_lord"
+            ]
+          }
+        ]
+      },
+      {
+        "ascendant_sign": "Aquarius",
+        "fit_score": 1.257385,
+        "is_near_cusp": false,
+        "lagna_cusp_distance_deg": 12.166466,
+        "lagna_longitude_deg": 317.833534,
+        "misses": [],
+        "navamsa_lagna_sign": "Pisces",
+        "penalty_total": 0.076923,
+        "positive_total": 1.334308,
+        "prior_bonus": 0.0,
+        "representative_time_local": "03:00",
+        "supporting_events": [
+          {
+            "category": "relocation",
+            "contribution": 0.615385,
+            "date": "2010-01-01",
+            "event_index": 0,
+            "signals": [
+              "pd_lord_in_h12"
+            ]
+          },
+          {
+            "category": "marriage",
+            "contribution": 0.642,
+            "date": "2012-01-01",
+            "event_index": 1,
+            "signals": [
+              "pd_lord_rules_h7#dignified_fit",
               "d9_lord_is_d9_lagna_lord"
             ]
           }
@@ -2232,20 +2268,20 @@
       },
       {
         "ascendant_sign": "Gemini",
-        "fit_score": 1.189538,
+        "fit_score": 0.943385,
         "is_near_cusp": true,
         "lagna_cusp_distance_deg": 2.504383,
         "lagna_longitude_deg": 87.495617,
         "misses": [],
         "navamsa_lagna_sign": "Gemini",
         "penalty_total": 0.14,
-        "positive_total": 1.329538,
+        "positive_total": 1.083385,
         "prior_bonus": 0.0,
         "representative_time_local": "10:15",
         "supporting_events": [
           {
             "category": "relocation",
-            "contribution": 0.861538,
+            "contribution": 0.615385,
             "date": "2010-01-01",
             "event_index": 0,
             "signals": [
@@ -2264,59 +2300,25 @@
         ]
       },
       {
-        "ascendant_sign": "Scorpio",
-        "fit_score": 1.172,
-        "is_near_cusp": false,
-        "lagna_cusp_distance_deg": 13.465769,
-        "lagna_longitude_deg": 226.534231,
-        "misses": [],
-        "navamsa_lagna_sign": "Scorpio",
-        "penalty_total": 0.169231,
-        "positive_total": 1.341231,
-        "prior_bonus": 0.0,
-        "representative_time_local": "21:30",
-        "supporting_events": [
-          {
-            "category": "relocation",
-            "contribution": 0.95,
-            "date": "2010-01-01",
-            "event_index": 0,
-            "signals": [
-              "ad_lord_in_h4",
-              "slow_transit_h4"
-            ]
-          },
-          {
-            "category": "marriage",
-            "contribution": 0.222,
-            "date": "2012-01-01",
-            "event_index": 1,
-            "signals": [
-              "miss_unexplained"
-            ]
-          }
-        ]
-      },
-      {
         "ascendant_sign": "Virgo",
-        "fit_score": 1.168154,
+        "fit_score": 0.937385,
         "is_near_cusp": false,
         "lagna_cusp_distance_deg": 14.820205,
         "lagna_longitude_deg": 164.820205,
         "misses": [],
         "navamsa_lagna_sign": "Taurus",
-        "penalty_total": 0.193077,
-        "positive_total": 1.361231,
+        "penalty_total": 0.231538,
+        "positive_total": 1.168923,
         "prior_bonus": 0.0,
         "representative_time_local": "16:30",
         "supporting_events": [
           {
             "category": "relocation",
-            "contribution": 0.096154,
+            "contribution": -0.134615,
             "date": "2010-01-01",
             "event_index": 0,
             "signals": [
-              "miss_unexplained"
+              "pd_lord_rules_h12"
             ]
           },
           {
@@ -2331,37 +2333,34 @@
         ]
       },
       {
-        "ascendant_sign": "Aquarius",
-        "fit_score": 0.905462,
+        "ascendant_sign": "Scorpio",
+        "fit_score": 0.637385,
         "is_near_cusp": false,
-        "lagna_cusp_distance_deg": 12.166466,
-        "lagna_longitude_deg": 317.833534,
-        "misses": [
-          "miss_silent_relocation_h12"
-        ],
-        "navamsa_lagna_sign": "Pisces",
-        "penalty_total": 0.198077,
-        "positive_total": 1.103538,
+        "lagna_cusp_distance_deg": 13.465769,
+        "lagna_longitude_deg": 226.534231,
+        "misses": [],
+        "navamsa_lagna_sign": "Scorpio",
+        "penalty_total": 0.226923,
+        "positive_total": 0.864308,
         "prior_bonus": 0.0,
-        "representative_time_local": "03:00",
+        "representative_time_local": "21:30",
         "supporting_events": [
           {
             "category": "relocation",
-            "contribution": 0.365385,
+            "contribution": 0.415385,
             "date": "2010-01-01",
             "event_index": 0,
             "signals": [
-              "miss_unexplained"
+              "pd_lord_rules_h4"
             ]
           },
           {
             "category": "marriage",
-            "contribution": 0.642,
+            "contribution": 0.222,
             "date": "2012-01-01",
             "event_index": 1,
             "signals": [
-              "pd_lord_rules_h7#dignified_fit",
-              "d9_lord_is_d9_lagna_lord"
+              "miss_unexplained"
             ]
           }
         ]
@@ -2370,7 +2369,7 @@
     "confidence_pct": null,
     "discriminating_event_count": 2,
     "honesty_note_key": "rectify.honesty.near_tie",
-    "margin": 0.001437,
+    "margin": 0.031277,
     "mode": "window",
     "recorded_time_sign": "Cancer"
   }

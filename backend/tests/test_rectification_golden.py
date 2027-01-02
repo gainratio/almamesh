@@ -96,8 +96,8 @@ _WIN_EVENTS_DISC: list[RectificationEventInput] = [
 
 # ── Precision scenario: Tokyo native, year/approx precision events ────────────
 # Exercises the widened transit-window path introduced in Task 2-4.  Two events:
-# one with YEAR precision (engine widens transit search to ±6 months) and one
-# with APPROX precision (engine widens to ±18 months).  Determinism is the gate.
+# one with YEAR precision (the engine checks all of 2010) and one with APPROX
+# precision (the engine checks two years either side).  Determinism is the gate.
 _WIN_PRECISION_EVENTS: list[RectificationEventInput] = [
     RectificationEventInput(
         date=date(2010, 1, 1),
