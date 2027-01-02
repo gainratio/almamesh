@@ -100,7 +100,8 @@ def _clause(fact: YogaFact) -> str:
 
 def say(facts: Sequence[YogaFact]) -> str:
     """The facts as one plain English sentence."""
-    sentence = in_words([_clause(fact) for fact in facts])
+    *before, last = [_clause(fact) for fact in facts]
+    sentence = f"{', '.join(before)}, and {last}" if before else last
     return f"{sentence[0].upper()}{sentence[1:]}."
 
 

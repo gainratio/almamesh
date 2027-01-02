@@ -1608,7 +1608,7 @@
           ],
           "status": "direct"
         },
-        "description": "Mercury is in its weakest sign in the 12th house. Jupiter rules the sign Mercury is in and Jupiter is in the same sign as the Moon. The sign Mercury is in is where Venus is strongest and Venus is in an angle of the chart (the 1st house).",
+        "description": "Mercury is in its weakest sign in the 12th house. Jupiter rules the sign Mercury is in, and Jupiter is in the same sign as the Moon. The sign Mercury is in is where Venus is strongest, and Venus is in an angle of the chart (the 1st house).",
         "display_name": "Neecha Bhanga Raja Yoga",
         "effects": "A weakness that is made good, and a rise to a high position",
         "formation_rules": [
@@ -1636,7 +1636,7 @@
             "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
           },
           {
-            "description": "Jupiter rules the sign Mercury is in and Jupiter is in the same sign as the Moon.",
+            "description": "Jupiter rules the sign Mercury is in, and Jupiter is in the same sign as the Moon.",
             "facts": [
               {
                 "houses": [],
@@ -1667,7 +1667,7 @@
             "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
           },
           {
-            "description": "The sign Mercury is in is where Venus is strongest and Venus is in an angle of the chart (the 1st house).",
+            "description": "The sign Mercury is in is where Venus is strongest, and Venus is in an angle of the chart (the 1st house).",
             "facts": [
               {
                 "houses": [],
@@ -3508,12 +3508,12 @@
           ],
           "status": "direct"
         },
-        "description": "Mercury is in the sign right before the Moon and Saturn is in the sign right after the Moon.",
+        "description": "Mercury is in the sign right before the Moon, and Saturn is in the sign right after the Moon.",
         "display_name": "Durudhara Yoga",
         "effects": "Comfort, wealth, generosity, and loyal helpers",
         "formation_rules": [
           {
-            "description": "Mercury is in the sign right before the Moon and Saturn is in the sign right after the Moon.",
+            "description": "Mercury is in the sign right before the Moon, and Saturn is in the sign right after the Moon.",
             "facts": [
               {
                 "houses": [],
@@ -6085,12 +6085,12 @@
           ],
           "status": "direct"
         },
-        "description": "Jupiter is in the sign right before the Moon and Mercury is in the sign right after the Moon.",
+        "description": "Jupiter is in the sign right before the Moon, and Mercury is in the sign right after the Moon.",
         "display_name": "Durudhara Yoga",
         "effects": "Comfort, wealth, generosity, and loyal helpers",
         "formation_rules": [
           {
-            "description": "Jupiter is in the sign right before the Moon and Mercury is in the sign right after the Moon.",
+            "description": "Jupiter is in the sign right before the Moon, and Mercury is in the sign right after the Moon.",
             "facts": [
               {
                 "houses": [],
@@ -12991,12 +12991,12 @@
           ],
           "status": "indirect"
         },
-        "description": "Mercury is in the sign right before the Sun and Venus is in the sign right after the Sun.",
+        "description": "Mercury is in the sign right before the Sun, and Venus is in the sign right after the Sun.",
         "display_name": "Ubhayachari Yoga",
         "effects": "High standing and happiness; the opposite when harsh planets form it",
         "formation_rules": [
           {
-            "description": "Mercury is in the sign right before the Sun and Venus is in the sign right after the Sun.",
+            "description": "Mercury is in the sign right before the Sun, and Venus is in the sign right after the Sun.",
             "facts": [
               {
                 "houses": [],
@@ -15042,12 +15042,12 @@
           ],
           "status": "indirect"
         },
-        "description": "Mars is in the sign right before the Sun and Venus is in the sign right after the Sun.",
+        "description": "Mars is in the sign right before the Sun, and Venus is in the sign right after the Sun.",
         "display_name": "Ubhayachari Yoga",
         "effects": "High standing and happiness; the opposite when harsh planets form it",
         "formation_rules": [
           {
-            "description": "Mars is in the sign right before the Sun and Venus is in the sign right after the Sun.",
+            "description": "Mars is in the sign right before the Sun, and Venus is in the sign right after the Sun.",
             "facts": [
               {
                 "houses": [],

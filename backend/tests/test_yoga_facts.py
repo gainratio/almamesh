@@ -10,6 +10,7 @@ import pytest
 from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import YogaData, YogaFact, YogaFactKind
 from almamesh.yogas.facts import ENGLISH, rules, say
+from tests.regen_yoga_catalog import REASONS, reasons_document
 from tests.yoga_witnesses import every_yoga_seen
 
 SUN, MOON, MARS = PlanetName.SUN, PlanetName.MOON, PlanetName.MARS
@@ -51,9 +52,13 @@ def test_facts_join_into_one_plain_sentence() -> None:
     )
 
 
-def test_two_facts_join_without_a_comma() -> None:
-    facts = [rules(SATURN, [2]), rules(MARS, [5, 12])]
-    assert say(facts) == "Saturn rules the 2nd house and Mars rules the 5th and 12th houses."
+def test_two_facts_are_kept_apart_by_a_comma() -> None:
+    before = YogaFact(kind="is_right_before", planets=[MARS], other=SUN)
+    after = YogaFact(kind="are_right_after", planets=[MERCURY, SATURN], other=SUN)
+    assert say([before, after]) == (
+        "Mars is in the sign right before the Sun, "
+        "and Mercury and Saturn are in the sign right after the Sun."
+    )
 
 
 def test_the_sun_and_the_moon_get_their_article_and_a_sentence_starts_with_a_capital() -> None:
@@ -68,6 +73,17 @@ def test_a_planet_in_the_same_sign_is_not_called_an_angle_away() -> None:
 def test_every_kind_of_fact_has_english_words_and_a_yoga_that_uses_it() -> None:
     assert set(ENGLISH) == set(get_args(YogaFactKind))
     assert {fact.kind for fact in _every_fact()} == set(ENGLISH)
+
+
+def test_the_examples_the_web_app_checks_itself_against_come_from_this_engine() -> None:
+    assert REASONS.read_text() == reasons_document(), (
+        "run: uv run python -m tests.regen_yoga_catalog"
+    )
+
+
+def test_those_examples_use_every_kind_of_fact() -> None:
+    written = REASONS.read_text()
+    assert [kind for kind in ENGLISH if f'"kind":"{kind}"' not in written] == []
 
 
 def test_every_reason_is_made_of_facts() -> None:
