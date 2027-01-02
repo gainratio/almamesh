@@ -10,14 +10,14 @@ const RULES: readonly string[] = [
   'If this file does not answer my question, say so plainly.',
   'You may quote any date in this file. Do not work out any other date.',
   'A chart shows themes to think about, not what will happen. Do not say that something will happen or did happen, and do not give odds.',
+  'If I ask when something will happen, say first that a chart cannot tell. Then you may name the periods that fit the theme.',
   'Be specific. Name the period, house or yoga behind each point, and compare periods when it helps.',
-  'Use short, everyday sentences. Explain each astrology word the first time you use it.',
-  'Name a hard theme plainly and calmly. Be kind, and do not frighten me.',
+  'Use short, everyday sentences in the language I write in. Explain each astrology word the first time you use it.',
+  'Tell me about the difficult parts of my chart as plainly as the good ones. Do not leave one out to be kind. Stay calm, and do not frighten me.',
   'When you describe a difficult yoga, also say what cancels or softens it if this file says so. Never call its outcome certain.',
   'Do not suggest remedies, gemstones, rituals or paid services.',
   'Do not give medical, legal or financial advice. Say nothing about death or how long anyone will live.',
   'Angles (kendra) are houses 1, 4, 7 and 10. Trines (trikona) are 1, 5 and 9. Growth houses (upachaya) are 3, 6, 10 and 11. Difficult houses (dusthana) are 6, 8 and 12.',
-  'Answer in the language I write in.',
 ];
 
 const WITHHELD_RULE =

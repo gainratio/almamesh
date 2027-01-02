@@ -160,12 +160,12 @@ describe('the facts', () => {
     expect(TEXT).not.toContain('Not in this file');
   });
 
-  it(`lists all ${MANY_YOGAS} yogas of a busy chart with grade and cause`, () => {
+  it(`lists all ${MANY_YOGAS} yogas of a busy chart, good and difficult, with grade, label and cause`, () => {
     const chart = chartWithManyYogas();
     const text = textOf({ ...ASSISTANT_INPUT, chart });
     for (const yoga of chart.yogas) {
       const line = text.split('\n').find((candidate) => candidate.startsWith(`- ${yoga.display_name} [`));
-      expect(line).toContain(`[${yoga.grade}]`);
+      expect(line).toContain(`[${yoga.grade}, ${yoga.nature}]`);
       for (const rule of yoga.formation_rules) expect(line).toContain(rule.description);
     }
     expect(text.match(/^- Yoga \d+:/gm)).toHaveLength(40);

@@ -36,13 +36,13 @@ function id(rule: string): string {
 const CARRIED_BY: readonly (readonly [appRule: string, fileLines: readonly string[]])[] = [
   // Who the app's AI is. The person's assistant already has a voice of its own.
   ['5fa42590 You are a warm, wise Vedic ast', []],
-  ['4284ab59 They may ask about their chart', ['Name a hard theme plainly and calmly. Be kind']],
+  ['4284ab59 They may ask about their chart', ['Tell me about the difficult parts']],
   ['6d00bfab Ground EVERY answer in THIS ch', ['Use only the facts in this file', 'After each thing you say', 'If this file does not answer']],
   ['7575fb84 TIME PERIODS: never present to', ['As-of date:']],
-  ['bbc8b3e3 PERIOD READING: the reading is', ['Be specific', 'After each thing you say', 'Name a hard theme', 'A chart shows themes']],
-  ['fc0d1611 REFLECTION, NOT FORETELLING (A', ['A chart shows themes', 'Be specific', 'Name a hard theme']],
+  ['bbc8b3e3 PERIOD READING: the reading is', ['Be specific', 'After each thing you say', 'Tell me about the difficult parts', 'A chart shows themes']],
+  ['fc0d1611 REFLECTION, NOT FORETELLING (A', ['A chart shows themes', 'If I ask when', 'Be specific', 'Tell me about the difficult parts']],
   ['af47ce59 PRIVACY: never name, guess or ', ['I left out my name']],
-  ["67f9dd96 Mirror the user's vocabulary, ", ['Answer in the language I write in']],
+  ["67f9dd96 Mirror the user's vocabulary, ", ['Use short, everyday sentences in the language I write in']],
   ['5d59562b OUTPUT DISCIPLINE (ABSOLUTE): ', ['Use only the facts in this file', 'You may quote any date', 'Angles (kendra)']],
   // How the app lays out an answer on its own screen.
   ['0b0e27b2 Respond in clear, well-structu', []],
@@ -77,13 +77,15 @@ describe('the instructions to the assistant', () => {
     ['the fact behind each statement', /name the fact behind it in brackets/],
     ['what the file does not answer', /does not answer my question, say so/],
     ['no foretelling', /not say that something will happen or did happen, and do not give odds/],
+    ['a question about when', /If I ask when something will happen, say first that a chart cannot tell/],
     ['the houses in each group', /Angles \(kendra\) are houses 1, 4, 7 and 10\. Trines \(trikona\) are 1, 5 and 9\. Growth houses \(upachaya\) are 3, 6, 10 and 11\. Difficult houses \(dusthana\) are 6, 8 and 12\./],
+    ['leaving nothing difficult out', /difficult parts of my chart as plainly as the good ones\. Do not leave one out to be kind/],
     ['difficult yogas', /difficult yoga, also say what cancels or softens it/],
     ['no fear', /do not frighten me/],
     ['no remedies', /not suggest remedies, gemstones, rituals or paid services/],
     ['no professional advice', /not give medical, legal or financial advice/],
     ['no death', /nothing about death/],
-    ['language', /answer in the language I write in/i],
+    ['language', /in the language I write in/],
   ])('cover %s', (_, rule) => expect(RULES.join('\n')).toMatch(rule));
 
   it('ask the assistant not to work out withheld birth details', () => {

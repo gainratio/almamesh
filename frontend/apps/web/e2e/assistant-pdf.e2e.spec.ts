@@ -157,8 +157,8 @@ async function expectSameYogas(page: Page, text: string): Promise<void> {
     })),
   );
   expect(yogas.length).toBeGreaterThan(0);
-  for (const { name, grade } of yogas) expect(text).toContain(`- ${normalizePdfText(name)} [${grade}]`);
-  expect(text.match(/\[(?:strong|moderate|weak)\]/g)).toHaveLength(yogas.length);
+  for (const { name, grade } of yogas) expect(text).toContain(`- ${normalizePdfText(name)} [${grade}`);
+  expect(text.match(/\[(?:strong|moderate|weak)\b/g)).toHaveLength(yogas.length);
 }
 
 interface DrawnButton {

@@ -283,21 +283,37 @@ function navamsaBlock(chart: SanitizedChart): string {
   return ["D9 Navamsa (engine-computed divisional chart):", lagna, ...planetLines].join("\n");
 }
 
+/** What a yoga means for the person, where the engine says so. A chart made by an older engine has neither field. */
+interface YogaMeaning {
+  /** "supportive", "mixed" or "challenging". */
+  readonly nature?: string;
+  /** What in this chart "cancels" or "softens" the yoga. */
+  readonly cancellations?: readonly { readonly effect: string; readonly description: string }[];
+}
+
+/** Newer engines end a description with a full stop; one line holds several. */
+function clause({ description }: { readonly description: string }): string {
+  return description.replace(/\.$/, "");
+}
+
 /**
  * One yoga line, engine words only:
- * "- Gaja Kesari Yoga (…) [moderate] (planets: jupiter, moon) — basis: Jupiter
- *  in the 1st from the Moon". The grade is the engine's qualitative grade. The
- * contract DOES carry a numeric `strength_pct`, and the report prints it — but
- * this fact sheet deliberately withholds it, so the model can never re-weight or
- * re-derive a number the reader can already check against the engine. The basis
- * lists every formation rule's own description (absent on older payloads).
+ * "- Kemadruma Yoga [moderate, challenging] (planets: moon) — basis: no planet is
+ *  beside the Moon — cancels it: the Moon is in the 4th house". The grade is the
+ * engine's qualitative grade. The contract DOES carry a numeric `strength_pct`,
+ * and the report prints it — but this fact sheet deliberately withholds it, so the
+ * model can never re-weight or re-derive a number the reader can already check
+ * against the engine. The basis lists every formation rule's own description
+ * (absent on older payloads).
  */
-function yogaLine(yoga: SanitizedChart["yogas"][number]): string {
+function yogaLine(yoga: SanitizedChart["yogas"][number] & YogaMeaning): string {
   const title = yoga.display_name || yoga.name;
+  const label = [yoga.grade, yoga.nature].filter(Boolean).join(", ");
   const planets = yoga.planets_involved.join(", ");
-  const conditions = yoga.formation_rules.map((rule) => rule.description).join("; ");
+  const conditions = yoga.formation_rules.map(clause).join("; ");
   const basis = conditions ? ` — basis: ${conditions}` : "";
-  return `- ${title} [${yoga.grade}] (planets: ${planets})${basis}`;
+  const relief = (yoga.cancellations ?? []).map((found) => ` — ${found.effect} it: ${clause(found)}`).join("");
+  return `- ${title} [${label}] (planets: ${planets})${basis}${relief}`;
 }
 
 /** The detected-yogas block, if any yogas were found. */
