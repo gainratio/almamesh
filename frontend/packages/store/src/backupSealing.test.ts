@@ -4,7 +4,7 @@
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { armor, Encrypter } from 'age-encryption';
+import { armor } from 'age-encryption';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BackupError } from './backup';
 import {
@@ -14,11 +14,8 @@ import {
   sealBackup,
   type SealRunner,
 } from './backupSealing';
+import { cheaplySealed } from './cheapSeal.testkit';
 import { handleSealRequest, type SealReply, type SealRequest } from './passphraseSeal';
-
-// Real age scrypt at the production work factor (128 MiB): ~0.5 s to seal or open one file
-// on a laptop. Three of them have taken 43 s on a crowded one, over the usual 30 s limit.
-const REAL_SCRYPT_MS = 60_000;
 
 const FIXTURES = new URL('./__fixtures__/legacy-backups/', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('manifest.json', FIXTURES), 'utf8')) as Record<
@@ -31,15 +28,11 @@ const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest(
 
 const DATABASE = new TextEncoder().encode('SQLite format 3\0 sealed database bytes');
 const PASSPHRASE = 'twelve chars or more';
-const inThread: SealRunner = handleSealRequest;
 
-/** A real age file that takes milliseconds to seal and open: 2^10 scrypt rounds, where production uses 2^17. */
-async function cheaplySealed(bytes: Uint8Array, passphrase: string): Promise<Uint8Array> {
-  const encrypter = new Encrypter();
-  encrypter.setScryptWorkFactor(10);
-  encrypter.setPassphrase(passphrase);
-  return encrypter.encrypt(bytes);
-}
+/** What the worker does, with a cheap seal: these tests are about where the bytes go, not how strong the seal is. */
+const inThread: SealRunner = async (request) => request.op === 'seal'
+  ? { ok: true, bytes: await cheaplySealed(request.bytes, request.passphrase) }
+  : handleSealRequest(request);
 
 function replying(reply: SealReply): SealRunner {
   return vi.fn<SealRunner>().mockResolvedValue(reply);
@@ -54,7 +47,7 @@ describe('sealBackup / openBackup (age)', () => {
       name: 'BackupCryptoError',
       code: 'bad_passphrase',
     });
-  }, REAL_SCRYPT_MS);
+  });
 
   it('refuses a passphrase under 12 characters before any sealing work', async () => {
     const runner = vi.fn<SealRunner>();
@@ -173,9 +166,6 @@ describe('defaultSealRunner', () => {
   });
 
   it('posts each request to a fresh module worker and terminates it after the reply', async () => {
-    const answer = async (request: SealRequest): Promise<SealReply> => request.op === 'seal'
-      ? { ok: true, bytes: await cheaplySealed(request.bytes, request.passphrase) }
-      : handleSealRequest(request);
     const created: FakeWorker[] = [];
     class FakeWorker extends EventTarget {
       readonly url: string;
@@ -190,7 +180,7 @@ describe('defaultSealRunner', () => {
       postMessage(request: SealRequest, transfer: Transferable[]): void {
         expect(transfer).toEqual([request.bytes.buffer]);
         expect(request.passphrase).toBe(PASSPHRASE);
-        void answer(request).then((data) => {
+        void inThread(request).then((data) => {
           this.dispatchEvent(new MessageEvent('message', { data }));
         });
       }

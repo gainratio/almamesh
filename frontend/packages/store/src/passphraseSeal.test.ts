@@ -8,18 +8,18 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { cheaplySealed } from './cheapSeal.testkit';
 import {
   checkBackupPassphrase,
+  handleSealRequest,
   isSealedBackup,
   MIN_BACKUP_PASSPHRASE_LENGTH,
   openLegacyBackup,
-  openSealedInThread,
-  sealInThread,
 } from './passphraseSeal';
 
-// Real age scrypt at the production work factor (128 MiB): ~0.5 s to seal or open one file
-// on a laptop. Three of them have taken 43 s on a crowded one, over the usual 30 s limit.
+// Real age scrypt at the production work factor (128 MiB): ~0.5 s to seal or open one file on a laptop,
+// 24 s on a slow core of a crowded one.
 const REAL_SCRYPT_MS = 60_000;
 
 const FIXTURES = new URL('./__fixtures__/legacy-backups/', import.meta.url);
@@ -51,27 +51,33 @@ describe('age sealing (new exports)', () => {
   const plaintext = new TextEncoder().encode('SQLite format 3\0 canonical bytes');
   const passphrase = 'correct horse battery';
 
-  it('seals into an age file that opens only with its passphrase', async () => {
-    const sealed = await sealInThread(plaintext, passphrase);
-    expect(sealed.ok).toBe(true);
-    if (!sealed.ok) return;
-    expect(isSealedBackup(sealed.bytes)).toBe(true);
-    expect(decode(sealed.bytes.slice(0, 22))).toBe('age-encryption.org/v1\n');
-    expect(decode(sealed.bytes)).not.toContain('canonical bytes');
+  describe('at the strength every new backup gets', () => {
+    let sealed: Uint8Array;
+    beforeAll(async () => {
+      const reply = await handleSealRequest({ op: 'seal', bytes: plaintext, passphrase });
+      if (!reply.ok) throw new Error(reply.reason);
+      sealed = reply.bytes;
+    }, REAL_SCRYPT_MS);
 
-    const opened = await openSealedInThread(sealed.bytes, passphrase);
-    expect(opened).toEqual({ ok: true, bytes: plaintext });
-    expect(await openSealedInThread(sealed.bytes, 'wrong horse battery')).toEqual({
-      ok: false,
-      reason: 'wrong_passphrase_or_tampered',
+    it('is an age file that hides its content and costs 2^17 scrypt rounds per guess', () => {
+      expect(isSealedBackup(sealed)).toBe(true);
+      expect(decode(sealed)).toMatch(/^age-encryption\.org\/v1\n-> scrypt \S+ 17\n/);
+      expect(decode(sealed)).not.toContain('canonical bytes');
     });
-    const tampered = sealed.bytes.slice();
-    tampered[tampered.length - 1] ^= 1;
-    expect(await openSealedInThread(tampered, passphrase)).toEqual({
-      ok: false,
-      reason: 'wrong_passphrase_or_tampered',
-    });
-  }, REAL_SCRYPT_MS);
+
+    it('opens with its passphrase', async () => {
+      await expect(handleSealRequest({ op: 'open', bytes: sealed, passphrase })).resolves.toEqual({ ok: true, bytes: plaintext });
+    }, REAL_SCRYPT_MS);
+  });
+
+  it('refuses another passphrase and a changed file', async () => {
+    const sealed = await cheaplySealed(plaintext, passphrase);
+    const refused = { ok: false, reason: 'wrong_passphrase_or_tampered' };
+    await expect(handleSealRequest({ op: 'open', bytes: sealed, passphrase: 'wrong horse battery' })).resolves.toEqual(refused);
+    const changed = sealed.slice();
+    changed[changed.length - 1] ^= 1;
+    await expect(handleSealRequest({ op: 'open', bytes: changed, passphrase })).resolves.toEqual(refused);
+  });
 
   it('does not mistake old files or SQLite for age files', () => {
     expect(isSealedBackup(fixtureBytes('legacy-v3.almamesh'))).toBe(false);
