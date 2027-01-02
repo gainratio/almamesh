@@ -1851,17 +1851,25 @@
           "mitigating_factors": [],
           "status": "dormant"
         },
-        "description": "Mercury is in the sign right after the Sun.",
-        "display_name": "Vesi Yoga",
-        "effects": "Being truthful and content, with little money; the opposite when harsh planets form it",
+        "description": "Mercury is in the sign right after the Sun, and Mercury is a helpful planet.",
+        "display_name": "Shubha Vesi Yoga",
+        "effects": "Being truthful and content, with little money",
         "formation_rules": [
           {
-            "description": "Mercury is in the sign right after the Sun.",
+            "description": "Mercury is in the sign right after the Sun, and Mercury is a helpful planet.",
             "facts": [
               {
                 "houses": [],
                 "kind": "is_right_after",
                 "other": "sun",
+                "planets": [
+                  "mercury"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_helpful",
+                "other": null,
                 "planets": [
                   "mercury"
                 ]
@@ -1875,8 +1883,8 @@
               "mercury",
               "sun"
             ],
-            "rule": "surya.vesi",
-            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
+            "rule": "surya.shubha_vesi",
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10"
           }
         ],
         "grade": "weak",
@@ -1884,11 +1892,11 @@
           11,
           12
         ],
-        "key": "vesi",
+        "key": "shubha_vesi",
         "max_favorable": 5,
         "max_unfavorable": 5,
-        "name": "Vesi Yoga",
-        "nature": "mixed",
+        "name": "Shubha Vesi Yoga",
+        "nature": "supportive",
         "net_marks": -2,
         "planetary_signature": "mercury_sun_h11_h12",
         "planets_involved": [
@@ -3840,17 +3848,25 @@
           ],
           "status": "direct"
         },
-        "description": "Mercury is in the sign right after the Sun.",
-        "display_name": "Vesi Yoga",
-        "effects": "Being truthful and content, with little money; the opposite when harsh planets form it",
+        "description": "Mercury is in the sign right after the Sun, and Mercury is a helpful planet.",
+        "display_name": "Shubha Vesi Yoga",
+        "effects": "Being truthful and content, with little money",
         "formation_rules": [
           {
-            "description": "Mercury is in the sign right after the Sun.",
+            "description": "Mercury is in the sign right after the Sun, and Mercury is a helpful planet.",
             "facts": [
               {
                 "houses": [],
                 "kind": "is_right_after",
                 "other": "sun",
+                "planets": [
+                  "mercury"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_helpful",
+                "other": null,
                 "planets": [
                   "mercury"
                 ]
@@ -3864,8 +3880,8 @@
               "mercury",
               "sun"
             ],
-            "rule": "surya.vesi",
-            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
+            "rule": "surya.shubha_vesi",
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10"
           }
         ],
         "grade": "moderate",
@@ -3873,11 +3889,11 @@
           1,
           12
         ],
-        "key": "vesi",
+        "key": "shubha_vesi",
         "max_favorable": 5,
         "max_unfavorable": 5,
-        "name": "Vesi Yoga",
-        "nature": "mixed",
+        "name": "Shubha Vesi Yoga",
+        "nature": "supportive",
         "net_marks": 0,
         "planetary_signature": "mercury_sun_h1_h12",
         "planets_involved": [
@@ -6238,17 +6254,25 @@
           ],
           "status": "indirect"
         },
-        "description": "Venus is in the sign right before the Sun.",
-        "display_name": "Vasi Yoga",
-        "effects": "Skill, generosity, learning, and a good name; the opposite when harsh planets form it",
+        "description": "Venus is in the sign right before the Sun, and Venus is a helpful planet.",
+        "display_name": "Shubha Vasi Yoga",
+        "effects": "Skill, generosity, learning, and a good name",
         "formation_rules": [
           {
-            "description": "Venus is in the sign right before the Sun.",
+            "description": "Venus is in the sign right before the Sun, and Venus is a helpful planet.",
             "facts": [
               {
                 "houses": [],
                 "kind": "is_right_before",
                 "other": "sun",
+                "planets": [
+                  "venus"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_helpful",
+                "other": null,
                 "planets": [
                   "venus"
                 ]
@@ -6262,8 +6286,8 @@
               "sun",
               "venus"
             ],
-            "rule": "surya.vasi",
-            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
+            "rule": "surya.shubha_vasi",
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10"
           }
         ],
         "grade": "moderate",
@@ -6271,11 +6295,11 @@
           11,
           12
         ],
-        "key": "vasi",
+        "key": "shubha_vasi",
         "max_favorable": 5,
         "max_unfavorable": 5,
-        "name": "Vasi Yoga",
-        "nature": "mixed",
+        "name": "Shubha Vasi Yoga",
+        "nature": "supportive",
         "net_marks": -1,
         "planetary_signature": "sun_venus_h11_h12",
         "planets_involved": [
@@ -8097,6 +8121,186 @@
       },
       {
         "cancellations": [],
+        "category": "surya",
+        "dasha_activation": {
+          "aspect_links": [
+            {
+              "house_offset": 1,
+              "level": "maha",
+              "lord": "rahu",
+              "target": "sun"
+            },
+            {
+              "house_offset": 7,
+              "level": "pratyantar",
+              "lord": "jupiter",
+              "target": "mercury"
+            },
+            {
+              "house_offset": 7,
+              "level": "pratyantar",
+              "lord": "jupiter",
+              "target": "saturn"
+            }
+          ],
+          "direct_lords": [
+            {
+              "level": "antar",
+              "lord": "saturn"
+            }
+          ],
+          "dispositor_chains": [
+            {
+              "chain": [
+                "rahu",
+                "saturn"
+              ],
+              "level": "maha",
+              "lord": "rahu"
+            },
+            {
+              "chain": [
+                "jupiter",
+                "mercury"
+              ],
+              "level": "pratyantar",
+              "lord": "jupiter"
+            }
+          ],
+          "mitigating_factors": [
+            {
+              "house": null,
+              "kind": "combust",
+              "planet": "saturn"
+            },
+            {
+              "house": null,
+              "kind": "lagna_near_cusp",
+              "planet": null
+            }
+          ],
+          "status": "direct"
+        },
+        "description": "Mercury and Saturn are in the sign right before the Sun, and Mercury and Saturn are harsh planets.",
+        "display_name": "Papa Vasi Yoga",
+        "effects": "Saying one thing and doing another, and keeping the wrong company",
+        "formation_rules": [
+          {
+            "description": "Mercury and Saturn are in the sign right before the Sun, and Mercury and Saturn are harsh planets.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "are_right_before",
+                "other": "sun",
+                "planets": [
+                  "mercury",
+                  "saturn"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "are_harsh",
+                "other": null,
+                "planets": [
+                  "mercury",
+                  "saturn"
+                ]
+              }
+            ],
+            "houses": [
+              7,
+              8
+            ],
+            "planets": [
+              "mercury",
+              "saturn",
+              "sun"
+            ],
+            "rule": "surya.papa_vasi",
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          7,
+          8
+        ],
+        "key": "papa_vasi",
+        "max_favorable": 8,
+        "max_unfavorable": 8,
+        "name": "Papa Vasi Yoga",
+        "nature": "challenging",
+        "net_marks": -1,
+        "planetary_signature": "mercury_saturn_sun_h7_h8",
+        "planets_involved": [
+          "mercury",
+          "saturn",
+          "sun"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "mercury",
+            "value": "kendra (house 7)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": -1,
+            "planet": "mercury",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": -1,
+            "planet": "saturn",
+            "value": "kendra (house 7)"
+          },
+          {
+            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
+            "factor_type": "combustion",
+            "mark": 1,
+            "planet": "saturn",
+            "value": "combust (7.76 deg from the Sun)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "sun",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "sun",
+            "value": "dusthana (house 8)"
+          }
+        ],
+        "strength_pct": 43.75,
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
@@ -8435,177 +8639,6 @@
           }
         ],
         "strength_pct": 66.67,
-        "strength_tier": "structural",
-        "tradition": "classical"
-      },
-      {
-        "cancellations": [],
-        "category": "surya",
-        "dasha_activation": {
-          "aspect_links": [
-            {
-              "house_offset": 1,
-              "level": "maha",
-              "lord": "rahu",
-              "target": "sun"
-            },
-            {
-              "house_offset": 7,
-              "level": "pratyantar",
-              "lord": "jupiter",
-              "target": "mercury"
-            },
-            {
-              "house_offset": 7,
-              "level": "pratyantar",
-              "lord": "jupiter",
-              "target": "saturn"
-            }
-          ],
-          "direct_lords": [
-            {
-              "level": "antar",
-              "lord": "saturn"
-            }
-          ],
-          "dispositor_chains": [
-            {
-              "chain": [
-                "rahu",
-                "saturn"
-              ],
-              "level": "maha",
-              "lord": "rahu"
-            },
-            {
-              "chain": [
-                "jupiter",
-                "mercury"
-              ],
-              "level": "pratyantar",
-              "lord": "jupiter"
-            }
-          ],
-          "mitigating_factors": [
-            {
-              "house": null,
-              "kind": "combust",
-              "planet": "saturn"
-            },
-            {
-              "house": null,
-              "kind": "lagna_near_cusp",
-              "planet": null
-            }
-          ],
-          "status": "direct"
-        },
-        "description": "Mercury and Saturn are in the sign right before the Sun.",
-        "display_name": "Vasi Yoga",
-        "effects": "Skill, generosity, learning, and a good name; the opposite when harsh planets form it",
-        "formation_rules": [
-          {
-            "description": "Mercury and Saturn are in the sign right before the Sun.",
-            "facts": [
-              {
-                "houses": [],
-                "kind": "are_right_before",
-                "other": "sun",
-                "planets": [
-                  "mercury",
-                  "saturn"
-                ]
-              }
-            ],
-            "houses": [
-              7,
-              8
-            ],
-            "planets": [
-              "mercury",
-              "saturn",
-              "sun"
-            ],
-            "rule": "surya.vasi",
-            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
-          }
-        ],
-        "grade": "moderate",
-        "houses_involved": [
-          7,
-          8
-        ],
-        "key": "vasi",
-        "max_favorable": 8,
-        "max_unfavorable": 8,
-        "name": "Vasi Yoga",
-        "nature": "mixed",
-        "net_marks": 1,
-        "planetary_signature": "mercury_saturn_sun_h7_h8",
-        "planets_involved": [
-          "mercury",
-          "saturn",
-          "sun"
-        ],
-        "strength_factors": [
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "mercury",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": 1,
-            "planet": "mercury",
-            "value": "kendra (house 7)"
-          },
-          {
-            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
-            "factor_type": "retrograde",
-            "mark": 1,
-            "planet": "mercury",
-            "value": "retrograde"
-          },
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "saturn",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": 1,
-            "planet": "saturn",
-            "value": "kendra (house 7)"
-          },
-          {
-            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
-            "factor_type": "combustion",
-            "mark": -1,
-            "planet": "saturn",
-            "value": "combust (7.76 deg from the Sun)"
-          },
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "sun",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": -1,
-            "planet": "sun",
-            "value": "dusthana (house 8)"
-          }
-        ],
-        "strength_pct": 56.25,
         "strength_tier": "structural",
         "tradition": "classical"
       },
@@ -12991,12 +13024,12 @@
           ],
           "status": "indirect"
         },
-        "description": "Mercury is in the sign right before the Sun, and Venus is in the sign right after the Sun.",
-        "display_name": "Ubhayachari Yoga",
-        "effects": "High standing and happiness; the opposite when harsh planets form it",
+        "description": "Mercury is in the sign right before the Sun, Venus is in the sign right after the Sun, and Mercury and Venus are helpful planets.",
+        "display_name": "Shubha Ubhayachari Yoga",
+        "effects": "High standing and happiness",
         "formation_rules": [
           {
-            "description": "Mercury is in the sign right before the Sun, and Venus is in the sign right after the Sun.",
+            "description": "Mercury is in the sign right before the Sun, Venus is in the sign right after the Sun, and Mercury and Venus are helpful planets.",
             "facts": [
               {
                 "houses": [],
@@ -13013,6 +13046,15 @@
                 "planets": [
                   "venus"
                 ]
+              },
+              {
+                "houses": [],
+                "kind": "are_helpful",
+                "other": null,
+                "planets": [
+                  "mercury",
+                  "venus"
+                ]
               }
             ],
             "houses": [
@@ -13025,8 +13067,8 @@
               "sun",
               "venus"
             ],
-            "rule": "surya.ubhayachari",
-            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
+            "rule": "surya.shubha_ubhayachari",
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10"
           }
         ],
         "grade": "moderate",
@@ -13035,11 +13077,11 @@
           3,
           4
         ],
-        "key": "ubhayachari",
+        "key": "shubha_ubhayachari",
         "max_favorable": 8,
         "max_unfavorable": 8,
-        "name": "Ubhayachari Yoga",
-        "nature": "mixed",
+        "name": "Shubha Ubhayachari Yoga",
+        "nature": "supportive",
         "net_marks": 0,
         "planetary_signature": "mercury_sun_venus_h2_h3_h4",
         "planets_involved": [
@@ -15042,12 +15084,12 @@
           ],
           "status": "indirect"
         },
-        "description": "Mars is in the sign right before the Sun, and Venus is in the sign right after the Sun.",
+        "description": "Mars is in the sign right before the Sun, Venus is in the sign right after the Sun, Venus is a helpful planet, and Mars is a harsh planet.",
         "display_name": "Ubhayachari Yoga",
-        "effects": "High standing and happiness; the opposite when harsh planets form it",
+        "effects": "High standing and happiness. Helpful and harsh planets form it together, which weakens the good side",
         "formation_rules": [
           {
-            "description": "Mars is in the sign right before the Sun, and Venus is in the sign right after the Sun.",
+            "description": "Mars is in the sign right before the Sun, Venus is in the sign right after the Sun, Venus is a helpful planet, and Mars is a harsh planet.",
             "facts": [
               {
                 "houses": [],
@@ -15064,6 +15106,22 @@
                 "planets": [
                   "venus"
                 ]
+              },
+              {
+                "houses": [],
+                "kind": "is_helpful",
+                "other": null,
+                "planets": [
+                  "venus"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_harsh",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
               }
             ],
             "houses": [
@@ -15077,7 +15135,7 @@
               "venus"
             ],
             "rule": "surya.ubhayachari",
-            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10"
           }
         ],
         "grade": "moderate",

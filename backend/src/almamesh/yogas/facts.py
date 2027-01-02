@@ -44,6 +44,10 @@ ENGLISH: Final[dict[YogaFactKind, str]] = {
     "are_right_before": "{planets} are in the sign right before {other}",
     "nobody_beside": "no planet is in the sign right before or right after {other} "
     "(the Sun, Rahu, and Ketu do not count)",
+    "is_helpful": "{planets} is a helpful planet",
+    "are_helpful": "{planets} are helpful planets",
+    "is_harsh": "{planets} is a harsh planet",
+    "are_harsh": "{planets} are harsh planets",
     "rules_house": "{planets} rules the {houses} house",
     "rules_houses": "{planets} rules the {houses} houses",
     "ruler_is_in": "{planets} rules the {house[0]} house and is in the {house[1]} house",
@@ -205,17 +209,22 @@ def _by_number(
 
 
 def _if_any(
-    one: YogaFactKind, several: YogaFactKind, who: Sequence[PlanetPosition], other: PlanetName
+    one: YogaFactKind,
+    several: YogaFactKind,
+    who: Sequence[PlanetPosition],
+    other: PlanetName | None = None,
 ) -> list[YogaFact]:
     return [_by_number(one, several, who, other)] if who else []
 
 
-def right_after(who: Sequence[PlanetPosition], other: PlanetName) -> YogaFact:
-    return _by_number("is_right_after", "are_right_after", who, other)
-
-
-def right_before(who: Sequence[PlanetPosition], other: PlanetName) -> YogaFact:
-    return _by_number("is_right_before", "are_right_before", who, other)
+def on_either_side(
+    other: PlanetName, before: Sequence[PlanetPosition], after: Sequence[PlanetPosition]
+) -> list[YogaFact]:
+    """Who is in the signs right before and right after ``other``."""
+    return [
+        *_if_any("is_right_before", "are_right_before", before, other),
+        *_if_any("is_right_after", "are_right_after", after, other),
+    ]
 
 
 def looking_at(who: Sequence[PlanetPosition], house: int) -> YogaFact:
@@ -242,3 +251,12 @@ def swapped(a: PlanetPosition, b: PlanetPosition) -> YogaFact:
     """The two planets are in each other's signs."""
     houses = sorted((a.house, b.house))
     return YogaFact(kind="swap_signs", planets=[a.name, b.name], houses=houses)
+
+
+def helpful_or_harsh(who: Sequence[PlanetPosition], helpful: set[PlanetName]) -> list[YogaFact]:
+    """Which of these planets are helpful in this chart, and which are harsh."""
+    good, hard = ([p for p in who if (p.name in helpful) is kind] for kind in (True, False))
+    return [
+        *_if_any("is_helpful", "are_helpful", good),
+        *_if_any("is_harsh", "are_harsh", hard),
+    ]

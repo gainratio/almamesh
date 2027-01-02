@@ -14,14 +14,7 @@ from collections.abc import Iterable
 from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaFact
 from almamesh.yogas.books import bphs, brihat_jataka, cite, phaladeepika, raman
-from almamesh.yogas.facts import (
-    counted_from,
-    in_angles,
-    in_angles_from,
-    placed,
-    right_after,
-    right_before,
-)
+from almamesh.yogas.facts import counted_from, in_angles, in_angles_from, on_either_side, placed
 from almamesh.yogas.lordship import KENDRA_HOUSES, sign_of_house
 from almamesh.yogas.primitives import (
     JUPITER,
@@ -179,8 +172,7 @@ def _chandra_yoga(
     before: list[PlanetPosition],
     after: list[PlanetPosition],
 ) -> YogaData:
-    facts = [right_before(before, MOON)] if before else []
-    facts += [right_after(after, MOON)] if after else []
+    facts = on_either_side(MOON, before, after)
     who = [chart.planets[MOON], *before, *after]
     why = formation(f"chandra.{kind.key}", _SRC_BESIDE_MOON, facts, who)
     return make_yoga(chart, kind, [why])

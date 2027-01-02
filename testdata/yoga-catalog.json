@@ -149,11 +149,47 @@
       "weakeners": []
     },
     {
+      "key": "shubha_vesi",
+      "name": "Shubha Vesi Yoga",
+      "category": "surya",
+      "nature": "supportive",
+      "effects": "Being truthful and content, with little money",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "papa_vesi",
+      "name": "Papa Vesi Yoga",
+      "category": "surya",
+      "nature": "challenging",
+      "effects": "Speaking badly of others and keeping the wrong company",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
       "key": "vesi",
       "name": "Vesi Yoga",
       "category": "surya",
       "nature": "mixed",
-      "effects": "Being truthful and content, with little money; the opposite when harsh planets form it",
+      "effects": "Being truthful and content, with little money. Helpful and harsh planets form it together, which weakens the good side",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "shubha_vasi",
+      "name": "Shubha Vasi Yoga",
+      "category": "surya",
+      "nature": "supportive",
+      "effects": "Skill, generosity, learning, and a good name",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "papa_vasi",
+      "name": "Papa Vasi Yoga",
+      "category": "surya",
+      "nature": "challenging",
+      "effects": "Saying one thing and doing another, and keeping the wrong company",
       "tradition": "classical",
       "weakeners": []
     },
@@ -162,7 +198,25 @@
       "name": "Vasi Yoga",
       "category": "surya",
       "nature": "mixed",
-      "effects": "Skill, generosity, learning, and a good name; the opposite when harsh planets form it",
+      "effects": "Skill, generosity, learning, and a good name. Helpful and harsh planets form it together, which weakens the good side",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "shubha_ubhayachari",
+      "name": "Shubha Ubhayachari Yoga",
+      "category": "surya",
+      "nature": "supportive",
+      "effects": "High standing and happiness",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "papa_ubhayachari",
+      "name": "Papa Ubhayachari Yoga",
+      "category": "surya",
+      "nature": "challenging",
+      "effects": "Worry about one's good name, and little money, learning, or luck",
       "tradition": "classical",
       "weakeners": []
     },
@@ -171,7 +225,7 @@
       "name": "Ubhayachari Yoga",
       "category": "surya",
       "nature": "mixed",
-      "effects": "High standing and happiness; the opposite when harsh planets form it",
+      "effects": "High standing and happiness. Helpful and harsh planets form it together, which weakens the good side",
       "tradition": "classical",
       "weakeners": []
     },

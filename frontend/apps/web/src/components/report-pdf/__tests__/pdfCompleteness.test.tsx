@@ -57,7 +57,7 @@ function narrativeData(overrides: Record<string, unknown> = {}): ReportPdfData {
 const YOGA: ReportPdfYoga = {
   id: 'papa_kartari-0',
   name: 'Papa Kartari Yoga',
-  badges: 'Asks for care · Shows in part (50%)',
+  badges: 'Asks for care · Shows in part',
   lines: [
     { kind: 'meaning', label: 'What the tradition says', text: 'Pressure from all sides.' },
     { kind: 'relief', label: 'What would weaken it', text: 'A helpful planet in the 1st house.' },
@@ -198,7 +198,7 @@ describe('the yoga list on paper', () => {
   it('prints the heading, what kind of yoga it is, and every line with its label', () => {
     const { container } = render(<ReportPdfYogas data={yogasData()} />);
     expect(screen.getByText('Patterns that ask for care')).toBeTruthy();
-    expect(screen.getByText('Asks for care · Shows in part (50%)')).toBeTruthy();
+    expect(screen.getByText('Asks for care · Shows in part')).toBeTruthy();
     expect(container.textContent).toContain('What the tradition says: Pressure from all sides.');
     expect(container.textContent).toContain(
       'What would weaken it: A helpful planet in the 1st house.',

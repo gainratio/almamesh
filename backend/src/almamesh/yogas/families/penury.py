@@ -23,10 +23,9 @@ from almamesh.yogas.facts import (
     dignified,
     in_angles,
     misplaced_hosts,
+    on_either_side,
     placed,
     reaching,
-    right_after,
-    right_before,
     ruler_placed,
     rules,
     swapped,
@@ -347,7 +346,7 @@ def _between_helpers(chart: SiderealContext, moon: PlanetPosition) -> list[YogaF
     before, after = (
         occupants_of_sign(chart, sign_of_house(house, moon.sign), helpful) for house in (12, 2)
     )
-    return [right_before(before, MOON), right_after(after, MOON)] if before and after else []
+    return on_either_side(MOON, before, after) if before and after else []
 
 
 _SRC_EXCEPTIONS = jataka_parijata(7, "80")

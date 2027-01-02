@@ -9,7 +9,7 @@ decides what happens to you, so read the meanings as something to think about, n
 
 ## How many
 
-AlmaMesh looks for **63 yogas**: 38 supportive, 13 mixed and 12 challenging.
+AlmaMesh looks for **69 yogas**: 41 supportive, 13 mixed and 15 challenging.
 
 To find gaps, we went through three books entry by entry. The full answer for every entry is at the end of this page.
 
@@ -19,7 +19,7 @@ To find gaps, we went through three books entry by entry. The full answer for ev
 | --- | ---: | ---: | ---: | ---: | ---: |
 | B. V. Raman, Three Hundred Important Combinations | 300 | 52 | 14 | 97 | 137 |
 | Brihat Parashara Hora Shastra, chapters 35 to 42 | 156 | 40 | 9 | 4 | 103 |
-| Phaladeepika, chapter 6 | 74 | 29 | 5 | 1 | 39 |
+| Phaladeepika, chapter 6 | 74 | 32 | 2 | 1 | 39 |
 
 Verse numbers follow R. Santhanam's English edition of the Brihat Parashara Hora Shastra and V. Subrahmanya Sastri's
 English edition of the Phaladeepika. Other editions can number the verses differently.
@@ -29,20 +29,20 @@ The same yoga is often in more than one book, so the numbers in this table do no
 ## How to read a yoga in your chart
 
 **Supportive, mixed or challenging.** This is what the books say about the yoga, not a verdict on your life. A mixed yoga
-has good and hard sides, or depends on which planets make it. The app marks a challenging yoga "Asks for care" and lists
-it under its own heading.
+has good and hard sides. The app marks a challenging yoga "Asks for care" and lists it under its own heading.
 
-**Strength.** The percentage says how clearly the pattern shows in your chart. AlmaMesh looks at each planet that makes
-the yoga: whether its sign and house suit it, whether it is too close to the Sun, and whether it is retrograde. Each of
-these adds or takes away one point, and the app prints them all so you can redo the sum. From 75% it says "Shows
-strongly", from 40% "Shows in part", and below that "Shows weakly".
+**Strength.** "Shows strongly", "Shows in part" and "Shows weakly" say how clear the pattern is in your chart. AlmaMesh
+looks at each planet that makes the yoga: whether its sign and house suit it, whether it is too close to the Sun, and
+whether it is retrograde. Each of these adds or takes away one point. Your report prints the points, the total, and the
+lowest and highest total the yoga could have, so you can check the word yourself. A total at least three quarters of the
+way up that scale shows strongly. From two fifths of the way up it shows in part, and below that weakly.
 
 A planet in good condition makes a supportive yoga stronger and a challenging one weaker. So a challenging yoga that
 shows strongly is easy to see in your chart. It does not mean those planets are doing well.
 
 **Cancelled.** Some books say what takes a challenging yoga away. If your chart has that, the app says so next to the
-yoga. A cancelled yoga no longer counts, so it has no percentage. The overall shape of the chart has none either: it is
-there or it is not.
+yoga. A cancelled yoga no longer counts, so the app does not say how clearly it shows. It does not say so for the overall
+shape of the chart either: that is there or it is not.
 
 **Old or modern.** Some names people search for today are not in the old books. The app marks those "Modern name, not in
 the old books".
@@ -75,6 +75,8 @@ A test compares this page with the engine, so a yoga cannot be added or removed 
 
 Houses are counted from the rising sign. Each house is one whole sign. "Aspect" means the full aspect used in these books: every planet aspects the 7th sign from itself, Mars also the 4th and 8th, Jupiter the 5th and 9th, and Saturn the 3rd and 10th.
 
+Jupiter and Venus are helpful planets. So is the Moon while it is growing, and Mercury as long as no harsh planet is in its sign. The Sun, Mars, Saturn, Rahu, Ketu and the shrinking Moon are harsh.
+
 ### The five great-person yogas
 
 One of five planets, in its own sign or its exaltation sign, in house 1, 4, 7 or 10.
@@ -102,13 +104,19 @@ One of five planets, in its own sign or its exaltation sign, in house 1, 4, 7 or
 
 ### Yogas counted from the Sun
 
-The same five planets, this time next to the Sun.
+The same five planets, this time next to the Sun. Each of these yogas has three forms. When only helpful planets form it, its name starts with Shubha. When only harsh planets form it, its name starts with Papa. When both kinds do, it has the plain name.
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
-| Vesi Yoga | `vesi` | mixed | Being truthful and content, with little money; the opposite when harsh planets form it | One or more of the five is in the 2nd sign from the Sun, and none is in the 12th | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8 |
-| Vasi Yoga | `vasi` | mixed | Skill, generosity, learning, and a good name; the opposite when harsh planets form it | One or more of the five is in the 12th sign from the Sun, and none is in the 2nd | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8 |
-| Ubhayachari Yoga | `ubhayachari` | mixed | High standing and happiness; the opposite when harsh planets form it | The five have at least one planet on each side of the Sun | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8 |
+| Shubha Vesi Yoga | `shubha_vesi` | supportive | Being truthful and content, with little money | One or more of the five is in the 2nd sign from the Sun, none is in the 12th, and all of them are helpful | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10 |
+| Papa Vesi Yoga | `papa_vesi` | challenging | Speaking badly of others and keeping the wrong company | The same, but all of them are harsh | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10 |
+| Vesi Yoga | `vesi` | mixed | Being truthful and content, with little money. Helpful and harsh planets form it together, which weakens the good side | The same, but some are helpful and some are harsh | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10 |
+| Shubha Vasi Yoga | `shubha_vasi` | supportive | Skill, generosity, learning, and a good name | One or more of the five is in the 12th sign from the Sun, none is in the 2nd, and all of them are helpful | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10 |
+| Papa Vasi Yoga | `papa_vasi` | challenging | Saying one thing and doing another, and keeping the wrong company | The same, but all of them are harsh | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10 |
+| Vasi Yoga | `vasi` | mixed | Skill, generosity, learning, and a good name. Helpful and harsh planets form it together, which weakens the good side | The same, but some are helpful and some are harsh | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10 |
+| Shubha Ubhayachari Yoga | `shubha_ubhayachari` | supportive | High standing and happiness | The five have at least one planet on each side of the Sun, and all of those planets are helpful | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10 |
+| Papa Ubhayachari Yoga | `papa_ubhayachari` | challenging | Worry about one's good name, and little money, learning, or luck | The same, but all of them are harsh | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10 |
+| Ubhayachari Yoga | `ubhayachari` | mixed | High standing and happiness. Helpful and harsh planets form it together, which weakens the good side | The same, but some are helpful and some are harsh | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verses 8-10 |
 
 ### Two planets in one sign
 
@@ -119,8 +127,6 @@ The same five planets, this time next to the Sun.
 | Guru-Mangala Yoga | `guru_mangala` | supportive | Leading a town or a community, and earning well | Mars and Jupiter are in the same sign | Brihat Jataka, chapter 14, verse 3 |
 
 ### Yogas made by where helpful and harsh planets sit
-
-Rahu and Ketu count as harsh. The Moon is harsh while it is waning, and Mercury is harsh when it shares a sign with a harsh planet.
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
@@ -207,7 +213,7 @@ count. *Softens* means it counts for less. AlmaMesh looks for these in your char
 | Kala Sarpa Yoga | One of the seven planets is in the same sign as Ketu | cancels | B. V. Raman, Three Hundred Important Combinations, Appendix I |
 | Kala Sarpa Yoga | The rising sign is on the side that runs from Rahu to Ketu | softens | B. V. Raman, Three Hundred Important Combinations, Appendix I |
 
-"The five" are Mars, Mercury, Jupiter, Venus and Saturn. For the other challenging yogas (Dainya Parivartana, Nabhasa Shakata, Hala, Shakti, Danda, Koota, Nabhasa Sarpa, Gola
+"The five" are Mars, Mercury, Jupiter, Venus and Saturn. For the other challenging yogas (Papa Vesi, Papa Vasi, Papa Ubhayachari, Dainya Parivartana, Nabhasa Shakata, Hala, Shakti, Danda, Koota, Nabhasa Sarpa, Gola
 and Yuga) we found no such rule in these books.
 
 These rules matter. In 4,000 made-up births, Kemadruma Yoga formed in 45 of every 100 charts, and something in the
@@ -242,9 +248,9 @@ Each row is one entry in the book. The third column says what became of it:
 | 13 | Amala | yes | `amala` | |
 | 14 | Parvata | not yet | |  |
 | 15 | Kahala | not yet | |  |
-| 16 | Vesi | yes | `vesi` | |
-| 17 | Vasi | yes | `vasi` | |
-| 18 | Obhayachari | yes | `ubhayachari` | |
+| 16 | Vesi | yes | `shubha_vesi`, `papa_vesi`, `vesi` | |
+| 17 | Vasi | yes | `shubha_vasi`, `papa_vasi`, `vasi` | |
+| 18 | Obhayachari | yes | `shubha_ubhayachari`, `papa_ubhayachari`, `ubhayachari` | |
 | 19 | Hamsa | yes | `hamsa` | |
 | 20 | Malavya | yes | `malavya` | |
 | 21 | Sasa | yes | `sasa` | |
@@ -563,11 +569,11 @@ Each row is one entry in the book. The third column says what became of it:
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
-| 1 | Vesi | yes | `vesi` | |
-| 1 | Vosi | yes | `vasi` | |
-| 1 | Ubhayachari | yes | `ubhayachari` | |
+| 1 | Vesi | yes | `shubha_vesi`, `papa_vesi`, `vesi` | |
+| 1 | Vosi | yes | `shubha_vasi`, `papa_vasi`, `vasi` | |
+| 1 | Ubhayachari | yes | `shubha_ubhayachari`, `papa_ubhayachari`, `ubhayachari` | |
 | 2-3 | What each one was said to bring | no yoga | |  |
-| 4 | Helpful planets bring the good results, harsh planets the opposite | no yoga | | Why AlmaMesh marks all three as mixed |
+| 4 | Helpful planets bring the good results, harsh planets the opposite | no yoga | | Why AlmaMesh gives each of the three a Shubha and a Papa form |
 
 ### Brihat Parashara Hora Shastra, chapter 39: Raja yogas
 
@@ -701,9 +707,9 @@ Each row is one entry in the book. The third column says what became of it:
 | 5 | Kemadruma | yes | `kemadruma` | |
 | 5 | What cancels Kemadruma | yes | `kemadruma` | Shown next to the yoga |
 | 6-7 | What they were said to bring | no yoga | |  |
-| 8 | Vesi, helpful and harsh forms | part of | `vesi` | AlmaMesh does not yet say which form it is |
-| 8 | Vasi, helpful and harsh forms | part of | `vasi` | AlmaMesh does not yet say which form it is |
-| 8 | Ubhayachari, helpful and harsh forms | part of | `ubhayachari` | AlmaMesh does not yet say which form it is |
+| 8 | Vesi, helpful and harsh forms | yes | `shubha_vesi`, `papa_vesi` | With both kinds of planets, the plain `vesi` |
+| 8 | Vasi, helpful and harsh forms | yes | `shubha_vasi`, `papa_vasi` | With both kinds of planets, the plain `vasi` |
+| 8 | Ubhayachari, helpful and harsh forms | yes | `shubha_ubhayachari`, `papa_ubhayachari` | With both kinds of planets, the plain `ubhayachari` |
 | 8 | Subhakartari | yes | `shubha_kartari` | |
 | 8 | Papakartari | yes | `papa_kartari` | |
 | 8 | Susubha | not yet | |  |

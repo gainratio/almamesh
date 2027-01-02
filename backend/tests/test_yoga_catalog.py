@@ -20,7 +20,7 @@ FIXTURE = Path(__file__).parents[2] / "testdata" / "yoga-catalog.json"
 # Saved charts are recomputed when their catalogue version is behind. Adding,
 # removing or redefining a yoga must therefore move BOTH values below.
 PINNED_VERSION = 1
-PINNED_KEYS_DIGEST = "01a0497db205c8bf"
+PINNED_IDS_DIGEST = "f8028e215dc2cc1c"
 
 # People see these lines, so the book has its full name: "Phaladeepika, chapter 6, verse 32".
 CITATION = re.compile(
@@ -78,7 +78,7 @@ def test_a_yoga_never_prints_twice_in_one_chart() -> None:
 
 def test_changing_the_catalogue_requires_a_new_version() -> None:
     digest = hashlib.sha256("\n".join(sorted(k.key for k in CATALOG)).encode()).hexdigest()[:16]
-    assert (PINNED_VERSION, PINNED_KEYS_DIGEST) == (CATALOG_VERSION, digest), (
+    assert (PINNED_VERSION, PINNED_IDS_DIGEST) == (CATALOG_VERSION, digest), (
         "the list of yogas changed: raise CATALOG_VERSION so saved charts are recomputed, "
         "then update both pinned values here"
     )

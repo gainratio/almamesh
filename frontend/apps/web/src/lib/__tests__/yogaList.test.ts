@@ -106,9 +106,9 @@ describe('buildYogaList', () => {
     );
   });
 
-  it('says how clearly the yoga shows, with the points behind the number', () => {
+  it('says how clearly the yoga shows in words, with the points behind them', () => {
     const entry = entryOf(GOOD);
-    expect(badges(entry)).toEqual(['Supportive', 'Shows strongly (82%)', 'Active now']);
+    expect(badges(entry)).toEqual(['Supportive', 'Shows strongly', 'Active now']);
     expect(textOf(entry, 'points')).toBe(
       'Jupiter in its own sign (+1), Jupiter in a good house (+1), the Moon in a good house (+1). ' +
         'Total +3 on a scale from −6 to +5.',

@@ -15,6 +15,7 @@ import {
 import { sectionNumeral } from '../../../lib/reportSections';
 import type { StabilityMarker } from '../../../lib/stability';
 import { buildYogaList, type YogaEntry, type YogaSection } from '../../../lib/yogaList';
+import { YogaListLink } from '../../shared/YogaListLink';
 import { ReportProse } from './ReportProse';
 import { ReportSectionHeading } from './ReportSectionHeading';
 import { StabilityChip } from './StabilityChip';
@@ -115,6 +116,7 @@ export function ReportYogas({
       {sections.map((section) => (
         <YogaGroupSection key={section.group} section={section} stability={stability} />
       ))}
+      <YogaListLink className="report-assumptions-intro" />
     </section>
   );
 }

@@ -162,6 +162,9 @@ def test_the_ruler_of_the_first_house_softens_papa_kartari_even_when_it_is_harsh
 # We looked, and the texts give no rule that cancels or softens these.
 NO_RULE_IN_THE_TEXTS = {
     "parivartana_dainya",
+    "papa_vesi",
+    "papa_vasi",
+    "papa_ubhayachari",
     "nabhasa_shakata",
     "nabhasa_sarpa",
     "hala",

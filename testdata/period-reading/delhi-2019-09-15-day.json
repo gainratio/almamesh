@@ -19,7 +19,7 @@
       "d10_sign": "virgo",
       "vargottama": true,
       "yogas": [
-        "Vasi Yoga"
+        "Papa Vasi Yoga (challenging)"
       ]
     },
     "moon": {
@@ -75,7 +75,7 @@
       "yogas": [
         "Maha Parivartana Yoga",
         "Raja Yoga",
-        "Vasi Yoga"
+        "Papa Vasi Yoga (challenging)"
       ]
     },
     "jupiter": {
@@ -133,8 +133,8 @@
       "d10_sign": "cancer",
       "vargottama": false,
       "yogas": [
-        "Raja Yoga",
-        "Vasi Yoga"
+        "Papa Vasi Yoga (challenging)",
+        "Raja Yoga"
       ]
     },
     "rahu": {

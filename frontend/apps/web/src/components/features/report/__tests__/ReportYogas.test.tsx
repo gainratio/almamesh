@@ -41,12 +41,11 @@ describe('ReportYogas', () => {
     expect(text()).toContain('Source: Brihat Parashara Hora Shastra, chapter 34, verse 13');
   });
 
-  it('prints how clearly a yoga shows, with the points that make up the number', () => {
+  it('prints how clearly a yoga shows in words, with the points behind them', () => {
     render(<ReportYogas yogas={[GOOD]} audience="you" />);
-    expect(text()).toContain('Shows strongly (82%)');
+    expect(screen.getByText('Shows strongly')).toBeTruthy();
     expect(text()).toContain('Total +3 on a scale from −6 to +5.');
-    // Anyone can check the number: 3 is 9 steps up a scale of 11.
-    expect(Math.round((100 * (3 + 6)) / (5 + 6))).toBe(82);
+    expect(text()).not.toContain('%');
   });
 
   it('says in words that a yoga is a difficult one, and what would weaken it', () => {
@@ -60,13 +59,19 @@ describe('ReportYogas', () => {
     render(<ReportYogas yogas={[CANCELLED]} audience="you" />);
     expect(text()).toContain('Cancelled in this chart');
     expect(text()).toContain('The Moon and Jupiter are together in the 9th house.');
-    expect(text()).not.toContain('%');
+    expect(screen.queryByText(/^Shows (strongly|in part|weakly)$/)).toBeNull();
   });
 
   it('prints its words in colours that can be read on the report’s paper', () => {
     expect(INKS).toContain('report-ink');
     const faint = [...INKS].filter((ink) => contrast(shade(ink), shade('report-paper')) < READABLE);
     expect(faint).toEqual([]);
+  });
+
+  it('points to the full list under the yogas', () => {
+    render(<ReportYogas yogas={[DIFFICULT]} audience="you" />);
+    const last = screen.getByTestId('report-yogas').lastElementChild;
+    expect(last).toBe(screen.getByTestId('yoga-list-link'));
   });
 
   it('speaks the reader’s language', async () => {

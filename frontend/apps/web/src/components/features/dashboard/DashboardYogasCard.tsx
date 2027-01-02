@@ -11,6 +11,7 @@ import {
   type YogaLine,
   type YogaSection,
 } from '../../../lib/yogaList';
+import { YogaListLink } from '../../shared/YogaListLink';
 import { Badge, Card, type BadgeProps } from '../../ui';
 
 interface DashboardYogasCardProps {
@@ -100,6 +101,7 @@ export function DashboardYogasCard({ yogas }: DashboardYogasCardProps): ReactEle
           ))}
         </div>
       )}
+      <YogaListLink className="mt-6 text-sm leading-relaxed text-text-secondary" />
     </Card>
   );
 }

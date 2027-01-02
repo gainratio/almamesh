@@ -958,7 +958,7 @@
           "yogas": [
             "Maha Parivartana Yoga",
             "Raja Yoga",
-            "Vasi Yoga"
+            "Papa Vasi Yoga (challenging)"
           ]
         },
         "moon": {
@@ -1007,8 +1007,8 @@
           "strength": "weak",
           "vargottama": false,
           "yogas": [
-            "Raja Yoga",
-            "Vasi Yoga"
+            "Papa Vasi Yoga (challenging)",
+            "Raja Yoga"
           ]
         },
         "sun": {
@@ -1026,7 +1026,7 @@
           "strength": "weak",
           "vargottama": true,
           "yogas": [
-            "Vasi Yoga"
+            "Papa Vasi Yoga (challenging)"
           ]
         },
         "venus": {
@@ -5191,7 +5191,7 @@
           "yogas": [
             "Maha Parivartana Yoga",
             "Raja Yoga",
-            "Vasi Yoga"
+            "Papa Vasi Yoga (challenging)"
           ]
         },
         "moon": {
@@ -5240,8 +5240,8 @@
           "strength": "weak",
           "vargottama": false,
           "yogas": [
-            "Raja Yoga",
-            "Vasi Yoga"
+            "Papa Vasi Yoga (challenging)",
+            "Raja Yoga"
           ]
         },
         "sun": {
@@ -5259,7 +5259,7 @@
           "strength": "weak",
           "vargottama": true,
           "yogas": [
-            "Vasi Yoga"
+            "Papa Vasi Yoga (challenging)"
           ]
         },
         "venus": {

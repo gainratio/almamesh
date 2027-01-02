@@ -97,12 +97,6 @@ function sayPoints({ entries, net, min, max }: YogaStrengthView, t: TFunction, l
   return `${capitalized(t('yogas.sentence.one', { only: marks.join(', ') }), locale)} ${total}`;
 }
 
-function strengthBadge(yoga: YogaData, t: TFunction): string {
-  const grade = t(`yogas.grade.${yoga.grade}`);
-  if (!hasStrength(yoga)) return grade;
-  return t('yogas.strength.badge', { grade, pct: yogaStrength(yoga).pct });
-}
-
 function badgesOf(yoga: YogaData, t: TFunction): readonly YogaBadge[] {
   const { nature, tradition, dasha_activation: activation } = yoga;
   const graded = showsStrength(yoga);
@@ -110,7 +104,7 @@ function badgesOf(yoga: YogaData, t: TFunction): readonly YogaBadge[] {
     nature: nature && t(`yogas.nature.${nature}`),
     tradition: tradition === 'modern' && t('yogas.modern'),
     cancelled: isYogaCancelled(yoga) && t('yogas.cancelled'),
-    strength: graded && strengthBadge(yoga, t),
+    strength: graded && t(`yogas.grade.${yoga.grade}`),
     timing: graded && activation && t(`yogas.activation.status.${activation.status}`),
   });
 }
