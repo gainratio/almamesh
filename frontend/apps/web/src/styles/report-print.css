@@ -616,8 +616,7 @@
   color: var(--report-ink);
 }
 
-/* What kind of yoga it is and how clearly it shows. The words carry it; the
-   colour only repeats them. */
+/* What kind of yoga it is and how clearly it shows, in words. */
 .report-yoga-badges {
   display: flex;
   flex-wrap: wrap;
@@ -632,11 +631,7 @@
   color: var(--report-ink-soft);
 }
 
-.report-yoga-badge[data-nature='supportive'] {
-  color: var(--report-gold-deep);
-}
-
-.report-yoga-badge[data-nature='challenging'] {
+.report-yoga-badge[data-nature] {
   color: var(--report-ink);
 }
 

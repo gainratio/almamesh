@@ -22,7 +22,7 @@ const LEFT_TO_THE_REPORT: ReadonlySet<YogaLine['kind']> = new Set(['timing', 'po
 
 /** The colour repeats what the words already say. It never says anything on its own. */
 const NATURE_VARIANT: Readonly<Record<YogaNature, NonNullable<BadgeProps['variant']>>> = {
-  supportive: 'lapis',
+  supportive: 'success',
   mixed: 'default',
   challenging: 'warning',
 };

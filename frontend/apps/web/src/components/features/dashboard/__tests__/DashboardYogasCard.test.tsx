@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { colors } from '@almamesh/constants';
 import i18n from '../../../../i18n/config';
+import { contrast, READABLE } from '../../../../test/contrast';
 import { GOLDEN, goldenYoga } from '../../../../test/yogaFixtures';
 import { DashboardYogasCard } from '../DashboardYogasCard';
 
@@ -12,7 +14,10 @@ const texts = (elements: readonly HTMLElement[]): readonly (string | null)[] =>
   elements.map(({ textContent }) => textContent);
 
 describe('DashboardYogasCard', () => {
-  afterEach(() => i18n.changeLanguage('en'));
+  afterEach(async () => {
+    cleanup();
+    await i18n.changeLanguage('en');
+  });
 
   it('lists every yoga of the chart under a heading that says what kind it is', () => {
     render(<DashboardYogasCard yogas={GOLDEN[CHART].yogas} />);
@@ -49,6 +54,17 @@ describe('DashboardYogasCard', () => {
     expect(row.getByText('Cancelled in this chart')).toBeTruthy();
     expect(row.getByText('What cancels it here')).toBeTruthy();
     expect(row.getByText(/The Moon and Jupiter are together in the 9th house/)).toBeTruthy();
+  });
+
+  it.each([
+    ['Supportive', goldenYoga(CHART, 'amala')],
+    ['Mixed', goldenYoga(CHART, 'pasha')],
+    ['Asks for care', DIFFICULT],
+  ])('prints "%s" in a colour that can be read', (label, yoga) => {
+    render(<DashboardYogasCard yogas={[yoga]} />);
+    const [, group, shade] = /text-(text|status|accent)-([\w-]+)/.exec(screen.getByText(label).className) ?? [];
+    const palette: Readonly<Record<string, Readonly<Record<string, string>>>> = colors;
+    expect(contrast(palette[group][shade], colors.background.secondary)).toBeGreaterThan(READABLE);
   });
 
   it('speaks the reader’s language', async () => {

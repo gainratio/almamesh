@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import i18n from '../../../../i18n/config';
 import { reportStabilityMarkers, yogaClaimId } from '../../../../lib/stability';
+import { contrast, READABLE } from '../../../../test/contrast';
 import { GOLDEN, goldenYoga, SAVED } from '../../../../test/yogaFixtures';
 import { ReportYogas } from '../ReportYogas';
 
@@ -10,10 +13,20 @@ const GOOD = goldenYoga('1972-03-10T08:15:00+00:00', 'raja');
 const DIFFICULT = goldenYoga(CHART, 'parivartana_dainya');
 const CANCELLED = goldenYoga('1972-03-10T08:15:00+00:00', 'kemadruma');
 
+const STYLES = readFileSync(resolve(__dirname, '../../../../styles/report-print.css'), 'utf8');
+/** Every colour that a yoga's words are printed in, by the name of its variable. */
+const INKS = new Set(
+  Array.from(STYLES.matchAll(/\.report-yoga-[^{]+\{[^}]*\scolor: var\(--([\w-]+)\)/g), ([, name]) => name),
+);
+const shade = (name: string): string => new RegExp(`--${name}: (#[0-9a-f]{6})`).exec(STYLES)?.[1] ?? '';
+
 const text = (): string => screen.getByTestId('report-yogas').textContent ?? '';
 
 describe('ReportYogas', () => {
-  afterEach(() => i18n.changeLanguage('en'));
+  afterEach(async () => {
+    cleanup();
+    await i18n.changeLanguage('en');
+  });
 
   it('lists every yoga of the chart under a heading that says what kind it is', () => {
     render(<ReportYogas yogas={GOLDEN[CHART].yogas} audience="you" />);
@@ -48,6 +61,12 @@ describe('ReportYogas', () => {
     expect(text()).toContain('Cancelled in this chart');
     expect(text()).toContain('The Moon and Jupiter are together in the 9th house.');
     expect(text()).not.toContain('%');
+  });
+
+  it('prints its words in colours that can be read on the report’s paper', () => {
+    expect(INKS).toContain('report-ink');
+    const faint = [...INKS].filter((ink) => contrast(shade(ink), shade('report-paper')) < READABLE);
+    expect(faint).toEqual([]);
   });
 
   it('speaks the reader’s language', async () => {
