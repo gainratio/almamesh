@@ -7,6 +7,12 @@ All notable changes to AlmaMesh are documented here. Format follows
 ## [Unreleased]
 
 ### Changed
+- **The pages people find through a search promise only what the app does.** All
+  24 calculator pages (six subjects, each in English, Hindi, Spanish and
+  Portuguese) are rewritten in plain words. The muhurta page used to offer an
+  auspicious date for a wedding. AlmaMesh does not choose dates, and the page
+  now says so first. Pages that said nothing is sent now name the place search
+  and link to the privacy policy.
 - **The home page says what AlmaMesh does in plain words**, in English, Spanish,
   Portuguese and Hindi. It shows an example chart with signs, birth star, kundli
   and current periods, and says why a sign can differ from a magazine horoscope.

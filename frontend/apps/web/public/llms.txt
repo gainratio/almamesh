@@ -27,30 +27,30 @@ The birth date, birth time and chart stay in the browser unless the user turns o
 
 - Home: https://almamesh.com/
 - Product overview: https://almamesh.com/welcome
-- Free Kundli (Janam Kundali) calculator: https://almamesh.com/free-kundli
-- Free Vedic Birth Chart (Lagna, Rashi & Navamsa D9): https://almamesh.com/birth-chart
-- Free Nakshatra & Pada calculator: https://almamesh.com/nakshatra
-- Free Vimshottari Dasha (Mahadasha & Antardasha) calculator: https://almamesh.com/dasha
-- Free Kundli Matching (Ashtakoot 36 Gun Milan): https://almamesh.com/kundli-matching
-- Free Shubh Muhurta & Vedic timing calculator: https://almamesh.com/muhurta
-- Hindi Kundli calculator (मुफ़्त जन्म कुंडली): https://almamesh.com/hi/free-kundli/
-- Hindi Birth Chart (जन्म चार्ट): https://almamesh.com/hi/birth-chart/
-- Hindi Nakshatra calculator (नक्षत्र और पाद): https://almamesh.com/hi/nakshatra/
-- Hindi Vimshottari Dasha (विंशोत्तरी दशा): https://almamesh.com/hi/dasha/
-- Hindi Kundli Matching (कुंडली मिलान / गुण मिलान): https://almamesh.com/hi/kundli-matching/
-- Hindi Muhurta calculator (शुभ मुहूर्त): https://almamesh.com/hi/muhurta/
-- Spanish Kundli calculator (Kundli Védico Gratis): https://almamesh.com/es/free-kundli/
-- Spanish Birth Chart (Carta Astral Gratis y Carta Natal Védica): https://almamesh.com/es/birth-chart/
-- Spanish Nakshatra calculator (Calculadora de Nakshatra): https://almamesh.com/es/nakshatra/
-- Spanish Vimshottari Dasha (Calculadora de Dasha): https://almamesh.com/es/dasha/
-- Spanish Kundli Matching (Compatibilidad Astral y 36 Gunas): https://almamesh.com/es/kundli-matching/
-- Spanish Muhurta calculator (Muhurta y Astrología Electiva): https://almamesh.com/es/muhurta/
-- Portuguese Kundli calculator (Kundli Védico Grátis): https://almamesh.com/pt/free-kundli/
-- Portuguese Birth Chart (Mapa Astral Grátis e Mapa Natal Védico): https://almamesh.com/pt/birth-chart/
-- Portuguese Nakshatra calculator (Calculadora de Nakshatra): https://almamesh.com/pt/nakshatra/
-- Portuguese Vimshottari Dasha (Calculadora de Dasha): https://almamesh.com/pt/dasha/
-- Portuguese Kundli Matching (Sinastria Amorosa e 36 Gunas): https://almamesh.com/pt/kundli-matching/
-- Portuguese Muhurta calculator (Muhurta e Astrologia Eletiva): https://almamesh.com/pt/muhurta/
+- Free kundli (janam kundali): https://almamesh.com/free-kundli
+- Vedic birth chart (lagna, rashi, nakshatra, navamsa): https://almamesh.com/birth-chart
+- Nakshatra (birth star) and pada: https://almamesh.com/nakshatra
+- Vimshottari dasha calculator (mahadasha and antardasha, with dates): https://almamesh.com/dasha
+- Kundli matching (36 guna milan): https://almamesh.com/kundli-matching
+- Muhurta (the planets and your dasha on a day you choose; it does not pick dates): https://almamesh.com/muhurta
+- Hindi: kundli (मुफ़्त जन्म कुंडली): https://almamesh.com/hi/free-kundli/
+- Hindi: birth chart (जन्म पत्रिका): https://almamesh.com/hi/birth-chart/
+- Hindi: nakshatra (जन्म नक्षत्र और चरण): https://almamesh.com/hi/nakshatra/
+- Hindi: Vimshottari dasha (विंशोत्तरी दशा): https://almamesh.com/hi/dasha/
+- Hindi: kundli matching (कुंडली मिलान, 36 गुण): https://almamesh.com/hi/kundli-matching/
+- Hindi: muhurta (मुहूर्त; it does not pick dates): https://almamesh.com/hi/muhurta/
+- Spanish: kundli (kundli gratis): https://almamesh.com/es/free-kundli/
+- Spanish: birth chart (carta astral védica): https://almamesh.com/es/birth-chart/
+- Spanish: nakshatra (estrella de nacimiento): https://almamesh.com/es/nakshatra/
+- Spanish: Vimshottari dasha (calculadora de dasha): https://almamesh.com/es/dasha/
+- Spanish: kundli matching (compatibilidad de kundli): https://almamesh.com/es/kundli-matching/
+- Spanish: muhurta (it does not pick dates): https://almamesh.com/es/muhurta/
+- Portuguese: kundli (kundli grátis): https://almamesh.com/pt/free-kundli/
+- Portuguese: birth chart (mapa astral védico): https://almamesh.com/pt/birth-chart/
+- Portuguese: nakshatra (estrela de nascimento): https://almamesh.com/pt/nakshatra/
+- Portuguese: Vimshottari dasha (calculadora de dasha): https://almamesh.com/pt/dasha/
+- Portuguese: kundli matching (compatibilidade de kundli): https://almamesh.com/pt/kundli-matching/
+- Portuguese: muhurta (it does not pick dates): https://almamesh.com/pt/muhurta/
 - How we test readings: https://almamesh.com/how-we-test
 
 ## Source

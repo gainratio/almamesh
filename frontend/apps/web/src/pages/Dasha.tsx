@@ -1,51 +1,30 @@
 import type { ReactElement } from 'react';
-import { Link } from 'react-router-dom';
-import { LandingFooter, LandingNav } from '../components/features/landing';
-import { FaqJsonLd } from '../components/seo/FaqJsonLd';
-import { RelatedTools } from '../components/seo/RelatedTools';
-import { WhyInTheBrowser } from '../components/seo/WhyInTheBrowser';
+import { CalculatorPage } from '../components/seo/CalculatorPage';
 
-/** Crawlable intent page; the app itself remains client-side. */
 export default function Dasha(): ReactElement {
   return (
-    <div className="min-h-screen bg-observatory font-sans text-text-primary antialiased">
-      <LandingNav />
-      <main className="mx-auto max-w-3xl px-5 py-24">
-        <p className="text-sm uppercase tracking-widest text-text-muted">Vedic astrology · Vimshottari Dasha · 100% Free</p>
-        <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Free Vimshottari Dasha Calculator (Mahadasha &amp; Antardasha)</h1>
-        <p className="mt-5 text-lg text-text-secondary">
-          Calculate your 100% free 120-year Vimshottari Dasha timeline — Mahadasha and Antardasha (Bhukti) planetary periods — from your birth date, time, and place.
-          AlmaMesh computes your exact sidereal Moon Nakshatra balance on
-          your own device. Free forever, with no account.
-        </p>
-        <h2 className="mt-10 text-2xl font-semibold">What the free Vimshottari Dasha report includes</h2>
-        <ul className="mt-4 space-y-3 text-text-secondary">
-          <li><strong>Complete 120-year Vimshottari timeline:</strong> Mahadasha and Antardasha (Bhukti) periods with exact start and end dates.</li>
-          <li><strong>Janma Nakshatra balance:</strong> initial Dasha balance computed from your sidereal Moon degree (Lahiri ayanamsha).</li>
-          <li><strong>Current running Dasha:</strong> active Mahadasha and Antardasha lord with house lordship in your Janam Kundali.</li>
-          <li><strong>Divisional charts:</strong> Rashi (D1) and Navamsa (D9) placements of each Dasha lord.</li>
-          <li><strong>Plain-language reading:</strong> themes of each planetary period, without fatalism or fear.</li>
-        </ul>
-        <WhyInTheBrowser />
-        <Link
-          className="mt-10 inline-flex rounded-full bg-accent-gold px-6 py-3 font-semibold text-background-primary transition-colors hover:bg-accent-gold-bright"
-          to="/onboarding"
-        >
-          Generate my free birth chart
-        </Link>
-        <p className="mt-4 text-sm text-text-muted">
-          Astrology is offered for reflection, not as medical, legal, or financial advice.
-        </p>
-        <p className="mt-4 flex flex-wrap gap-4 text-sm">
-          <a href="/hi/dasha/" lang="hi" className="text-accent-gold-bright underline">हिन्दी में पढ़ें</a>
-          <a href="/es/dasha/" lang="es" className="text-accent-gold-bright underline">Leer en Español</a>
-          <a href="/pt/dasha/" lang="pt" className="text-accent-gold-bright underline">Ler em Português</a>
-        </p>
-        <section className="mt-10"><h2 className="text-2xl font-semibold">Frequently asked questions</h2><dl className="mt-4 space-y-4 text-text-secondary"><div><dt className="font-medium text-text-primary">What is Vimshottari dasha?</dt><dd>It is the 120-year planetary period system used in Vedic astrology, divided into mahadasha and antardasha periods.</dd></div><div><dt className="font-medium text-text-primary">Can I use it offline?</dt><dd>Yes. After the first load, the calculation runs in your browser and works offline.</dd></div></dl></section>
-        <FaqJsonLd items={[{question: 'What is Vimshottari dasha?', answer: 'It is the 120-year planetary period system used in Vedic astrology, divided into mahadasha and antardasha periods.'}, {question: 'Can I use it offline?', answer: 'Yes. After the first load, the calculation runs in your browser and works offline.'}]} />
-        <RelatedTools />
-      </main>
-      <LandingFooter />
-    </div>
+    <CalculatorPage
+      slug="dasha"
+      title="Free Vimshottari dasha calculator"
+      intro="Indian astrology divides a life into periods called dashas, each ruled by one planet. Enter your birth date, time and place to see which one you are in now and when the next one starts. It is free, with no account."
+      items={[
+        'The mahadasha (long period) you are in, the antardasha or bhukti (a shorter period inside it) and the pratyantardasha (shorter still)',
+        'The date when the next one starts',
+        'Every mahadasha and antardasha of the 120-year cycle, with its dates',
+        'For each antardasha, the house its planet is in and the houses it rules in your chart',
+      ]}
+      faq={[
+        {
+          question: 'What is Vimshottari dasha?',
+          answer:
+            'It is the most common way to count dashas. The full cycle takes 120 years, and where it starts depends on where the Moon was when you were born.',
+        },
+        {
+          question: 'Can it tell my future?',
+          answer:
+            'No. We tested whether AlmaMesh can pick the month of real events in people’s lives, and it did no better than chance. Use it to reflect.',
+        },
+      ]}
+    />
   );
 }
