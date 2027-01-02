@@ -60,7 +60,12 @@ function browserChannel(): DeletionChannel | undefined {
   if (typeof window === 'undefined' || typeof window.BroadcastChannel !== 'function') {
     return undefined;
   }
-  return new window.BroadcastChannel('almamesh-data-deletions');
+  try {
+    return new window.BroadcastChannel('almamesh-data-deletions');
+  } catch {
+    // Firefox refuses it while it blocks this site's storage. No tab has saved data to delete then.
+    return undefined;
+  }
 }
 
 const propagation = createDeletionPropagation(browserChannel());
