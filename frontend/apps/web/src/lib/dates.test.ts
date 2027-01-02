@@ -8,6 +8,7 @@ import {
   formatCalendarDate,
   formatDisplayDate,
   formatDisplayTime,
+  formatEventDate,
   localeForLanguage,
 } from './dates';
 
@@ -89,6 +90,41 @@ describe('formatBirthDateForDisplay', () => {
 
   it('gives back text that is not a date unchanged', () => {
     expect(formatBirthDateForDisplay('unknown')).toBe('unknown');
+  });
+});
+
+describe('formatEventDate', () => {
+  function inLanguage(language: 'en' | 'es' | 'pt' | 'hi', browser = 'en-US'): void {
+    useLanguageStore.setState({ language });
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue(browser);
+  }
+
+  it('shows only what is known, never a made-up month or day', () => {
+    inLanguage('en', 'en-IN');
+    expect(formatEventDate('2018-01-01', 'year')).toBe('2018');
+    expect(formatEventDate('2018-06-01', 'month')).toBe('June 2018');
+    expect(formatEventDate('2018-06-12', 'exact')).toBe('12 June 2018');
+    // "Approximate" means give or take two years, so the day that was typed is not a fact.
+    expect(formatEventDate('2018-06-12', 'approx')).toBe('2018');
+  });
+
+  it('writes an exact day the way the United States does for a reader there', () => {
+    inLanguage('en', 'en-US');
+    expect(formatEventDate('2018-06-12', 'exact')).toBe('June 12, 2018');
+  });
+
+  it.each([
+    ['es', 'junio de 2018'],
+    ['pt', 'junho de 2018'],
+    ['hi', 'जून 2018'],
+  ] as const)('names the month in the app language (%s)', (language, words) => {
+    inLanguage(language);
+    expect(formatEventDate('2018-06-01', 'month')).toBe(words);
+  });
+
+  it('takes a date with nothing said about it for an exact one', () => {
+    inLanguage('en', 'en-IN');
+    expect(formatEventDate('2018-06-12')).toBe('12 June 2018');
   });
 });
 

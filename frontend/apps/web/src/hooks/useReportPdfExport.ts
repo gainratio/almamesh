@@ -525,6 +525,7 @@ export function useReportPdfExport(audience: ReportAudience): UseReportPdfExport
                 record: liveRectification,
                 events: supportingEvents.map((event) => ({
                   date: event.date,
+                  precision: event.precision,
                   category: event.category,
                   summary: event.summary ?? event.note,
                 })),

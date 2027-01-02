@@ -35,10 +35,10 @@ import type {
   RectificationResult,
 } from '@almamesh/shared-types';
 import { formatReportDate } from '../../../lib/reportData';
-// Event dates are DATE-ONLY strings — formatPredictiveDate renders the calendar
-// date as written (formatReportDate would reparse through UTC and roll it back
+// Event dates are DATE-ONLY strings — formatEventDate prints the part of the calendar
+// date the person knows (formatReportDate would reparse through UTC and roll it back
 // a day west of GMT).
-import { formatPredictiveDate } from '../../../lib/predictive';
+import { formatEventDate } from '../../../lib/dates';
 import { signName } from '../../../lib/predictiveEventCopy';
 import {
   confidenceLine,
@@ -162,7 +162,7 @@ export function ReportRectification({ record, events }: ReportRectificationProps
           <tbody>
             {events.map((event) => (
               <tr key={event.id} className="report-avoid-break">
-                <td>{event.date ? formatPredictiveDate(event.date) : '—'}</td>
+                <td>{event.date ? formatEventDate(event.date, event.precision) : '—'}</td>
                 <td>{event.category ? t(`rectify:categories.${event.category}`) : '—'}</td>
                 <td>{eventHeadline(event)}</td>
               </tr>
@@ -223,7 +223,7 @@ export function ReportRectification({ record, events }: ReportRectificationProps
                       key={`${evidence.eventIndex}-${evidence.date}`}
                       className="report-avoid-break"
                     >
-                      <td>{evidence.date ? formatPredictiveDate(evidence.date) : '—'}</td>
+                      <td>{evidence.date ? formatEventDate(evidence.date, evidence.precision) : '—'}</td>
                       <td>{t(`rectify:categories.${evidence.category}`)}</td>
                       <td>
                         {evidence.signals

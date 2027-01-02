@@ -76,6 +76,17 @@ describe('useRectificationStore', () => {
     expect(rt.computeRectification).toHaveBeenCalledWith(SYNTHETIC_INPUT);
   });
 
+  it('keeps how exactly each event is known next to the evidence', async () => {
+    const evidence = { event_index: 0, category: 'marriage', date: '2010-01-01', signals: [], contribution: 1 } as const;
+    const raw = { ...SYNTHETIC_RAW, candidates: [{ ...SYNTHETIC_RAW.candidates[0]!, supporting_events: [evidence] }] };
+    await useRectificationStore.getState().run(makeRuntime(() => Promise.resolve(raw)), {
+      ...SYNTHETIC_INPUT,
+      events: [{ date: '2010-01-01', category: 'marriage', precision: 'year' }],
+    });
+    const { result } = useRectificationStore.getState();
+    expect(result?.candidates[0]?.supportingEvents[0]?.precision).toBe('year');
+  });
+
   it('transitions to error when the engine throws', async () => {
     const rt = makeRuntime(() => Promise.reject(new Error('Engine not booted')));
     await useRectificationStore.getState().run(rt, SYNTHETIC_INPUT);

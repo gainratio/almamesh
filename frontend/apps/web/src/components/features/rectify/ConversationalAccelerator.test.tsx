@@ -203,6 +203,29 @@ describe('ConversationalAccelerator', () => {
       expect(events[1]?.precision).toBe('year');
     });
 
+    it('lists each event with only what is known of its date', async () => {
+      render(
+        <ConversationalAccelerator
+          profileId={PROFILE_ID}
+          streamFn={makeStubStream(['Got it!'])}
+          gatherFn={makeStubGather([
+            { date: '2004-04-15', category: 'marriage', precision: 'month' },
+            { date: '2010-01-01', category: 'career_change', precision: 'year' },
+          ])}
+        />,
+      );
+      fireEvent.change(screen.getByRole('textbox'), {
+        target: { value: 'Married in April 2004, changed careers in 2010' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: /send/i }));
+
+      const chips = await screen.findAllByTestId('captured-chip');
+      expect(chips.map((chip) => chip.textContent)).toEqual([
+        'Marriage · April 2004 · month',
+        'Career change · 2010 · year',
+      ]);
+    });
+
     it('never copies one raw multi-event turn into every stored summary', async () => {
       const extracted: CanonicalLifeEventDraft[] = [
         { date: '2004-04-15', category: 'marriage', precision: 'month' },

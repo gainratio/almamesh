@@ -64,6 +64,7 @@ const V2_RECORD: RectificationRecord = {
             eventIndex: 1,
             category: 'relocation',
             date: '2019-09-01',
+            precision: 'month',
             signals: ['miss_unexplained'],
             contribution: -0.25,
           },
@@ -153,18 +154,18 @@ describe('buildRectificationPdf — clean supporting-event rows', () => {
     const slice = buildRectificationPdf({
       record: V1_RECORD,
       events: [
-        { date: '1978-01-01', category: 'relocation', summary: blob },
-        { date: '1991-01-01', category: 'relocation', summary: blob },
-        { date: '2008-01-01', category: 'business_start', summary: blob },
+        { date: '1978-01-01', precision: 'year', category: 'relocation', summary: blob },
+        { date: '1991-01-01', precision: 'year', category: 'relocation', summary: blob },
+        { date: '2008-01-01', precision: 'year', category: 'business_start', summary: blob },
       ],
       t,
     });
 
     expect(slice.events.headers).toEqual(['Date', 'Event']);
     expect(slice.events.rows.map((row) => row.cells)).toEqual([
-      ['01/01/1978', 'Relocation'],
-      ['01/01/1991', 'Relocation'],
-      ['01/01/2008', 'Business Started'],
+      ['1978', 'Relocation'],
+      ['1991', 'Relocation'],
+      ['2008', 'Business Started'],
     ]);
     expect(allText(slice)).not.toContain('## Life events');
   });
@@ -175,11 +176,13 @@ describe('buildRectificationPdf — clean supporting-event rows', () => {
       events: [
         {
           date: '2004-01-01',
+          precision: 'year',
           category: 'marriage',
           summary: 'Married in 2004, then moved in 2008',
         },
         {
           date: '2008-01-01',
+          precision: 'year',
           category: 'relocation',
           summary: '  Married in 2004,   then moved in 2008  ',
         },
@@ -189,8 +192,8 @@ describe('buildRectificationPdf — clean supporting-event rows', () => {
 
     expect(slice.events.headers).toEqual(['Date', 'Event']);
     expect(slice.events.rows.map((row) => row.cells)).toEqual([
-      ['01/01/2004', 'Marriage'],
-      ['01/01/2008', 'Relocation'],
+      ['2004', 'Marriage'],
+      ['2008', 'Relocation'],
     ]);
   });
 
@@ -284,9 +287,10 @@ describe('buildRectificationPdf — phase 2 snapshot', () => {
     expect(first).toMatch(/dignified/i);
     expect(first).toMatch(/navamsa/i);
     expect(first).toContain('Supports');
-    expect(first).toContain('06/20/2015'); // written calendar date, never rolled back
+    expect(first).toContain('June 20, 2015'); // written calendar date, never rolled back
     const second = rows[1].cells.join(' ');
     expect(second).toContain('Counts against');
+    expect(second).toContain('September 2019'); // month only: no made-up day
   });
 
   it('lists misses qualitatively and adds the prior note when priorBonus > 0', () => {

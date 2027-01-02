@@ -75,7 +75,18 @@ describe('ReportRectification — Birth Time Authority', () => {
     expect(rows[2].textContent).toContain('Switched to teaching');
     // Date-only strings print as the WRITTEN calendar date — never rolled back
     // a day by a UTC reparse west of GMT (2015-06-20 must stay June 20).
-    expect(rows[1].textContent).toContain('06/20/2015');
+    expect(rows[1].textContent).toContain('June 20, 2015');
+  });
+
+  it('shows only what is known of an event date', () => {
+    const events = [
+      { ...EVENTS[0], date: '2015-06-01', precision: 'month' },
+      { ...EVENTS[1], date: '2019-01-01', precision: 'year' },
+    ] as const;
+    render(<ReportRectification record={RECORD} events={events} />);
+    const [, first, second] = within(screen.getByTestId('report-rectification-events')).getAllByRole('row');
+    expect(first?.querySelector('td')?.textContent).toBe('June 2015');
+    expect(second?.querySelector('td')?.textContent).toBe('2019');
   });
 
   it('closes with the honest "resolves the sign, not the minute" caveat', () => {
@@ -148,6 +159,7 @@ const SNAPSHOT_RECORD: RectificationRecord = {
             eventIndex: 1,
             category: 'relocation',
             date: '2019-09-01',
+            precision: 'month',
             signals: ['miss_unexplained'],
             contribution: -0.25,
           },
@@ -197,8 +209,9 @@ describe('ReportRectification — phase 2 result snapshot', () => {
     expect(rows[2].textContent).toContain('Counts against');
     expect(table.textContent).not.toContain('ad_lord_rules_h7');
     expect(table.textContent).not.toContain('miss_unexplained');
-    // Evidence dates stay date-safe (2015-06-20 never rolls back a day).
-    expect(rows[1].textContent).toContain('06/20/2015');
+    // Evidence dates stay date-safe (2015-06-20 never rolls back a day), and claim no more than is known.
+    expect(rows[1].textContent).toContain('June 20, 2015');
+    expect(rows[2].textContent).toContain('September 2019');
   });
 
   it('lists the quiet-period misses qualitatively and prints the prior note', () => {

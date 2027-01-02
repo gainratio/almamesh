@@ -135,6 +135,19 @@ describe('adaptRectification', () => {
     expect(ev?.contribution).toBe(1.0);
   });
 
+  it('says how exactly each date is known, from the events that were sent', () => {
+    const [, litigation] = RAW.candidates[0]!.supporting_events;
+    const raw: RectificationResultRaw = {
+      ...RAW,
+      candidates: [{ ...RAW.candidates[0]!, supporting_events: [litigation!] }],
+    };
+    const sent = [
+      { date: '2010-05-15', category: 'marriage', precision: 'month' },
+      { date: '2014-03-02', category: 'litigation', precision: 'year' },
+    ] as const;
+    expect(adaptRectification(raw, sent).candidates[0]?.supportingEvents[0]?.precision).toBe('year');
+  });
+
   it('passes a NEGATIVE net contribution through verbatim (miss_unexplained rows)', () => {
     const ev = adaptRectification(RAW).candidates[0]?.supportingEvents[1];
     expect(ev?.category).toBe('litigation');

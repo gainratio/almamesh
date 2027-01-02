@@ -14,15 +14,16 @@
 
 import type { TFunction } from 'i18next';
 import type {
+  EventDatePrecision,
   RectificationCandidate,
   RectificationRecord,
   RectificationResult,
 } from '@almamesh/shared-types';
 import { formatReportDate } from '../../lib/reportData';
-// Event dates are DATE-ONLY strings — formatPredictiveDate renders the calendar
-// date as written (formatReportDate would reparse through UTC and roll it back
+// Event dates are DATE-ONLY strings — formatEventDate prints the part of the calendar
+// date the person knows (formatReportDate would reparse through UTC and roll it back
 // a day west of GMT).
-import { formatPredictiveDate } from '../../lib/predictive';
+import { formatEventDate } from '../../lib/dates';
 import { signName } from '../../lib/predictiveEventCopy';
 import {
   confidenceLine,
@@ -37,6 +38,8 @@ import type { ReportPdfRectification, ReportPdfTable } from './types';
 export interface RectificationPdfEvent {
   /** ISO `YYYY-MM-DD`, or "" when the event carries no structured date. */
   readonly date: string;
+  /** How exactly the person knows the date. */
+  readonly precision?: EventDatePrecision;
   /** Engine category token (e.g. "marriage"), or undefined on legacy drafts. */
   readonly category?: string;
   /** The user's own "what happened" headline, or undefined. */
@@ -121,7 +124,7 @@ function buildEventsTable(
     const summary = event.summary ? conciseSummary(event.summary) : undefined;
     const identity = event.summary ? normalizedSummary(event.summary) : undefined;
     return {
-      date: glyphSafe(event.date ? formatPredictiveDate(event.date) : '—'),
+      date: glyphSafe(event.date ? formatEventDate(event.date, event.precision) : '—'),
       category: glyphSafe(event.category ? t(`rectify:categories.${event.category}`) : '—'),
       summary: summary && identity && !repeated.has(identity) ? glyphSafe(summary) : undefined,
     };
@@ -225,7 +228,7 @@ function buildSnapshotSlices(
           ].map((header) => glyphSafe(header)),
           rows: chosen.supportingEvents.map((ev) => ({
             cells: [
-              glyphSafe(ev.date ? formatPredictiveDate(ev.date) : '—'),
+              glyphSafe(ev.date ? formatEventDate(ev.date, ev.precision) : '—'),
               glyphSafe(t(`rectify:categories.${ev.category}`)),
               glyphSafe(ev.signals.map((s) => localizeSignal(t, s, 'rectify:')).join('; ')),
               glyphSafe(

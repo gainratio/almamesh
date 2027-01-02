@@ -7,11 +7,12 @@
  * DISPLAY formatting (formatCalendarDate, formatBirthTimeForDisplay,
  * formatDisplayDate, formatDisplayTime) is LOCALE-AWARE — it follows the user's
  * chosen UI language via `@almamesh/store`'s language store (en→en-US, es→es-ES,
- * pt→pt-BR). The BIRTH DATE also follows the country for English readers, see
- * `birthDateLocale`. MACHINE formats (formatLocalDate / parseLocalDate, the
+ * pt→pt-BR). The BIRTH DATE and the dates of LIFE EVENTS also follow the country
+ * for English readers, see `birthDateLocale`. MACHINE formats (formatLocalDate / parseLocalDate, the
  * YYYY-MM-DD form-value round-trip) are intentionally NOT localized.
  */
 
+import type { EventDatePrecision } from '@almamesh/shared-types';
 import { type Language, useLanguageStore } from '@almamesh/store';
 
 /** The BCP-47 display locale for each supported UI language. */
@@ -166,6 +167,21 @@ function formatStoredDay(local: string, locale: string, options: Intl.DateTimeFo
 export function formatBirthDateForDisplay(local: string): string {
   const { language } = useLanguageStore.getState();
   return formatStoredDay(local, birthDateLocale(language, navigator.language), DATE_IN_WORDS);
+}
+
+/** What a life event's date really says, by how exactly the person knows it. */
+const KNOWN_PARTS: Readonly<Record<EventDatePrecision, Intl.DateTimeFormatOptions>> = {
+  exact: DATE_IN_WORDS,
+  month: { month: 'long', year: 'numeric' },
+  year: { year: 'numeric' },
+  // Give or take two years: the day that was typed is not a fact.
+  approx: { year: 'numeric' },
+};
+
+/** A life event's date in words: "12 June 2018", "June 2018" or "2018", never a made-up day. */
+export function formatEventDate(date: string, precision: EventDatePrecision = 'exact'): string {
+  const { language } = useLanguageStore.getState();
+  return formatStoredDay(date, birthDateLocale(language, navigator.language), KNOWN_PARTS[precision]);
 }
 
 /** Any other stored day in digits, in the UI language's order (en→MM/DD/YYYY, es/pt/hi→DD/MM/YYYY). */

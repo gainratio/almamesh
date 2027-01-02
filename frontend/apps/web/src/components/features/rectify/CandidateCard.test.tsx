@@ -133,6 +133,16 @@ describe('CandidateCard — Spec 062 storytelling', () => {
     expect(againstRows[0].textContent).toMatch(/counts against/i);
   });
 
+  it('shows only what is known of each event date', () => {
+    const known = ['exact', 'month', 'year'] as const;
+    renderCard({
+      ...BASE,
+      supportingEvents: BASE.supportingEvents.map((ev, i) => ({ ...ev, precision: known[i] })),
+    });
+    const rows = [...screen.getByTestId('evidence-table').querySelectorAll('tr')];
+    expect(rows.map((row) => row.cells[1]?.textContent)).toEqual(['June 1, 2011', 'February 2016', '2019']);
+  });
+
   it('renders NO "%" and NO fitScore/positiveTotal/penaltyTotal/priorBonus numbers', () => {
     const { container } = renderCard(BASE);
     expect(container.textContent).not.toContain('%');

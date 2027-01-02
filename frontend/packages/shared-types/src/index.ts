@@ -1295,6 +1295,8 @@ export interface EventEvidence {
   readonly eventIndex: number;
   readonly category: LifeEventCategory;
   readonly date: string;
+  /** How exactly the person knows `date`. Absent on records saved before this was kept. */
+  readonly precision?: EventDatePrecision;
   readonly signals: readonly string[];
   readonly contribution: number;
 }

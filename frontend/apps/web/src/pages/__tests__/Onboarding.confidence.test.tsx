@@ -217,6 +217,20 @@ describe('Onboarding — life events persist per profile', () => {
     expect(events.every((event) => event.needsStructuring !== true)).toBe(true);
   }, 8000);
 
+  it('lists each saved event with only what is known of its date', async () => {
+    seedAt(5);
+    renderPage();
+
+    fireEvent.change(screen.getByTestId('life-events-input'), {
+      target: { value: 'I got married in 2015 and changed careers in 2020.' },
+    });
+    fireEvent.click(screen.getByTestId('extract-events-button'));
+
+    const { children } = (await screen.findByTestId('captured-life-events')).lastElementChild!;
+    expect([...children].map((chip) => chip.textContent)).toEqual(['Got married (2015)', 'Changed careers (2020)']);
+    await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith('/onboarding/ai'), { timeout: 6000 });
+  }, 8000);
+
   it('deterministically separates dated events when AI is unavailable', async () => {
     structurerAvailability.enabled = false;
     seedAt(5);

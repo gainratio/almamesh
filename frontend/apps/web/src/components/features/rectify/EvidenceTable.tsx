@@ -15,6 +15,7 @@
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { EventEvidence } from '@almamesh/shared-types';
+import { formatEventDate } from '../../../lib/dates';
 import { evidencePolarity, localizeSignal } from '../../../lib/rectifySignals';
 
 export interface EvidenceTableProps {
@@ -54,7 +55,7 @@ export function EvidenceTable({ events }: EvidenceTableProps): ReactElement | nu
                 </span>
               </td>
               <td className="py-1.5 pr-3 align-top font-mono text-text-tertiary tabular-nums whitespace-nowrap">
-                {ev.date}
+                {formatEventDate(ev.date, ev.precision)}
               </td>
               <td className="py-1.5 pr-3 align-top text-text-secondary">
                 {t(`categories.${ev.category}`)}

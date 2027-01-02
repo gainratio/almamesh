@@ -13,21 +13,25 @@ import type {
 import type {
   EventEvidenceRaw,
   RectificationCandidateRaw,
+  RectificationInput,
   RectificationResultRaw,
 } from '@almamesh/browser/types';
 
-function adaptEvidence(raw: EventEvidenceRaw): EventEvidence {
+type SentEvents = RectificationInput['events'];
+
+function adaptEvidence(raw: EventEvidenceRaw, sent: SentEvents): EventEvidence {
   return {
     eventIndex: raw.event_index,
     category: raw.category,
     date: raw.date,
+    precision: sent[raw.event_index]?.precision,
     signals: raw.signals,
     // NET contribution (Spec 062) — verbatim, and it CAN be negative.
     contribution: raw.contribution,
   };
 }
 
-function adaptCandidate(raw: RectificationCandidateRaw): RectificationCandidate {
+function adaptCandidate(raw: RectificationCandidateRaw, sent: SentEvents): RectificationCandidate {
   return {
     ascendantSign: raw.ascendant_sign,
     representativeTimeLocal: raw.representative_time_local,
@@ -42,15 +46,22 @@ function adaptCandidate(raw: RectificationCandidateRaw): RectificationCandidate 
     penaltyTotal: raw.penalty_total ?? 0,
     priorBonus: raw.prior_bonus ?? 0,
     misses: raw.misses ?? [],
-    supportingEvents: raw.supporting_events.map(adaptEvidence),
+    supportingEvents: raw.supporting_events.map((evidence) => adaptEvidence(evidence, sent)),
   };
 }
 
-/** Reshape the raw snake_case rectification result into the UI-facing camelCase contract. */
-export function adaptRectification(raw: RectificationResultRaw): RectificationResult {
+/**
+ * Reshape the raw snake_case rectification result into the UI-facing camelCase contract.
+ * The engine does not repeat how exactly each date is known, so that comes from the events
+ * it was sent: `event_index` is an event's place in that list.
+ */
+export function adaptRectification(
+  raw: RectificationResultRaw,
+  sent: SentEvents = [],
+): RectificationResult {
   return {
     mode: raw.mode,
-    candidates: raw.candidates.map(adaptCandidate),
+    candidates: raw.candidates.map((candidate) => adaptCandidate(candidate, sent)),
     margin: raw.margin,
     band: raw.band,
     discriminatingEventCount: raw.discriminating_event_count,

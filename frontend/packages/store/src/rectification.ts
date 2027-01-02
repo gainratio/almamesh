@@ -39,7 +39,7 @@ export const useRectificationStore = create<RectificationState>()((set) => ({
     set({ status: 'loading', result: null, error: null });
     try {
       const raw = await engine.computeRectification(input);
-      set({ status: 'ready', result: adaptRectification(raw), error: null });
+      set({ status: 'ready', result: adaptRectification(raw, input.events), error: null });
     } catch (err) {
       set({
         status: 'error',

@@ -33,7 +33,7 @@ import { waitForStoreSaved } from '../lib/storeSaved';
 import { engineErrorCode, ROLLBACK_CODE } from "../lib/engineLifecycle";
 import { RollbackResetGuard } from "../components/RollbackResetGuard";
 import { incompleteDatabases, ResetIncompleteNotice } from "../components/ResetIncompleteNotice";
-import { prepareOnboardingLifeEvents } from "../lib/onboardingLifeEvents";
+import { describeLifeEvent, prepareOnboardingLifeEvents } from "../lib/onboardingLifeEvents";
 import {
   isAiUsable,
   resolveConfig,
@@ -965,8 +965,7 @@ export default function OnboardingPage() {
                       key={index}
                       className="bg-accent-gold/20 text-accent-gold px-3 py-1 rounded-full text-sm"
                     >
-                      {event.description}
-                      {event.date ? ` (${event.date})` : ''}
+                      {describeLifeEvent(event)}
                     </span>
                   ))}
                 </div>

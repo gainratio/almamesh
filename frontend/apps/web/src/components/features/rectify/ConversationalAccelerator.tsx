@@ -30,6 +30,7 @@ import {
   type InterviewGatheredEvent,
 } from '@almamesh/llm';
 import type { CanonicalLifeEventDraft } from '@almamesh/shared-types';
+import { formatEventDate } from '../../../lib/dates';
 import { MessageBubble } from '../chat/MessageBubble';
 import { Spinner } from '../../ui/Spinner';
 import { isAiUsable, resolveConfig, toPromptLanguage } from './rectifyLlmConfig';
@@ -74,11 +75,7 @@ function gatheredInterviewState(profileId: string): InterviewGatheredEvent[] {
 function formatChip(ev: CanonicalLifeEventDraft): string {
   const label = ev.category.replace(/_/g, ' ');
   const cap = label.charAt(0).toUpperCase() + label.slice(1);
-  let date = ev.date;
-  const precision = ev.precision ?? 'exact';
-  if (precision === 'month') date = ev.date.slice(0, 7);
-  else if (precision === 'year' || precision === 'approx') date = ev.date.slice(0, 4);
-  return `${cap} · ${date} · ${precision}`;
+  return `${cap} · ${formatEventDate(ev.date, ev.precision)} · ${ev.precision}`;
 }
 
 // ── Component ────────────────────────────────────────────────────────────────
