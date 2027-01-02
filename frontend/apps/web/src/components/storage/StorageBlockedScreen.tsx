@@ -8,8 +8,8 @@ import type { StorageRecheck } from './useStorageRecheck';
 
 export type StorageBlockReason = 'site-storage-blocked' | 'storage-blocked' | 'database-unavailable';
 
-function useFocusOnMount<Element extends HTMLElement>(): RefObject<Element | null> {
-  const ref = useRef<Element>(null);
+function useFocusOnMount<T extends HTMLElement>(): RefObject<T | null> {
+  const ref = useRef<T>(null);
   useEffect(() => ref.current?.focus(), []);
   return ref;
 }
