@@ -1,87 +1,105 @@
 {
-  "_meta": { "review": "machine-translated" },
+  "_meta": {
+    "review": "machine-translated"
+  },
   "nav": {
-    "cta": "Gerar meu mapa",
+    "cta": "Fazer meu mapa",
     "ctaReturning": "Abrir meu mapa",
     "languageLabel": "Idioma",
-    "github": "Estrela no GitHub"
+    "github": "Ver o código"
   },
   "hero": {
-    "headline": "Seu céu real. Calculado no seu dispositivo. Grátis, para sempre.",
-    "subhead": "Um mapa védico (sideral) fiel — planetas, nakshatras, dashas — calculado no seu navegador. Um experimento honesto, não um adivinho. Sem conta. Sem e-mail. Sua data, hora e mapa de nascimento ficam no seu navegador, a menos que você ative a IA opcional.",
-    "cta": "Gerar meu mapa — grátis",
+    "headline": "Seu mapa astral védico, grátis",
+    "subhead": "Informe quando e onde você nasceu e veja seu kundli (mapa astral), seu nakshatra (estrela de nascimento) e o dasha (período planetário) em que você está agora. Sem cadastro. Sua data e hora de nascimento e seu mapa ficam no seu navegador, a menos que você ative a IA opcional.",
+    "cta": "Fazer meu mapa grátis",
     "ctaReturning": "Abrir meu mapa",
-    "openSource": "Grátis e de código aberto no GitHub",
-    "microcopy": "Funciona offline · 4 idiomas · motor aberto."
+    "openSource": "Grátis, e o código é público",
+    "microcopy": "Astrologia da Índia",
+    "sample": {
+      "title": "Um mapa de exemplo",
+      "madeUp": "Dados de nascimento inventados",
+      "signsTitle": "Seus signos e sua estrela",
+      "rising": "Signo ascendente (lagna)",
+      "moon": "Signo lunar (rashi)",
+      "star": "Estrela de nascimento (nakshatra)",
+      "starName": "Purva Ashadha",
+      "sun": "Signo solar",
+      "kundliTitle": "Seu kundli",
+      "kundliNote": "Estilo do norte da Índia",
+      "kundliCaption": "O app pode mostrar no estilo do norte ou do sul da Índia.",
+      "periodTitle": "O período em que você está agora",
+      "mahadasha": "Mahadasha de {{planet}}",
+      "antardasha": "Antardasha de {{planet}}",
+      "periodCaption": "Um mahadasha é um período longo regido por um planeta. Um antardasha é um período menor dentro dele."
+    }
   },
   "what": {
-    "title": "O que ele calcula",
-    "intro": "Resultados védicos reais, calculados no seu próprio dispositivo — nunca em um servidor.",
+    "title": "O que você recebe",
+    "intro": "Seu mapa completo, calculado no seu próprio celular ou computador, e não em um servidor.",
     "items": [
-      "Planetas, signos e casas",
-      "Nakshatras com padas",
-      "Dasha Vimshottari — maha, antar, pratyantar",
-      "Mapas divisionais D1–D60",
-      "Trânsitos e Gochara",
-      "Ashtakavarga e Shadbala"
+      "Seus planetas, signos e casas",
+      "Seu nakshatra (estrela de nascimento) e o pada dele (uma das quatro partes)",
+      "Seus dashas, com datas de início e fim",
+      "A Navamsa (D9), usada para analisar o casamento, e os outros mapas divisionais",
+      "Gochar: onde os planetas estão agora",
+      "A força de cada planeta (shadbala e ashtakavarga)"
     ]
   },
   "features": {
     "title": "O que você pode fazer",
-    "intro": "Calcule, retifique, narre e reflita — cada etapa roda no seu dispositivo, fundamentada na matemática do motor.",
+    "intro": "Faça seu mapa, corrija uma hora de nascimento incerta, percorra seus dashas e, se quiser, faça perguntas.",
     "rectify": {
-      "badge": "O ponto de honestidade",
-      "title": "Retifique sua hora de nascimento — o dado que define tudo.",
-      "body": "Alguns minutos podem mover seu Ascendente para o próximo signo e mudar com ele cada casa e cada leitura de período. A maioria das pessoas não sabe sua hora ao minuto. Então, em vez de fingir confiança sobre uma hora aproximada como fazem os sites pagos, o AlmaMesh ajuda você a retificá-la a partir de eventos reais da sua vida — um mapa honesto precisa de uma hora honesta."
+      "badge": "Não sabe bem a sua hora de nascimento?",
+      "title": "Confira sua hora de nascimento antes de confiar no mapa",
+      "body": "Poucos minutos podem levar seu lagna (signo ascendente) para o signo seguinte, e isso muda todas as casas do mapa. Muita gente só sabe a própria hora de nascimento de forma aproximada. Você pode anotar eventos da sua vida com a data, como um casamento ou um emprego novo, e o AlmaMesh mostra quais horários de nascimento combinam melhor com eles. Se dois horários ficarem quase empatados, ele avisa. Os astrólogos chamam isso de retificação da hora de nascimento."
     },
     "items": [
       {
-        "title": "Calcule seu mapa",
-        "body": "Grátis, no seu dispositivo, em segundos."
+        "title": "Faça seu mapa",
+        "body": "É grátis e funciona no seu próprio aparelho. Na primeira vez, o navegador baixa o programa que calcula o mapa, com cerca de 36 MB. Depois disso, cada mapa novo leva segundos."
       },
       {
-        "title": "Use sua própria IA",
-        "body": "Por padrão: sem IA — seu mapa é puro cálculo e nunca sai do seu dispositivo. Opcional: adicione narração com qualquer modelo compatível com OpenAI (OpenRouter ou seu próprio endpoint)."
+        "title": "Use IA se quiser",
+        "body": "A IA fica desligada até você ativar, e seu mapa não precisa dela. Para ter uma leitura escrita, você pode conectar um serviço de IA pelo OpenRouter ou um modelo que roda no seu próprio computador. O serviço de IA pode cobrar. O AlmaMesh nunca cobra."
       },
       {
-        "title": "Converse com seu mapa",
-        "body": "Pergunte em linguagem simples; a IA narra a saída do motor, nunca a inventa."
+        "title": "Pergunte sobre seu mapa",
+        "body": "Com a IA ativada, você pode perguntar com suas próprias palavras. A IA explica o mapa que o AlmaMesh calculou. Não é ela que faz o cálculo."
       },
       {
-        "title": "Veja seu timing",
-        "body": "Trânsitos, dashas, todos os mapas divisionais (D1–D60), Ashtakavarga e Shadbala, e temas por área da vida com janelas datadas. Concreto, fundamentado na matemática e oferecido para reflexão."
+        "title": "Veja seus dashas e trânsitos",
+        "body": "Descubra em qual dasha você está, onde os planetas estão agora e a quais áreas da vida o seu mapa liga cada período, com datas. Use para refletir, não como uma promessa sobre o futuro."
       }
     ]
   },
   "why": {
-    "anchor": "Essas tradições foram transmitidas para o benefício de todos — um presente, não um esquema.",
-    "title": "Por que somos diferentes",
+    "title": "O que muda em relação a um site de astrologia pago",
     "colA": "AlmaMesh",
-    "colB": "O típico site de astrologia pago",
+    "colB": "Um site de astrologia pago típico",
     "rows": [
       {
-        "a": "Grátis, para sempre — sem barreira de pagamento",
-        "b": "Assinaturas e \"desbloqueie sua leitura completa\""
+        "a": "Grátis. Não existe versão paga.",
+        "b": "Uma assinatura, ou um pagamento para ver a leitura completa"
       },
       {
-        "a": "Funciona no seu dispositivo, no seu navegador",
-        "b": "Funciona nos servidores deles"
+        "a": "Seu mapa é calculado no seu próprio aparelho",
+        "b": "Seu mapa é calculado nos servidores deles"
       },
       {
-        "a": "Sem conta, sem e-mail",
-        "b": "Cadastro e e-mail obrigatórios"
+        "a": "Sem conta e sem e-mail",
+        "b": "Você se cadastra com e-mail ou número de telefone"
       },
       {
-        "a": "Sua data, hora e mapa de nascimento ficam no seu navegador (a menos que você ative a IA)",
-        "b": "Dados de nascimento armazenados, perfilados, monetizados"
+        "a": "Nunca vemos sua data de nascimento, sua hora nem seu mapa",
+        "b": "Eles guardam seus dados de nascimento"
       },
       {
-        "a": "Motor aberto, idêntico byte a byte ao CPython — verificável",
-        "b": "Leituras de caixa-preta vendidas como destino"
+        "a": "O código é público, então qualquer pessoa pode conferir como um mapa é calculado",
+        "b": "Você não vê como eles chegaram ao resultado"
       },
       {
-        "a": "Marcadores honestos (uma faixa é uma convenção, nunca um veredito)",
-        "b": "Certeza vaga, vendas adicionais baseadas no medo"
+        "a": "A pontuação do guna milan (compatibilidade do casal) aparece como uma tradição. Ela não diz com quem você deve se casar.",
+        "b": "Resultados que assustam e, em seguida, remédios astrológicos pagos"
       }
     ]
   },
@@ -89,68 +107,80 @@
     "title": "Como funciona",
     "steps": [
       {
-        "title": "Insira seus dados de nascimento",
-        "body": "Sua data, hora e local de nascimento — nada mais. Sem conta, sem e-mail."
+        "title": "Informe seus dados de nascimento",
+        "body": "Um nome para o mapa e sua data, hora e local de nascimento. Sem conta e sem e-mail."
       },
       {
-        "title": "O motor calcula seu mapa localmente",
-        "body": "O mapa sideral completo é calculado diretamente no seu navegador, no seu dispositivo."
+        "title": "Seu aparelho calcula o mapa",
+        "body": "Quem faz o trabalho é o seu navegador. Sua data e sua hora de nascimento não são enviadas para nós."
       },
       {
-        "title": "Explore mapa, tempos e relacionamentos",
-        "body": "Mergulhe no seu mapa, nas suas dashas e na malha — com uma IA opcional que apenas narra, nunca inventa."
+        "title": "Explore",
+        "body": "Leia seu mapa e seus dashas, salve em PDF ou adicione familiares e amigos para comparar os mapas de vocês."
       }
     ],
-    "zeroEgress": "O motor de mapas não faz chamadas de rede. Duas coisas usam a rede: o local de nascimento que você busca e (apenas se você ativar a IA opcional) os dados do seu mapa, sem o seu nome. A IA não recebe a sua data de nascimento, mas as posições planetárias e as datas dos períodos que ela recebe podem revelar essa data.",
-    "portability": "Não há nenhum servidor guardando seus dados, então eles são seus para levar: exporte todo o estado SQLite para um arquivo criptografado e restaure em outro navegador ou dispositivo, por exemplo, do Chrome para o Safari do iOS. A senha do arquivo é usada uma vez na importação; as inicializações normais não precisam dela. Nada é enviado; só você pode movê-lo."
+    "zeroEgress": "O que passa pela internet: o cálculo do mapa não envia nada. Quando você busca seu local de nascimento, o nome do lugar vai para o Open-Meteo, um serviço gratuito de busca de lugares, junto com o idioma da página. Se você ativar a IA opcional, os dados do seu mapa vão para o serviço de IA que você escolheu, sem seu nome nem sua data de nascimento. Mesmo assim, as posições dos planetas e as datas dos períodos podem revelar sua data de nascimento. Se você nos enviar um comentário, recebemos o que você escreveu e a página em que estava. A lista completa está na política de privacidade.",
+    "portability": "Não temos nenhuma cópia dos seus dados, então é você quem leva tudo para outro aparelho. Exporte tudo para um único arquivo protegido por senha e abra esse arquivo no outro aparelho, por exemplo para passar do Chrome no notebook para o Safari no iPhone. Você escolhe a senha ao exportar e a digita de novo ao abrir o arquivo. Se perder a senha, não temos como recuperá-la."
   },
   "who": {
     "title": "Para quem é",
     "items": [
-      "Os curiosos, explorando a astrologia védica pela primeira vez",
-      "Os que prezam a privacidade e não querem nada armazenado ou vendido",
-      "Os céticos que querem um motor verificável, não uma caixa-preta",
-      "Os profissionais que querem uma ferramenta de nível profissional, grátis"
+      "Você tem curiosidade sobre astrologia védica e quer ver seu próprio mapa",
+      "Você já conhece seu rashi e seu dasha e quer um kundli completo sem dar o número de telefone",
+      "Você não quer seus dados de nascimento guardados no servidor de outra pessoa",
+      "Você estuda ou pratica jyotish (astrologia védica) e quer conferir os cálculos por conta própria"
     ]
   },
-  "whereWhen": {
-    "title": "Onde e quando",
-    "where": "Qualquer sistema operacional, em qualquer navegador moderno. Instale como um app e ele funciona offline após o primeiro carregamento.",
-    "when": "Disponível agora — grátis, sem lista de espera, sem cadastro."
+  "where": {
+    "title": "Onde funciona",
+    "devicesLabel": "Aparelhos",
+    "devices": "Qualquer navegador moderno no celular, no tablet ou no computador. Você também pode instalar como um app. Depois de baixar o programa que calcula seu mapa, funciona sem internet.",
+    "languagesLabel": "Idiomas",
+    "languages": "Português, inglês, hindi e espanhol."
   },
   "founder": {
     "title": "Por que eu criei isto",
     "body": [
-      "Sou atraído pela astrologia védica há muito tempo. Não acho que seja uma ciência exata — e não vou fingir que é. Mas continuei notando correlações interessantes demais para ignorar.",
-      "Também acredito que essas tradições — a astrologia, o yoga, toda a herança — foram transmitidas para o benefício de todos. Eram um presente, não um esquema. Trancá-las atrás de assinaturas e vendas adicionais é exatamente o contrário disso.",
-      "Então AlmaMesh é, honestamente, um experimento: se você calcular o mapa com rigor — o céu real, os melhores métodos, sem atalhos, sem espetáculo — ele consegue fazer significativamente melhor do que jogar uma moeda, de forma consistente?",
-      "Ainda não sei. Esse é o ponto. É também por isso que isto é grátis, funciona no seu próprio dispositivo e nunca pede seus dados — um experimento honesto não pode ser um funil de vendas, e um presente não deveria ter uma barreira de pagamento. A matemática precisa ser impecável, e você deve poder verificá-la você mesmo."
+      "A astrologia védica me atrai há muito tempo. Não acho que seja uma ciência exata, e não vou fingir que é. Mas eu continuava notando coincidências interessantes demais para ignorar.",
+      "Também acredito que essas tradições, a astrologia, o yoga e as outras, foram passadas adiante para todo mundo. Foram um presente. Vender isso por assinatura é justamente o contrário.",
+      "Por isso o AlmaMesh é um experimento. Se você calcular o mapa com cuidado, a partir do céu real, ele consegue acertar mais do que um cara ou coroa? Até agora, não. Testei com as datas de eventos da vida real, e ele não acertou mais do que o acaso. Estou publicando isso e vou continuar testando.",
+      "É também por isso que ele é grátis e roda no seu próprio aparelho. Você pode conferir os cálculos por conta própria."
     ],
     "signature": "— Harish"
   },
   "trust": {
-    "title": "O motor em que você pode confiar",
-    "body": "A matemática é a fonte da verdade; a IA apenas a explica.",
+    "title": "Como os cálculos são conferidos",
+    "body": "Detalhes técnicos, para quem quiser conferir nosso trabalho.",
     "points": [
-      "Skyfield + a efeméride DE421 para as posições reais do céu",
-      "Validado externamente com precisão de subsegundo de arco contra astropy + JPL Horizons",
-      "Determinístico e idêntico byte a byte no CPython e no seu navegador",
-      "O motor é a fonte da verdade — a IA narra, nunca inventa"
+      "As posições dos planetas vêm das tabelas JPL DE421 da NASA, lidas com o Skyfield, uma biblioteca de astronomia de código aberto.",
+      "Comparamos as posições dos planetas com o astropy, outra biblioteca de astronomia. Nos nossos mapas de teste, a maior diferença é de cerca de 0,05 segundo de arco. Um grau tem 3.600 segundos de arco.",
+      "Seu navegador roda o mesmo programa em Python que você pode rodar em um computador. Um teste automático confere se os dois dão exatamente o mesmo mapa.",
+      "Também testamos se as leituras combinam com as datas de acontecimentos reais melhor do que o acaso. Até agora, não. Por isso elas são oferecidas apenas para reflexão."
     ]
   },
   "finalCta": {
-    "title": "Gere seu mapa — grátis, privado, seu.",
-    "cta": "Gerar meu mapa — grátis",
+    "title": "Veja seu kundli grátis",
+    "cta": "Fazer meu mapa grátis",
     "ctaReturning": "Abrir meu mapa",
-    "installPwa": "Instalar como app",
-    "viewSource": "Ver o código no GitHub"
+    "installPwa": "Você pode instalar como app",
+    "viewSource": "Ver o código"
   },
   "footer": {
-    "tagline": "Astrologia védica grátis e no seu dispositivo. Um experimento honesto — sua data, hora e mapa de nascimento ficam no seu navegador, a menos que você ative a IA opcional.",
+    "tagline": "Astrologia védica grátis, para refletir e não para adivinhar o futuro. Sua data e hora de nascimento e seu mapa ficam no seu navegador, a menos que você ative a IA opcional.",
+    "menu": "Mais páginas",
+    "pages": {
+      "free-kundli": "Kundli grátis",
+      "birth-chart": "Mapa astral grátis",
+      "nakshatra": "Nakshatra",
+      "dasha": "Dasha",
+      "kundli-matching": "Compatibilidade de kundli",
+      "muhurta": "Muhurta"
+    },
     "privacy": "Política de privacidade",
     "terms": "Termos de serviço",
     "dataDeletion": "Exclusão de dados",
     "howWeTest": "Como testamos",
+    "openSource": "Nossos projetos de código aberto",
     "github": "GitHub"
   }
 }

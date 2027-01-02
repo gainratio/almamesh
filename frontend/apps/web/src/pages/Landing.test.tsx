@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { useChartLibraryStore, useLanguageStore } from '@almamesh/store';
 
-import '../i18n/config';
+import i18n from '../i18n/config';
 
 // Prewarm hook reads the engine context; stub it so the landing renders without
 // a real provider and we can assert the CTA wiring in isolation.
@@ -37,19 +37,10 @@ function renderLanding(variant: 'home' | 'welcome' = 'welcome') {
 }
 
 describe('Landing', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useLanguageStore.setState({ language: 'en' });
+    await i18n.changeLanguage('en');
     setHasChart(false);
-  });
-
-  it('renders the hero headline', () => {
-    renderLanding();
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: /Vedic astrology and your kundli, computed on your device\. Free, forever\./i,
-      }),
-    ).toBeTruthy();
   });
 
   it('links How we test from the footer, not the hero', () => {
@@ -97,23 +88,37 @@ describe('Landing', () => {
     expect(within(footer).getByRole('link', { name: /Mapa Astral Grátis/ }).getAttribute('href')).toBe('/pt/birth-chart/');
   });
 
-  it('renders every content section in spec order under <main>', () => {
-    renderLanding();
-    const main = screen.getByRole('main');
-    const headings = within(main)
+  const sectionTitles = () =>
+    within(screen.getByRole('main'))
       .getAllByRole('heading', { level: 2 })
-      .map((h) => h.textContent);
-    expect(headings).toEqual([
-      'What it computes',
-      'What you can do',
-      "Why we're different",
-      'How it works',
-      "Who it's for",
-      'Where & when',
-      'Why I built this',
-      'The engine you can trust',
-      'Generate your chart — free, private, yours.',
+      .map((heading) => ({ id: heading.id, text: heading.textContent }));
+
+  it('renders every content section in order under <main>', () => {
+    renderLanding();
+    expect(sectionTitles().map(({ id }) => id)).toEqual([
+      'what-title',
+      'features-title',
+      'why-title',
+      'how-title',
+      'who-title',
+      'where-title',
+      'founder-title',
+      'trust-title',
+      'finalcta-title',
     ]);
+  });
+
+  it.each(['es', 'pt', 'hi'] as const)('leaves no English section label on the page in %s', async (language) => {
+    const { unmount } = renderLanding();
+    const english = sectionTitles().map(({ text }) => text);
+    unmount();
+    await i18n.changeLanguage(language);
+    renderLanding();
+    for (const { text } of sectionTitles()) expect(english).not.toContain(text);
+    // These small labels above the titles used to be hard-coded English.
+    expect(screen.getByRole('main').textContent).not.toMatch(
+      /The chart|The flow|The engine|Who it's for|Where|When|A note from/,
+    );
   });
 
   it('keeps the home variant focused on the brand hero instead of duplicating the explainer', () => {

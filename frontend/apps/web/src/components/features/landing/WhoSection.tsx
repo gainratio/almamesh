@@ -2,8 +2,8 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
 /**
- * WHO it's for — the curious, the privacy-conscious, skeptics who want a
- * verifiable engine, and practitioners who want a professional-grade tool free.
+ * WHO it's for — the curious, people who already know their rashi and dasha,
+ * the privacy-conscious, and students or practitioners of jyotish.
  */
 export function WhoSection(): ReactElement {
   const { t } = useTranslation('landing');
@@ -16,7 +16,7 @@ export function WhoSection(): ReactElement {
     >
       <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
         <div className="mb-14 max-w-2xl">
-          <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">05 — Who it's for</p>
+          <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">05</p>
           <h2
             id="who-title"
             className="font-display text-3xl font-light leading-tight text-text-primary sm:text-4xl"

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 import type { ChartEngine } from '@almamesh/browser';
@@ -79,7 +79,7 @@ function seedAt(step: number, partial: Partial<ReturnType<typeof useOnboardingSt
       name: 'Asha',
       birthDate: new Date('1990-01-15T00:00:00'),
       birthTime: '12:00',
-      timeConfidence: 'exact',
+      timeConfidence: 'approximate',
       city: 'Pune',
       state: '',
       country: 'India',
@@ -157,8 +157,19 @@ describe('Onboarding — birth-time confidence selector', () => {
     expect(useOnboardingStore.getState().data.needsRectification).toBe(true);
   });
 
+  it('says how far off each answer is, and adds a note only to "I don\'t know"', () => {
+    seedAt(4);
+    renderPage();
+    expect(screen.getByTestId('confidence-option-approximate').textContent).toBe('Within 15 minutes');
+    expect(screen.getByTestId('confidence-option-rough').textContent).toBe('Within an hour');
+    expect(screen.queryByTestId('confidence-unknown-note')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('confidence-option-unknown'));
+    expect(screen.getByTestId('confidence-unknown-note').textContent).toContain('12 noon');
+  });
+
   it('carries the chosen confidence into the requested birth metadata at generation', async () => {
-    seedAt(5, { timeConfidence: 'approximate' });
+    seedAt(5);
     renderPage();
 
     fireEvent.click(screen.getByTestId('skip-life-events-button'));
@@ -166,6 +177,49 @@ describe('Onboarding — birth-time confidence selector', () => {
     await waitFor(() => expect(navigateSpy).toHaveBeenCalledWith('/onboarding/ai'));
     expect(regenerationRunner).toHaveBeenCalledOnce();
     expect(regenerationRunner.mock.calls[0]?.[0].birth.timeConfidence).toBe('approximate');
+  });
+});
+
+describe('Onboarding — who is asked for life events', () => {
+  it('nobody whose birth time is exact: the next thing they see is the chart being made', async () => {
+    seedAt(4, { timeConfidence: 'exact' });
+    renderPage();
+
+    fireEvent.click(screen.getByTestId('next-button'));
+
+    expect(screen.queryByTestId('skip-life-events-button')).toBeNull();
+    expect(screen.getByTestId('computing-chart-hint')).toBeTruthy();
+    // One count for the whole setup: the waiting screen does not start another.
+    expect(screen.queryByText(/^Step \d/)).toBeNull();
+    await waitFor(() => expect(regenerationRunner).toHaveBeenCalledOnce());
+  });
+
+  it.each(['approximate', 'rough', 'unknown'] as const)('someone who answers "%s", with Skip before the text box', (timeConfidence) => {
+    seedAt(4, { timeConfidence });
+    renderPage();
+
+    fireEvent.click(screen.getByTestId('next-button'));
+
+    expect(screen.getByRole('heading', { name: 'Not sure of your birth time?' })).toBeTruthy();
+    const skip = screen.getByTestId('skip-life-events-button');
+    const textBox = screen.getByTestId('life-events-input');
+    expect(skip.compareDocumentPosition(textBox) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe('Onboarding — sent back to fix the birthplace', () => {
+  it('an exact birth time still goes birthplace, then birth time, then the chart', async () => {
+    seedAt(4, { timeConfidence: 'exact', timezone: undefined });
+    renderPage();
+    fireEvent.click(screen.getByTestId('next-button'));
+    expect(await screen.findByRole('heading', { name: 'Where were you born?' })).toBeTruthy();
+
+    act(() => useOnboardingStore.getState().setLocation({ city: 'Pune', state: '', country: 'India', latitude: 18.52, longitude: 73.85, timezone: 'Asia/Kolkata' }));
+    fireEvent.click(screen.getByTestId('next-button'));
+    expect(screen.getByRole('heading', { name: 'What time were you born?' })).toBeTruthy();
+
+    fireEvent.click(screen.getByTestId('next-button'));
+    await waitFor(() => expect(regenerationRunner).toHaveBeenCalledOnce());
   });
 });
 
@@ -180,11 +234,21 @@ describe('Onboarding — honest life-events copy', () => {
     expect(screen.getByTestId('extract-events-button')).toBeTruthy();
   });
 
-  it('discloses the configured-AI narrative egress before Save is pressed', () => {
+  it('with AI connected, says before Save that the text goes to the AI service', () => {
     seedAt(5);
     renderPage();
 
-    expect(screen.getByText(/connected AI provider/i)).toBeTruthy();
+    expect(screen.getByText(/what you write here goes to the AI service you connected/)).toBeTruthy();
+    expect(screen.queryByText('What you write stays on this device.')).toBeNull();
+  });
+
+  it('without AI, says that the text stays on this device', () => {
+    structurerAvailability.enabled = false;
+    seedAt(5);
+    renderPage();
+
+    expect(screen.getByText('What you write stays on this device.')).toBeTruthy();
+    expect(screen.queryByText(/goes to the AI service/)).toBeNull();
   });
 
   it('bounds the narrative sent to a provider or deterministic parser', () => {

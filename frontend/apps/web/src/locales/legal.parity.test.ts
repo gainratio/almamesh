@@ -62,9 +62,10 @@ describe('location hint privacy disclosure', () => {
   } as const;
 
   for (const [language, common] of Object.entries(commonCatalogs)) {
-    it(`[${language}] does not imply that only query text leaves the device`, () => {
+    it(`[${language}] says who gets the city name, and that they also see the IP address`, () => {
       const hint = common.location.offline_hint.toLowerCase();
-      expect(hint).toContain('https');
+      expect(hint).toContain('open-meteo');
+      expect(hint).toMatch(/\bip\b/);
       expect(hint).not.toContain(bannedCityOnlyCopy[language as keyof typeof bannedCityOnlyCopy]);
     });
   }

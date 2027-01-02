@@ -209,7 +209,6 @@ try {
   await typeSections(page, 'birth-time-input', '0644', 'a')
   await page.getByTestId('confidence-option-exact').click()
   await page.getByTestId('next-button').click()
-  await page.getByTestId('skip-life-events-button').click()
   await passOnboardingAiStep(page, { timeout: 300_000 })
   await page.getByTestId('chart-visualization').first().waitFor({ state: 'attached', timeout: 300_000 })
   await stage(page, 'chart')

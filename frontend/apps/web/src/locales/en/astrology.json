@@ -85,7 +85,20 @@
   },
   "chart": {
     "north_aria": "North Indian birth chart",
-    "south_aria": "South Indian Rāśi chart"
+    "south_aria": "South Indian Rāśi chart",
+    "letters": {
+      "lagna": "La",
+      "sun": "Su",
+      "moon": "Mo",
+      "mars": "Ma",
+      "mercury": "Me",
+      "jupiter": "Ju",
+      "venus": "Ve",
+      "saturn": "Sa",
+      "rahu": "Ra",
+      "ketu": "Ke",
+      "retrograde": "R"
+    }
   },
   "varga": {
     "d9_title": "D9 · Navamsa",

@@ -238,9 +238,6 @@ function stages(driver, baseUrl, record) {
       await waitForEnabledNext(driver)
       await clickTestId(driver, 'next-button')
     }],
-    ['onboarding-life-events', 30, async () => {
-      await clickTestId(driver, 'skip-life-events-button')
-    }],
     ['engine', 300, async () => {
       const outcome = await driver.wait(async () => {
         const state = await driver.executeScript(`return {

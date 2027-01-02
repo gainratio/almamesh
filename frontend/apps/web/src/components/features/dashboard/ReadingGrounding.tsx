@@ -6,8 +6,8 @@
  * It states four factual points (all true per the repo's integrity mandate):
  *
  *   1. The chart is deterministic astronomy computed on the user's device.
- *   2. Positions are externally validated (Skyfield + JPL DE421, sub-arcsecond
- *      vs. astropy + JPL Horizons; no Swiss Ephemeris, no fudge factors).
+ *   2. Planet positions (Skyfield + JPL DE421, no Swiss Ephemeris) are compared
+ *      with astropy and agree to about 0.05 arcseconds.
  *   3. The AI narration is grounded — it reads back the exact engine-computed
  *      placements, not a generic pre-written horoscope.
  *   4. Privacy — without AI nothing leaves the device; with the optional AI on,

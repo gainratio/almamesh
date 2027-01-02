@@ -288,7 +288,7 @@ describe('ErrorBoundary', () => {
       </ErrorBoundary>,
     );
 
-    expect(screen.getByTestId('rollback-warning').textContent).toMatch(/older version of the engine/);
+    expect(screen.getByTestId('rollback-warning').textContent).toMatch(/older version of the chart program/);
     fireEvent.click(screen.getByRole('button', { name: /reset app data/i }));
     await Promise.resolve();
     expect(clearAlmaBundleCache).not.toHaveBeenCalled();

@@ -55,9 +55,9 @@ const LOCALES: Record<string, { copy: LocaleCopy; scoped: string; bannedAbsolute
   },
   es: {
     copy: es as LocaleCopy,
-    scoped: 'tu fecha, hora y carta de nacimiento se quedan en tu navegador salvo que actives la ia opcional',
+    scoped: 'tu fecha y hora de nacimiento y tu carta se quedan en tu navegador salvo que actives la ia opcional',
     bannedAbsolutes: [
-      'tu fecha, hora y carta de nacimiento nunca salen de tu navegador',
+      'tu fecha y hora de nacimiento y tu carta nunca salen de tu navegador',
       'nada sale de tu navegador',
       'tus datos nunca salen de tu navegador',
       'tus datos de nacimiento nunca salen de tu navegador',
@@ -65,9 +65,9 @@ const LOCALES: Record<string, { copy: LocaleCopy; scoped: string; bannedAbsolute
   },
   pt: {
     copy: pt as LocaleCopy,
-    scoped: 'sua data, hora e mapa de nascimento ficam no seu navegador, a menos que você ative a ia opcional',
+    scoped: 'sua data e hora de nascimento e seu mapa ficam no seu navegador, a menos que você ative a ia opcional',
     bannedAbsolutes: [
-      'sua data, hora e mapa de nascimento nunca saem do seu navegador',
+      'sua data e hora de nascimento e seu mapa nunca saem do seu navegador',
       'nada sai do seu navegador',
       'seus dados nunca saem do seu navegador',
       'seus dados de nascimento nunca saem do seu navegador',
@@ -75,9 +75,9 @@ const LOCALES: Record<string, { copy: LocaleCopy; scoped: string; bannedAbsolute
   },
   hi: {
     copy: hi as LocaleCopy,
-    scoped: 'आपकी जन्म तिथि, समय और कुंडली आपके ब्राउज़र में ही रहते हैं जब तक आप वैकल्पिक ai चालू न करें',
+    scoped: 'जब तक आप ख़ुद ai चालू न करें, आपकी जन्म तिथि, जन्म समय और कुंडली आपके ब्राउज़र में ही रहती हैं',
     bannedAbsolutes: [
-      'आपकी जन्म तिथि, समय और कुंडली कभी बाहर नहीं जाते',
+      'आपकी जन्म तिथि, जन्म समय और कुंडली कभी बाहर नहीं जाती',
       'कुछ भी आपके ब्राउज़र से बाहर नहीं जाता',
       'कभी बाहर नहीं',
     ],
@@ -396,7 +396,7 @@ type HowPortabilityCopy = { how: { portability: string } };
 const PORTABILITY: Record<string, { note: string; mustMention: string[] }> = {
   en: { note: (en as HowPortabilityCopy).how.portability, mustMention: ['export', 'device'] },
   es: { note: (es as HowPortabilityCopy).how.portability, mustMention: ['export', 'dispositivo'] },
-  pt: { note: (pt as HowPortabilityCopy).how.portability, mustMention: ['export', 'dispositivo'] },
+  pt: { note: (pt as HowPortabilityCopy).how.portability, mustMention: ['export', 'aparelho'] },
   hi: { note: (hi as HowPortabilityCopy).how.portability, mustMention: ['एक्सपोर्ट', 'डिवाइस'] },
 };
 

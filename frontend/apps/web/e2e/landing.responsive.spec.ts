@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * The landing page must fit a phone with no sideways scroll.
  *
  * Bug that prompted this lane: at 390 px the top bar (wordmark, GitHub link,
- * language select, "Generate my chart") measured ~433 px, so the nav CTA was
+ * language select, primary button) measured ~433 px, so the nav CTA was
  * clipped off the right edge and the whole page scrolled horizontally.
  *
  * Run in every UI language: es/pt labels are longer than en, so an English-only
@@ -12,10 +12,14 @@ import { test, expect } from '@playwright/test';
  */
 
 const LOCALES = [
-  { lang: 'en', locale: 'en-US', cta: 'Generate my chart' },
-  { lang: 'es', locale: 'es-ES', cta: 'Generar mi carta' },
-  { lang: 'pt', locale: 'pt-BR', cta: 'Gerar meu mapa' },
+  { lang: 'en', locale: 'en-US', cta: 'Make my chart' },
+  { lang: 'es', locale: 'es-ES', cta: 'Crear mi carta' },
+  { lang: 'pt', locale: 'pt-BR', cta: 'Fazer meu mapa' },
+  { lang: 'hi', locale: 'hi-IN', cta: 'मेरी कुंडली बनाएँ' },
 ] as const;
+
+/** In CSS pixels. The card shrinks the kundli drawing, and at 320 px its letters once came out at 6.9. */
+const SMALLEST_KUNDLI_LETTER = 9;
 
 for (const { lang, locale, cta } of LOCALES) {
   test.describe(`landing header fits a phone (${lang})`, () => {
@@ -65,6 +69,16 @@ for (const { lang, locale, cta } of LOCALES) {
           .map((el) => el.getAttribute('aria-label') ?? el.textContent?.trim() ?? '');
       }, width);
       expect(outside).toEqual([]);
+    });
+
+    test('prints the planets on the example kundli large enough to read', async ({ page }) => {
+      const sizes = await page
+        .locator('[data-testid="hero-sample-chart"] text[data-planet]')
+        .evaluateAll((letters) =>
+          letters.map((letter) => Number(letter.getAttribute('font-size')) * (letter as SVGTextElement).getScreenCTM()!.a),
+        );
+      expect(sizes).toHaveLength(9);
+      expect(Math.min(...sizes)).toBeGreaterThanOrEqual(SMALLEST_KUNDLI_LETTER);
     });
   });
 }

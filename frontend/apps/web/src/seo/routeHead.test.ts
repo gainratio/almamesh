@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { describe, it, expect } from 'vitest';
 
+import { isDriveBackupEnabled } from '../lib/drive/providerConfig';
 import {
   PUBLIC_ROUTE_HEADS,
   PUBLIC_ROUTE_PATHS,
@@ -69,6 +70,21 @@ describe('routeHead — the single per-route SEO source', () => {
     const description = getRouteHead('/privacy')!.description.toLowerCase();
     expect(description).not.toContain('never leave');
     expect(description).toContain('can reveal your birth date');
+  });
+
+  it('privacy description names every way out that is switched on, and no other', () => {
+    const description = getRouteHead('/privacy')!.description.toLowerCase();
+    for (const wayOut of ['birthplace', 'feedback', 'ai']) expect(description).toContain(wayOut);
+    // Google Drive backup has no client ID, so nobody can use it. Once it has
+    // one, the description must name it again.
+    expect(isDriveBackupEnabled(SITE_ORIGIN, { VITE_DRIVE_BACKUP: '1' })).toBe(false);
+    expect(description).not.toContain('drive');
+  });
+
+  it('data deletion description does not say we hold nothing, because we keep feedback', () => {
+    const description = getRouteHead('/data-deletion')!.description.toLowerCase();
+    expect(description).not.toMatch(/no server|no cop/);
+    expect(description).toContain('feedback');
   });
 
   it('headElementsFor emits description + canonical + OG + twitter for a route', () => {

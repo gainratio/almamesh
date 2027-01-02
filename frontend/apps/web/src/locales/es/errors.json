@@ -1,8 +1,8 @@
 {
-  "generic": "Lo sentimos, estamos experimentando dificultades técnicas. Código de error: {{code}}",
+  "generic": "Lo sentimos, algo salió mal. Código de error: {{code}}",
   "chat": "Lo sentimos, no pudimos procesar tu solicitud. Inténtalo de nuevo. (Error: {{code}})",
-  "engine_warming": "El motor astrológico aún se está iniciando — inténtalo de nuevo en un momento.",
-  "needs_regeneration": "Esta carta debe regenerarse antes de que puedas hacer preguntas sobre ella en el dispositivo.",
+  "engine_warming": "El programa que calcula tu carta todavía se está preparando. Inténtalo de nuevo en un momento.",
+  "needs_regeneration": "Hay que volver a crear esta carta antes de que puedas hacer preguntas sobre ella.",
   "missing_birth_data": "Faltan los datos de nacimiento",
   "missing_timezone": "Falta la zona horaria del lugar de nacimiento",
   "codes": {
@@ -11,6 +11,6 @@
     "RECT_001": "Error al guardar los datos de rectificación",
     "QA_001": "Error al responder la pregunta",
     "UNKNOWN_001": "Ocurrió un error inesperado",
-    "ENGINE_WARMING": "El motor de cartas aún se está iniciando"
+    "ENGINE_WARMING": "El programa que calcula tu carta todavía se está preparando"
   }
 }

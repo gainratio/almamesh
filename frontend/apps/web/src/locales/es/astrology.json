@@ -86,7 +86,20 @@
   },
   "chart": {
     "north_aria": "Carta natal del norte de la India",
-    "south_aria": "Carta Rāśi del sur de la India"
+    "south_aria": "Carta Rāśi del sur de la India",
+    "letters": {
+      "lagna": "La",
+      "sun": "So",
+      "moon": "Lu",
+      "mars": "Ma",
+      "mercury": "Me",
+      "jupiter": "Ju",
+      "venus": "Ve",
+      "saturn": "Sa",
+      "rahu": "Ra",
+      "ketu": "Ke",
+      "retrograde": "R"
+    }
   },
   "varga": {
     "d9_title": "D9 · Navamsa",

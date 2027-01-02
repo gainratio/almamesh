@@ -3,9 +3,9 @@
  * onboarding (no hooks, real engine) on desktop Chromium, desktop WebKit and an
  * iPhone 15 (WebKit).
  *
- * A fresh chart with no AI lands on /onboarding/ai: "Connect AI" has focus,
- * Enter opens the shared setup panel titled once, Escape returns focus, and
- * "Not now" reaches the dashboard. With no AI the chat shows one line and a
+ * A fresh chart with no AI lands on /onboarding/ai: "See my chart" has focus,
+ * "Connect AI" opens the shared setup panel titled once, Escape returns focus,
+ * and "See my chart" reaches the dashboard. With no AI the chat shows one line and a
  * button that opens the same panel in place. The console stays clean.
  *
  * Run:  bun run test:e2e:onboarding-ai
@@ -27,7 +27,7 @@ async function noHorizontalScroll(page: Page): Promise<boolean> {
   return page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 }
 
-test('no AI: the AI step, its panel, "Not now", then the chat prompt opens the same panel', async ({ page }) => {
+test('no AI: the AI step, its panel, "See my chart", then the chat prompt opens the same panel', async ({ page }) => {
   test.setTimeout(420_000);
   const errors = collectConsoleErrors(page);
 
@@ -37,8 +37,8 @@ test('no AI: the AI step, its panel, "Not now", then the chat prompt opens the s
 
   const connect = page.getByTestId('onboarding-ai-connect');
   await expect(page.getByRole('heading', { name: 'Your chart is ready' })).toBeVisible();
-  await expect(connect).toBeFocused();
-  await expect(page.getByTestId('onboarding-ai-not-now')).toBeVisible();
+  await expect(connect).toBeVisible();
+  await expect(page.getByTestId('onboarding-ai-not-now')).toBeFocused();
   expect(await noHorizontalScroll(page)).toBe(true);
   await shot(page, 'ai-step');
 

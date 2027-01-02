@@ -8,7 +8,7 @@ import {
   ComparisonSection,
   HowItWorksSection,
   WhoSection,
-  WhereWhenSection,
+  WhereItWorksSection,
   FounderNote,
   TrustSection,
   FinalCta,
@@ -24,7 +24,7 @@ import {
  * `@almamesh/browser` at runtime — the signature hero force-field is driven by a
  * static `DEMO_CHART` fixture, so a bouncing visitor downloads nothing of the
  * ~38 MB engine. The bootstrap is deferred and only prewarmed once the visitor
- * shows intent on a "Generate my chart" CTA (see `usePrewarmEngineOnIntent`).
+ * shows intent on a "Make my chart" CTA (see `usePrewarmEngineOnIntent`).
  */
 export interface LandingProps {
   readonly variant: 'home' | 'welcome';
@@ -36,7 +36,8 @@ export default function Landing({ variant }: LandingProps): ReactElement {
   useTranslation('landing');
 
   return (
-    <div className="min-h-screen bg-observatory font-sans text-text-primary antialiased">
+    // Wide letter-spacing pulls Devanagari letters off their connecting line.
+    <div className="min-h-screen bg-observatory font-sans text-text-primary antialiased [&:lang(hi)_*]:tracking-normal">
       <LandingNav />
       <main>
         <Hero />
@@ -47,7 +48,7 @@ export default function Landing({ variant }: LandingProps): ReactElement {
             <ComparisonSection />
             <HowItWorksSection />
             <WhoSection />
-            <WhereWhenSection />
+            <WhereItWorksSection />
             <FounderNote />
             <TrustSection />
             <FinalCta />
