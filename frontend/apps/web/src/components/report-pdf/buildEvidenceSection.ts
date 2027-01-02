@@ -84,6 +84,12 @@ function levelLabel(copy: Copy, level: string): string {
   return line(copy, `level_${level}`);
 }
 
+/** "Asks for care · Shows in part": a yoga's kind and strength, as the yoga list says them. */
+function yogaWords(copy: Copy, { nature, grade }: Extract<ChartFactor, { kind: 'yoga' }>): string {
+  const keys = [...(nature ? [`nature.${nature}`] : []), `grade.${grade}`];
+  return keys.map((key) => copy.text(copy.tr(`yogas.${key}`))).join(' · ');
+}
+
 /* ── The Observation cell ─────────────────────────────────────────────────── */
 
 /** One sentence stating what was computed. Never a judgement about it. */
@@ -147,8 +153,7 @@ function observationSentence(copy: Copy, primary: ChartFactor): string {
     case 'yoga':
       return line(copy, 'observation_yoga', {
         name: primary.name,
-        grade: primary.grade,
-        category: primary.category,
+        labels: yogaWords(copy, primary),
       });
     case 'yogaStrength':
       return line(copy, 'observation_yoga_strength', {
@@ -216,8 +221,6 @@ function factorMeasure(copy: Copy, factor: ChartFactor): string {
       });
     case 'yoga':
       return line(copy, 'measure_yoga', {
-        grade: factor.grade,
-        category: factor.category,
         houses: joinOr(copy, factor.housesInvolved),
         planets: joinOr(copy, factor.planetsInvolved.map(titleCase)),
       });
