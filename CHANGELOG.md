@@ -7,6 +7,14 @@ All notable changes to AlmaMesh are documented here. Format follows
 ## [Unreleased]
 
 ### Changed
+- **The home page says what AlmaMesh does in plain words**, in English, Spanish,
+  Portuguese and Hindi. It shows an example chart with signs, birth star, kundli
+  and current periods, and says why a sign can differ from a magazine horoscope.
+- **Setup leads to your chart.** "See my chart" is the main button at the end,
+  also for people who do not know their birth time. AI is the second choice, and
+  it says what it sends and that it may cost money. People with an exact birth
+  time are no longer asked for life events. Each answer about the birth time now
+  says how far off it can be.
 - **Chat answers about a time are steadier and always grounded.** The AI now
   has two tools instead of many: `read_period` reads any span in one call ("the
   rest of 2019", "the next 3 months", up to 24 months), and `travel` moves the
@@ -28,18 +36,18 @@ All notable changes to AlmaMesh are documented here. Format follows
 - **The report page's buttons line up**, on phones too. The bar now scrolls away
   with the page. Before, it slid under the header, where you could not press it.
 - **The facts the app's own AI reads are shorter and plainer.** Figures have two
-  decimals at most, sky events are in words, and each dated change is told once
-  instead of again under every life area.
+  decimals at most, sky events are in words, and each change is told once. A
+  change of period is called one, and months follow the calendar on your screen.
 
 ### Added
 - **Download your chart for an AI assistant.** A second button next to the PDF
   export, on the dashboard and the report page, saves your chart as a PDF that
   you can upload to ChatGPT, Claude or another assistant and ask about. It works
   offline and with no AI set up, and AlmaMesh does not send the file anywhere.
-  Your name, birth date, time and place are left out unless you tick a box. The
-  planet positions and period dates can still reveal your birth date, and the
-  assistant's company sees everything in the file. The app says so before you
-  download.
+  Your name, birth date, time and place are left out unless you tick a box. Even
+  then, anyone who knows astrology can work out when and where you were born from
+  the planets' positions, and the assistant's company sees everything in the
+  file. The app says so before you download.
 - **Day and place time travel on every device tier.** Phones can compute the
   selected day's dashas and transits without AI. Offline city searches and
   reusable period skies use derived SQLite; one computed period stays in the
@@ -71,9 +79,21 @@ All notable changes to AlmaMesh are documented here. Format follows
 ### Fixed
 - **Spanish and Portuguese words print correctly in PDFs.** "año" came out as
   "ano", and "à" as "a".
-- **Fewer Hindi lines in PDFs lose their last letter.** Words that end in "ों",
-  such as "महीनों", no longer cause it. Some other words still do.
+- **Fewer Hindi lines in PDFs lose their last letter.** Words such as "महीनों" and
+  "कई" no longer cause it. A few others still do.
+- **The report PDF is named by your own day.** On an evening in America the file
+  name already had tomorrow's date.
 - The footer text in PDFs no longer touches the line above it.
+- **Pages about privacy match what the app does.** The privacy page no longer
+  describes a Google Drive backup that almamesh.com does not offer, and it lists
+  everything AI chat sends. The calculator pages no longer say that nothing is
+  sent: the birthplace you type goes to Open-Meteo. "Reset & reload" says that it
+  deletes your charts.
+- **The accuracy claim is the one we can show**: planet positions, compared with
+  astropy. The pages said JPL Horizons, which only one position was checked with.
+- **The kundli keeps every sign number inside the drawing.** With two or more
+  planets in house 2 or 12, the number was cut off at the top edge. Mars, Saturn,
+  Rahu and Ketu are now light enough to read on the dark screen.
 - **Historical chat and today's outlook use their own dates.** A historical
   thread no longer substitutes current dasha markers for the selected period,
   and an explicit question about today reads today's facts. Failed answers,

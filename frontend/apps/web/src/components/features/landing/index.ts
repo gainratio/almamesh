@@ -13,7 +13,7 @@ export { WhatYouCanDoSection } from './WhatYouCanDoSection';
 export { ComparisonSection } from './ComparisonSection';
 export { HowItWorksSection } from './HowItWorksSection';
 export { WhoSection } from './WhoSection';
-export { WhereWhenSection } from './WhereWhenSection';
+export { WhereItWorksSection } from './WhereItWorksSection';
 export { FounderNote } from './FounderNote';
 export { TrustSection } from './TrustSection';
 export { FinalCta } from './FinalCta';

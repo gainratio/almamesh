@@ -7,12 +7,9 @@ interface Capability {
 }
 
 /**
- * WHAT YOU CAN DO — the feature set reframed as capabilities (verbs): cast,
- * rectify, narrate, predict. Rectification is given deliberate visual weight as
- * a FEATURED honesty card (its own panel, gold "honesty point" badge), because
- * birth-time accuracy is the input that makes or breaks every prediction — the
- * one place AlmaMesh refuses to fake confidence the way paid sites do. The other
- * four capabilities follow as a quieter grid.
+ * WHAT YOU CAN DO — the features as things to do. Checking an unsure birth time
+ * (rectification) gets its own large card, because a few minutes can change the
+ * lagna and with it every house. The other four follow as a quieter grid.
  *
  * Engine-respect: like every landing module this is intentionally engine-free —
  * it NEVER imports `@almamesh/browser`, so it adds nothing to the bouncing
@@ -28,7 +25,7 @@ export function WhatYouCanDoSection(): ReactElement {
       aria-labelledby="features-title"
     >
       <div className="mb-14 max-w-2xl">
-        <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">02 — What you can do</p>
+        <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">02</p>
         <h2
           id="features-title"
           className="font-display text-3xl font-light leading-tight text-text-primary sm:text-4xl"
@@ -38,7 +35,7 @@ export function WhatYouCanDoSection(): ReactElement {
         <p className="mt-4 text-base leading-relaxed text-text-secondary">{t('features.intro')}</p>
       </div>
 
-      {/* The featured honesty card — rectification gets its own panel, set apart
+      {/* The featured card — the birth-time check gets its own panel, set apart
           with a warm gold wash + lapis spine so the eye lands here first. */}
       <article
         data-testid="features-rectify"

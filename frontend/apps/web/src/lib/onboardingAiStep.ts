@@ -2,16 +2,16 @@
  * The onboarding AI step: where a fresh chart goes next.
  *
  * After the chart is saved, a person with no AI set up lands on
- * `/onboarding/ai` ("Connect AI", with a "Not now" link). A person who already
- * has AI goes straight to the dashboard. The unknown-birth-time path goes
- * through Rectify first; Onboarding hands Rectify the next stop as React Router
- * navigation state (a navigation hint, not data), and Rectify honours it.
+ * `/onboarding/ai`: "See my chart" first, "Connect AI" second. A person who
+ * already has AI goes straight to the dashboard. The unknown-birth-time path
+ * goes through Rectify first; Onboarding hands Rectify the next stop as React
+ * Router navigation state (a navigation hint, not data), and Rectify honours it.
  */
 
 /**
- * Make AI setup a required onboarding step. `false` (shipped): the step shows
- * "Not now" and the person can skip it. `true`: the link is gone, so the only
- * way forward is connecting an AI model.
+ * Make AI setup a required onboarding step. `false` (shipped): "See my chart"
+ * is the main button. `true`: that button is gone, so the only way forward is
+ * connecting an AI model.
  */
 export const AI_SETUP_REQUIRED_IN_ONBOARDING = false;
 
@@ -27,6 +27,11 @@ export interface AfterRectifyState {
 /** Where a freshly saved onboarding chart goes next. */
 export function routeAfterChart(aiConfigured: boolean): string {
   return aiConfigured ? DASHBOARD_PATH : ONBOARDING_AI_PATH;
+}
+
+/** True when setup itself opened Rectify, so the new chart has not been seen yet. */
+export function cameFromSetup(state: unknown): boolean {
+  return typeof state === 'object' && state !== null && 'next' in state;
 }
 
 /**

@@ -114,8 +114,8 @@ export const TIME_CONFIDENCE_ORDER = [
  * The uncertainty margin (in minutes) the engine should treat a birth time as
  * accurate within, for a given confidence — the real consumer path for
  * `TIME_CONFIDENCE[...].margin`. `0` means an exact time; `null` means the time
- * is unknown (no usable margin → manual rectification). Honest cusp/confidence
- * displays read this to say "± N min" instead of implying false precision.
+ * is unknown (no usable margin → manual rectification). Onboarding reads this to
+ * say "within 15 minutes", so the words and the number cannot drift apart.
  */
 export function timeConfidenceMargin(confidence: TimeConfidence): number | null {
   return TIME_CONFIDENCE[confidence].margin;

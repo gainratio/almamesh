@@ -21,7 +21,7 @@
   },
   "entry": {
     "title": "Seus eventos de vida",
-    "subtitle": "Opcional, e não há mínimo: adicione quantos ou quão poucos quiser. Cada evento datado ajuda o motor a precisar seu horário de nascimento, e uma data mais específica ajuda mais.",
+    "subtitle": "Adicione quantos quiser. Cada evento com data ajuda, e uma data exata ajuda mais do que só o ano.",
     "add": "Adicionar evento",
     "date_label": "Data",
     "category_label": "Categoria",
@@ -113,13 +113,14 @@
     "start": "Iniciar a análise"
   },
   "wizard": {
-    "title": "Refinar seu horário de nascimento"
+    "title": "Confira sua hora de nascimento"
   },
   "intro": {
-    "heading": "Estreitar seu signo ascendente",
-    "body": "Se o seu horário de nascimento é incerto, eventos de vida podem ajudar a estreitar a janela. O motor testará se o seu horário registrado — ou um candidato próximo — se encaixa melhor no padrão de eventos que você inserir.",
-    "honesty": "Este é um motor de hipóteses, não uma máquina de vereditos. Um certidão de nascimento registrada sempre prevalece. Você obtém uma lista classificada e um rótulo de confiança honesto.",
-    "start": "Adicionar eventos de vida"
+    "heading": "Tem dúvida sobre a sua hora de nascimento?",
+    "noon_note": "Usamos o meio-dia porque você não sabe sua hora de nascimento. Até você saber, seu signo ascendente e suas casas podem estar errados.",
+    "body": "Adicione algumas datas de que você se lembra, como um casamento ou uma mudança. O AlmaMesh verifica quais horários de nascimento combinam melhor com elas.",
+    "honesty": "O resultado é uma lista curta de horários que combinam, não uma prova. Se você tem a certidão de nascimento, confie nela.",
+    "start": "Adicionar datas de que me lembro"
   },
   "fit": {
     "heading": "Analisando seus eventos…",
@@ -162,7 +163,7 @@
   },
   "chat": {
     "opening": "Olá! Vou perguntar sobre um evento de vida por vez — um casamento, uma mudança, uma mudança de carreira. Comece com qualquer evento que você se lembre bem e me diga aproximadamente quando aconteceu.",
-    "gated_note": "O chat de IA precisa de um modelo de IA — conecte um nas configurações de IA. Você ainda pode adicionar eventos manualmente abaixo.",
+    "gated_note": "Para conversar com uma IA aqui, primeiro conecte uma nas configurações de IA. Você também pode adicionar os eventos por conta própria abaixo.",
     "input_placeholder": "Compartilhe um evento…",
     "input_label": "Sua mensagem",
     "send": "Enviar",

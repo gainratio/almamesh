@@ -86,7 +86,20 @@
   },
   "chart": {
     "north_aria": "Mapa natal do norte da Índia",
-    "south_aria": "Mapa Rāśi do sul da Índia"
+    "south_aria": "Mapa Rāśi do sul da Índia",
+    "letters": {
+      "lagna": "La",
+      "sun": "So",
+      "moon": "Lu",
+      "mars": "Ma",
+      "mercury": "Me",
+      "jupiter": "Ju",
+      "venus": "Ve",
+      "saturn": "Sa",
+      "rahu": "Ra",
+      "ketu": "Ke",
+      "retrograde": "R"
+    }
   },
   "varga": {
     "d9_title": "D9 · Navamsa",

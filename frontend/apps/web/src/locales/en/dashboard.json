@@ -80,7 +80,7 @@
     "summary": "How this reading is made",
     "intro": "No hype — just how it works. Here's why you can trust what you're reading:",
     "point_engine": "Your birth chart is deterministic astronomy, computed on your device: the same birth details always produce the exact same chart.",
-    "point_validated": "The planetary positions come from Skyfield and NASA's JPL DE421 ephemeris, checked against astropy and JPL Horizons to within a fraction of an arcsecond — no Swiss Ephemeris, no fudge factors.",
+    "point_validated": "Planet positions come from NASA's JPL DE421 tables, read with Skyfield, an open-source astronomy library. We compare them with astropy, a separate library. Across our test charts the biggest difference is about 0.05 arcseconds. The full Moon is about 1,800 arcseconds wide. AlmaMesh does not use the Swiss Ephemeris.",
     "point_grounded": "The AI narration is grounded in your chart: it reads back your exact engine-computed placements — your planets, life periods and planetary patterns — so it's genuinely yours, not a generic pre-written horoscope.",
     "point_privacy": "Your chart stays private. Without AI, nothing about it leaves your device. If you turn on the optional AI, it gets your chart data (planet positions and period dates) but not your name, and those positions can reveal your birth date."
   },

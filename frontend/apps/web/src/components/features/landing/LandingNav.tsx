@@ -12,7 +12,7 @@ import { GITHUB_URL, GithubMark } from './LandingFooter';
  * Deliberately NOT `AppLayout` (no profile switcher / AI-status chrome): the
  * landing renders outside the app shell.
  *
- * The CTA is adaptive (`useChartCta`): a first-time visitor gets "Generate my
+ * The CTA is adaptive (`useChartCta`): a first-time visitor gets "Make my
  * chart" → onboarding (carrying the engine-prewarm intent handlers so the ~38 MB
  * engine starts syncing on hover / focus / click); a returning visitor with a
  * saved chart gets "Open my chart" → straight to the dashboard, no prewarm.

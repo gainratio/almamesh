@@ -2,9 +2,8 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
 /**
- * WHAT it computes — the real engine outputs as a grid of cards, grounding the
- * "faithful Vedic chart" claim in concrete deliverables (planets, nakshatras,
- * dashas, vargas, transits, strength systems).
+ * WHAT you get — the parts of the chart as a grid of cards: planets, nakshatra,
+ * dashas, divisional charts, transits and planet strength.
  */
 export function WhatSection(): ReactElement {
   const { t } = useTranslation('landing');
@@ -13,7 +12,7 @@ export function WhatSection(): ReactElement {
   return (
     <section className="relative mx-auto w-full max-w-6xl px-5 py-24 md:px-8" aria-labelledby="what-title">
       <div className="mb-14 max-w-2xl">
-        <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">01 — The chart</p>
+        <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">01</p>
         <h2
           id="what-title"
           className="font-display text-3xl font-light leading-tight text-text-primary sm:text-4xl"

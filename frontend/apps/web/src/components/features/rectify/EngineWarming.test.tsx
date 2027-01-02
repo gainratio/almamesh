@@ -106,7 +106,7 @@ describe('EngineWarming', () => {
         onRetry={vi.fn()}
       />,
     );
-    expect(screen.getByTestId('rollback-warning').textContent).toMatch(/older version of the engine/);
+    expect(screen.getByTestId('rollback-warning').textContent).toMatch(/older version of the chart program/);
 
     // First click only opens the confirm; nothing is cleared.
     fireEvent.click(screen.getByTestId('engine-clear-cache-btn'));
