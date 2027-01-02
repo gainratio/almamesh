@@ -19,11 +19,11 @@ export function WhereItWorksSection(): ReactElement {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="rounded-xl border border-ui-border bg-background-secondary p-8">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-gold/70">{t('where.devicesLabel')}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-gold">{t('where.devicesLabel')}</p>
           <p className="mt-4 text-lg leading-relaxed text-text-body">{t('where.devices')}</p>
         </div>
         <div className="rounded-xl border border-accent-gold/30 bg-accent-gold/5 p-8">
-          <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-gold/70">{t('where.languagesLabel')}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.24em] text-accent-gold">{t('where.languagesLabel')}</p>
           <p className="mt-4 text-lg leading-relaxed text-text-body">{t('where.languages')}</p>
         </div>
       </div>

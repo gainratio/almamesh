@@ -11,6 +11,6 @@
     "RECT_001": "Falha ao salvar os dados de retificação",
     "QA_001": "Falha ao responder à pergunta",
     "UNKNOWN_001": "Ocorreu um erro inesperado",
-    "ENGINE_WARMING": "O programa de cálculo ainda está se preparando"
+    "ENGINE_WARMING": "O programa que calcula seu mapa ainda está se preparando"
   }
 }

@@ -6,7 +6,7 @@
 
 - Calculates the birth chart, nakshatras, dashas and divisional charts on the user's own device. It uses the sidereal zodiac with the Lahiri ayanamsa.
 - Available in 4 languages: English, Hindi (हिन्दी), Spanish (Español), and Portuguese (Português).
-- Works without internet once the chart program (about 38 MB) has been downloaded.
+- Works without internet once the chart program (about 36 MB) has been downloaded.
 - Can explain the chart with optional AI that the user connects. The chart itself does not need AI.
 - Offers astrology for reflection, not as a promise about the future.
 - Tests its readings against dated life events from a licensed research database. They do not pick the month of an event better than chance, so readings are offered for reflection: https://almamesh.com/how-we-test

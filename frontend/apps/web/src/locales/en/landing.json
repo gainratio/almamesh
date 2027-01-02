@@ -1,42 +1,29 @@
 {
   "nav": {
-    "cta": "Generate my chart",
+    "cta": "Make my chart",
     "ctaReturning": "Open my chart",
     "languageLabel": "Language",
-    "github": "Star on GitHub"
+    "github": "See the code"
   },
   "hero": {
     "headline": "Your Vedic birth chart, free",
     "subhead": "Enter when and where you were born and see your kundli (birth chart), your nakshatra (birth star) and the dasha (planetary period) you are in now. No sign-up. Your birth date, time, and chart stay in your browser unless you turn on the optional AI.",
-    "cta": "Generate my chart — free",
+    "cta": "Make my free chart",
     "ctaReturning": "Open my chart",
-    "openSource": "Free & open source on GitHub",
+    "openSource": "Free, and the code is public",
     "microcopy": "Traditional Indian astrology",
     "sample": {
       "title": "An example chart",
       "madeUp": "Made-up birth details",
       "signsTitle": "Your signs and birth star",
-      "signs": [
-        {
-          "name": "Rising sign (lagna)",
-          "value": "Aries"
-        },
-        {
-          "name": "Moon sign (rashi)",
-          "value": "Sagittarius"
-        },
-        {
-          "name": "Birth star (nakshatra)",
-          "value": "Purva Ashadha"
-        },
-        {
-          "name": "Sun sign",
-          "value": "Aquarius"
-        }
-      ],
+      "rising": "Rising sign (lagna)",
+      "moon": "Moon sign (rashi)",
+      "star": "Birth star (nakshatra)",
+      "starName": "Purva Ashadha",
+      "sun": "Sun sign",
       "kundliTitle": "Your kundli",
       "kundliNote": "North Indian style",
-      "kundliCaption": "You can switch to the South Indian style.",
+      "kundliCaption": "The app can show North or South Indian style.",
       "periodTitle": "The period you are in now",
       "mahadasha": "{{planet}} mahadasha",
       "antardasha": "{{planet}} antardasha",
@@ -66,7 +53,7 @@
     "items": [
       {
         "title": "Make your chart",
-        "body": "It is free and runs on your own device. The first time, your browser downloads the chart program, about 38 MB. After that, a new chart takes seconds."
+        "body": "It is free and runs on your own device. The first time, your browser downloads the chart program, about 36 MB. After that, a new chart takes seconds."
       },
       {
         "title": "Add AI if you want it",
@@ -83,7 +70,6 @@
     ]
   },
   "why": {
-    "anchor": "These traditions were handed down for the benefit of all — a gift, not a scheme.",
     "title": "How this differs from a paid astrology site",
     "colA": "AlmaMesh",
     "colB": "A typical paid astrology site",
@@ -109,7 +95,7 @@
         "b": "You cannot see how they reached the result"
       },
       {
-        "a": "Scores such as guna milan are shown as tradition, never as a verdict",
+        "a": "Guna milan (marriage matching) scores are shown as a tradition. They don't tell you whom to marry.",
         "b": "Worrying results, followed by paid remedies"
       }
     ]
@@ -130,7 +116,7 @@
         "body": "Read your chart and your dashas, save it as a PDF, or add family and friends and compare your charts."
       }
     ],
-    "zeroEgress": "What goes over the internet: calculating the chart sends nothing. When you search for your birthplace, the place name you type goes to Open-Meteo, a free place-lookup service. If you turn on the optional AI, your chart data goes to the AI service you chose, without your name or birth date. Even so, the planet positions and period dates in it can reveal your birth date. If you send us feedback, we get what you wrote and the page you were on. The privacy policy has the full list.",
+    "zeroEgress": "What goes over the internet: calculating the chart sends nothing. When you search for your birthplace, the name of the place goes to Open-Meteo, a free place-search service, along with the language of the page. If you turn on the optional AI, your chart data goes to the AI service you chose, without your name or birth date. Even so, the planet positions and period dates in it can reveal your birth date. If you send us feedback, we get what you wrote and the page you were on. The privacy policy has the full list.",
     "portability": "We have no copy of your data, so you move it yourself. You can export everything to one password-protected file and open that file on another device, for example to go from Chrome on a laptop to Safari on an iPhone. You choose the password when you export, and type it again when you open the file. We cannot recover a lost password."
   },
   "who": {
@@ -139,7 +125,7 @@
       "You are curious about Vedic astrology and want to see your own chart",
       "You know your rashi and dasha, and want a full kundli without giving out your phone number",
       "You do not want your birth details kept on someone else's server",
-      "You study or practice jyotish and want to check the calculations yourself"
+      "You study or practice jyotish (Vedic astrology) and want to check the calculations yourself"
     ]
   },
   "where": {
@@ -152,10 +138,10 @@
   "founder": {
     "title": "Why I built this",
     "body": [
-      "I've been drawn to Vedic astrology for a long time. I don't think it's an exact science, and I won't pretend it is. But I kept noticing correlations too interesting to wave away.",
-      "I also believe these traditions — astrology, yoga, the whole inheritance — were handed down for the benefit of all. They were a gift, not a scheme. Locking them behind subscriptions and upsells gets that exactly backwards.",
-      "So AlmaMesh is, honestly, an experiment: if you compute the chart rigorously, with the real sky and no shortcuts, can it do meaningfully better than a coin flip, consistently?",
-      "I don't know yet. That's the point. It's also why this is free, runs on your own device, and never asks for your data. An honest experiment can't be a sales funnel, and a gift shouldn't have a paywall. The math has to be impeccable, and you should be able to check it yourself."
+      "I've been drawn to Vedic astrology for a long time. I don't think it's an exact science, and I won't pretend it is. But I kept noticing matches that were too interesting to ignore.",
+      "I also believe these traditions, astrology and yoga and the rest, were handed down for everyone. They were a gift. Selling them by subscription gets that backwards.",
+      "So AlmaMesh is an experiment. If you calculate the chart carefully, from the real sky, can it do better than a coin flip? So far, no. I tested it against the dates of real life events, and it did no better than chance. I'm publishing that, and I'll keep testing.",
+      "That's also why it's free and runs on your own device. You can check the math yourself."
     ],
     "signature": "— Harish"
   },
@@ -164,24 +150,34 @@
     "body": "Technical details, for anyone who wants to check our work.",
     "points": [
       "Planet positions come from NASA's JPL DE421 tables, read with Skyfield, an open-source astronomy library.",
-      "We compare the results with astropy, a separate astronomy library. Across our test charts the biggest difference is about 0.05 arcseconds. One degree is 3,600 arcseconds.",
+      "We compare the planet positions with astropy, a separate astronomy library. Across our test charts the biggest difference is about 0.05 arcseconds. One degree is 3,600 arcseconds.",
       "Your browser runs the same Python program you can run on a computer. An automated test checks that both give exactly the same chart.",
       "We also tested whether readings match the dates of real life events better than chance. So far they do not. That is why we offer them for reflection only."
     ]
   },
   "finalCta": {
     "title": "See your free kundli",
-    "cta": "Generate my chart — free",
+    "cta": "Make my free chart",
     "ctaReturning": "Open my chart",
     "installPwa": "You can install it as an app",
-    "viewSource": "View source on GitHub"
+    "viewSource": "See the code"
   },
   "footer": {
     "tagline": "Free Vedic astrology, for reflection and not fortune-telling. Your birth date, time, and chart stay in your browser unless you turn on the optional AI.",
+    "menu": "More pages",
+    "pages": {
+      "free-kundli": "Free kundli",
+      "birth-chart": "Free birth chart",
+      "nakshatra": "Nakshatra",
+      "dasha": "Dasha",
+      "kundli-matching": "Kundli matching",
+      "muhurta": "Muhurta"
+    },
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "dataDeletion": "Data Deletion",
     "howWeTest": "How we test",
+    "openSource": "Our open-source projects",
     "github": "GitHub"
   }
 }

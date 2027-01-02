@@ -1,7 +1,8 @@
 {
   "app_name": "AlmaMesh",
   "accessibility": {
-    "reduced_motion": "कम गति प्रभाव"
+    "reduced_motion": "कम गति प्रभाव",
+    "planet_view": "इस कुंडली के ग्रहों की 3D तस्वीर। दशाएँ, लंबी से छोटी: {{periods}}।"
   },
   "profiles": {
     "add_person": "व्यक्ति जोड़ें",

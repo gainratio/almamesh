@@ -131,7 +131,7 @@ export const PUBLIC_ROUTE_HEADS: readonly RouteHead[] = [
   route(
     '/privacy',
     'Privacy Policy — AlmaMesh',
-    'Charts run in your browser. Only city search, optional encrypted Drive backup, and optional AI touch the network; AI data can reveal your birth date.',
+    'What AlmaMesh sends over the internet: your birthplace search, any feedback you write and, if you turn on AI, chart data that can reveal your birth date.',
   ),
   route(
     '/terms',
@@ -141,7 +141,7 @@ export const PUBLIC_ROUTE_HEADS: readonly RouteHead[] = [
   route(
     '/data-deletion',
     'Data Deletion — AlmaMesh',
-    'Your data lives only in your browser. Deleting it is a local action you control — clear it in-app or via browser storage. No server copies exist.',
+    'Your charts are saved only in your browser, so you delete them there. This page shows how, and what happens to feedback you have sent us.',
   ),  route(
     '/how-we-test',
     'How We Test Readings — AlmaMesh',

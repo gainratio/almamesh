@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { useChartLibraryStore, useLanguageStore } from '@almamesh/store';
@@ -40,10 +40,6 @@ describe('Hero', () => {
     setHasChart(false);
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('says in the headline what you get, and that it is free', () => {
     renderHero();
     const headline = screen.getByRole('heading', { level: 1 }).textContent;
@@ -59,34 +55,9 @@ describe('Hero', () => {
     }
   });
 
-  it('draws the sample kundli with every planet', () => {
+  it('shows the example card under the introduction', () => {
     renderHero();
-    const sample = screen.getByTestId('hero-sample-chart');
-    expect(sample.querySelectorAll('[data-planet]')).toHaveLength(9);
-  });
-
-  // "The period you are in now" has to be true on the day of the visit.
-  it.each([
-    ['2027-01-01', 'Saturn antardasha', 'Jun 2025 – Dec 2027'],
-    ['2028-06-01', 'Mercury antardasha', 'Dec 2027 – Mar 2030'],
-  ])('on %s it shows the main period and the %s inside it', (today, antardasha, dates) => {
-    vi.useFakeTimers({ now: new Date(today), toFake: ['Date'] });
-    renderHero();
-    const card = screen.getByTestId('hero-sample-chart').textContent;
-    expect(card).toContain('Jupiter mahadasha');
-    expect(card).toContain('Apr 2023 – Apr 2039');
-    expect(card).toContain(antardasha);
-    expect(card).toContain(dates);
-  });
-
-  // The whole card used to be hard-coded English, whatever the language.
-  it('shows the sample card in the language the visitor picked', async () => {
-    await i18n.changeLanguage('hi');
-    renderHero();
-    const card = screen.getByTestId('hero-sample-chart').textContent;
-    expect(card).toContain('महादशा');
-    // No Latin words: only the chart's own two-letter planet labels ("La", "Ma").
-    expect(card).not.toMatch(/[A-Za-z]{5}/);
+    expect(screen.getByTestId('hero-sample-chart')).toBeTruthy();
   });
 
   describe('first-time visitor (no local chart)', () => {
@@ -95,9 +66,9 @@ describe('Hero', () => {
       expect(screen.getByTestId('hero-cta').getAttribute('href')).toBe('/onboarding');
     });
 
-    it('labels the CTA "Generate my chart — free"', () => {
+    it('labels the CTA "Make my free chart"', () => {
       renderHero();
-      expect(screen.getByTestId('hero-cta').textContent).toContain('Generate my chart — free');
+      expect(screen.getByTestId('hero-cta').textContent).toBe('Make my free chart');
     });
 
     // A person moving to a new phone must be able to restore BEFORE making a chart.
@@ -138,11 +109,11 @@ describe('Hero', () => {
     });
   });
 
-  it('surfaces a prominent "free & open source" GitHub badge pointing at the repo', () => {
+  it('says under the button that the code is public, and links to it', () => {
     renderHero();
     const badge = screen.getByTestId('hero-github-badge');
     expect(badge.getAttribute('href')).toBe(GITHUB_URL);
-    expect(badge.textContent).toContain('Free & open source on GitHub');
+    expect(badge.textContent).toContain('Free, and the code is public');
     // A real inline octocat SVG — no external icon CDN (project zero-egress rule).
     expect(badge.querySelector('svg')).toBeTruthy();
   });

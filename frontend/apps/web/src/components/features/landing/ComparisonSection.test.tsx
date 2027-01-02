@@ -10,13 +10,6 @@ describe('ComparisonSection', () => {
     useLanguageStore.setState({ language: 'en' });
   });
 
-  it('renders the "gift, not a scheme" anchor line', () => {
-    render(<ComparisonSection />);
-    expect(screen.getByTestId('why-anchor').textContent).toContain(
-      'handed down for the benefit of all — a gift, not a scheme',
-    );
-  });
-
   it('compares six points, starting with the price', () => {
     render(<ComparisonSection />);
     const rows = screen.getByRole('list').querySelectorAll('li');

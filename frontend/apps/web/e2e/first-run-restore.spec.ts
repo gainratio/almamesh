@@ -139,7 +139,7 @@ test('a brand-new browser restores a backup from the landing page and opens the 
   const page = b.page;
   await test.step('browser B: the landing offers restore before any chart exists', async () => {
     await gotoSettled(page, '/');
-    await expect(page.getByTestId('hero-cta')).toContainText('Generate my chart');
+    await expect(page.getByTestId('hero-cta')).toContainText('Make my free chart');
     await expect(page.getByRole('button', { name: 'Restore from a backup' })).toBeVisible();
     await page.waitForLoadState('networkidle');
   });
@@ -150,7 +150,7 @@ test('a brand-new browser restores a backup from the landing page and opens the 
     await chooseOnLanding(page, junk);
     await expect(page.getByTestId('first-run-restore-error')).toContainText("isn't an AlmaMesh backup");
     expect(new URL(page.url()).pathname).toBe('/');
-    await expect(page.getByTestId('hero-cta')).toContainText('Generate my chart');
+    await expect(page.getByTestId('hero-cta')).toContainText('Make my free chart');
   });
 
   await test.step('a wrong password is refused; nothing is imported', async () => {

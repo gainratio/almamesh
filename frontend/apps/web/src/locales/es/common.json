@@ -4,7 +4,8 @@
   },
   "app_name": "AlmaMesh",
   "accessibility": {
-    "reduced_motion": "Movimiento reducido"
+    "reduced_motion": "Movimiento reducido",
+    "planet_view": "Imagen 3D de los planetas de esta carta. Periodos planetarios (dashas), del más largo al más corto: {{periods}}."
   },
   "profiles": {
     "add_person": "Añadir persona",

@@ -11,6 +11,6 @@
     "RECT_001": "Error al guardar los datos de rectificación",
     "QA_001": "Error al responder la pregunta",
     "UNKNOWN_001": "Ocurrió un error inesperado",
-    "ENGINE_WARMING": "El programa de cálculo todavía se está preparando"
+    "ENGINE_WARMING": "El programa que calcula tu carta todavía se está preparando"
   }
 }

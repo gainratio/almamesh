@@ -4,17 +4,19 @@ import type { DashaPeriod } from '@almamesh/browser/types';
 import { buildChartGeometry } from '@almamesh/store';
 import { formatDisplayDate } from '../../../lib/dates';
 import { DEMO_CHART } from '../../../lib/demoChart';
-import { grahaName } from '../../../lib/predictiveEventCopy';
-import { NorthIndianChartSVG } from '../../chart/NorthIndianChartSVG';
+import { grahaName, signName } from '../../../lib/predictiveEventCopy';
+import { NorthIndianChartSVG, type ChartLetters } from '../../chart/NorthIndianChartSVG';
 
-interface SignRow {
-  readonly name: string;
-  readonly value: string;
-}
-
-const PANEL = 'rounded-xl border border-ui-border/60 bg-background-primary/65 p-4';
+const PANEL = 'rounded-xl border border-ui-border/60 bg-background-primary/65 p-3 sm:p-4';
 
 const MONTH_AND_YEAR = { month: 'short', year: 'numeric', timeZone: 'UTC' } as const;
+
+/**
+ * The drawing never prints its letters below a fixed size, so the smaller it is,
+ * the larger they come out once it is stretched to the card's width. In a drawing
+ * smaller than this they no longer fit their houses.
+ */
+const KUNDLI_SIZE = 260;
 
 const SAMPLE_KUNDLI = buildChartGeometry(DEMO_CHART);
 const [SAMPLE_MAHADASHA] = DEMO_CHART.dashas.maha_dasha_sequence;
@@ -22,17 +24,14 @@ const [SAMPLE_MAHADASHA] = DEMO_CHART.dashas.maha_dasha_sequence;
 /**
  * The example card under the hero. It shows what a visitor gets: their signs,
  * their kundli and the period they are in now, drawn from `DEMO_CHART`.
- * Hidden from screen readers, and it adds no heading to the page.
  */
 export function SampleChartCard(): ReactElement {
   const { t } = useTranslation('landing');
-  const whatItems = t('what.items', { returnObjects: true }) as string[];
 
   return (
     <div
-      aria-hidden="true"
       data-testid="hero-sample-chart"
-      className="mt-14 w-full max-w-5xl rounded-2xl border border-accent-gold/25 bg-background-secondary/80 p-5 text-left shadow-[0_24px_64px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-6"
+      className="mt-14 w-full max-w-5xl rounded-2xl border border-accent-gold/25 bg-background-secondary/80 p-3 text-left shadow-[0_24px_64px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ui-border/60 pb-3.5 text-sm">
         <div className="flex items-center gap-2.5 font-medium text-text-primary">
@@ -49,17 +48,6 @@ export function SampleChartCard(): ReactElement {
         <KundliPanel />
         <PeriodPanel />
       </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-ui-border/50 pt-3.5">
-        {whatItems.map((item) => (
-          <span
-            key={item}
-            className="rounded-full border border-ui-border/60 bg-background-primary/50 px-3 py-1 text-xs text-text-secondary"
-          >
-            {item}
-          </span>
-        ))}
-      </div>
     </div>
   );
 }
@@ -70,19 +58,27 @@ function PanelTitle({ children }: { readonly children: ReactNode }): ReactElemen
 
 function SignsPanel(): ReactElement {
   const { t } = useTranslation('landing');
-  const signs = t('hero.sample.signs', { returnObjects: true }) as SignRow[];
+  const { lagna, planets } = DEMO_CHART;
+  const sign = (name: string): string => signName(t, name.toLowerCase());
+  const rows = [
+    ['rising', sign(lagna.sign)],
+    ['moon', sign(planets.moon.sign)],
+    ['star', t('hero.sample.starName')],
+    ['sun', sign(planets.sun.sign)],
+  ] as const;
 
   return (
     <div className={PANEL}>
       <PanelTitle>{t('hero.sample.signsTitle')}</PanelTitle>
-      <div className="mt-3 space-y-3">
-        {signs.map(({ name, value }) => (
-          <div key={name} className="border-b border-ui-border/40 pb-3 last:border-b-0 last:pb-0">
-            <p className="text-xs text-text-muted">{name}</p>
-            <p className="mt-0.5 font-display text-lg leading-tight text-text-primary">{value}</p>
+      <dl className="mt-3 space-y-3">
+        {rows.map(([name, value]) => (
+          <div key={name} className="border-b border-ui-border/40 pb-3">
+            <dt className="text-xs text-text-muted">{t(`hero.sample.${name}`)}</dt>
+            <dd className="mt-0.5 font-display text-lg leading-tight text-text-primary">{value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
+      <p className="mt-3 text-sm leading-relaxed text-text-secondary">{t('common:sign_note')}</p>
     </div>
   );
 }
@@ -91,12 +87,18 @@ function KundliPanel(): ReactElement {
   const { t } = useTranslation('landing');
 
   return (
-    <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-accent-gold/25 bg-[radial-gradient(circle_at_50%_50%,rgba(201,162,75,0.12),rgba(13,18,36,0.9)_75%)] p-4 text-center">
+    <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-accent-gold/25 bg-[radial-gradient(circle_at_50%_50%,rgba(201,162,75,0.12),rgba(13,18,36,0.9)_75%)] p-3 text-center sm:p-4">
       <div className="flex w-full items-baseline justify-between gap-2">
         <PanelTitle>{t('hero.sample.kundliTitle')}</PanelTitle>
         <span className="text-xs text-text-muted">{t('hero.sample.kundliNote')}</span>
       </div>
-      <NorthIndianChartSVG geometry={SAMPLE_KUNDLI} />
+      <div className="w-full [&>svg]:w-full">
+        <NorthIndianChartSVG
+          geometry={SAMPLE_KUNDLI}
+          size={KUNDLI_SIZE}
+          letters={t('astrology:chart.letters', { returnObjects: true }) as ChartLetters}
+        />
+      </div>
       <p className="text-xs text-text-secondary">{t('hero.sample.kundliCaption')}</p>
     </div>
   );

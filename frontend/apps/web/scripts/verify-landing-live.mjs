@@ -78,10 +78,10 @@ await page
 
 // The full explainer, with the founder's note, lives at /welcome.
 await page.goto(new URL('/welcome', BASE).href, { waitUntil: 'domcontentloaded' });
-const anchor = await page.getByTestId('why-anchor').textContent().catch(() => '');
-/gift, not a scheme/i.test(anchor ?? '')
-  ? ok('comparison anchor renders the approved copy')
-  : fail('comparison anchor copy missing');
+const letter = await page.getByRole('region', { name: 'Why I built this' }).textContent().catch(() => '');
+/So far, no\. I tested it against the dates of real life events/.test(letter ?? '')
+  ? ok("the founder's letter tells the result of the test")
+  : fail("the founder's letter does not tell the result of the test");
 
 const sig = await page.getByTestId('founder-signature').textContent().catch(() => '');
 sig?.trim() === '— Harish' ? ok('founder signature renders') : fail('founder signature missing');

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * The landing page must fit a phone with no sideways scroll.
  *
  * Bug that prompted this lane: at 390 px the top bar (wordmark, GitHub link,
- * language select, "Generate my chart") measured ~433 px, so the nav CTA was
+ * language select, primary button) measured ~433 px, so the nav CTA was
  * clipped off the right edge and the whole page scrolled horizontally.
  *
  * Run in every UI language: es/pt labels are longer than en, so an English-only
@@ -12,9 +12,9 @@ import { test, expect } from '@playwright/test';
  */
 
 const LOCALES = [
-  { lang: 'en', locale: 'en-US', cta: 'Generate my chart' },
-  { lang: 'es', locale: 'es-ES', cta: 'Generar mi carta' },
-  { lang: 'pt', locale: 'pt-BR', cta: 'Gerar meu mapa' },
+  { lang: 'en', locale: 'en-US', cta: 'Make my chart' },
+  { lang: 'es', locale: 'es-ES', cta: 'Crear mi carta' },
+  { lang: 'pt', locale: 'pt-BR', cta: 'Fazer meu mapa' },
   { lang: 'hi', locale: 'hi-IN', cta: 'मेरी कुंडली बनाएँ' },
 ] as const;
 

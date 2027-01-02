@@ -23,6 +23,7 @@ import {
   useState,
   type ReactElement,
 } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Canvas, type RootState } from '@react-three/fiber';
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
@@ -36,10 +37,12 @@ import {
 } from '@almamesh/store';
 import {
   PLANET_WAVE_COLORS,
+  type ActiveDasha,
   type EnergyFrame,
   type PlanetName,
   type RGBColor,
 } from '@almamesh/shared-types';
+import { grahaName } from '../../lib/predictiveEventCopy';
 import { ForceFieldScene } from './ForceFieldScene';
 import { ForceFieldHud } from './ForceFieldHud';
 import { isSoftwareRenderer } from './softwareRenderer';
@@ -66,18 +69,10 @@ function lagnaTint(chart: SiderealChart): RGBColor | undefined {
   return PLANET_WAVE_COLORS[lord];
 }
 
-/** Human-readable summary for the a11y label and the screen-reader readout. */
-function describeField(frame: EnergyFrame): string {
-  const maha = frame.active.maha;
-  const antar = frame.active.antar;
-  const flux =
-    frame.aura.netFlux > 0.15
-      ? 'positive (constructive), aura expanding'
-      : frame.aura.netFlux < -0.15
-        ? 'negative (destructive), aura compressed'
-        : 'balanced';
-  const dasha = antar ? `${maha} mahadasha / ${antar} antardasha` : `${maha} mahadasha`;
-  return `Planetary energy field: ${dasha}; net flux ${flux}.`;
+/** What the picture shows, for people who cannot see it. */
+function describeView(t: TFunction, { maha, antar }: ActiveDasha): string {
+  const periods = antar ? [maha, antar] : [maha];
+  return t('accessibility.planet_view', { periods: periods.map((lord) => grahaName(t, lord)).join(', ') });
 }
 
 export function ForceFieldExperience({
@@ -127,7 +122,6 @@ export function ForceFieldExperience({
     [baseFrame.planets, active, animationTime],
   );
 
-  const ariaLabel = useMemo(() => describeField(frame), [frame]);
   const render = useMemo(() => forceFieldRenderSettings(devicePolicy()), []);
 
   useEffect(() => {
@@ -220,7 +214,7 @@ export function ForceFieldExperience({
         frameloop={!still && inView ? 'always' : 'demand'}
         onCreated={handleCreated}
         role="img"
-        aria-label={ariaLabel}
+        aria-label={describeView(t, active)}
       >
         <color attach="background" args={[colors.background.primary]} />
         <SharedTextureRelease />
@@ -291,7 +285,6 @@ export function ForceFieldExperience({
           {canvasStage}
         </ForceFieldHud>
       )}
-      <p className="sr-only">{ariaLabel}</p>
     </div>
   );
 }

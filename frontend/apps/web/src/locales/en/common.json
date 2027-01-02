@@ -1,7 +1,8 @@
 {
   "app_name": "AlmaMesh",
   "accessibility": {
-    "reduced_motion": "Reduced motion"
+    "reduced_motion": "Reduced motion",
+    "planet_view": "3D picture of the planets in this chart. Planetary periods (dashas), longest first: {{periods}}."
   },
   "profiles": {
     "add_person": "Add person",

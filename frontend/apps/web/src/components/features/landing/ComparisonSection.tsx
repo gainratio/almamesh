@@ -7,9 +7,9 @@ interface ComparisonRow {
 }
 
 /**
- * WHY we're different — framed by the quiet "a gift, not a scheme" anchor line,
- * then a bold side-by-side ledger contrasting AlmaMesh with the *pattern* of a
- * typical paid astrology site (never naming brands). Each row stacks on mobile.
+ * WHY we're different — a bold side-by-side ledger contrasting AlmaMesh with the
+ * *pattern* of a typical paid astrology site (never naming brands). Each row
+ * stacks on mobile.
  */
 export function ComparisonSection(): ReactElement {
   const { t } = useTranslation('landing');
@@ -28,14 +28,6 @@ export function ComparisonSection(): ReactElement {
         >
           {t('why.title')}
         </h2>
-
-        {/* The anchor: a quiet framing line, set apart like a margin note. */}
-        <p
-          className="mt-6 max-w-2xl border-l-2 border-accent-gold/50 pl-5 font-display text-lg italic leading-relaxed text-text-secondary"
-          data-testid="why-anchor"
-        >
-          {t('why.anchor')}
-        </p>
 
         {/* The ledger. Column headers visible from sm up; rows label inline on mobile. */}
         <div className="mt-12 overflow-hidden rounded-xl border border-ui-border">
