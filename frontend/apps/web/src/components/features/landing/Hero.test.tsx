@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { useChartLibraryStore, useLanguageStore } from '@almamesh/store';
 
-import '../../../i18n/config';
+import i18n from '../../../i18n/config';
 
 vi.mock('../../../providers/chartEngineContext', () => ({
   useChartEngine: () => ({ startBootstrap: () => {} }),
@@ -34,24 +34,30 @@ function renderHero() {
 }
 
 describe('Hero', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     useLanguageStore.setState({ language: 'en' });
+    await i18n.changeLanguage('en');
     setHasChart(false);
   });
 
-  it('renders the approved headline', () => {
+  it('says in the headline what you get, and that it is free', () => {
     renderHero();
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: 'Vedic astrology and your kundli, computed on your device. Free, forever.',
-      }),
-    ).toBeTruthy();
+    const headline = screen.getByRole('heading', { level: 1 }).textContent;
+    expect(headline).toMatch(/Vedic birth chart/i);
+    expect(headline).toMatch(/free/i);
   });
 
-  it('renders the microcopy', () => {
+  it('says what to enter, what you will see, and that there is no sign-up', () => {
     renderHero();
-    expect(screen.getByText(/Works offline · 4 languages · open engine\./i)).toBeTruthy();
+    const intro = screen.getByText(/when and where you were born/i).textContent;
+    for (const promise of [/kundli/i, /nakshatra/i, /dasha.*you are in now/i, /no sign-up/i]) {
+      expect(intro).toMatch(promise);
+    }
+  });
+
+  it('shows the example card under the introduction', () => {
+    renderHero();
+    expect(screen.getByTestId('hero-sample-chart')).toBeTruthy();
   });
 
   describe('first-time visitor (no local chart)', () => {
@@ -60,9 +66,9 @@ describe('Hero', () => {
       expect(screen.getByTestId('hero-cta').getAttribute('href')).toBe('/onboarding');
     });
 
-    it('labels the CTA "Generate my chart — free"', () => {
+    it('labels the CTA "Make my free chart"', () => {
       renderHero();
-      expect(screen.getByTestId('hero-cta').textContent).toContain('Generate my chart — free');
+      expect(screen.getByTestId('hero-cta').textContent).toBe('Make my free chart');
     });
 
     // A person moving to a new phone must be able to restore BEFORE making a chart.
@@ -101,11 +107,11 @@ describe('Hero', () => {
     });
   });
 
-  it('surfaces a prominent "free & open source" GitHub badge pointing at the repo', () => {
+  it('says under the button that the code is public, and links to it', () => {
     renderHero();
     const badge = screen.getByTestId('hero-github-badge');
     expect(badge.getAttribute('href')).toBe(GITHUB_URL);
-    expect(badge.textContent).toContain('Free & open source on GitHub');
+    expect(badge.textContent).toContain('Free, and the code is public');
     // A real inline octocat SVG — no external icon CDN (project zero-egress rule).
     expect(badge.querySelector('svg')).toBeTruthy();
   });

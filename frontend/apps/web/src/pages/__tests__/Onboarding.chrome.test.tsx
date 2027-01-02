@@ -74,13 +74,22 @@ describe('Onboarding step indicator', () => {
     // The five-label row cannot fit a narrow viewport in every locale
     // (es: "Fecha de nacimiento" / "Hora de nacimiento"). A counter is the
     // locale-proof progress signal.
-    expect(screen.getByText('Step 1 of 5')).toBeTruthy();
+    expect(screen.getByText('Step 1 of 4')).toBeTruthy();
+  });
+
+  it('counts the optional step only for someone whose birth time is not exact', () => {
+    useOnboardingStore.setState({ currentStep: 4 });
+    renderInShell();
+    expect(screen.getByText('Step 4 of 4')).toBeTruthy();
+
+    act(() => useOnboardingStore.getState().setBirthTime('06:44', 'approximate'));
+    expect(screen.getByText('Step 4 of 5')).toBeTruthy();
   });
 
   it('localises the step counter', async () => {
     await i18n.changeLanguage('es');
     renderInShell();
-    expect(screen.getByText('Paso 1 de 5')).toBeTruthy();
+    expect(screen.getByText('Paso 1 de 4')).toBeTruthy();
     await i18n.changeLanguage('en');
   });
 });
@@ -129,7 +138,7 @@ describe('Onboarding step change', () => {
   it('scrolls the page to the top when the step changes, and not on first load', async () => {
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     renderInShell();
-    expect(screen.getByText('Step 1 of 5')).toBeTruthy();
+    expect(screen.getByText('Step 1 of 4')).toBeTruthy();
     expect(scrollTo).not.toHaveBeenCalled();
 
     act(() => {
@@ -137,12 +146,12 @@ describe('Onboarding step change', () => {
       useOnboardingStore.getState().nextStep();
     });
 
-    await waitFor(() => expect(screen.getByText('Step 2 of 5')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Step 2 of 4')).toBeTruthy());
     expect(scrollTo).toHaveBeenCalledTimes(1);
     expect(scrollTo.mock.calls[0][0]).toMatchObject({ top: 0 });
 
     act(() => useOnboardingStore.getState().prevStep());
-    await waitFor(() => expect(screen.getByText('Step 1 of 5')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Step 1 of 4')).toBeTruthy());
     expect(scrollTo).toHaveBeenCalledTimes(2);
   });
 });

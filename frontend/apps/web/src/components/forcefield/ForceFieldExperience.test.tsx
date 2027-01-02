@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useEffect, type ReactNode } from 'react';
-import '../../i18n/config';
+import type { Language } from '@almamesh/store';
+import i18n from '../../i18n/config';
 import { DEMO_CHART } from '../../lib/demoChart';
 
 /** What the force field asked of the (mocked) R3F Canvas, plus the GPU it "got". */
@@ -23,14 +24,18 @@ vi.mock('@react-three/fiber', () => ({
   Canvas: ({
     frameloop,
     onCreated,
+    role,
+    'aria-label': label,
   }: {
     frameloop: string;
     onCreated?: (state: { gl: ReturnType<typeof fakeRenderer> }) => void;
+    role?: string;
+    'aria-label'?: string;
     children?: ReactNode;
   }) => {
     canvas.frameloop.push(frameloop);
     useEffect(() => onCreated?.({ gl: fakeRenderer(canvas.renderer) }), [onCreated]);
-    return <div data-testid="canvas" />;
+    return <div data-testid="canvas" role={role} aria-label={label} />;
   },
 }));
 vi.mock('@react-three/postprocessing', () => ({
@@ -64,6 +69,24 @@ describe('ForceFieldExperience on a software WebGL renderer', () => {
     const raf = vi.spyOn(window, 'requestAnimationFrame');
     await act(() => new Promise((resolve) => setTimeout(resolve, 100)));
     expect(raf).not.toHaveBeenCalled();
+  });
+});
+
+describe('ForceFieldExperience for people who cannot see it', () => {
+  afterEach(() => i18n.changeLanguage('en'));
+
+  // It used to read "net flux positive (constructive), aura expanding", twice,
+  // and in English on every screen.
+  it.each([
+    ['en', /^3D picture of the planets in this chart\..*: Jupiter, Jupiter\.$/],
+    ['es', /^Imagen 3D de los planetas de esta carta\..*: Júpiter, Júpiter\.$/],
+    ['pt', /^Imagem 3D dos planetas deste mapa\..*: Júpiter, Júpiter\.$/],
+    ['hi', /^इस कुंडली के ग्रहों की 3D तस्वीर।.*: बृहस्पति, बृहस्पति।$/],
+  ] as [Language, RegExp][])('says once, in %s, what the picture shows', async (language, description) => {
+    await i18n.changeLanguage(language);
+    const { container } = render(<ForceFieldExperience chart={DEMO_CHART} decorative />);
+    expect(screen.getByRole('img', { name: description })).toBeTruthy();
+    expect(container.textContent).toBe('');
   });
 });
 

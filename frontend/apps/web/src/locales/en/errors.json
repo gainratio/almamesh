@@ -1,8 +1,8 @@
 {
-  "generic": "Sorry, we're experiencing technical difficulties. Error code: {{code}}",
+  "generic": "Sorry, something went wrong. Error code: {{code}}",
   "chat": "Sorry, I couldn't process your request. Please try again. (Error: {{code}})",
-  "engine_warming": "The astrology engine is still warming up — please try again in a moment.",
-  "needs_regeneration": "This chart needs to be regenerated before you can ask questions about it on-device.",
+  "engine_warming": "The chart program is still getting ready. Please try again in a moment.",
+  "needs_regeneration": "This chart has to be made again before you can ask questions about it.",
   "missing_birth_data": "Missing birth data",
   "missing_timezone": "Missing timezone for birth location",
   "codes": {
@@ -11,6 +11,6 @@
     "RECT_001": "Rectification data save failed",
     "QA_001": "Question answering failed",
     "UNKNOWN_001": "An unexpected error occurred",
-    "ENGINE_WARMING": "Chart engine still warming up"
+    "ENGINE_WARMING": "The chart program is still getting ready"
   }
 }

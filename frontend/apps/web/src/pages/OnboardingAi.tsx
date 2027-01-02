@@ -1,28 +1,30 @@
 /**
  * OnboardingAiPage — `/onboarding/ai`, the step after the chart is saved.
  *
- * Shown only when no AI is set up: one line of context, a primary "Connect AI"
- * that opens the shared AI setup panel (the same one Settings renders), and a
- * small "Not now" link to the dashboard. A successful connection lands on the
- * dashboard. With AI already set up the step is skipped; with no chart there is
- * nothing to talk about yet, so it goes back to onboarding.
+ * Shown only when no AI is set up. The chart is what the person came for, so
+ * "See my chart" is the main button and "Connect AI" a smaller second choice,
+ * next to what it sends and what it may cost. "Connect AI" opens the shared AI
+ * setup panel (the same one Settings renders), and a successful connection lands
+ * on the dashboard. With AI already set up the step is skipped; with no chart
+ * there is nothing to talk about yet, so it goes back to onboarding.
  *
- * `AI_SETUP_REQUIRED_IN_ONBOARDING` removes "Not now" (the one-line switch to
- * make the step mandatory).
+ * `AI_SETUP_REQUIRED_IN_ONBOARDING` removes "See my chart" (the one-line switch
+ * to make the step mandatory).
  */
 
 import type { ReactElement } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { buttonVariants } from '../components/ui';
 import { Logo } from '../components/ui/Logo';
+import { SeeMyChart } from '../components/shared/SeeMyChart';
 import { ConnectAiButton, type ConnectAiButtonProps } from '../components/features/ai/AiSetupDialog';
 import { useLlmStatus } from '../hooks/useLlmStatus';
 import { useOnboardingStatus } from '../hooks/useOnboardingStatus';
 import { AI_SETUP_REQUIRED_IN_ONBOARDING } from '../lib/onboardingAiStep';
 
 export interface OnboardingAiPageProps {
-  /** Hide "Not now". Defaults to the app-wide flag. */
+  /** Hide "See my chart". Defaults to the app-wide flag. */
   required?: boolean;
   /** The setup panel's network seams (tests only). */
   panel?: ConnectAiButtonProps['panel'];
@@ -53,28 +55,20 @@ export function OnboardingAiPage({
           <h1 id="onboarding-ai-title" className="font-display text-2xl sm:text-3xl text-text-primary">
             {t('ai_step.title')}
           </h1>
-          <p className="mt-3 text-text-secondary leading-relaxed" data-testid="onboarding-ai-body">
-            {t('ai_step.body')}
-          </p>
+          <div className="mt-6">{!required && <SeeMyChart testId="onboarding-ai-not-now" />}</div>
 
-          <div className="mt-8 flex flex-col items-center gap-4">
+          <div className="mt-8 border-t border-ui-border pt-6">
+            <p className="text-sm leading-relaxed text-text-secondary" data-testid="onboarding-ai-body">
+              {t('ai_step.body')}
+            </p>
             <ConnectAiButton
               label={t('ai_step.connect')}
               testId="onboarding-ai-connect"
-              className={buttonVariants({ size: 'lg', className: 'min-w-[12rem]' })}
-              autoFocus
+              className={buttonVariants({ variant: 'outline', className: 'mt-4' })}
+              autoFocus={required}
               panel={panel}
               onConnected={() => navigate('/dashboard')}
             />
-            {!required && (
-              <Link
-                to="/dashboard"
-                className="rounded text-sm text-text-muted underline-offset-4 transition-colors hover:text-text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
-                data-testid="onboarding-ai-not-now"
-              >
-                {t('ai_step.not_now')}
-              </Link>
-            )}
           </div>
         </section>
       </main>

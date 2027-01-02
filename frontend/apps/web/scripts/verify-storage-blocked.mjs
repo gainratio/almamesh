@@ -131,7 +131,6 @@ async function onboard(page) {
   await typeSections(page, 'birth-time-input', '0644', 'a')
   await page.getByTestId('confidence-option-exact').click()
   await page.getByTestId('next-button').click()
-  await page.getByTestId('skip-life-events-button').click()
 }
 
 /**

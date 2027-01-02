@@ -27,7 +27,15 @@ export interface NorthIndianChartProps {
   readonly size?: number;
   /** Color theme: `screen` (dark, default) or `paper` (light, for print). */
   readonly variant?: ChartVariant;
+  /** What to print in the houses. English when left out. */
+  readonly letters?: ChartLetters;
 }
+
+/**
+ * The short forms a kundli prints, in the reader's language: one per planet
+ * (keyed by engine name), `lagna` and `retrograde`.
+ */
+export type ChartLetters = Readonly<Record<string, string>>;
 
 /** A point in unit-square space (0,0 top-left → 1,1 bottom-right). */
 interface UnitPoint {
@@ -118,6 +126,7 @@ interface HouseCellViewProps {
   readonly variant: ChartVariant;
   /** False for sign-precision (varga) charts — suppresses ALL degree text. */
   readonly showDegrees: boolean;
+  readonly letters?: ChartLetters;
   readonly selectedPlanet?: string | null;
   readonly onSelectPlanet?: (name: string | null) => void;
 }
@@ -131,12 +140,18 @@ function HouseCellView({
   theme,
   variant,
   showDegrees,
+  letters,
   selectedPlanet,
   onSelectPlanet,
 }: HouseCellViewProps) {
-  const center = scale(houseCell.centroid, size);
   const hasSelected = house.planets.some((p) => p.name === selectedPlanet);
   const planetLineHeight = Math.max(13, size * 0.038);
+  const signNumberSize = Math.max(9, size * 0.026);
+  const signNumberRise = planetLineHeight * (house.planets.length / 2 + 0.9);
+  const centroid = scale(houseCell.centroid, size);
+  // The two triangles along the top edge have no room above a full stack, so
+  // it moves down until the sign number is inside the drawing.
+  const center = { x: centroid.x, y: Math.max(centroid.y, signNumberRise + signNumberSize) };
   // Stack the planet rows vertically, centred on the cell centroid.
   const firstY =
     center.y - ((house.planets.length - 1) * planetLineHeight) / 2 + planetLineHeight * 0.1;
@@ -155,11 +170,11 @@ function HouseCellView({
       {/* Faint sign number (signIndex + 1) tucked above the centroid. */}
       <text
         x={center.x}
-        y={center.y - planetLineHeight * (house.planets.length / 2 + 0.9)}
+        y={center.y - signNumberRise}
         textAnchor="middle"
         className="font-mono"
         fill={theme.mutedText}
-        fontSize={Math.max(9, size * 0.026)}
+        fontSize={signNumberSize}
       >
         {house.signIndex + 1}
       </text>
@@ -174,7 +189,7 @@ function HouseCellView({
           fill={theme.accent}
           fontSize={Math.max(9, size * 0.028)}
         >
-          La
+          {letters?.lagna ?? 'La'}
         </text>
       )}
 
@@ -187,6 +202,7 @@ function HouseCellView({
           size={size}
           variant={variant}
           showDegrees={showDegrees}
+          letters={letters}
           isSelected={planet.name === selectedPlanet}
           onSelectPlanet={onSelectPlanet}
         />
@@ -203,6 +219,7 @@ interface PlanetGlyphProps {
   readonly variant: ChartVariant;
   /** False for sign-precision (varga) charts — the glyph renders bare. */
   readonly showDegrees: boolean;
+  readonly letters?: ChartLetters;
   readonly isSelected: boolean;
   readonly onSelectPlanet?: (name: string | null) => void;
 }
@@ -215,6 +232,7 @@ function PlanetGlyph({
   size,
   variant,
   showDegrees,
+  letters,
   isSelected,
   onSelectPlanet,
 }: PlanetGlyphProps) {
@@ -226,9 +244,9 @@ function PlanetGlyph({
   // they never collide into "Ke(R)23°" — order: label · (R) · degree.
   // Sign-precision (varga) charts carry NO real degrees: render the bare glyph
   // — a fabricated "0°" reads as a calculation bug.
-  const retro = planet.isRetrograde ? ' (R)' : '';
+  const retro = planet.isRetrograde ? ` (${letters?.retrograde ?? 'R'})` : '';
   const degrees = showDegrees ? ` ${formatDegrees(planet.signDegrees)}` : '';
-  const label = `${planet.label}${retro}${degrees}`;
+  const label = `${letters?.[planet.name] ?? planet.label}${retro}${degrees}`;
   return (
     <text
       x={x}
@@ -271,6 +289,7 @@ export function NorthIndianChartSVG({
   onSelectPlanet,
   size = 360,
   variant = 'screen',
+  letters,
 }: NorthIndianChartProps): JSX.Element {
   const { t } = useTranslation('astrology');
   const theme = chartTheme(variant);
@@ -322,6 +341,7 @@ export function NorthIndianChartSVG({
           theme={theme}
           variant={variant}
           showDegrees={geometry.precision === 'degree'}
+          letters={letters}
           selectedPlanet={selectedPlanet}
           onSelectPlanet={onSelectPlanet}
         />

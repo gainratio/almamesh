@@ -32,6 +32,34 @@ export function GithubMark({ className }: { className?: string }): ReactElement 
   );
 }
 
+/** The calculator pages, in the order the footer lists them. */
+const CALCULATORS = ['free-kundli', 'birth-chart', 'nakshatra', 'dasha', 'kundli-matching', 'muhurta'] as const;
+
+interface CalculatorLinkProps {
+  readonly slug: (typeof CALCULATORS)[number];
+  readonly language: Language;
+}
+
+/**
+ * A link to a calculator, in the language of its label. The English ones are
+ * routes of this app; the others are separate pages under `/hi`, `/es` and `/pt`.
+ */
+function CalculatorLink({ slug, language }: CalculatorLinkProps): ReactElement {
+  const { t } = useTranslation('landing');
+  const className = 'transition-colors hover:text-accent-gold-bright';
+  const label = t(`footer.pages.${slug}`);
+
+  return language === 'en' ? (
+    <Link to={`/${slug}`} className={className}>
+      {label}
+    </Link>
+  ) : (
+    <a href={`/${language}/${slug}/`} className={className}>
+      {label}
+    </a>
+  );
+}
+
 /**
  * The splash footer — one honest line, the legal/source links, and the language
  * switcher (mirroring the nav so a visitor who scrolled can still re-language).
@@ -53,27 +81,12 @@ export function LandingFooter(): ReactElement {
           </div>
 
           <nav
-            aria-label={t('footer.tagline')}
+            aria-label={t('footer.menu')}
             className="flex flex-col gap-3 text-sm text-text-secondary"
           >
-            <Link to="/free-kundli" className="transition-colors hover:text-accent-gold-bright">
-              Free Kundli
-            </Link>
-            <Link to="/birth-chart" className="transition-colors hover:text-accent-gold-bright">
-              Free Birth Chart
-            </Link>
-            <Link to="/nakshatra" className="transition-colors hover:text-accent-gold-bright">
-              Nakshatra
-            </Link>
-            <Link to="/dasha" className="transition-colors hover:text-accent-gold-bright">
-              Dasha
-            </Link>
-            <Link to="/kundli-matching" className="transition-colors hover:text-accent-gold-bright">
-              Kundli Matching
-            </Link>
-            <Link to="/muhurta" className="transition-colors hover:text-accent-gold-bright">
-              Muhurta
-            </Link>
+            {CALCULATORS.map((slug) => (
+              <CalculatorLink key={slug} slug={slug} language={language} />
+            ))}
             <a
               href="/hi/free-kundli/"
               lang="hi"
@@ -108,7 +121,7 @@ export function LandingFooter(): ReactElement {
               {t('footer.howWeTest')}
             </Link>
             <a href="https://open-source.gainratio.com/" className="transition-colors hover:text-accent-gold-bright">
-              Open source
+              {t('footer.openSource')}
             </a>
             <a
               href={GITHUB_URL}

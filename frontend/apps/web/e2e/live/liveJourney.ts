@@ -74,7 +74,7 @@ async function typeSections(page: Page, testId: string, digits: string, trailing
   if (trailing) await page.keyboard.type(trailing, { delay: 50 });
 }
 
-/** The real, hook-free onboarding: name, date, city, time, confidence, skip events. */
+/** The real, hook-free onboarding: name, date, city, and an exact birth time. */
 export async function generateChart(page: Page): Promise<void> {
   await page.getByTestId('name-input').fill('Reference Native');
   await page.getByTestId('next-button').click();
@@ -86,7 +86,18 @@ export async function generateChart(page: Page): Promise<void> {
   await typeSections(page, 'birth-time-input', '0644', 'a');
   await page.getByTestId('confidence-option-exact').click();
   await page.getByTestId('next-button').click();
-  await page.getByTestId('skip-life-events-button').click();
+  await skipLifeEventsIfAsked(page);
+}
+
+/**
+ * Releases up to 2026-12 asked everyone for life events, even with an exact birth
+ * time. Two checks still drive one: this journey after a rollback, and the Mac
+ * memory job, which measures the first release beside the new one.
+ */
+export async function skipLifeEventsIfAsked(page: Page): Promise<void> {
+  const skip = page.getByTestId('skip-life-events-button');
+  await skip.or(page.getByTestId('computing-chart-hint')).waitFor();
+  if (await skip.isVisible()) await skip.click();
 }
 
 /** Onboard, then require the dashboard to render the chart. */

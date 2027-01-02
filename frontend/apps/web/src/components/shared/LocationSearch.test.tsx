@@ -135,6 +135,24 @@ describe('LocationSearch — coordinate fallback', () => {
   });
 });
 
+const JAIPUR: LocationResult = {
+  displayName: 'Jaipur, Rajasthan, India', city: 'Jaipur', state: 'Rajasthan', country: 'India',
+  lat: 26.92, lon: 75.79, timezone: 'Asia/Kolkata',
+};
+
+describe('LocationSearch — plain words', () => {
+  it('says where the typed place goes before anything is typed', () => {
+    renderSearch(vi.fn());
+    expect(screen.getByText(/what you type here goes to Open-Meteo/)).toBeTruthy();
+  });
+
+  it('shows the chosen city by name, not by coordinates and a zone id', () => {
+    render(<LocationSearch value={JAIPUR} onChange={vi.fn()} />);
+    expect(screen.getByText('Jaipur, Rajasthan, India')).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/26\.92|75\.79|Asia\/Kolkata/);
+  });
+});
+
 describe('LocationSearch — refused on-device storage', () => {
   it('says plainly when the offline city list only lives in memory for this visit', () => {
     __setDerivedDbStorageForTest('memory');

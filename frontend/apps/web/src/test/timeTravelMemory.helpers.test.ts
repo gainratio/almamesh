@@ -35,7 +35,7 @@ describe('memory onboarding outcome', () => {
     expect(accepts(new URL('http://localhost/onboarding'))).toBe(false);
   });
 
-  it('takes "Not now" on the onboarding AI step, then waits for the dashboard', async () => {
+  it('presses "See my chart" on the onboarding AI step, then waits for the dashboard', async () => {
     const f = fixture();
     f.landOn('/onboarding/ai');
     const ready = waitForMemoryDashboard(f.page);

@@ -506,7 +506,7 @@ function pwaPlugin(): Plugin[] {
       name: 'AlmaMesh — Vedic Astrology',
       short_name: 'AlmaMesh',
       description:
-        'Compute authentic Vedic (sidereal) astrology charts entirely on your device. No account, works offline.',
+        'Your Vedic birth chart (kundli), your nakshatra and the dasha you are in now. Free, no sign-up, works offline.',
       theme_color: '#0D0D1A',
       background_color: '#0D0D1A',
       display: 'standalone',

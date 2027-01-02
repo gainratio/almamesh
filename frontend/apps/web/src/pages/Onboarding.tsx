@@ -150,6 +150,7 @@ export default function OnboardingPage() {
     setLocation,
     nextStep,
     prevStep,
+    goToStep,
     setLoading,
     setError,
     reset,
@@ -255,36 +256,35 @@ export default function OnboardingPage() {
   // from. Onboarding state lives only in the in-memory store for this session;
   // the chart is computed on-device at the end of the flow.
 
-  const steps: { key: OnboardingStep; label: string }[] = [
+  const allSteps: { key: OnboardingStep; label: string }[] = [
     { key: "name", label: t("steps.name") },
     { key: "birth-date", label: t("steps.birth_date") },
     { key: "birth-location", label: t("steps.location") },
     { key: "birth-time", label: t("steps.birth_time") },
     { key: "life-events", label: t("steps.life_events") },
   ];
+  // The last step asks for dates that help check a birth time, so someone
+  // whose birth time is exact never sees it.
+  const steps = data.timeConfidence === "exact" ? allSteps.slice(0, -1) : allSteps;
 
-  const currentStepIndex = steps.findIndex((s) => s.key === currentStepKey);
+  const currentStepIndex = STEP_KEYS.indexOf(currentStepKey);
   const progressPercent = ((currentStepIndex + 1) / steps.length) * 100;
 
   const handleNext = () => {
-    const stepOrder: OnboardingStep[] = ["name", "birth-date", "birth-location", "birth-time", "life-events"];
-    const stepIndex = stepOrder.indexOf(currentStepKey);
-    if (stepIndex < stepOrder.length - 1) {
-      nextStep(); // This will trigger save via the store
-      setCurrentStepKey(stepOrder[stepIndex + 1]);
-    } else if (currentStepKey === "life-events") {
-      // On the last step, trigger chart generation
-      handleGenerateChart();
+    const next = steps[currentStepIndex + 1];
+    if (!next) {
+      void handleGenerateChart();
+      return;
     }
+    nextStep(); // This will trigger save via the store
+    setCurrentStepKey(next.key);
   };
 
   const handleBack = () => {
-    const stepOrder: OnboardingStep[] = ["name", "birth-date", "birth-location", "birth-time", "life-events"];
-    const stepIndex = stepOrder.indexOf(currentStepKey);
-    if (stepIndex > 0) {
-      prevStep();
-      setCurrentStepKey(stepOrder[stepIndex - 1]);
-    }
+    const previous = steps[currentStepIndex - 1];
+    if (!previous) return;
+    prevStep();
+    setCurrentStepKey(previous.key);
   };
 
   // Handle form value changes
@@ -511,9 +511,11 @@ export default function OnboardingPage() {
         setError(getUserFriendlyError('CHART_GEN_001', err, 'Engine bootstrap failed'));
       } else {
         // Genuine compute/setup failure tied to the inputs — send the user back
-        // to fix their birth details.
-        setError(getUserFriendlyError('CHART_GEN_001', err, 'Chart generation failed'));
+        // to fix their birth details. The store moves too, or the next Continue
+        // would land on the step after the one on screen.
+        goToStep(STEP_KEYS.indexOf("birth-location") + 1);
         setCurrentStepKey("birth-location");
+        setError(getUserFriendlyError('CHART_GEN_001', err, 'Chart generation failed'));
       }
     } finally {
       setLoading(false);
@@ -626,7 +628,7 @@ export default function OnboardingPage() {
                 corrupt-cache / permanently-stuck bootstrap. */}
             <div className="mt-6 pt-4 border-t border-ui-border/50">
               <p className="text-text-muted text-xs text-center mb-2">
-                {t("error.reset_hint")}
+                {t("common:error_boundary.reset_hint")}
               </p>
               {/* A rollback refusal may be tampering: warn + two-step confirm
                   before a reset that drops the anti-rollback floor. */}
@@ -684,19 +686,11 @@ export default function OnboardingPage() {
           </div>
 
           {/* Progress Bar */}
-          <div className="mb-6">
-            <div className="h-2 bg-background-tertiary rounded-full overflow-hidden">
-              <div
-                className="h-full bg-accent-gold transition-all duration-1000 ease-out"
-                style={{ width: `${genProgressPercent}%` }}
-              />
-            </div>
-            <p className="text-text-muted text-xs text-right mt-1">
-              {t("generating.step_counter", {
-                current: generationStep + 1,
-                total: GENERATION_STEPS.length,
-              })}
-            </p>
+          <div className="mb-6 h-2 bg-background-tertiary rounded-full overflow-hidden">
+            <div
+              className="h-full bg-accent-gold transition-all duration-1000 ease-out"
+              style={{ width: `${genProgressPercent}%` }}
+            />
           </div>
 
           {/* Steps List */}
@@ -854,19 +848,16 @@ export default function OnboardingPage() {
                           : "border-ui-border text-text-secondary hover:border-accent-gold/50"
                       }`}
                     >
-                      {t(`birth_time.confidence.${key}`)}
+                      {t(`birth_time.confidence.${key}`, { minutes: timeConfidenceMargin(key) })}
                     </button>
                   );
                 })}
               </div>
-              <p className="text-text-muted text-xs mt-2" data-testid="confidence-margin-note">
-                {(() => {
-                  const margin = timeConfidenceMargin(data.timeConfidence);
-                  if (margin === null) return t("birth_time.confidence_unknown_note");
-                  if (margin === 0) return t("birth_time.confidence_exact_note");
-                  return t("birth_time.confidence_margin", { minutes: margin });
-                })()}
-              </p>
+              {data.timeConfidence === "unknown" && (
+                <p className="text-text-muted text-xs mt-2" data-testid="confidence-unknown-note">
+                  {t("birth_time.confidence_unknown_note")}
+                </p>
+              )}
             </div>
 
             <div className="bg-background-tertiary/50 border border-ui-border/50 rounded-lg p-4">
@@ -874,7 +865,6 @@ export default function OnboardingPage() {
                 <span className="text-accent-gold text-lg">i</span>
                 <p className="text-text-secondary text-sm">
                   {t("birth_time.clock_hint")}
-                  {data.timezone && t("birth_time.timezone_hint", { timezone: data.timezone })}
                 </p>
               </div>
             </div>
@@ -887,25 +877,20 @@ export default function OnboardingPage() {
       case "life-events":
         return (
           <div className="space-y-6">
-            {/* Header */}
+            {/* Header, with Skip where it is seen without scrolling */}
             <div className="text-center mb-4">
               <h2 className="text-2xl font-bold text-text-primary mb-2">{t("life_events.title")}</h2>
               <p className="text-text-secondary">
                 {t("life_events.subtitle")}
               </p>
-            </div>
-
-            {/* Why This Matters Info Box */}
-            <div className="bg-background-tertiary border border-ui-border rounded-lg p-4">
-              <div className="flex items-start gap-3">
-                <span className="text-accent-gold text-lg">*</span>
-                <div>
-                  <p className="text-text-primary font-medium mb-1">{t("life_events.why_title")}</p>
-                  <p className="text-text-secondary text-sm">
-                    {t("life_events.why_body")}
-                  </p>
-                </div>
-              </div>
+              <button
+                onClick={handleSkipLifeEvents}
+                disabled={isExtracting}
+                className="mt-4 w-full py-3 border border-ui-border text-text-primary font-semibold rounded-lg hover:bg-background-tertiary transition-colors disabled:opacity-50"
+                data-testid="skip-life-events-button"
+              >
+                {t("life_events.skip")}
+              </button>
             </div>
 
             {/* Text Area */}
@@ -928,7 +913,7 @@ export default function OnboardingPage() {
               />
               <p className="text-text-muted text-xs mt-1">{t("life_events.char_count", { count: narrative.length })}</p>
               <p className="mt-2 text-xs leading-relaxed text-text-muted">
-                {t("life_events.privacy_note")}
+                {t(isAiUsable() ? "life_events.privacy_ai" : "life_events.privacy_local")}
               </p>
             </div>
 
@@ -1006,44 +991,34 @@ export default function OnboardingPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="space-y-3 pt-2">
-              <div className="flex gap-4">
-                <button
-                  onClick={handleBack}
-                  disabled={isExtracting}
-                  className="flex-1 py-3 border border-ui-border text-text-primary font-semibold rounded-lg hover:bg-background-tertiary transition-colors disabled:opacity-50"
-                  data-testid="back-button"
-                >
-                  {t("common:actions.back")}
-                </button>
-                <button
-                  onClick={handleExtractEvents}
-                  disabled={isExtracting || narrative.trim().length < 20}
-                  className="flex-1 py-3 bg-accent-gold text-background-primary font-semibold rounded-lg hover:bg-accent-gold/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                  data-testid="extract-events-button"
-                >
-                  {isExtracting ? (
-                    <>
-                      <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                      </svg>
-                      <span>{t("life_events.analyzing")}</span>
-                    </>
-                  ) : extractedEvents.length > 0 ? (
-                    t("common:actions.continue")
-                  ) : (
-                    t("life_events.analyze_continue")
-                  )}
-                </button>
-              </div>
+            <div className="flex gap-4 pt-2">
               <button
-                onClick={handleSkipLifeEvents}
+                onClick={handleBack}
                 disabled={isExtracting}
-                className="w-full py-3 text-text-muted hover:text-text-secondary transition-colors disabled:opacity-50"
-                data-testid="skip-life-events-button"
+                className="flex-1 py-3 border border-ui-border text-text-primary font-semibold rounded-lg hover:bg-background-tertiary transition-colors disabled:opacity-50"
+                data-testid="back-button"
               >
-                {t("life_events.skip")}
+                {t("common:actions.back")}
+              </button>
+              <button
+                onClick={handleExtractEvents}
+                disabled={isExtracting || narrative.trim().length < 20}
+                className="flex-1 py-3 bg-accent-gold text-background-primary font-semibold rounded-lg hover:bg-accent-gold/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                data-testid="extract-events-button"
+              >
+                {isExtracting ? (
+                  <>
+                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                    </svg>
+                    <span>{t("life_events.analyzing")}</span>
+                  </>
+                ) : extractedEvents.length > 0 ? (
+                  t("common:actions.continue")
+                ) : (
+                  t("life_events.analyze_continue")
+                )}
               </button>
             </div>
           </div>
@@ -1072,9 +1047,6 @@ export default function OnboardingPage() {
                 </div>
               </div>
             </div>
-            <p className="text-text-muted text-sm text-center">
-              {t("location.hint")}
-            </p>
           </div>
         );
 

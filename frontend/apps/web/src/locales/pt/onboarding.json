@@ -13,62 +13,57 @@
   },
   "name": {
     "title": "Qual é o seu nome?",
-    "subtitle": "Vamos usá-lo para personalizar suas leituras",
-    "placeholder": "Digite seu nome completo"
+    "subtitle": "É o nome que aparece no seu mapa. Pode ser um apelido.",
+    "placeholder": "Seu nome"
   },
   "birth_date": {
     "title": "Quando você nasceu?",
-    "subtitle": "Sua data de nascimento determina seu signo solar e muito mais"
+    "subtitle": "Com ela calculamos onde os planetas estavam naquele dia."
   },
   "location": {
     "title": "Onde você nasceu?",
-    "subtitle": "Seu local de nascimento influencia o cálculo das casas",
+    "subtitle": "O signo que subia no horizonte quando você nasceu depende do lugar.",
     "placeholder": "Busque sua cidade de nascimento...",
-    "timezone_auto_title": "Fuso horário detectado automaticamente",
-    "timezone_auto_body": "Seu fuso horário será determinado automaticamente a partir das coordenadas da sua cidade de nascimento para cálculos planetários precisos.",
-    "hint": "Comece a digitar para buscar cidades do mundo todo"
+    "timezone_auto_title": "O fuso horário a gente descobre",
+    "timezone_auto_body": "Descobrimos o fuso horário pela sua cidade de nascimento, para colocar os planetas no momento certo."
   },
   "birth_time": {
     "title": "A que horas você nasceu?",
-    "subtitle": "Isso determina seu Ascendente e a posição das casas",
+    "subtitle": "Sua hora de nascimento define seu signo ascendente (lagna) e suas casas.",
     "location_label": "Local de nascimento",
     "timezone_label": "Fuso horário",
     "placeholder": "Selecione sua hora de nascimento",
-    "clock_hint": "Informe a hora como aparecia no relógio do seu local de nascimento.",
-    "timezone_hint": " Vamos usar o fuso horário {{timezone}} para os cálculos.",
-    "estimate_hint": "Não sabe sua hora exata de nascimento? Informe sua melhor estimativa.",
-    "confidence_label": "Qual é a sua certeza sobre esse horário?",
+    "clock_hint": "Informe a hora que o relógio marcava no lugar onde você nasceu. Do fuso horário a gente cuida.",
+    "estimate_hint": "Não sabe ao certo? Coloque o horário que parece mais próximo e escolha acima o quanto ele pode variar.",
+    "confidence_label": "Esse horário é exato?",
     "confidence": {
       "exact": "Exato",
-      "approximate": "Aproximado",
-      "rough": "Estimado",
+      "approximate": "Até {{minutes}} minutos de diferença",
+      "rough": "Até uma hora de diferença",
       "unknown": "Não sei"
     },
-    "confidence_margin": "Vamos tratá-lo como correto dentro de ±{{minutes}} min.",
-    "confidence_exact_note": "Vamos tratá-lo como um horário exato.",
-    "confidence_unknown_note": "Usaremos o meio-dia como valor provisório; você poderá ajustá-lo à mão mais tarde em Configurações.",
+    "confidence_unknown_note": "Tudo bem. Por enquanto usaremos o meio-dia, e você pode mudar depois em Configurações.",
     "dst_gap": "{{time}} não existiu em {{zone}} nesta data: os relógios foram adiantados uma hora pelo horário de verão. Confira a hora no registro de nascimento.",
     "dst_overlap": "{{time}} aconteceu duas vezes em {{zone}} nesta data (os relógios foram atrasados uma hora). Qual foi?",
     "dst_earlier": "O primeiro {{time}} (horário de verão, {{offset}})",
     "dst_later": "O segundo {{time}} (horário padrão, {{offset}})"
   },
   "life_events": {
-    "title": "Compartilhe a história da sua vida",
-    "subtitle": "Opcional. Se quiser, anote com suas próprias palavras alguns eventos da sua vida — eles são salvos neste dispositivo como notas privadas que você pode usar depois para refinar à mão um horário de nascimento incerto. Pule quando quiser; seu mapa está pronto sem eles.",
-    "why_title": "Por que salvar isso?",
-    "why_body": "Grandes momentos (um casamento, uma mudança de carreira, um filho) coincidem com os períodos planetários, então mais tarde são pontos de referência úteis se você refinar à mão um horário de nascimento incerto em Configurações: ajuste a hora, observe o Ascendente mudar e veja qual encaixa. Totalmente opcional — o aplicativo nunca relaciona os eventos com a sincronia nem altera sua hora de nascimento por você.",
-    "textarea_label": "Conte-nos sobre os eventos da sua vida:",
+    "title": "Tem dúvida sobre a sua hora de nascimento?",
+    "subtitle": "Anote algumas datas de que você se lembra, como um casamento ou uma mudança. Depois, o AlmaMesh pode usá-las para mostrar quais horários de nascimento combinam melhor. Você pode pular esta etapa.",
+    "textarea_label": "Eventos e datas de que você se lembra",
     "textarea_placeholder": "Por exemplo: casei em 2015, tive meu primeiro filho em 2018, mudei de carreira em 2020...",
     "char_count": "{{count}}/5000 caracteres",
-    "privacy_note": "A organização acontece no dispositivo, a menos que você tenha conectado uma IA. Se a IA estiver conectada, pressionar Salvar envia apenas este relato ao seu provedor de IA conectado para criar linhas de eventos tipadas; seus dados de nascimento e mapa permanecem neste dispositivo.",
-    "min_length_error": "Descreva pelo menos um evento importante da sua vida.",
-    "saved_feedback": "Obrigado! Sua história será salva neste dispositivo junto com seu mapa, como notas para ajudar você a retificar sua hora de nascimento à mão em Configurações.",
+    "privacy_local": "O que você escrever fica neste dispositivo.",
+    "privacy_ai": "Ao tocar em Salvar, o que você escrever aqui vai para o serviço de IA que você conectou, que transforma o texto em uma lista de eventos. Seus dados de nascimento e seu mapa não são enviados junto.",
+    "min_length_error": "Escreva um pouco mais. Um evento com o ano já basta.",
+    "saved_feedback": "Obrigado! Estas datas serão salvas neste dispositivo junto com seu mapa. Depois você pode usá-las para conferir sua hora de nascimento.",
     "saved_label": "Salvo neste dispositivo:",
-    "inspiration_label": "Precisa de inspiração? Experimente um exemplo:",
+    "inspiration_label": "Exemplos. Toque em um para copiar e troque pelas suas próprias datas:",
     "helpful_title": "Os eventos que mais ajudam:",
     "analyzing": "Salvando...",
     "analyze_continue": "Salvar e continuar",
-    "skip": "Pular por enquanto",
+    "skip": "Pular esta etapa",
     "examples": [
       "Casei em junho de 2015, tive meu primeiro filho em 2018 e mudei da engenharia para o ensino em 2020.",
       "Meu pai faleceu quando eu tinha 23 anos, comprei minha primeira casa aos 30 e me mudei de Nova York para a Califórnia em 2019.",
@@ -84,38 +79,35 @@
     }
   },
   "generating": {
-    "title": "Gerando seu mapa",
+    "title": "Fazendo seu mapa",
     "subtitle": "Isso pode levar um minuto...",
-    "keep_open": "Calculando seu mapa neste dispositivo. Mantenha esta página aberta até que ele seja salvo.",
-    "step_counter": "Etapa {{current}} de {{total}}",
-    "engine_download_start": "Preparando o download do motor…",
-    "engine_download": "Baixando dados do motor: {{done}} de {{total}} MB",
-    "engine_retry": "Conexão interrompida — tentando novamente…",
-    "engine_verify": "Verificando os dados do motor…",
-    "engine_runtime": "Carregando o ambiente do motor: {{done}} MB",
-    "engine_boot": "Iniciando o motor…",
+    "keep_open": "Seu mapa está sendo calculado neste dispositivo. Mantenha esta página aberta até que ele seja salvo.",
+    "engine_download_start": "Preparando o download do programa que calcula seu mapa…",
+    "engine_download": "Baixando o programa que calcula seu mapa, parte 1 de 2: {{done}} de {{total}} MB",
+    "engine_retry": "A conexão caiu. Tentando de novo…",
+    "engine_verify": "Conferindo o download…",
+    "engine_runtime": "Baixando o programa que calcula seu mapa, parte 2 de 2: {{done}} MB até agora",
+    "engine_boot": "Iniciando o programa que calcula seu mapa…",
     "steps": {
-      "positions": "Calculando posições planetárias",
-      "houses": "Calculando a posição das casas",
-      "yogas": "Analisando os yogas planetários",
-      "dashas": "Calculando os períodos dasha",
-      "interpretation": "Gerando insights personalizados"
+      "positions": "Localizando os planetas",
+      "houses": "Calculando suas casas",
+      "yogas": "Procurando yogas (combinações de planetas)",
+      "dashas": "Calculando seus dashas (períodos planetários)",
+      "interpretation": "Finalizando seu mapa"
     }
   },
   "error": {
-    "title": "Problema de conexão",
-    "default_body": "Não foi possível verificar o status da geração do mapa. Seu mapa pode já estar pronto.",
+    "title": "Seu mapa não foi concluído",
+    "default_body": "Não conseguimos saber se seu mapa foi concluído. Ele pode já estar pronto.",
     "go_to_dashboard": "Ir para o painel",
-    "retry_generation": "Tentar gerar novamente",
+    "retry_generation": "Tentar de novo",
     "reset_and_reload": "Redefinir e recarregar",
-    "reset_hint": "Ainda travado? Limpe os dados do motor em cache e recarregue para começar do zero.",
-    "still_warming": "O motor no dispositivo ainda está se preparando — aguarde, seu mapa será gerado assim que estiver pronto.",
-    "help": "Se o seu mapa já foi gerado, você o verá no painel. Caso contrário, tente gerar novamente."
+    "still_warming": "O programa que calcula seu mapa ainda está se preparando. Seu mapa será feito assim que ele estiver pronto.",
+    "help": "Se seu mapa foi concluído, você o verá no painel. Se não, tente de novo."
   },
   "ai_step": {
     "title": "Seu mapa está pronto",
-    "body": "Conecte um modelo de IA para fazer perguntas sobre o seu mapa. Sua chave fica neste dispositivo e só é enviada ao provedor que você escolher.",
-    "connect": "Conectar IA",
-    "not_now": "Agora não"
+    "body": "Você também pode conectar uma IA e fazer perguntas sobre o seu mapa. Nesse caso, seu mapa é enviado para a empresa de IA que você escolher, e ela pode cobrar de você.",
+    "connect": "Conectar IA"
   }
 }
