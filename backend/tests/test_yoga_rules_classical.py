@@ -331,6 +331,18 @@ class TestNeechaBhanga:
         assert "neecha_bhanga.dispositor_in_kendra" not in ids
         assert MARS in bhanga[0].planets_involved
 
+    def test_the_moon_is_not_in_a_kendra_from_itself(self) -> None:
+        # Mars is weak in Cancer, the Moon's sign. Counting the Moon from its own
+        # place would put it "in a kendra from the Moon" in every such chart.
+        weak_mars = {MARS: CANCER, JUPITER: LEO}
+        assert "Neecha Bhanga Raja Yoga" not in names_for(ARIES, {**weak_mars, MOON: GEMINI})
+        in_the_7th = yogas_for(ARIES, {**weak_mars, MOON: LIBRA})
+        (bhanga,) = by_name(in_the_7th, "Neecha Bhanga Raja Yoga")
+        assert bhanga.formation_rules[1].description == (
+            "The Moon rules the sign Mars is in and "
+            "the Moon is in an angle of the chart (the 7th house)."
+        )
+
     def test_silent_when_no_planet_is_debilitated(self) -> None:
         assert "Neecha Bhanga Raja Yoga" not in names_for(LEO)
 

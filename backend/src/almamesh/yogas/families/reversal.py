@@ -61,6 +61,8 @@ _KENDRA_RULE: dict[YogaFactKind, str] = {
 def _kendra_facts(chart: SiderealContext, pos: PlanetPosition) -> list[YogaFact]:
     """In a kendra from the lagna, from the Moon, from both, or from neither."""
     from_lagna = [in_angles([pos])] if pos.house in KENDRA_HOUSES else []
+    if pos.name == MOON:  # counted from itself it would always be "in the 1st"
+        return from_lagna
     return [*from_lagna, *_kendra_from_moon(chart.planets[MOON], pos)]
 
 
