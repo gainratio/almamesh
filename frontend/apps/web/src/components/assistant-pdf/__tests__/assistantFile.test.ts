@@ -22,7 +22,8 @@ describe('buildAssistantFile', () => {
       'Instructions for the assistant',
       'How this chart was calculated',
       'Ascendant',
-      'Planets, periods and yogas',
+      'Planets and periods',
+      'Yogas',
       'Houses',
       'All major periods',
       'Divisional charts',
@@ -175,15 +176,30 @@ describe('the facts', () => {
     expect(TEXT).not.toContain('Not in this file');
   });
 
-  it(`lists all ${MANY_YOGAS} yogas of a busy chart, good and difficult, with grade, label and cause`, () => {
-    const chart = chartWithManyYogas();
-    const text = textOf({ ...ASSISTANT_INPUT, chart });
-    for (const yoga of chart.yogas) {
-      const line = text.split('\n').find((candidate) => candidate.startsWith(`- ${yoga.display_name} [`));
-      expect(line).toContain(`[${yoga.grade}, ${yoga.nature}]`);
-      for (const rule of yoga.formation_rules) expect(line).toContain(rule.description);
+  it('tells each yoga on one line: its short name, its grade, its planets and why it is there, once', () => {
+    expect(TEXT).toContain(
+      '- Kemadruma Yoga [moderate] (planets: moon): No planet (other than the Sun) in the 2nd or 12th from the Moon\n',
+    );
+    for (const { name, grade, formation_rules: reasons } of ASSISTANT_CHART.yogas) {
+      expect(TEXT).toContain(`- ${name} [${grade}] (planets: `);
+      for (const { description } of reasons) expect(TEXT.split(description), description).toHaveLength(2);
     }
-    expect(text.match(/^- Yoga \d+:/gm)).toHaveLength(40);
+  });
+
+  it('gives every reason of a yoga that has more than one', () => {
+    const [yoga] = ASSISTANT_CHART.yogas;
+    const reasons = ['First reason.', 'Second reason'].map((description) => ({ ...yoga!.formation_rules[0]!, description }));
+    const text = textOf({ ...ASSISTANT_INPUT, chart: { ...ASSISTANT_CHART, yogas: [{ ...yoga!, formation_rules: reasons }] } });
+    expect(text).toMatch(/^- .+\): First reason; Second reason$/m);
+  });
+
+  it.each([
+    [chartWithManyYogas(), MANY_YOGAS],
+    [{ ...ASSISTANT_CHART, yogas: [] }, 0],
+  ])('says how many yogas there are, so that none is missed: %#', (chart, count) => {
+    const text = textOf({ ...ASSISTANT_INPUT, chart });
+    expect(text).toContain(`Yogas found in this chart: ${count}`);
+    expect(text.match(/^- .+ \[(?:strong|moderate|weak)\]/gm) ?? []).toHaveLength(count);
   });
 
   it('stays small enough to leave room for a conversation', () => {

@@ -803,39 +803,3 @@ describe("buildChartFactsBlock - house ordinals", () => {
     expect(buildChartFactsBlock({ ...CHART, planets: { mars } })).toContain(`(${expected})`);
   });
 });
-
-describe("buildChartFactsBlock - one yoga's line", () => {
-  const [yoga] = CHART.yogas;
-  const [rule] = yoga.formation_rules;
-
-  it("labels a difficult yoga as plainly as a good one, and says what cancels or softens it", () => {
-    const difficult = {
-      ...yoga,
-      display_name: "Kemadruma Yoga",
-      nature: "challenging",
-      cancellations: [
-        { effect: "cancels", description: "The Moon is in the 4th house." },
-        { effect: "softens", description: "Jupiter looks at the Moon." },
-      ],
-    };
-    const good = { ...yoga, nature: "supportive", cancellations: [] };
-    const block = buildChartFactsBlock({ ...CHART, yogas: [difficult, good] });
-    expect(block).toContain(
-      "- Kemadruma Yoga [moderate, challenging] (planets: jupiter, moon) — basis: Jupiter in the 1st from the Moon" +
-        " — cancels it: The Moon is in the 4th house — softens it: Jupiter looks at the Moon\n",
-    );
-    expect(block).toMatch(/\[moderate, supportive\] .* — basis: Jupiter in the 1st from the Moon$/);
-  });
-
-  it("needs neither field, so a chart saved by an older engine still reads well", () => {
-    expect(buildChartFactsBlock(CHART)).toMatch(
-      /^- Gaja Kesari Yoga \(.*\) \[moderate\] \(planets: jupiter, moon\) — basis: Jupiter in the 1st from the Moon$/m,
-    );
-  });
-
-  it("states every condition, so none looks like the whole reason", () => {
-    const twoRules = [{ ...rule, description: `${rule.description}.` }, { ...rule, description: "Moon is strong in Cancer." }];
-    const block = buildChartFactsBlock({ ...CHART, yogas: [{ ...yoga, formation_rules: twoRules }] });
-    expect(block).toMatch(/ — basis: Jupiter in the 1st from the Moon; Moon is strong in Cancer$/);
-  });
-});

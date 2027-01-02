@@ -17,6 +17,7 @@ import {
 } from '@almamesh/llm';
 
 import { cuspInfo } from '../../lib/lagnaCusp';
+import { yogasSection } from './assistantYogas';
 import type { AssistantBirthTime, AssistantSection } from './types';
 
 export interface AssistantFactsInput {
@@ -101,10 +102,10 @@ function houseLine(house: SiderealChart['houses'][string], planets: SanitizedCha
   return `- House ${house.house}: ${house.sign}, lord ${lord}, planets: ${occupants.join(', ') || 'none'}`;
 }
 
-/** The facts block without its timing part, which the in-app AI gets inside a frame of its own. */
+/** The facts block without its timing part and its yogas, which have sections of their own here. */
 function birthChartSection(facts: SanitizedChart): AssistantSection {
   const { predictive: _timing, ...natal } = facts;
-  return { heading: 'Planets, periods and yogas', lines: buildChartFactsBlock(natal).split('\n') };
+  return { heading: 'Planets and periods', lines: buildChartFactsBlock({ ...natal, yogas: [] }).split('\n') };
 }
 
 function timingSection({ predictive }: SanitizedChart): AssistantSection | null {
@@ -172,6 +173,7 @@ export function assistantFacts(input: AssistantFactsInput): readonly AssistantSe
     methodSection(input, facts),
     ascendantSection(facts),
     birthChartSection(facts),
+    yogasSection(facts),
     housesSection(facts),
     majorPeriodsSection(facts),
     divisionalChartsSection(input.chart),

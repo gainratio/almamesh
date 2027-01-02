@@ -39,17 +39,8 @@ export function assistantFileText({ title, sections }: AssistantFile): string {
 /** The size the yoga catalog is growing toward on a single chart. */
 export const MANY_YOGAS = 40;
 
-const NATURES = ['supportive', 'mixed', 'challenging'] as const;
-
-/** The golden's own yogas, numbered, labelled and repeated until the chart carries `MANY_YOGAS`. */
-export function chartWithManyYogas() {
+/** The golden's own yogas, repeated until the chart carries `MANY_YOGAS`. */
+export function chartWithManyYogas(): SiderealChart {
   const { yogas } = ASSISTANT_CHART;
-  return {
-    ...ASSISTANT_CHART,
-    yogas: Array.from({ length: MANY_YOGAS }, (_, index) => {
-      const yoga = yogas[index % yogas.length]!;
-      const nature = NATURES[index % NATURES.length]!;
-      return { ...yoga, display_name: `Yoga ${index + 1}: ${yoga.display_name}`, nature };
-    }),
-  } satisfies SiderealChart;
+  return { ...ASSISTANT_CHART, yogas: Array.from({ length: MANY_YOGAS }, (_, index) => yogas[index % yogas.length]!) };
 }
