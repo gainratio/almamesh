@@ -94,10 +94,10 @@ One of five planets, in its own sign or its exaltation sign, in house 1, 4, 7 or
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
 | Gajakesari Yoga | `gajakesari` | supportive | Intelligence, a generous nature, and a good name that lasts | Jupiter is in the 1st, 4th, 7th or 10th sign from the Moon | B. V. Raman, Three Hundred Important Combinations, number 1; Phaladeepika, chapter 6, verse 14 |
-| Sunapha Yoga | `sunapha` | supportive | Money and standing earned by one's own work | One or more of the five is in the 2nd sign from the Moon, and none is in the 12th | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13 |
-| Anapha Yoga | `anapha` | supportive | Good health, good manners, and a good name | One or more of the five is in the 12th sign from the Moon, and none is in the 2nd | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13 |
-| Durudhara Yoga | `durudhara` | supportive | Comfort, wealth, generosity, and loyal helpers | The five have at least one planet on each side of the Moon, in the 2nd and the 12th | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13 |
-| Kemadruma Yoga | `kemadruma` | challenging | Hard times, money worries, and little support | None of the five is in the sign before or after the Moon | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13 |
+| Sunapha Yoga | `sunapha` | supportive | Money and standing earned by one's own work | One or more of the five is in the 2nd sign from the Moon, and none is in the 12th | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-10 |
+| Anapha Yoga | `anapha` | supportive | Good health, good manners, and a good name | One or more of the five is in the 12th sign from the Moon, and none is in the 2nd | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-10 |
+| Durudhara Yoga | `durudhara` | supportive | Comfort, wealth, generosity, and loyal helpers | The five have at least one planet on each side of the Moon, in the 2nd and the 12th | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-10 |
+| Kemadruma Yoga | `kemadruma` | challenging | Hard times, money worries, and little support | None of the five is in the sign before or after the Moon | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 11-13 |
 | Adhi Yoga | `adhi` | supportive | Leading others, lasting wealth, and looking after family | Mercury, Jupiter and Venus are all in the 6th, 7th and 8th signs from the Moon | Brihat Parashara Hora Shastra, chapter 37, verse 5; Phaladeepika, chapter 6, verse 42 |
 
 ### Yogas counted from the Sun

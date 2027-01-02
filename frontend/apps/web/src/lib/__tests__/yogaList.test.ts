@@ -124,7 +124,6 @@ describe('buildYogaList', () => {
   it('names each source once, with the full name of the book', () => {
     expect(textOf(entryOf(CANCELLED), 'source')).toBe(
       'Phaladeepika, chapter 6, verse 5; ' +
-        'Brihat Parashara Hora Shastra, chapter 37, verses 7-13; ' +
         'Brihat Parashara Hora Shastra, chapter 37, verses 11-13; ' +
         'Brihat Jataka, chapter 13, verse 3; ' +
         'B. V. Raman, Three Hundred Important Combinations, number 5',

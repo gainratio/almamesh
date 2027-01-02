@@ -39,7 +39,7 @@ function mitigation({ kind, planet, house }: YogaMitigatingFactor, t: TFunction)
   });
 }
 
-/** The status first, then one sentence for each way a running period reaches the yoga. */
+/** One sentence for each way a running period reaches the yoga. Its badge says the status. */
 export function sayActivation(activation: YogaDashaActivation, t: TFunction): string {
   const found: Readonly<Record<string, readonly string[]>> = {
     direct: activation.direct_lords.map(({ lord, level }) => period([lord], level, t)),
@@ -47,10 +47,8 @@ export function sayActivation(activation: YogaDashaActivation, t: TFunction): st
     aspect: activation.aspect_links.map((link) => aspect(link, t)),
     mitigating: activation.mitigating_factors.map((factor) => mitigation(factor, t)),
   };
-  return [
-    t('yogas.sentence.one', { only: t(`yogas.activation.status.${activation.status}`) }),
-    ...Object.entries(found)
-      .filter(([, items]) => items.length > 0)
-      .map(([way, items]) => t(`yogas.activation.${way}`, { items: items.join('; ') })),
-  ].join(' ');
+  return Object.entries(found)
+    .filter(([, items]) => items.length > 0)
+    .map(([way, items]) => t(`yogas.activation.${way}`, { items: items.join('; ') }))
+    .join(' ');
 }

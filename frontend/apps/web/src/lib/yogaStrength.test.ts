@@ -63,6 +63,10 @@ describe('signedMark', () => {
     expect(signedMark(-1)).toBe('−1'); // U+2212 MINUS SIGN, not hyphen
     expect(signedMark(-3)).toBe('−3');
   });
+
+  it('gives nought no sign', () => {
+    expect(signedMark(0)).toBe('0');
+  });
 });
 
 describe('hasStrength', () => {

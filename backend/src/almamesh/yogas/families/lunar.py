@@ -43,7 +43,8 @@ from almamesh.yogas.primitives import (
 # Phaladeepika calls it Kesari. BPHS 36.3-4 gives a stricter form, which also asks for a
 # benefic link to Jupiter.
 _SRC_GAJAKESARI = cite(raman("1"), phaladeepika(6, "14"))
-_SRC_CHANDRA_QUARTET = cite(phaladeepika(6, "5"), bphs(37, "7-13"))
+_SRC_BESIDE_MOON = cite(phaladeepika(6, "5"), bphs(37, "7-10"))
+_SRC_KEMADRUMA = cite(phaladeepika(6, "5"), bphs(37, "11-13"))
 _SRC_ADHI = cite(bphs(37, "5"), phaladeepika(6, "42"))
 
 
@@ -181,13 +182,13 @@ def _chandra_yoga(
     facts = [right_before(before, MOON)] if before else []
     facts += [right_after(after, MOON)] if after else []
     who = [chart.planets[MOON], *before, *after]
-    why = formation(f"chandra.{kind.key}", _SRC_CHANDRA_QUARTET, facts, who)
+    why = formation(f"chandra.{kind.key}", _SRC_BESIDE_MOON, facts, who)
     return make_yoga(chart, kind, [why])
 
 
 def _kemadruma(chart: SiderealContext) -> YogaData:
     alone = YogaFact(kind="nobody_beside", other=MOON)
-    why = formation("chandra.kemadruma", _SRC_CHANDRA_QUARTET, [alone], [chart.planets[MOON]])
+    why = formation("chandra.kemadruma", _SRC_KEMADRUMA, [alone], [chart.planets[MOON]])
     return make_yoga(chart, _KEMADRUMA, [why])
 
 

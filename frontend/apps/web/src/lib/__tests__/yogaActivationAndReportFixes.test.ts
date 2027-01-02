@@ -32,7 +32,7 @@ describe('sayActivation', () => {
   it.each([
     [
       'en',
-      'Active now. Runs a current period: Jupiter (Mahā-daśā); the Moon (Antar-daśā). ' +
+      'Runs a current period: Jupiter (Mahā-daśā); the Moon (Antar-daśā). ' +
         'Linked by the signs they are in: Ketu → Mercury → Venus (Pratyantar-daśā). ' +
         'Linked by an aspect: Jupiter (Mahā-daśā) looks at the Sun, in the 5th house from it; ' +
         'the Moon (Antar-daśā) is with Venus. ' +
@@ -41,7 +41,7 @@ describe('sayActivation', () => {
     ],
     [
       'es',
-      'Activo ahora. Rige un período en curso: Júpiter (Mahā-daśā); la Luna (Antar-daśā). ' +
+      'Rige un período en curso: Júpiter (Mahā-daśā); la Luna (Antar-daśā). ' +
         'Unido por los signos en que están: Ketu → Mercurio → Venus (Pratyantar-daśā). ' +
         'Unido por un aspecto: Júpiter (Mahā-daśā) mira el Sol, en la casa 5 desde ahí; ' +
         'la Luna (Antar-daśā) está con Venus. ' +
@@ -52,7 +52,7 @@ describe('sayActivation', () => {
     expect(sayActivation(TOUCHED_IN_EVERY_WAY, i18n.getFixedT(locale, 'report'))).toBe(sentence);
   });
 
-  it.each(['en', 'es', 'pt', 'hi'])('says only the status in %s when no period does', (locale) => {
+  it('says nothing when no period does: the badge already calls the yoga quiet', () => {
     const quiet: YogaDashaActivation = {
       status: 'dormant',
       direct_lords: [],
@@ -60,10 +60,7 @@ describe('sayActivation', () => {
       aspect_links: [],
       mitigating_factors: [],
     };
-    const t = i18n.getFixedT(locale, 'report');
-    expect(sayActivation(quiet, t)).toBe(
-      t('yogas.sentence.one', { only: t('yogas.activation.status.dormant') }),
-    );
+    expect(sayActivation(quiet, i18n.getFixedT('en', 'report'))).toBe('');
   });
 });
 

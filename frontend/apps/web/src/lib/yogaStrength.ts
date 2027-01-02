@@ -19,9 +19,10 @@ import type { YogaData } from '@almamesh/browser/types';
 
 export type StrengthBand = 'strong' | 'moderate' | 'weak';
 
-/** A signed integer as display text with an explicit sign and a true minus (−). */
+/** A whole number with its sign, and a true minus (−): "+2", "−1", "0". */
 export function signedMark(n: number): string {
-  return n >= 0 ? `+${n}` : `−${Math.abs(n)}`;
+  if (n === 0) return '0';
+  return n > 0 ? `+${n}` : `−${-n}`;
 }
 
 /** One non-neutral factor in the ledger: the engine's planet + value + signed mark. */
