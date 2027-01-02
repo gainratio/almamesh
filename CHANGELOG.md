@@ -118,8 +118,10 @@ All notable changes to AlmaMesh are documented here. Format follows
   blocks cookies used to get only a screen about browser settings, or a blank page
   in Firefox, and never saw what AlmaMesh is. The landing page, the calculator
   pages and the legal pages now open as usual. That screen appears when the visitor
-  starts a chart. After you allow storage, one press of "Check again" is enough: it
-  loads the page again when the browser needs that.
+  starts a chart. If you saved a chart here before, the home page and that screen say
+  why AlmaMesh can't open it. The steps for Safari now name the right place, the
+  Advanced settings. After you allow storage, one press of "Check again" is enough:
+  it loads the page again when the browser needs that, in the language you chose.
 - **The setup form never takes the place of a saved chart.** Someone who already had
   a chart could still open the form, for example from a calculator page. Finishing
   it put a new chart in the place of theirs without asking. They now get their own

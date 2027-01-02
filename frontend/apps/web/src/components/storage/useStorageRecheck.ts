@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { checkPortableStorageAgain, siteStorageBlocked } from '@almamesh/store';
+import { checkPortableStorageAgain, siteStorageBlocked, useLanguageStore } from '@almamesh/store';
 import { safeWarn } from '@almamesh/shared-types';
 import { requestPersistentStorage } from '../../lib/storagePermission';
 
@@ -25,9 +25,12 @@ function checkedBeforeReload(): boolean {
 /**
  * Chromium keeps refusing until the page is loaded again, also after the visitor
  * has allowed storage. The new page opens the app, or says that it is still blocked.
+ * The address carries the chosen language over, because nothing else can keep it.
  */
 function checkWithReload(): void {
-  window.history.replaceState({ ...window.history.state, [CHECKED_KEY]: true }, '');
+  const url = new URL(window.location.href);
+  url.searchParams.set('lang', useLanguageStore.getState().language);
+  window.history.replaceState({ ...window.history.state, [CHECKED_KEY]: true }, '', url);
   window.location.reload();
 }
 

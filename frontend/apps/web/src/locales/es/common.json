@@ -53,6 +53,7 @@
   "storage_blocked": {
     "title": "Tu navegador no deja que AlmaMesh guarde nada",
     "body": "AlmaMesh guarda tu carta en este dispositivo, así que necesita permiso para guardar datos aquí. Hasta que lo permitas, no puedes crear una carta ni abrir una copia de seguridad.",
+    "saved_before": "¿Ya habías guardado una carta aquí? Este navegador bloquea el almacenamiento, así que AlmaMesh no puede abrirla.",
     "reassure": "Permitirlo solo deja que AlmaMesh guarde tus datos aquí, en este dispositivo.",
     "steps_title": "Cómo permitirlo en {{browser}}",
     "no_settings_link": "Una página web no puede abrir los ajustes de tu navegador, así que este paso te toca a ti. Lleva más o menos un minuto.",
@@ -66,7 +67,7 @@
     "steps": {
       "safari_macos": {
         "open": "En la barra de menús, elige Safari → Ajustes.",
-        "privacy": "Haz clic en la pestaña Privacidad.",
+        "advanced": "Haz clic en la pestaña Avanzado. (En versiones anteriores de Safari es la pestaña Privacidad.)",
         "untick": "Desmarca “Bloquear todas las cookies”.",
         "back": "Vuelve a esta pestaña y pulsa Comprobar de nuevo.",
         "private": "Usa una ventana normal, no una ventana privada: AlmaMesh no puede guardar tu carta ahí."
@@ -74,7 +75,7 @@
       "safari_ios": {
         "open": "Abre la app Ajustes.",
         "safari": "Toca Apps y luego Safari. (En iOS más antiguos, Safari aparece directamente en Ajustes.)",
-        "toggle": "Desactiva “Bloquear todas las cookies”.",
+        "toggle": "Toca Avanzado y desactiva “Bloquear todas las cookies”.",
         "back": "Vuelve a esta pestaña y pulsa Comprobar de nuevo.",
         "private": "Usa una pestaña normal, no una pestaña privada: AlmaMesh no puede guardar tu carta ahí."
       },
@@ -136,7 +137,7 @@
     "reset_app_data": "Restablecer datos de la app",
     "reset_hint": "¿Sigue sin funcionar? Esto borra todo lo que AlmaMesh ha guardado en este navegador, incluidas tus cartas, y empieza de cero.",
     "update_title": "Actualizando a la última versión",
-    "update_body": "Hay una nueva versión de AlmaMesh disponible. Recargando ahora — tus cartas guardadas permanecen en este dispositivo.",
+    "update_body": "Hay una nueva versión de AlmaMesh disponible. Si esta página no se recarga sola, pulsa Recargar ahora. Tus cartas guardadas permanecen en este dispositivo.",
     "update_reload": "Recargar ahora"
   },
   "update": {

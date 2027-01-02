@@ -28,6 +28,7 @@ const RestoreFromBackup = lazyWithRetry(async () => {
  * A first-time visitor also gets "Restore from a backup": someone moving to a
  * new phone restores their file here instead of creating a chart first. While
  * the browser refuses storage a restore could not be saved, so it is not offered.
+ * Someone who saved a chart here before then reads why AlmaMesh can't open it.
  */
 export function Hero(): ReactElement {
   const { t } = useTranslation('landing');
@@ -98,6 +99,11 @@ export function Hero(): ReactElement {
             <Suspense fallback={null}>
               <RestoreFromBackup />
             </Suspense>
+          )}
+          {persistence === 'blocked' && (
+            <p data-testid="hero-storage-blocked" className="max-w-md text-sm text-text-secondary">
+              {t('common:storage_blocked.saved_before')}
+            </p>
           )}
 
           {/* Goodwill signal: free, open source, no accounts — one click to the repo. */}
