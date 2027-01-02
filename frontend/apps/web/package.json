@@ -52,7 +52,7 @@
 		"test:unit": "vitest run",
 		"test:unit:watch": "vitest",
 		"test:unit:coverage": "vitest run --coverage",
-		"data:cities": "node ../../scripts/generate-cities.mjs",
+		"data:cities": "bun ../../scripts/generate-cities.mjs",
 		"report:pdf:sample": "node --import tsx scripts/render-report-pdf.mjs",
 		"test:e2e:returning-visitor": "playwright test --config=playwright.returning-visitor.config.ts",
 		"test:e2e:sw-update": "playwright test --config=playwright.sw-update.config.ts",

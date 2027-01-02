@@ -13,15 +13,28 @@ export type CityRow = {
 /** Every place box shows at most this many suggestions: every Springfield that matters, no scroll. */
 export const PLACE_SUGGESTION_LIMIT = 6;
 
+/** The bundled list holds every city with more people than this (135,000 places and 6.4 MB without a limit, 24,000 and 2.4 MB with it). */
+export const LISTED_POPULATION = 15_000;
+
+/** A nasal letter before another consonant, or the moon-dot: Hindi also writes both as a plain dot (ं). */
+const HINDI_NASALS = /[ङञणनम]\u094d(?=[क-ह])|ँ/g;
+/** Long and short vowels that Hindi spellings of one name swap freely. */
+const HINDI_VOWELS: Readonly<Record<string, string>> = {
+  आ: 'अ', ई: 'इ', ऊ: 'उ', ऐ: 'ए', औ: 'ओ', ऑ: 'ओ', 'ी': 'ि', 'ू': 'ु', 'ै': 'े', 'ौ': 'ो', 'ॉ': 'ो',
+};
+const HINDI_VOWEL = new RegExp(Object.keys(HINDI_VOWELS).join('|'), 'g');
+
 /**
- * Fold diacritics and lower-case so "Sao Paulo" matches stored "São Paulo" and
- * "Zurich" matches "Zürich". NFD splits accented letters into base + combining
- * mark; stripping the marks leaves the plain ASCII base.
+ * Fold spellings of one name together. "Sao Paulo" matches stored "São Paulo":
+ * NFD splits an accented letter into base + mark, and the marks are dropped.
+ * "मुम्बई" matches "मुंबई", after the rules of Lucene's HindiNormalizer.
  */
 export function foldPlaceText(text: string): string {
   return text
     .normalize('NFD')
+    .replace(HINDI_NASALS, 'ं')
     .replace(/\p{Diacritic}/gu, '')
+    .replace(HINDI_VOWEL, (vowel) => HINDI_VOWELS[vowel])
     .toLowerCase();
 }
 
@@ -98,12 +111,15 @@ function wherePhrases(where: PlaceWhere): Phrase[] {
   return [placeTokens(state), ...(abbreviation ? [[abbreviation]] : []), ...countryPhrases(where)];
 }
 
-function rowWhere(row: CityRow): PlaceWhere {
+/** What a row is matched by; the geocoder's places have it too. */
+type NamedRow = Pick<CityRow, 'n' | 's' | 'c' | 'cc'>;
+
+function rowWhere(row: NamedRow): PlaceWhere {
   return { state: row.s, country: row.c, countryCode: row.cc };
 }
 
-/** Shortest unfinished last word that may stand for a longer one ("cal" -> California). */
-const MIN_PREFIX_QUALIFIER = 3;
+/** Shortest unfinished word that may stand for a longer one ("cal" -> California, "bom" -> Bombay). */
+export const MIN_UNFINISHED_WORD = 3;
 
 /**
  * The tokens still being typed are the start of this phrase: "cal", or "costa
@@ -113,7 +129,7 @@ function startsPhrase(rest: readonly string[], phrase: Phrase): boolean {
   if (rest.length > phrase.length) return false;
   const last = rest.length - 1;
   return rest.every((token, i) => token === phrase[i]
-    || (i === last && (i > 0 || token.length >= MIN_PREFIX_QUALIFIER) && phrase[i].startsWith(token)));
+    || (i === last && (i > 0 || token.length >= MIN_UNFINISHED_WORD) && phrase[i].startsWith(token)));
 }
 
 function coveredFrom(tokens: readonly string[], from: number, phrases: readonly Phrase[]): boolean {
@@ -158,10 +174,20 @@ export function placeRegion(city: string, state: string | undefined, country: st
   return [repeats ? undefined : state, country].filter(Boolean).join(', ');
 }
 
+/** "Mumbai (Bombay)" for a city found by another name; just "New York City" for "New York", which already says it. */
+export function placeName(city: string, otherName?: string): string {
+  const saysIt = otherName === undefined || foldPlaceText(city).includes(foldPlaceText(otherName));
+  return saysIt ? city : `${city} (${otherName})`;
+}
+
 /** "Novato, California, United States": one label for every place box and the chat. */
-export function placeLabel(city: string, state: string | undefined, country: string): string {
-  const region = placeRegion(city, state, country);
-  return region ? `${city}, ${region}` : city;
+export function placeLabel(city: string, state: string | undefined, country: string, otherName?: string): string {
+  return [placeName(city, otherName), placeRegion(city, state, country)].filter(Boolean).join(', ');
+}
+
+/** A label can be searched again: "Mumbai (Bombay), Maharashtra, India" asks for "Mumbai, Maharashtra, India". */
+export function withoutOtherName(query: string): string {
+  return query.replace(/ \([^()]*\)(?=,)/, '');
 }
 
 export function cityDisplayName(row: CityRow): string {
@@ -190,10 +216,14 @@ function cityWithQualifiers(
   return undefined;
 }
 
+/** The two best ranks: the whole name was typed, or its start. */
+export const WHOLE_NAME = 3;
+export const NAME_START = 2;
+
 /** Rank: exact name > prefix > substring > qualifier-only, then by population. */
 function nameScore(foldedName: string, normQuery: string): 0 | 1 | 2 | 3 {
-  if (foldedName === normQuery) return 3;
-  if (foldedName.startsWith(normQuery)) return 2;
+  if (foldedName === normQuery) return WHOLE_NAME;
+  if (foldedName.startsWith(normQuery)) return NAME_START;
   if (foldedName.includes(normQuery)) return 1;
   return 0;
 }
@@ -208,7 +238,7 @@ export function citySearchText(row: CityRow): string {
  * so the exact Novato scores 3. A country-only query ("spain") keeps rank 0; a
  * state name alone never lists the whole state ("Sao Paulo" is the city).
  */
-export function cityMatchRank(row: CityRow, tokens: readonly string[]): -1 | 0 | 1 | 2 | 3 {
+export function cityMatchRank(row: NamedRow, tokens: readonly string[]): -1 | 0 | 1 | 2 | 3 {
   const name = foldPlaceText(row.n);
   const nameTokens = splitWords(name);
   const cityPart = cityWithQualifiers(nameTokens, wherePhrases(rowWhere(row)), tokens);
