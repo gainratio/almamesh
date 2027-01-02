@@ -29,6 +29,15 @@ export interface AssistantFactsInput {
 /** Already in the facts block: D1 as the planets, D9 as the Navamsa. */
 const CHARTS_IN_FACTS_BLOCK: ReadonlySet<string> = new Set(['D1', 'D9']);
 
+/** Two engine figures that look like something they are not, explained for a reader who cannot ask the engine. */
+const EASILY_MISREAD: readonly string[] = [
+  'Vimshopaka bala counts only the charts where a planet is in its own sign. A 0 does not mean that the planet has no strength.',
+  'The bindus of a life area are added up over all its houses. Compare the strength bands of two life areas, not their bindus.',
+];
+
+const NOT_CALCULATED_YET =
+  'Not in this file: current transits, strength figures, divisional charts other than D9, and life-area notes. They had not been calculated when the file was made.';
+
 function isTimeConfidence(value: string | undefined): value is TimeConfidence {
   return value !== undefined && value in TIME_CONFIDENCE;
 }
@@ -54,11 +63,6 @@ function engineLines({ snapshot }: SiderealChart): readonly string[] {
 }
 
 function methodSection(input: AssistantFactsInput, facts: SanitizedChart): AssistantSection {
-  const missing = facts.predictive
-    ? []
-    : [
-        'Not in this file: current transits, strength figures, divisional charts other than D9, and life-area notes. They had not been calculated when the file was made.',
-      ];
   return {
     heading: 'How this chart was calculated',
     lines: [
@@ -67,7 +71,7 @@ function methodSection(input: AssistantFactsInput, facts: SanitizedChart): Assis
       ...engineLines(input.chart),
       `As-of date: ${facts.as_of.date}. "Current", "now" and "remaining" in this file are measured from this date. Dates are written year-month.`,
       birthTimeLine(input.birthTime),
-      ...missing,
+      ...(facts.predictive ? EASILY_MISREAD : [NOT_CALCULATED_YET]),
     ],
   };
 }
@@ -133,7 +137,7 @@ function majorPeriodsSection({ dashas }: SanitizedChart): AssistantSection | nul
   return {
     heading: 'All major periods',
     lines: [
-      'Major periods (mahadasha) in order. Past ones have no dates, so that they do not give away the birth date.',
+      'Major periods (mahadasha) in order. Dates are left out for the past ones.',
       ...rows.map((row) => `- ${row.lord}: ${[span(row), stage(row)].filter(Boolean).join(', ')}`),
       ...(subPeriods ? [`Sub-periods (antardasha) of the ${current?.lord} major period: ${subPeriods}`] : []),
     ],

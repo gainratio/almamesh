@@ -108,6 +108,11 @@ describe('the facts', () => {
     expect(TEXT).toContain('mercury 2025-04 -> 2027-11;');
   });
 
+  it('says that past periods have no dates, and does not claim that this hides the birth date', () => {
+    expect(TEXT).toContain('Major periods (mahadasha) in order. Dates are left out for the past ones.');
+    expect(TEXT).not.toContain('give away');
+  });
+
   it('gives each period its dates only, with no second, rounded count of the years left', () => {
     expect(TEXT).not.toMatch(/years remaining|starts in \d+ years/);
   });
@@ -116,6 +121,15 @@ describe('the facts', () => {
     expect(TEXT).toContain('Current transits (Gochara):');
     expect(TEXT).toMatch(/^- Shadbala: jupiter 9\.78 rupas \(required 6\.5, meets minimum\)/m);
     expect(TEXT).toMatch(/^- career — strength band: /m);
+  });
+
+  it('explains the two figures that are easy to misread', () => {
+    expect(TEXT).toContain(
+      'Vimshopaka bala counts only the charts where a planet is in its own sign. A 0 does not mean that the planet has no strength.',
+    );
+    expect(TEXT).toContain(
+      'The bindus of a life area are added up over all its houses. Compare the strength bands of two life areas, not their bindus.',
+    );
   });
 
   it('tells each dated change once, and names only its month and planet under a life area', () => {
@@ -157,6 +171,7 @@ describe('the facts', () => {
     expect(text).toContain('Not in this file: current transits, strength figures, divisional charts other than D9');
     expect(text).toContain('- moon: Leo 23.78°');
     expect(text).not.toContain('Divisional charts\n');
+    expect(text).not.toMatch(/Vimshopaka|life area/);
     expect(TEXT).not.toContain('Not in this file');
   });
 
