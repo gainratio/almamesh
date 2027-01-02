@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { PREDICTIVE_PERSIST_VERSION } from '../../../packages/store/src/predictive';
 import type { SiderealChart } from '@almamesh/browser/types';
 import type { DivisionalChartId, VargaCtxFull } from '@almamesh/shared-types';
-import { FOUNDER_DASHAS } from '../src/test/dashaFixtures';
+import { SAMPLE_DASHAS } from '../src/test/dashaFixtures';
 import { LIFE_DOMAINS } from '../src/lib/lifeAtlas';
 import {
   DOMAINS_CTX,
@@ -265,7 +265,7 @@ const SYNTHETIC_SIDEREAL: SiderealChart = {
       { house: index + 1, longitude: index * 30, sign: 'Aries', sign_lord: 'mars' },
     ]),
   ) as SiderealChart['houses'],
-  dashas: FOUNDER_DASHAS,
+  dashas: SAMPLE_DASHAS,
   yogas: Array.from({ length: 9 }, (_, index) => syntheticYoga(index)),
   navamsa: {
     name: 'D9',
@@ -1497,11 +1497,11 @@ test('synthetic maximal state -> real browser download preserves report families
   expect(horizontalWordOverlapViolations(inspectedPdf, 'SADBALA')).toEqual([]);
   expect(horizontalWordOverlapViolations(inspectedPdf, 'ANTAR-DASAS')).toEqual([]);
 
-  const expectedMahaRows = FOUNDER_DASHAS.maha_dasha_sequence.map(dashaRowTuple);
-  const expectedAntarRows = FOUNDER_DASHAS.maha_dasha_sequence.flatMap((maha) =>
+  const expectedMahaRows = SAMPLE_DASHAS.maha_dasha_sequence.map(dashaRowTuple);
+  const expectedAntarRows = SAMPLE_DASHAS.maha_dasha_sequence.flatMap((maha) =>
     (maha.antar_sequence ?? []).map(dashaRowTuple),
   );
-  const expectedPratyantarRows = (FOUNDER_DASHAS.pratyantar_sequence ?? []).map(dashaRowTuple);
+  const expectedPratyantarRows = (SAMPLE_DASHAS.pratyantar_sequence ?? []).map(dashaRowTuple);
   const expectedDashaRows = [
     ...expectedMahaRows,
     ...expectedAntarRows,

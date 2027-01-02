@@ -2,9 +2,9 @@
  * dashaPeriods — pure list-lookup + unit-conversion helpers behind the period
  * surfaces. NO astrology: "next" is literally the row after the current one in
  * an engine-emitted sequence, and durations re-express the engine's
- * `duration_years` float. Fixtures mirror the founder example: Saturn mahā
- * 2017→2036, Venus antar 2023-12-01→2027-01-31 (running), Saturn pratyantar
- * ending 2026-06-13, then Mercury → 2026-11-24, Ketu → 2027-01-31.
+ * `duration_years` float. The sample data: Saturn mahā 2017→2036, Venus antar
+ * 2023-12-01→2027-01-31 (running), Saturn pratyantar ending 2026-06-13, then
+ * Mercury → 2026-11-24, Ketu → 2027-01-31.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -18,7 +18,7 @@ import {
   type DashaTreeRow,
 } from '../dashaPeriods';
 
-/** The Saturn mahā's nine antar-daśās (founder example, engine-shaped). */
+/** The Saturn mahā's nine antar-daśās, in the engine's shape. */
 const SATURN_ANTARS: readonly DashaTreeRow[] = [
   { lord: 'saturn', start_date: '2017-01-09', end_date: '2020-01-13', duration_years: 3.0083 },
   { lord: 'mercury', start_date: '2020-01-13', end_date: '2022-09-21', duration_years: 2.6917 },
@@ -102,7 +102,7 @@ describe('findPeriodRow / nextPeriodRow (pure list lookup)', () => {
   });
 });
 
-describe('nextAntar (founder example)', () => {
+describe('nextAntar', () => {
   it('Venus antar running → next antar is Sun from 2027-01-31', () => {
     const next = nextAntar(MAHAS, CURRENT_MAHA, CURRENT_ANTAR);
     expect(next?.lord).toBe('sun');
@@ -135,7 +135,7 @@ describe('nextAntar (founder example)', () => {
   });
 });
 
-describe('nextPratyantar (founder example)', () => {
+describe('nextPratyantar', () => {
   it('Saturn PD running → next is Mercury from 2026-06-13', () => {
     const next = nextPratyantar(VENUS_PRATYANTARS, CURRENT_PD);
     expect(next?.lord).toBe('mercury');

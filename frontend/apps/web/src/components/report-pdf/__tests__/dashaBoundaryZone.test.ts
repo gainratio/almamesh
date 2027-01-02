@@ -9,12 +9,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { SiderealChart } from '@almamesh/browser/types';
 
 import { buildDasha } from '../buildReportSections';
-import { FOUNDER_DASHAS_NO_DEPTH } from '../../../test/dashaFixtures';
+import { SAMPLE_DASHAS_NO_DEPTH } from '../../../test/dashaFixtures';
 
 function chartWith(start: string, end: string): SiderealChart {
   return {
     dashas: {
-      ...FOUNDER_DASHAS_NO_DEPTH,
+      ...SAMPLE_DASHAS_NO_DEPTH,
       maha_dasha_sequence: [{ lord: 'mercury', start_date: start, end_date: end, duration_years: 17 }],
       current_maha: null,
       current_antar: null,

@@ -552,13 +552,12 @@ describe("buildChartFactsBlock — engine house lordships (graceful absence)", (
   });
 });
 
-// The founder fixture's SANITIZED dasha tree (month precision, exactly as
-// sanitizeChartForLlm emits it from the regenerated golden): Saturn maha
-// 2017-02 → 2036-02, currently in its Venus antar (2023-12 → 2027-01), with
-// the Venus antar's 9 pratyantardashas attached.
-const FOUNDER_DASHAS: NonNullable<SanitizedChart["dashas"]> = {
+// A sample SANITIZED dasha tree (month precision, in the shape sanitizeChartForLlm
+// emits): Saturn maha 2017-02 → 2036-02, currently in its Venus antar
+// (2023-12 → 2027-01), with the Venus antar's 9 pratyantardashas attached.
+const SAMPLE_DASHAS: NonNullable<SanitizedChart["dashas"]> = {
   maha_dasha_sequence: [
-    { lord: "moon", duration_years: 2.865518, status: "past" },
+    { lord: "moon", duration_years: 6.25, status: "past" },
     { lord: "mars", duration_years: 7, status: "past" },
     { lord: "rahu", duration_years: 18, status: "past" },
     { lord: "jupiter", duration_years: 16, status: "past" },
@@ -629,20 +628,20 @@ const FOUNDER_DASHAS: NonNullable<SanitizedChart["dashas"]> = {
   ],
 };
 
-const TREE_CHART: SanitizedChart = { ...CHART, dashas: FOUNDER_DASHAS };
+const TREE_CHART: SanitizedChart = { ...CHART, dashas: SAMPLE_DASHAS };
 
 describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
   it("includes remaining dated antardashas when the current maha is the final row", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...TREE_CHART,
-      dashas: { ...FOUNDER_DASHAS, maha_dasha_sequence: FOUNDER_DASHAS.maha_dasha_sequence.slice(0, 5) },
+      dashas: { ...SAMPLE_DASHAS, maha_dasha_sequence: SAMPLE_DASHAS.maha_dasha_sequence.slice(0, 5) },
     })).toBe(true);
   });
 
   it("includes the next dated maha when there are no remaining antardashas", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...TREE_CHART,
-      dashas: { ...FOUNDER_DASHAS, current_antar: { lord: "jupiter", months_remaining: 1 } },
+      dashas: { ...SAMPLE_DASHAS, current_antar: { lord: "jupiter", months_remaining: 1 } },
     })).toBe(true);
   });
 
@@ -650,8 +649,8 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...TREE_CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
-        maha_dasha_sequence: FOUNDER_DASHAS.maha_dasha_sequence.slice(0, 5),
+        ...SAMPLE_DASHAS,
+        maha_dasha_sequence: SAMPLE_DASHAS.maha_dasha_sequence.slice(0, 5),
         current_antar: { lord: "jupiter", months_remaining: 1 },
       },
     })).toBe(false);
@@ -661,8 +660,8 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...TREE_CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
-        maha_dasha_sequence: FOUNDER_DASHAS.maha_dasha_sequence.slice(0, 5),
+        ...SAMPLE_DASHAS,
+        maha_dasha_sequence: SAMPLE_DASHAS.maha_dasha_sequence.slice(0, 5),
         current_maha: null,
         current_antar: null,
       },
@@ -673,7 +672,7 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         maha_dasha_sequence: [
           { lord: "saturn", status: "current (9 years remaining)" },
           { lord: "mercury", status: "future (starts in 9 years)" },
@@ -683,7 +682,7 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         maha_dasha_sequence: [{ lord: "saturn", status: "current (9 years remaining)" }],
       },
     })).toBe(false);
@@ -696,7 +695,7 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         maha_dasha_sequence: [
           { lord: "saturn", status: "current (9 years remaining)", antar_sequence: antarSequence },
           { lord: "mercury", status: "future (starts in 9 years)" },
@@ -758,9 +757,9 @@ describe("buildChartFactsBlock — engine-dated current + upcoming periods", () 
       as_of: { date: "2026-01-01", basis: "chart" },
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         // Saturn (the current maha) is now the final row — no next maha exists.
-        maha_dasha_sequence: FOUNDER_DASHAS.maha_dasha_sequence.slice(0, 5),
+        maha_dasha_sequence: SAMPLE_DASHAS.maha_dasha_sequence.slice(0, 5),
       },
     };
     const block = buildChartFactsBlock(truncated);
@@ -784,7 +783,7 @@ describe("buildChartFactsBlock — engine-dated current + upcoming periods", () 
       as_of: { date: "2026-01-01", basis: "chart" },
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         current_antar: null,
         current_pratyantar: null,
         // The engine emits pratyantar_sequence null exactly when current_antar

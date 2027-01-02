@@ -181,8 +181,8 @@ describe('the citation validator fails closed', () => {
         ...base.dashas,
         current_pratyantar: {
           lord: 'ketu',
-          start_date: '2026-11-24T18:57:22.961049Z',
-          end_date: '2027-01-31T06:13:52.961049Z',
+          start_date: '2026-12-12T18:34:30Z',
+          end_date: '2027-02-18T05:51:00Z',
           duration_years: 0.18472222222222223,
         },
       },
@@ -242,14 +242,14 @@ describe('the citation validator fails closed', () => {
         maha_dasha_sequence: base.dashas.maha_dasha_sequence.map(({ antar_sequence: _omit, ...m }) => m),
         current_antar: {
           lord: 'sun',
-          start_date: '2027-01-31T06:13:52.961049Z',
-          end_date: '2028-01-13T00:00:00Z',
+          start_date: '2027-02-18T05:51:00Z',
+          end_date: '2028-01-31T05:33:00Z',
           duration_years: 0.95,
         },
         current_pratyantar: {
           lord: 'sun',
-          start_date: '2027-01-31T06:13:52.961049Z',
-          end_date: '2027-02-17T00:00:00Z',
+          start_date: '2027-02-18T05:51:00Z',
+          end_date: '2027-03-07T14:14:00Z',
           duration_years: 0.05,
         },
       },
@@ -289,8 +289,8 @@ describe('the citation validator fails closed', () => {
         ...base.dashas,
         current_pratyantar: {
           lord: 'ketu',
-          start_date: '2026-11-24T18:57:22.961049Z',
-          end_date: '2027-01-31T06:13:52.961049Z',
+          start_date: '2026-12-12T18:34:30Z',
+          end_date: '2027-02-18T05:51:00Z',
           duration_years: 0.18472222222222223,
         },
       },
@@ -316,8 +316,8 @@ describe('evidence section dasha date timezone parity', () => {
   });
 
   it.each([
-    { zone: 'America/Los_Angeles', expectedIso: '2027-01-30', expectedDisplay: 'Jan 30, 2027' },
-    { zone: 'Asia/Kolkata', expectedIso: '2027-01-31', expectedDisplay: 'Jan 31, 2027' },
+    { zone: 'America/Los_Angeles', expectedIso: '2027-02-17', expectedDisplay: 'Feb 17, 2027' },
+    { zone: 'Asia/Kolkata', expectedIso: '2027-02-18', expectedDisplay: 'Feb 18, 2027' },
   ])(
     'matches formatPredictiveDate calendar day in $zone for an instant crossing UTC midnight',
     ({ zone, expectedIso, expectedDisplay }) => {
@@ -357,7 +357,7 @@ describe('the keyless report is complete without any model', () => {
     expect(row?.observation.alternative).toEqual({
       kind: 'lagnaFork',
       alternateSign: 'Pisces',
-      cuspDistanceDeg: 1.183,
+      cuspDistanceDeg: 1.372,
       shifts: [{ planet: 'venus', from: 2, to: 1 }],
     });
   });
@@ -378,18 +378,18 @@ describe('the keyless report is complete without any model', () => {
     expect(ledger.lagnaSensitivity).toEqual({
       currentSign: 'Aquarius',
       alternateSign: 'Pisces',
-      cuspDistanceDeg: expect.closeTo(1.183, 6),
+      cuspDistanceDeg: expect.closeTo(1.372, 6),
     });
     expect(ledger.alternateLagna?.alternateSign).toBe('Pisces');
     expect(lagna?.observation.primary).toMatchObject({
-      cuspDistanceDeg: expect.closeTo(1.183, 6),
+      cuspDistanceDeg: expect.closeTo(1.372, 6),
       adjacentSign: 'Pisces',
     });
     expect(lagna?.observation.alternative.kind).toBe('lagnaFork');
 
     expect(rulership?.observation.confidence.level).toBe('low');
     expect(rulership?.observation.confidence.deductions).toEqual([
-      { code: 'lagna-fork', subject: 'lagna', marginDeg: expect.closeTo(1.183, 6) },
+      { code: 'lagna-fork', subject: 'lagna', marginDeg: expect.closeTo(1.372, 6) },
     ]);
     expect(rulership?.observation.alternative.kind).toBe('lagnaFork');
 
@@ -489,8 +489,8 @@ describe('canonical evidence identifiers and explicit timezone normalization', (
         ...base.dashas,
         current_pratyantar: {
           lord: 'ketu',
-          start_date: '2026-11-24T18:57:22.961049Z',
-          end_date: '2027-01-31T06:13:52.961049Z',
+          start_date: '2026-12-12T18:34:30Z',
+          end_date: '2027-02-18T05:51:00Z',
           duration_years: 0.184,
         },
       },
@@ -517,7 +517,7 @@ describe('canonical evidence identifiers and explicit timezone normalization', (
           display_name: 'Neecha Bhanga Raja Yoga',
           category: 'raja',
           planets_involved: ['saturn'],
-          houses_involved: [4],
+          houses_involved: [8],
         },
         {
           ...base.yogas[0],
@@ -525,7 +525,7 @@ describe('canonical evidence identifiers and explicit timezone normalization', (
           display_name: 'Vipareeta Raja Yoga (Harsha)',
           category: 'raja',
           planets_involved: ['moon'],
-          houses_involved: [12],
+          houses_involved: [11],
         },
       ],
     };
@@ -595,7 +595,7 @@ describe('canonical evidence identifiers and explicit timezone normalization', (
 
   it('normalizes canonical UTC dasha boundary timestamps explicitly into the viewer timezone', () => {
     const OrigDateTimeFormat = Intl.DateTimeFormat;
-    const instant = '2027-01-31T06:13:52.961049Z';
+    const instant = '2027-02-18T05:51:00Z';
 
     const resolvedPacific = vi.fn(() => ({ timeZone: 'America/Los_Angeles' }));
     vi.spyOn(Intl, 'DateTimeFormat').mockImplementation(function (
@@ -608,13 +608,13 @@ describe('canonical evidence identifiers and explicit timezone normalization', (
       return new OrigDateTimeFormat(locales, options);
     } as unknown as typeof Intl.DateTimeFormat);
 
-    // 2027-01-31T06:13:52Z is Jan 30, 2027 at 22:13 PST in America/Los_Angeles,
+    // 2027-02-18T05:51:00Z is Feb 17, 2027 at 21:51 PST in America/Los_Angeles,
     // matching both `formatPredictiveDate` and the Evidence Ledger `isoDay` cell.
-    expect(formatPredictiveDate(instant)).toBe('Jan 30, 2027');
+    expect(formatPredictiveDate(instant)).toBe('Feb 17, 2027');
 
     const ledger = buildEvidenceLedger(nearCuspChart());
     const section = buildEvidenceSection(ledger, maximalReportT(), (s) => s);
     const antarRow = section.rows.find((row) => row.observation.includes('antar-daśā'));
-    expect(antarRow?.evidence.join(' ')).toContain('2027-01-30');
+    expect(antarRow?.evidence.join(' ')).toContain('2027-02-17');
   });
 });

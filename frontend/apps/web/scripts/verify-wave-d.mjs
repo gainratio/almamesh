@@ -145,7 +145,7 @@ async function main() {
   const page = await context.newPage()
   wireConsole(page, 'main')
 
-  // ---- BOOT + GENERATE the founder chart with the REAL engine ----
+  // ---- BOOT + GENERATE the reference chart with the REAL engine ----
   await page.goto(`${BASE_URL}/onboarding`, { waitUntil: 'domcontentloaded' })
   const t0 = Date.now()
   await bootEngine(page)

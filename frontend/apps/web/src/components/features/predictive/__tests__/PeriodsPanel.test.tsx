@@ -1,7 +1,7 @@
 /**
  * PeriodsPanel — the Vimśottarī explorer: 9 mahā rows → antar drill-down →
  * pratyantars of the running antar. Everything renders verbatim from the
- * engine sequences (founder example fixtures); the running path is highlighted
+ * engine sequences (sample data); the running path is highlighted
  * and OPEN by default ("you are here" at a glance); older payloads without
  * depth degrade to an honest note, never a crash.
  */
@@ -13,7 +13,7 @@ import { useLanguageStore } from '@almamesh/store';
 import i18n from '../../../../i18n/config';
 import { useContentModeStore } from '../../../../stores/contentMode';
 import { PeriodsPanel } from '../PeriodsPanel';
-import { FOUNDER_DASHAS, FOUNDER_DASHAS_NO_DEPTH } from '../../../../test/dashaFixtures';
+import { SAMPLE_DASHAS, SAMPLE_DASHAS_NO_DEPTH } from '../../../../test/dashaFixtures';
 
 describe('PeriodsPanel', () => {
   beforeEach(async () => {
@@ -24,7 +24,7 @@ describe('PeriodsPanel', () => {
   });
 
   it('renders all nine mahā rows with lord, locale-formatted dates and duration', () => {
-    render(<PeriodsPanel dashas={FOUNDER_DASHAS} />);
+    render(<PeriodsPanel dashas={SAMPLE_DASHAS} />);
     const tree = screen.getByTestId('dasha-tree');
     for (const lord of ['sun', 'moon', 'mars', 'rahu', 'jupiter', 'saturn', 'mercury', 'ketu', 'venus']) {
       expect(screen.getByTestId(`dasha-tree-maha-${lord}`)).toBeTruthy();
@@ -38,21 +38,21 @@ describe('PeriodsPanel', () => {
   });
 
   it('marks the running mahā (aria-current) and opens it by default onto its antars', () => {
-    render(<PeriodsPanel dashas={FOUNDER_DASHAS} />);
+    render(<PeriodsPanel dashas={SAMPLE_DASHAS} />);
     const saturn = screen.getByTestId('dasha-tree-maha-saturn');
     expect(saturn.getAttribute('aria-current')).toBe('true');
     // The running mahā's disclosure starts expanded; a non-running one starts collapsed.
     expect(within(saturn).getAllByRole('button', { expanded: true }).length).toBeGreaterThan(0);
     const jupiter = screen.getByTestId('dasha-tree-maha-jupiter');
     expect(within(jupiter).getByRole('button', { expanded: false })).toBeTruthy();
-    // Founder antars are in the (open) running mahā: Venus 12/01/2023 → 01/31/2027.
+    // The sample's antars are in the (open) running mahā: Venus 12/01/2023 → 01/31/2027.
     const antars = screen.getByTestId('dasha-tree-antars-saturn');
     expect(within(antars).getByTestId('dasha-tree-antar-saturn-venus').textContent).toContain('12/01/2023');
     expect(within(antars).getByTestId('dasha-tree-antar-saturn-sun').textContent).toContain('01/31/2027');
   });
 
   it('highlights the running antar and reveals its nine pratyantars (running PD marked)', () => {
-    render(<PeriodsPanel dashas={FOUNDER_DASHAS} />);
+    render(<PeriodsPanel dashas={SAMPLE_DASHAS} />);
     const venusAntar = screen.getByTestId('dasha-tree-antar-saturn-venus');
     expect(venusAntar.getAttribute('aria-current')).toBe('true');
     const pds = screen.getByTestId('dasha-tree-pds');
@@ -62,13 +62,13 @@ describe('PeriodsPanel', () => {
     expect(pdLords).toHaveLength(9);
     const saturnPd = screen.getByTestId('dasha-tree-pd-saturn');
     expect(saturnPd.getAttribute('aria-current')).toBe('true');
-    expect(saturnPd.textContent).toContain('06/13/2026'); // founder: running PD ends Jun 13, 2026
+    expect(saturnPd.textContent).toContain('06/13/2026'); // the running PD ends Jun 13, 2026
     expect(screen.getByTestId('dasha-tree-pd-mercury').textContent).toContain('11/24/2026');
     expect(screen.getByTestId('dasha-tree-pd-ketu').textContent).toContain('01/31/2027');
   });
 
   it('expands a non-running mahā on click to show its antars', () => {
-    render(<PeriodsPanel dashas={FOUNDER_DASHAS} />);
+    render(<PeriodsPanel dashas={SAMPLE_DASHAS} />);
     const jupiter = screen.getByTestId('dasha-tree-maha-jupiter');
     const trigger = within(jupiter).getByRole('button', { expanded: false });
     fireEvent.click(trigger);
@@ -77,7 +77,7 @@ describe('PeriodsPanel', () => {
   });
 
   it('shows the "you are here" path with the running stack and the next boundary date', () => {
-    render(<PeriodsPanel dashas={FOUNDER_DASHAS} />);
+    render(<PeriodsPanel dashas={SAMPLE_DASHAS} />);
     const path = screen.getByTestId('dasha-tree-path');
     expect(path.textContent).toContain('Saturn'); // mahā + pratyantar lords
     expect(path.textContent).toContain('Venus'); // antar lord
@@ -85,14 +85,14 @@ describe('PeriodsPanel', () => {
   });
 
   it('states the daśā-year convention exactly once at the top', () => {
-    render(<PeriodsPanel dashas={FOUNDER_DASHAS} />);
+    render(<PeriodsPanel dashas={SAMPLE_DASHAS} />);
     const note = screen.getByTestId('periods-convention');
     expect(note.textContent).toContain('Gregorian year (365.2425 days)');
     expect(screen.getAllByText(/Gregorian year/)).toHaveLength(1);
   });
 
   it('degrades honestly when the stored payload has no sub-period depth', () => {
-    render(<PeriodsPanel dashas={FOUNDER_DASHAS_NO_DEPTH} />);
+    render(<PeriodsPanel dashas={SAMPLE_DASHAS_NO_DEPTH} />);
     // All nine mahā rows still render…
     expect(screen.getByTestId('dasha-tree-maha-saturn').textContent).toContain('Saturn');
     // …but nothing is expandable, and an honest note explains why.
@@ -109,7 +109,7 @@ describe('PeriodsPanel', () => {
   it('renders fully localized in Spanish (catalog parity is behavioral, not just structural)', async () => {
     useLanguageStore.setState({ language: 'es' });
     await i18n.changeLanguage('es');
-    render(<PeriodsPanel dashas={FOUNDER_DASHAS} />);
+    render(<PeriodsPanel dashas={SAMPLE_DASHAS} />);
     expect(screen.getByTestId('periods-panel').textContent).toContain('Períodos Vimśottarī');
     expect(screen.getByTestId('dasha-tree-path').textContent).toContain('Estás aquí');
     expect(screen.getByTestId('periods-convention').textContent).toContain('Año gregoriano');
@@ -122,7 +122,7 @@ describe('PeriodsPanel', () => {
     const planets = {
       venus: { house: 10, sign: 'pisces', houses_ruled: [3, 8], dignity: 'exalted', is_yogakaraka: true },
     };
-    const { rerender } = render(<PeriodsPanel dashas={FOUNDER_DASHAS} planets={planets} />);
+    const { rerender } = render(<PeriodsPanel dashas={SAMPLE_DASHAS} planets={planets} />);
     const currentGuide = screen.getByTestId('periods-current-subperiod-guide');
     expect(currentGuide.textContent).toContain('12/01/2023');
     expect(currentGuide.textContent).toContain('01/31/2027');
@@ -136,7 +136,7 @@ describe('PeriodsPanel', () => {
 
     // Switching global contentMode to technical updates the guide to astrologer precision immediately.
     useContentModeStore.setState({ contentMode: 'technical' });
-    rerender(<PeriodsPanel dashas={FOUNDER_DASHAS} planets={planets} />);
+    rerender(<PeriodsPanel dashas={SAMPLE_DASHAS} planets={planets} />);
     expect(screen.getByTestId('periods-current-subperiod-guide').textContent).toContain('House 10 (Pisces)');
   });
 });

@@ -11,7 +11,7 @@ import { __resetMemoryForTest, __setMemoryForTest } from '../../lib/chatMemory';
 import { describeChatStreamError, isMappedChatStreamError, useChatThread } from '../useChatThread';
 
 // What a tab open across a deploy throws when a lazy chunk of the old build is gone (2026-10-13:
-// Harish's open tab after a preview rebuild showed "Couldn't reach your AI endpoint").
+// an open tab after a preview rebuild showed "Couldn't reach your AI endpoint").
 const STALE_CHUNK = new TypeError('Failed to fetch dynamically imported module: http://127.0.0.1:4173/assets/placeLookup-Dx1.js');
 
 beforeEach(() => {

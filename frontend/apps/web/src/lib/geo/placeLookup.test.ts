@@ -74,7 +74,7 @@ describe('lookupPlaceOffline', () => {
     expect(result.status).toBe('found');
   });
 
-  it('finds Novato, CA (Harish, 2019) with Los Angeles time', async () => {
+  it('finds Novato, CA with Los Angeles time', async () => {
     const result = await lookupPlaceOffline('novato, ca');
     expect(result.status).toBe('found');
     if (result.status !== 'found') return;

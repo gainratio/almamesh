@@ -81,7 +81,7 @@ describe('alternateLagna', () => {
     expect(alternate).not.toBeNull();
     expect(alternate?.currentSign).toBe('Aquarius');
     expect(alternate?.alternateSign).toBe('Pisces');
-    expect(alternate?.cuspDistanceDeg).toBeCloseTo(1.18, 2);
+    expect(alternate?.cuspDistanceDeg).toBeCloseTo(1.37, 2);
   });
 
   it('derives an upper-boundary fork for a legacy chart without cusp metadata', () => {
@@ -92,10 +92,10 @@ describe('alternateLagna', () => {
     expect(sensitivity).toEqual({
       currentSign: 'Aquarius',
       alternateSign: 'Pisces',
-      cuspDistanceDeg: expect.closeTo(1.183, 6),
+      cuspDistanceDeg: expect.closeTo(1.372, 6),
     });
     expect(alternate?.alternateSign).toBe('Pisces');
-    expect(alternate?.cuspDistanceDeg).toBeCloseTo(1.183, 6);
+    expect(alternate?.cuspDistanceDeg).toBeCloseTo(1.372, 6);
   });
 
   it('derives the previous sign at a legacy lower boundary for any rising sign', () => {
@@ -138,8 +138,8 @@ describe('alternateLagna', () => {
     expect(byPlanet.get('mercury')).toEqual({ planet: 'mercury', from: 1, to: 12 });
     expect(byPlanet.get('sun')).toEqual({ planet: 'sun', from: 2, to: 1 });
     expect(byPlanet.get('venus')).toEqual({ planet: 'venus', from: 2, to: 1 });
-    expect(byPlanet.get('moon')).toEqual({ planet: 'moon', from: 12, to: 11 });
-    expect(byPlanet.get('saturn')).toEqual({ planet: 'saturn', from: 4, to: 3 });
+    expect(byPlanet.get('moon')).toEqual({ planet: 'moon', from: 11, to: 10 });
+    expect(byPlanet.get('saturn')).toEqual({ planet: 'saturn', from: 8, to: 7 });
 
     // Whole-sign: nothing stays put. Every graha shifts, none is exempt.
     expect(alternate?.shifts.every((s) => s.from !== s.to)).toBe(true);
