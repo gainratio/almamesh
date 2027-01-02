@@ -9,11 +9,11 @@ from almamesh.reading.common import sign_index_of, sign_key
 from almamesh.reading.functional import functional_nature
 from almamesh.schemas.reading import NatalLord
 from almamesh.schemas.vargas import DivisionalChart
-from almamesh.yogas.primitives import is_overall_shape
+from almamesh.yogas.primitives import is_cancelled, is_overall_shape
 
 if TYPE_CHECKING:
     from almamesh.reading.classical import ChartLords
-    from almamesh.schemas.astrology import SiderealContext
+    from almamesh.schemas.astrology import SiderealContext, YogaData
     from almamesh.schemas.reading import SignKey
     from almamesh.schemas.vargas import VargaContext
 
@@ -23,13 +23,20 @@ def _varga_sign(vargas: VargaContext, chart: DivisionalChart, graha: PlanetName)
     return sign_key(sign_index_of(vargas.charts[chart].placements[graha].sign))
 
 
-def yogas_of(natal: SiderealContext, graha: PlanetName) -> list[str]:
-    """Names of the natal yogas that involve ``graha``, first occurrence order.
+def _says_something_about(graha: PlanetName, yoga: YogaData) -> bool:
+    """Not a cancelled yoga, nor the overall shape of the chart, which every planet makes."""
+    return graha in yoga.planets_involved and not (is_cancelled(yoga) or is_overall_shape(yoga))
 
-    The overall shape of the chart involves every planet, so it says nothing about one.
-    """
-    own = (y for y in natal.yogas if graha in y.planets_involved and not is_overall_shape(y))
-    return list(dict.fromkeys(yoga.name for yoga in own))
+
+def _label(yoga: YogaData) -> str:
+    """The name is all the reading says of a yoga, so a difficult one is marked as such."""
+    return f"{yoga.name} (difficult)" if yoga.nature == "challenging" else yoga.name
+
+
+def yogas_of(natal: SiderealContext, graha: PlanetName) -> list[str]:
+    """Names of the natal yogas that involve ``graha``, first occurrence order."""
+    own = (_label(yoga) for yoga in natal.yogas if _says_something_about(graha, yoga))
+    return list(dict.fromkeys(own))
 
 
 def _natal_lord(

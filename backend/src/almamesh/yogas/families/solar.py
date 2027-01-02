@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData
+from almamesh.yogas.facts import right_after, right_before
 from almamesh.yogas.lordship import sign_of_house
 from almamesh.yogas.primitives import (
     JUPITER,
@@ -24,50 +25,40 @@ _SRC_SURYA_TRIO = "BPHS 38.1-4; Phaladeepika 6.8"
 _SURYA_COUNTABLE = (MARS, MERCURY, JUPITER, VENUS, SATURN)
 
 
-_EFFECTS = "Balanced fortunes, eloquence and supportive circumstances"
-# BPHS 38.4: benefics here give good results and malefics the reverse, so "mixed".
-_VESI = YogaKind("vesi", "Vesi Yoga", "surya", "mixed", _EFFECTS)
-_VASI = YogaKind("vasi", "Vasi Yoga", "surya", "mixed", _EFFECTS)
-_UBHAYACHARI = YogaKind("ubhayachari", "Ubhayachari Yoga", "surya", "mixed", _EFFECTS)
+def _kind(key: str, name: str, effects: str) -> YogaKind:
+    """BPHS 38.4: benefics here give good results and malefics the reverse, so "mixed"."""
+    turned_round = f"{effects}; the opposite when harsh planets form it"
+    return YogaKind(key, name, "surya", "mixed", turned_round)
+
+
+_VESI = _kind("vesi", "Vesi Yoga", "Being truthful and content, with little money")
+_VASI = _kind("vasi", "Vasi Yoga", "Skill, generosity, learning, and a good name")
+_UBHAYACHARI = _kind("ubhayachari", "Ubhayachari Yoga", "High standing and happiness")
 
 
 def rule_surya_yogas(chart: SiderealContext) -> list[YogaData]:
-    """Occupancy of the 2nd/12th from the Sun by non-Moon grahas (BPHS)."""
+    """Occupancy of the 2nd/12th from the Sun by non-Moon grahas."""
     sun = chart.planets[SUN]
-    second = occupants_of_sign(chart, sign_of_house(2, sun.sign), _SURYA_COUNTABLE)
-    twelfth = occupants_of_sign(chart, sign_of_house(12, sun.sign), _SURYA_COUNTABLE)
-    if second and twelfth:
-        spec = (_UBHAYACHARI, "2nd and 12th", second + twelfth)
-    elif second:
-        spec = (_VESI, "2nd", second)
-    elif twelfth:
-        spec = (_VASI, "12th", twelfth)
-    else:
-        return []
-    return [_surya_yoga(chart, sun, *spec)]
+    after = occupants_of_sign(chart, sign_of_house(2, sun.sign), _SURYA_COUNTABLE)
+    before = occupants_of_sign(chart, sign_of_house(12, sun.sign), _SURYA_COUNTABLE)
+    if after and before:
+        return [_surya_yoga(chart, _UBHAYACHARI, before, after)]
+    if after:
+        return [_surya_yoga(chart, _VESI, [], after)]
+    return [_surya_yoga(chart, _VASI, before, [])] if before else []
 
 
 def _surya_yoga(
     chart: SiderealContext,
-    sun: PlanetPosition,
     kind: YogaKind,
-    side: str,
-    others: list[PlanetPosition],
+    before: list[PlanetPosition],
+    after: list[PlanetPosition],
 ) -> YogaData:
-    description = f"Planets (other than the Moon) in the {side} from the Sun"
-    planets = [SUN] + [p.name for p in others]
-    houses = [sun.house] + [p.house for p in others]
-    return make_yoga(
-        chart,
-        kind,
-        display_name=f"{kind.name} ({description})",
-        description=description,
-        planets=planets,
-        houses=houses,
-        formation_rules=[
-            formation(f"surya.{kind.key}", description, _SRC_SURYA_TRIO, planets, houses)
-        ],
-    )
+    facts = [right_before(before, SUN)] if before else []
+    facts += [right_after(after, SUN)] if after else []
+    who = [chart.planets[SUN], *before, *after]
+    why = formation(f"surya.{kind.key}", _SRC_SURYA_TRIO, facts, who)
+    return make_yoga(chart, kind, [why])
 
 
 FAMILY = YogaFamily(kinds=(_VESI, _VASI, _UBHAYACHARI), rules=(("surya_yogas", rule_surya_yogas),))

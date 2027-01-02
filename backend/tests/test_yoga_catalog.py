@@ -40,6 +40,11 @@ def test_every_printed_yoga_is_the_catalogue_entry_it_claims_to_be() -> None:
             assert yoga.effects == kind.effects
 
 
+def test_everything_that_weakens_a_yoga_is_cited_too() -> None:
+    sources = {weakener.source for kind in CATALOG for weakener in kind.weakeners}
+    assert {s for s in sources if not CITATION.match(s)} == {"300IC Appendix I"}
+
+
 def test_every_classical_yoga_says_where_in_which_book_its_rule_is() -> None:
     uncited = {
         rule.source
@@ -57,9 +62,14 @@ def test_catalogue_keys_are_unique() -> None:
     assert len(keys) == len(set(keys))
 
 
+def test_names_are_unique_too() -> None:
+    names = [kind.name for kind in CATALOG]
+    assert len(names) == len(set(names))
+
+
 def test_a_yoga_never_prints_twice_in_one_chart() -> None:
     for chart in random_charts():
-        printed = [(yoga.key, yoga.display_name) for yoga in yogas_in(chart)]
+        printed = [(yoga.key, yoga.description) for yoga in yogas_in(chart)]
         assert len(printed) == len(set(printed))
 
 

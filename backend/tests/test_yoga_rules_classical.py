@@ -355,7 +355,7 @@ class TestVipareetaRajaYoga:
 
     def test_harsha_for_6th_lord_in_the_12th(self) -> None:
         yogas = yogas_for(AQUARIUS, {MOON: CAPRICORN})
-        vip = by_name(yogas, "Vipareeta Raja Yoga")
+        vip = by_name(yogas, "Harsha Vipareeta Raja Yoga")
         assert len(vip) == 1
         assert "vipareeta.harsha" in rule_ids(vip[0])
         assert vip[0].planets_involved == [MOON]
@@ -363,17 +363,17 @@ class TestVipareetaRajaYoga:
 
     def test_sarala_for_8th_lord_in_its_own_8th(self) -> None:
         yogas = yogas_for(ARIES, {MARS: SCORPIO})
-        vip = by_name(yogas, "Vipareeta Raja Yoga")
+        vip = by_name(yogas, "Sarala Vipareeta Raja Yoga")
         assert any("vipareeta.sarala" in rule_ids(y) for y in vip)
 
     def test_vimala_for_12th_lord_in_the_6th(self) -> None:
         yogas = yogas_for(TAURUS, {MARS: LIBRA})
-        vip = by_name(yogas, "Vipareeta Raja Yoga")
+        vip = by_name(yogas, "Vimala Vipareeta Raja Yoga")
         assert any("vipareeta.vimala" in rule_ids(y) for y in vip)
 
     def test_silent_when_dusthana_lords_avoid_dusthanas(self) -> None:
         names = names_for(CAPRICORN, {MERCURY: LIBRA, SUN: TAURUS, JUPITER: AQUARIUS})
-        assert "Vipareeta Raja Yoga" not in names
+        assert [name for name in names if "Vipareeta" in name] == []
 
 
 class TestParivartana:
@@ -382,19 +382,19 @@ class TestParivartana:
 
     def test_maha_parivartana_for_a_5_11_exchange(self) -> None:
         yogas = yogas_for(ARIES, {SATURN: LEO, SUN: AQUARIUS})
-        pari = by_name(yogas, "Parivartana Yoga")
+        pari = by_name(yogas, "Maha Parivartana Yoga")
         assert len(pari) == 1
         assert "parivartana.maha" in rule_ids(pari[0])
 
     def test_dainya_parivartana_when_a_dusthana_house_is_exchanged(self) -> None:
         yogas = yogas_for(ARIES, {MERCURY: LIBRA, VENUS: VIRGO})
-        pari = by_name(yogas, "Parivartana Yoga")
+        pari = by_name(yogas, "Dainya Parivartana Yoga")
         assert len(pari) == 1
         assert "parivartana.dainya" in rule_ids(pari[0])
 
     def test_khala_parivartana_when_the_3rd_house_is_exchanged(self) -> None:
         yogas = yogas_for(ARIES, {MERCURY: AQUARIUS, SATURN: GEMINI})
-        pari = by_name(yogas, "Parivartana Yoga")
+        pari = by_name(yogas, "Khala Parivartana Yoga")
         assert len(pari) == 1
         assert "parivartana.khala" in rule_ids(pari[0])
 

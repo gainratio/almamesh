@@ -3,9 +3,16 @@
 from __future__ import annotations
 
 from itertools import combinations
+from typing import NamedTuple
 
-from almamesh.constants.astrology import PlanetName
-from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaNature
+from almamesh.schemas.astrology import (
+    PlanetPosition,
+    SiderealContext,
+    YogaData,
+    YogaFact,
+    YogaNature,
+)
+from almamesh.yogas.facts import placed, ruler_placed, rules
 from almamesh.yogas.lordship import DUSTHANA_HOUSES, house_lord
 from almamesh.yogas.primitives import (
     CLASSICAL_SEVEN,
@@ -14,25 +21,26 @@ from almamesh.yogas.primitives import (
     formation,
     in_exchange,
     make_yoga,
-    ordinal,
 )
 
 _SRC_PARIVARTANA = "Phaladeepika 6.32"
-_SRC_DHANA = "300IC 133 (notes): contact between the lords of the 2nd, 5th, 9th and 11th"
+_SRC_DHANA = "300IC 133 (notes)"
 
 
-def _parivartana_kind(key: str, nature: YogaNature) -> YogaKind:
-    effects = "The two houses' agendas become interlocked and mutually felt"
-    return YogaKind(key, "Parivartana Yoga", "special", nature, effects)
+def _parivartana_kind(name: str, nature: YogaNature, effects: str) -> YogaKind:
+    key, full_name = f"parivartana_{name.lower()}", f"{name} Parivartana Yoga"
+    return YogaKind(key, full_name, "special", nature, effects)
 
 
-# Natures per Phaladeepika 6.32-34: Maha helps, Khala swings, Dainya troubles.
-_MAHA = _parivartana_kind("parivartana_maha", "supportive")
-_KHALA = _parivartana_kind("parivartana_khala", "mixed")
-_DAINYA = _parivartana_kind("parivartana_dainya", "challenging")
-_DHANA = YogaKind(
-    "dhana", "Dhana Yoga", "dhana", "supportive", "Wealth accumulation through the linked houses"
+# Phaladeepika 6.33-34: Maha helps, Khala swings, Dainya troubles.
+_MAHA = _parivartana_kind("Maha", "supportive", "Wealth, fine things, and influence")
+_KHALA = _parivartana_kind(
+    "Khala", "mixed", "Ups and downs: good fortune at some times, hardship at others"
 )
+_DAINYA = _parivartana_kind(
+    "Dainya", "challenging", "Setbacks, half-finished plans, and trouble from rivals"
+)
+_DHANA = YogaKind("dhana", "Dhana Yoga", "dhana", "supportive", "Earning money and building wealth")
 
 
 def _parivartana_subtype(houses: set[int]) -> tuple[YogaKind, str]:
@@ -41,6 +49,11 @@ def _parivartana_subtype(houses: set[int]) -> tuple[YogaKind, str]:
     if 3 in houses:
         return _KHALA, "khala"
     return _MAHA, "maha"
+
+
+def _swap(a: PlanetPosition, b: PlanetPosition) -> YogaFact:
+    houses = sorted((a.house, b.house))
+    return YogaFact(kind="swap_signs", planets=[a.name, b.name], houses=houses)
 
 
 def rule_parivartana(chart: SiderealContext) -> list[YogaData]:
@@ -53,108 +66,59 @@ def rule_parivartana(chart: SiderealContext) -> list[YogaData]:
 
 
 def _parivartana_yoga(chart: SiderealContext, a: PlanetPosition, b: PlanetPosition) -> YogaData:
-    houses = {a.house, b.house}
-    kind, subtype = _parivartana_subtype(houses)
-    description = (
-        f"{subtype.capitalize()} Parivartana: {a.name.value.capitalize()} and "
-        f"{b.name.value.capitalize()} exchange signs "
-        f"(houses {' and '.join(ordinal(h) for h in sorted(houses))})"
-    )
-    return make_yoga(
-        chart,
-        kind,
-        display_name=f"Parivartana Yoga ({description})",
-        description=description,
-        planets=[a.name, b.name],
-        houses=sorted(houses),
-        formation_rules=[
-            formation(
-                f"parivartana.{subtype}",
-                description,
-                _SRC_PARIVARTANA,
-                [a.name, b.name],
-                sorted(houses),
-            )
-        ],
-    )
+    kind, subtype = _parivartana_subtype({a.house, b.house})
+    why = formation(f"parivartana.{subtype}", _SRC_PARIVARTANA, [_swap(a, b)], [a, b])
+    return make_yoga(chart, kind, [why])
 
 
 _DHANA_PAIRS = ((2, 5), (2, 9), (2, 11), (5, 11), (9, 11))
 
 
-# (rule id, human detail, planets, houses) — the shape one dhana relation emits.
-_DhanaRelation = tuple[str, str, list[PlanetName], list[int]]
+class _Link(NamedTuple):
+    """One way the lords of two wealth houses are in contact."""
+
+    rule: str
+    facts: list[YogaFact]
+    lords: list[PlanetPosition]
 
 
-def _dhana_exchange_or_conjunction(
-    lord_a: PlanetPosition, lord_b: PlanetPosition, house_a: int, house_b: int
-) -> _DhanaRelation | None:
-    if lord_a.name == lord_b.name:
+def _dhana_pair(a: PlanetPosition, b: PlanetPosition, house_a: int, house_b: int) -> _Link | None:
+    if a.name == b.name:
         return None  # one graha lording both houses is no pair-relation
-    if lord_a.house == house_b and lord_b.house == house_a:
-        detail = f"lords of the {ordinal(house_a)} and {ordinal(house_b)} exchange houses"
-        return "dhana.lords_exchange", detail, [lord_a.name, lord_b.name], [house_a, house_b]
-    if lord_a.sign == lord_b.sign:
-        detail = (
-            f"{ordinal(house_a)} lord {lord_a.name.value.capitalize()} conjunct "
-            f"{ordinal(house_b)} lord {lord_b.name.value.capitalize()}"
-        )
-        houses = [house_a, house_b, lord_a.house]
-        return "dhana.lords_conjunction", detail, [lord_a.name, lord_b.name], houses
+    if a.house == house_b and b.house == house_a:
+        return _Link("dhana.lords_exchange", [_swap(a, b)], [a, b])
+    if a.sign == b.sign:
+        facts = [rules(a.name, [house_a]), rules(b.name, [house_b]), placed([a, b])]
+        return _Link("dhana.lords_conjunction", facts, [a, b])
     return None
 
 
-def _dhana_placement(
-    lord: PlanetPosition, own_house: int, other_house: int
-) -> _DhanaRelation | None:
+def _dhana_placement(lord: PlanetPosition, own_house: int, other_house: int) -> _Link | None:
     if lord.house != other_house:
         return None
-    detail = (
-        f"{ordinal(own_house)} lord {lord.name.value.capitalize()} in the {ordinal(other_house)}"
-    )
-    return "dhana.lord_placed", detail, [lord.name], sorted({own_house, other_house})
+    return _Link("dhana.lord_placed", [ruler_placed(lord, own_house)], [lord])
 
 
-def _dhana_relation(chart: SiderealContext, house_a: int, house_b: int) -> _DhanaRelation | None:
-    """Strongest dhana relation for one wealth-house pair, or None."""
-    lagna = chart.lagna.sign
-    lord_a = chart.planets[house_lord(house_a, lagna)]
-    lord_b = chart.planets[house_lord(house_b, lagna)]
+def _dhana_link(chart: SiderealContext, house_a: int, house_b: int) -> _Link | None:
+    """Strongest contact between the lords of one pair of wealth houses, or None."""
+    a, b = (chart.planets[house_lord(h, chart.lagna.sign)] for h in (house_a, house_b))
     return (
-        _dhana_exchange_or_conjunction(lord_a, lord_b, house_a, house_b)
-        or _dhana_placement(lord_a, house_a, house_b)
-        or _dhana_placement(lord_b, house_b, house_a)
+        _dhana_pair(a, b, house_a, house_b)
+        or _dhana_placement(a, house_a, house_b)
+        or _dhana_placement(b, house_b, house_a)
     )
+
+
+def _dhana_yoga(chart: SiderealContext, link: _Link, pair: tuple[int, int]) -> YogaData:
+    houses = [*pair, *(lord.house for lord in link.lords)]
+    why = formation(link.rule, _SRC_DHANA, link.facts, link.lords, houses)
+    return make_yoga(chart, _DHANA, [why])
 
 
 def rule_dhana(chart: SiderealContext) -> list[YogaData]:
-    """Associations among the wealth-house (2/5/9/11) lords (BPHS)."""
-    out: list[YogaData] = []
-    for house_a, house_b in _DHANA_PAIRS:
-        relation = _dhana_relation(chart, house_a, house_b)
-        if relation is None:
-            continue
-        rule_id, detail, planets, houses = relation
-        out.append(_dhana_yoga(chart, rule_id, detail, planets, houses))
-    return out
-
-
-def _dhana_yoga(
-    chart: SiderealContext,
-    rule_id: str,
-    detail: str,
-    planets: list[PlanetName],
-    houses: list[int],
-) -> YogaData:
-    return make_yoga(
-        chart,
-        _DHANA,
-        display_name=f"Dhana Yoga ({detail})",
-        description=detail,
-        planets=planets,
-        houses=houses,
-        formation_rules=[formation(rule_id, detail, _SRC_DHANA, planets, houses)],
-    )
+    """Associations among the wealth-house (2/5/9/11) lords."""
+    links = ((_dhana_link(chart, *houses), houses) for houses in _DHANA_PAIRS)
+    return [_dhana_yoga(chart, link, houses) for link, houses in links if link is not None]
 
 
 FAMILY = YogaFamily(

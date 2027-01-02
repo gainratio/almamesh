@@ -978,6 +978,7 @@
     "yoga_catalog_version": 1,
     "yogas": [
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [],
@@ -995,12 +996,25 @@
           "mitigating_factors": [],
           "status": "direct"
         },
-        "description": "Jupiter in a kendra from the Moon",
-        "display_name": "Gajakesari Yoga (Jupiter in the 1st from the Moon)",
-        "effects": "Lasting reputation, intelligence and virtuous standing",
+        "description": "Jupiter and the Moon are together in the 9th house.",
+        "display_name": "Gajakesari Yoga",
+        "effects": "Intelligence, a generous nature, and a good name that lasts",
         "formation_rules": [
           {
-            "description": "Jupiter in the 1st from the Moon",
+            "description": "Jupiter and the Moon are together in the 9th house.",
+            "facts": [
+              {
+                "houses": [
+                  9
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "jupiter",
+                  "moon"
+                ]
+              }
+            ],
             "houses": [
               9
             ],
@@ -1062,6 +1076,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
@@ -1079,12 +1094,45 @@
           "mitigating_factors": [],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Moon (kendra lord) and Jupiter (trikona lord) in conjunction)",
-        "effects": "Authority, rise and recognition",
+        "description": "The Moon rules the 4th house, Jupiter rules the 9th house, and the Moon and Jupiter are together in the 9th house.",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Moon (kendra lord) and Jupiter (trikona lord) in conjunction",
+            "description": "The Moon rules the 4th house, Jupiter rules the 9th house, and the Moon and Jupiter are together in the 9th house.",
+            "facts": [
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "moon"
+                ]
+              },
+              {
+                "houses": [
+                  9
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [
+                  9
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "moon",
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               4,
               9
@@ -1094,7 +1142,7 @@
               "moon"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "strong",
@@ -1148,6 +1196,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -1186,12 +1235,45 @@
           "mitigating_factors": [],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Venus (kendra lord) and Mars (trikona lord) in conjunction)",
-        "effects": "Authority, rise and recognition",
+        "description": "Venus rules the 7th house, Mars rules the 1st house, and Venus and Mars are together in the 1st house.",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Venus (kendra lord) and Mars (trikona lord) in conjunction",
+            "description": "Venus rules the 7th house, Mars rules the 1st house, and Venus and Mars are together in the 1st house.",
+            "facts": [
+              {
+                "houses": [
+                  7
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "venus"
+                ]
+              },
+              {
+                "houses": [
+                  1
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              },
+              {
+                "houses": [
+                  1
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "venus",
+                  "mars"
+                ]
+              }
+            ],
             "houses": [
               1,
               7
@@ -1201,7 +1283,7 @@
               "venus"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "strong",
@@ -1255,6 +1337,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "mahapurusha",
         "dasha_activation": {
           "aspect_links": [
@@ -1281,12 +1364,24 @@
           "mitigating_factors": [],
           "status": "direct"
         },
-        "description": "Pancha Mahapurusha: the graha in a kendra from lagna in own/exaltation sign",
-        "display_name": "Ruchaka Yoga (Mars own in the 1st)",
-        "effects": "Courage, command and martial accomplishment",
+        "description": "Mars is in its own sign in the 1st house.",
+        "display_name": "Ruchaka Yoga",
+        "effects": "Courage, bold action, and leading others",
         "formation_rules": [
           {
-            "description": "Mars own in the 1st (kendra from lagna, own/exaltation sign)",
+            "description": "Mars is in its own sign in the 1st house.",
+            "facts": [
+              {
+                "houses": [
+                  1
+                ],
+                "kind": "is_at_home",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              }
+            ],
             "houses": [
               1
             ],
@@ -1332,6 +1427,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "dhana",
         "dasha_activation": {
           "aspect_links": [],
@@ -1340,12 +1436,25 @@
           "mitigating_factors": [],
           "status": "dormant"
         },
-        "description": "11th lord Saturn in the 2nd",
-        "display_name": "Dhana Yoga (11th lord Saturn in the 2nd)",
-        "effects": "Wealth accumulation through the linked houses",
+        "description": "Saturn rules the 11th house and is in the 2nd house.",
+        "display_name": "Dhana Yoga",
+        "effects": "Earning money and building wealth",
         "formation_rules": [
           {
-            "description": "11th lord Saturn in the 2nd",
+            "description": "Saturn rules the 11th house and is in the 2nd house.",
+            "facts": [
+              {
+                "houses": [
+                  11,
+                  2
+                ],
+                "kind": "ruler_is_in",
+                "other": null,
+                "planets": [
+                  "saturn"
+                ]
+              }
+            ],
             "houses": [
               2,
               11
@@ -1354,7 +1463,7 @@
               "saturn"
             ],
             "rule": "dhana.lord_placed",
-            "source": "300IC 133 (notes): contact between the lords of the 2nd, 5th, 9th and 11th"
+            "source": "300IC 133 (notes)"
           }
         ],
         "grade": "moderate",
@@ -1393,6 +1502,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "dhana",
         "dasha_activation": {
           "aspect_links": [],
@@ -1401,12 +1511,25 @@
           "mitigating_factors": [],
           "status": "dormant"
         },
-        "description": "5th lord Sun in the 11th",
-        "display_name": "Dhana Yoga (5th lord Sun in the 11th)",
-        "effects": "Wealth accumulation through the linked houses",
+        "description": "The Sun rules the 5th house and is in the 11th house.",
+        "display_name": "Dhana Yoga",
+        "effects": "Earning money and building wealth",
         "formation_rules": [
           {
-            "description": "5th lord Sun in the 11th",
+            "description": "The Sun rules the 5th house and is in the 11th house.",
+            "facts": [
+              {
+                "houses": [
+                  5,
+                  11
+                ],
+                "kind": "ruler_is_in",
+                "other": null,
+                "planets": [
+                  "sun"
+                ]
+              }
+            ],
             "houses": [
               5,
               11
@@ -1415,7 +1538,7 @@
               "sun"
             ],
             "rule": "dhana.lord_placed",
-            "source": "300IC 133 (notes): contact between the lords of the 2nd, 5th, 9th and 11th"
+            "source": "300IC 133 (notes)"
           }
         ],
         "grade": "moderate",
@@ -1454,6 +1577,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -1484,12 +1608,53 @@
           ],
           "status": "direct"
         },
-        "description": "Debilitation of Mercury is cancelled",
-        "display_name": "Neecha Bhanga Raja Yoga (debilitated Mercury cancelled: 2 condition(s))",
-        "effects": "Weakness transformed into eventual rise",
+        "description": "Mercury is in its weakest sign in the 12th house. Jupiter rules the sign Mercury is in and Jupiter is in the same sign as the Moon. The sign Mercury is in is where Venus is strongest and Venus is in an angle of the chart (the 1st house).",
+        "display_name": "Neecha Bhanga Raja Yoga",
+        "effects": "A weakness that is made good, and a rise to a high position",
         "formation_rules": [
           {
-            "description": "Dispositor Jupiter of debilitated Mercury is in a kendra (9th) from Moon",
+            "description": "Mercury is in its weakest sign in the 12th house.",
+            "facts": [
+              {
+                "houses": [
+                  12
+                ],
+                "kind": "is_debilitated",
+                "other": null,
+                "planets": [
+                  "mercury"
+                ]
+              }
+            ],
+            "houses": [
+              12
+            ],
+            "planets": [
+              "mercury"
+            ],
+            "rule": "neecha_bhanga.debilitated",
+            "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
+          },
+          {
+            "description": "Jupiter rules the sign Mercury is in and Jupiter is in the same sign as the Moon.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "rules_sign_of",
+                "other": "mercury",
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_with",
+                "other": "moon",
+                "planets": [
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               9,
               12
@@ -1502,7 +1667,27 @@
             "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
           },
           {
-            "description": "Venus (exalted in Pisces, the debilitation sign) is in a kendra (1st) from Lagna",
+            "description": "The sign Mercury is in is where Venus is strongest and Venus is in an angle of the chart (the 1st house).",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "strongest_in_sign_of",
+                "other": "mercury",
+                "planets": [
+                  "venus"
+                ]
+              },
+              {
+                "houses": [
+                  1
+                ],
+                "kind": "is_in_angle",
+                "other": null,
+                "planets": [
+                  "venus"
+                ]
+              }
+            ],
             "houses": [
               1,
               12
@@ -1582,78 +1767,82 @@
         "tradition": "classical"
       },
       {
-        "category": "dosha",
+        "cancellations": [],
+        "category": "raja",
         "dasha_activation": {
-          "aspect_links": [
-            {
-              "house_offset": 1,
-              "level": "maha",
-              "lord": "jupiter",
-              "target": "moon"
-            },
-            {
-              "house_offset": 1,
-              "level": "antar",
-              "lord": "jupiter",
-              "target": "moon"
-            }
-          ],
+          "aspect_links": [],
           "direct_lords": [],
           "dispositor_chains": [],
           "mitigating_factors": [],
-          "status": "indirect"
+          "status": "dormant"
         },
-        "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-        "display_name": "Kemadruma Yoga (No planet (other than the Sun) in the 2nd or 12th from the Moon)",
-        "effects": "An unsupported Moon: struggles unless cancelled elsewhere",
+        "description": "Mercury rules the 6th house and is in the 12th house.",
+        "display_name": "Harsha Vipareeta Raja Yoga",
+        "effects": "Happiness, good fortune, and getting the better of rivals",
         "formation_rules": [
           {
-            "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
+            "description": "Mercury rules the 6th house and is in the 12th house.",
+            "facts": [
+              {
+                "houses": [
+                  6,
+                  12
+                ],
+                "kind": "ruler_is_in",
+                "other": null,
+                "planets": [
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
-              9
+              6,
+              12
             ],
             "planets": [
-              "moon"
+              "mercury"
             ],
-            "rule": "chandra.kemadruma",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+            "rule": "vipareeta.harsha",
+            "source": "Phaladeepika 6.57; 300IC 105-107"
           }
         ],
         "grade": "weak",
         "houses_involved": [
-          9
+          6,
+          12
         ],
-        "key": "kemadruma",
+        "key": "vipareeta_harsha",
         "max_favorable": 3,
-        "max_unfavorable": 2,
-        "name": "Kemadruma Yoga",
-        "nature": "challenging",
-        "net_marks": -1,
-        "planetary_signature": "moon_h9",
+        "max_unfavorable": 3,
+        "name": "Harsha Vipareeta Raja Yoga",
+        "nature": "supportive",
+        "net_marks": -2,
+        "planetary_signature": "mercury_h6_h12",
         "planets_involved": [
-          "moon"
+          "mercury"
         ],
         "strength_factors": [
           {
             "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
             "factor_type": "dignity",
-            "mark": 0,
-            "planet": "moon",
-            "value": "neutral"
+            "mark": -1,
+            "planet": "mercury",
+            "value": "debilitated"
           },
           {
             "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
             "factor_type": "house_class",
             "mark": -1,
-            "planet": "moon",
-            "value": "trikona (house 9)"
+            "planet": "mercury",
+            "value": "dusthana (house 12)"
           }
         ],
-        "strength_pct": 20.0,
+        "strength_pct": 16.67,
         "strength_tier": "structural",
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "surya",
         "dasha_activation": {
           "aspect_links": [],
@@ -1662,12 +1851,22 @@
           "mitigating_factors": [],
           "status": "dormant"
         },
-        "description": "Planets (other than the Moon) in the 2nd from the Sun",
-        "display_name": "Vesi Yoga (Planets (other than the Moon) in the 2nd from the Sun)",
-        "effects": "Balanced fortunes, eloquence and supportive circumstances",
+        "description": "Mercury is in the sign right after the Sun.",
+        "display_name": "Vesi Yoga",
+        "effects": "Being truthful and content, with little money; the opposite when harsh planets form it",
         "formation_rules": [
           {
-            "description": "Planets (other than the Moon) in the 2nd from the Sun",
+            "description": "Mercury is in the sign right after the Sun.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "is_right_after",
+                "other": "sun",
+                "planets": [
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
               11,
               12
@@ -1731,75 +1930,167 @@
         "tradition": "classical"
       },
       {
-        "category": "raja",
+        "cancellations": [
+          {
+            "description": "The Moon and Jupiter are together in the 9th house.",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  9
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "moon",
+                  "jupiter"
+                ]
+              }
+            ],
+            "rule": "kemadruma.with_moon",
+            "source": "BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3"
+          },
+          {
+            "description": "Mars and Venus are in an angle of the chart (the 1st house).",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  1
+                ],
+                "kind": "share_angle",
+                "other": null,
+                "planets": [
+                  "mars",
+                  "venus"
+                ]
+              }
+            ],
+            "rule": "kemadruma.planet_in_angle",
+            "source": "BPHS 37.11-13; 300IC 5"
+          },
+          {
+            "description": "Mercury is in an angle from the Moon (the 4th sign from it).",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "is_in_angle_from",
+                "other": "moon",
+                "planets": [
+                  "mercury"
+                ]
+              }
+            ],
+            "rule": "kemadruma.angle_from_moon",
+            "source": "Phaladeepika 6.5; 300IC 5"
+          }
+        ],
+        "category": "dosha",
         "dasha_activation": {
-          "aspect_links": [],
+          "aspect_links": [
+            {
+              "house_offset": 1,
+              "level": "maha",
+              "lord": "jupiter",
+              "target": "moon"
+            },
+            {
+              "house_offset": 1,
+              "level": "antar",
+              "lord": "jupiter",
+              "target": "moon"
+            }
+          ],
           "direct_lords": [],
           "dispositor_chains": [],
           "mitigating_factors": [],
-          "status": "dormant"
+          "status": "indirect"
         },
-        "description": "Harsha: the 6th lord Mercury placed in the 12th (dusthana)",
-        "display_name": "Vipareeta Raja Yoga (Harsha: the 6th lord Mercury placed in the 12th (dusthana))",
-        "effects": "Rise precipitated through adversity and its reversal",
+        "description": "No planet is in the sign right before or right after the Moon (the Sun, Rahu, and Ketu do not count).",
+        "display_name": "Kemadruma Yoga",
+        "effects": "Hard times, money worries, and little support",
         "formation_rules": [
           {
-            "description": "Harsha: the 6th lord Mercury placed in the 12th (dusthana)",
+            "description": "No planet is in the sign right before or right after the Moon (the Sun, Rahu, and Ketu do not count).",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "nobody_beside",
+                "other": "moon",
+                "planets": []
+              }
+            ],
             "houses": [
-              6,
-              12
+              9
             ],
             "planets": [
-              "mercury"
+              "moon"
             ],
-            "rule": "vipareeta.harsha",
-            "source": "Phaladeepika 6.57; 300IC 105-107"
+            "rule": "chandra.kemadruma",
+            "source": "Phaladeepika 6.5; BPHS 37.7-13"
           }
         ],
         "grade": "weak",
         "houses_involved": [
-          6,
-          12
+          9
         ],
-        "key": "vipareeta_harsha",
+        "key": "kemadruma",
         "max_favorable": 3,
-        "max_unfavorable": 3,
-        "name": "Vipareeta Raja Yoga",
-        "nature": "mixed",
-        "net_marks": -2,
-        "planetary_signature": "mercury_h6_h12",
+        "max_unfavorable": 2,
+        "name": "Kemadruma Yoga",
+        "nature": "challenging",
+        "net_marks": -1,
+        "planetary_signature": "moon_h9",
         "planets_involved": [
-          "mercury"
+          "moon"
         ],
         "strength_factors": [
           {
             "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
             "factor_type": "dignity",
-            "mark": -1,
-            "planet": "mercury",
-            "value": "debilitated"
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
           },
           {
             "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
             "factor_type": "house_class",
             "mark": -1,
-            "planet": "mercury",
-            "value": "dusthana (house 12)"
+            "planet": "moon",
+            "value": "trikona (house 9)"
           }
         ],
-        "strength_pct": 16.67,
+        "strength_pct": 20.0,
         "strength_tier": "structural",
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "nabhasa",
         "dasha_activation": null,
-        "description": "The seven planets fill 5 signs",
-        "display_name": "Pasha Yoga (The seven planets fill 5 signs)",
-        "effects": "Skill and talk, with many ties",
+        "description": "The seven planets are spread over 5 signs.",
+        "display_name": "Pasha Yoga",
+        "effects": "Skill at work and many helpers, but also being tied down",
         "formation_rules": [
           {
-            "description": "The seven planets fill 5 signs",
+            "description": "The seven planets are spread over 5 signs.",
+            "facts": [
+              {
+                "houses": [
+                  1,
+                  2,
+                  9,
+                  11,
+                  12
+                ],
+                "kind": "spread_over_signs",
+                "other": null,
+                "planets": []
+              }
+            ],
             "houses": [
               1,
               2,
@@ -2941,6 +3232,7 @@
     "yoga_catalog_version": 1,
     "yogas": [
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [
@@ -2990,12 +3282,24 @@
           ],
           "status": "indirect"
         },
-        "description": "The 10th from Lagna or Moon occupied by benefics alone",
-        "display_name": "Amala Yoga (a stainless 10th: benefics only)",
-        "effects": "Lasting, unblemished reputation through righteous deeds",
+        "description": "Only helpful planets are in the 10th house (Venus).",
+        "display_name": "Amala Yoga",
+        "effects": "A kind, honest character and a good name",
         "formation_rules": [
           {
-            "description": "Only benefics in the 10th from Lagna",
+            "description": "Only helpful planets are in the 10th house (Venus).",
+            "facts": [
+              {
+                "houses": [
+                  10
+                ],
+                "kind": "only_helpful_in_house",
+                "other": null,
+                "planets": [
+                  "venus"
+                ]
+              }
+            ],
             "houses": [
               10
             ],
@@ -3041,6 +3345,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "mahapurusha",
         "dasha_activation": {
           "aspect_links": [
@@ -3090,12 +3395,24 @@
           ],
           "status": "indirect"
         },
-        "description": "Pancha Mahapurusha: the graha in a kendra from lagna in own/exaltation sign",
-        "display_name": "Malavya Yoga (Venus own in the 10th)",
-        "effects": "Refinement, comforts and artistic grace",
+        "description": "Venus is in its own sign in the 10th house.",
+        "display_name": "Malavya Yoga",
+        "effects": "Comfort, pleasure, learning, and a happy home",
         "formation_rules": [
           {
-            "description": "Venus own in the 10th (kendra from lagna, own/exaltation sign)",
+            "description": "Venus is in its own sign in the 10th house.",
+            "facts": [
+              {
+                "houses": [
+                  10
+                ],
+                "kind": "is_at_home",
+                "other": null,
+                "planets": [
+                  "venus"
+                ]
+              }
+            ],
             "houses": [
               10
             ],
@@ -3141,6 +3458,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "chandra",
         "dasha_activation": {
           "aspect_links": [
@@ -3190,12 +3508,30 @@
           ],
           "status": "direct"
         },
-        "description": "Planets (other than the Sun) on both sides of the Moon",
-        "display_name": "Durudhara Yoga (Planets (other than the Sun) on both sides of the Moon)",
-        "effects": "Resources and supportive company on both sides",
+        "description": "Mercury is in the sign right before the Moon and Saturn is in the sign right after the Moon.",
+        "display_name": "Durudhara Yoga",
+        "effects": "Comfort, wealth, generosity, and loyal helpers",
         "formation_rules": [
           {
-            "description": "Planets (other than the Sun) on both sides of the Moon",
+            "description": "Mercury is in the sign right before the Moon and Saturn is in the sign right after the Moon.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "is_right_before",
+                "other": "moon",
+                "planets": [
+                  "mercury"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_right_after",
+                "other": "moon",
+                "planets": [
+                  "saturn"
+                ]
+              }
+            ],
             "houses": [
               1,
               2,
@@ -3284,6 +3620,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -3339,12 +3676,44 @@
           ],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Saturn (kendra lord) and Mars (trikona lord) in mutual_aspect)",
-        "effects": "Authority, rise and recognition",
+        "description": "Saturn rules the 7th house, Mars rules the 4th and 9th houses, and Saturn and Mars look at each other (a mutual aspect).",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Saturn (kendra lord) and Mars (trikona lord) in mutual_aspect",
+            "description": "Saturn rules the 7th house, Mars rules the 4th and 9th houses, and Saturn and Mars look at each other (a mutual aspect).",
+            "facts": [
+              {
+                "houses": [
+                  7
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "saturn"
+                ]
+              },
+              {
+                "houses": [
+                  4,
+                  9
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "look_at_each_other",
+                "other": null,
+                "planets": [
+                  "saturn",
+                  "mars"
+                ]
+              }
+            ],
             "houses": [
               3,
               4,
@@ -3357,7 +3726,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "moderate",
@@ -3428,6 +3797,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "surya",
         "dasha_activation": {
           "aspect_links": [
@@ -3470,12 +3840,22 @@
           ],
           "status": "direct"
         },
-        "description": "Planets (other than the Moon) in the 2nd from the Sun",
-        "display_name": "Vesi Yoga (Planets (other than the Moon) in the 2nd from the Sun)",
-        "effects": "Balanced fortunes, eloquence and supportive circumstances",
+        "description": "Mercury is in the sign right after the Sun.",
+        "display_name": "Vesi Yoga",
+        "effects": "Being truthful and content, with little money; the opposite when harsh planets form it",
         "formation_rules": [
           {
-            "description": "Planets (other than the Moon) in the 2nd from the Sun",
+            "description": "Mercury is in the sign right after the Sun.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "is_right_after",
+                "other": "sun",
+                "planets": [
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
               1,
               12
@@ -3539,6 +3919,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -3602,12 +3983,53 @@
           ],
           "status": "indirect"
         },
-        "description": "Debilitation of Mars is cancelled",
-        "display_name": "Neecha Bhanga Raja Yoga (debilitated Mars cancelled: 1 condition(s))",
-        "effects": "Weakness transformed into eventual rise",
+        "description": "Mars is in its weakest sign in the 12th house. The Moon rules the sign Mars is in and the Moon is in the same sign as the Moon.",
+        "display_name": "Neecha Bhanga Raja Yoga",
+        "effects": "A weakness that is made good, and a rise to a high position",
         "formation_rules": [
           {
-            "description": "Dispositor Moon of debilitated Mars is in a kendra (2nd) from Moon",
+            "description": "Mars is in its weakest sign in the 12th house.",
+            "facts": [
+              {
+                "houses": [
+                  12
+                ],
+                "kind": "is_debilitated",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              }
+            ],
+            "houses": [
+              12
+            ],
+            "planets": [
+              "mars"
+            ],
+            "rule": "neecha_bhanga.debilitated",
+            "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
+          },
+          {
+            "description": "The Moon rules the sign Mars is in and the Moon is in the same sign as the Moon.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "rules_sign_of",
+                "other": "mars",
+                "planets": [
+                  "moon"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_with",
+                "other": "moon",
+                "planets": [
+                  "moon"
+                ]
+              }
+            ],
             "houses": [
               2,
               12
@@ -3678,6 +4100,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -3719,12 +4142,44 @@
           ],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Mars (kendra lord) and Jupiter (trikona lord) in mutual_aspect)",
-        "effects": "Authority, rise and recognition",
+        "description": "Mars rules the 4th and 9th houses, Jupiter rules the 5th house, and Mars and Jupiter look at each other (a mutual aspect).",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Mars (kendra lord) and Jupiter (trikona lord) in mutual_aspect",
+            "description": "Mars rules the 4th and 9th houses, Jupiter rules the 5th house, and Mars and Jupiter look at each other (a mutual aspect).",
+            "facts": [
+              {
+                "houses": [
+                  4,
+                  9
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              },
+              {
+                "houses": [
+                  5
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "look_at_each_other",
+                "other": null,
+                "planets": [
+                  "mars",
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               4,
               5,
@@ -3737,7 +4192,7 @@
               "mars"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "weak",
@@ -3808,6 +4263,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -3848,12 +4304,43 @@
           ],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Sun (kendra lord) and Jupiter (trikona lord) in mutual_aspect)",
-        "effects": "Authority, rise and recognition",
+        "description": "The Sun rules the 1st house, Jupiter rules the 5th house, and the Sun and Jupiter look at each other (a mutual aspect).",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Sun (kendra lord) and Jupiter (trikona lord) in mutual_aspect",
+            "description": "The Sun rules the 1st house, Jupiter rules the 5th house, and the Sun and Jupiter look at each other (a mutual aspect).",
+            "facts": [
+              {
+                "houses": [
+                  1
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "sun"
+                ]
+              },
+              {
+                "houses": [
+                  5
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "look_at_each_other",
+                "other": null,
+                "planets": [
+                  "sun",
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               1,
               5,
@@ -3865,7 +4352,7 @@
               "sun"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "weak",
@@ -3928,6 +4415,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -3996,12 +4484,46 @@
           ],
           "status": "indirect"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Sun (kendra lord) and Mars (trikona lord) in conjunction)",
-        "effects": "Authority, rise and recognition",
+        "description": "The Sun rules the 1st house, Mars rules the 4th and 9th houses, and the Sun and Mars are together in the 12th house.",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Sun (kendra lord) and Mars (trikona lord) in conjunction",
+            "description": "The Sun rules the 1st house, Mars rules the 4th and 9th houses, and the Sun and Mars are together in the 12th house.",
+            "facts": [
+              {
+                "houses": [
+                  1
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "sun"
+                ]
+              },
+              {
+                "houses": [
+                  4,
+                  9
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              },
+              {
+                "houses": [
+                  12
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "sun",
+                  "mars"
+                ]
+              }
+            ],
             "houses": [
               1,
               4,
@@ -4013,7 +4535,7 @@
               "sun"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "weak",
@@ -4076,6 +4598,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
@@ -4100,12 +4623,25 @@
           ],
           "status": "direct"
         },
-        "description": "Sarala: the 8th lord Jupiter placed in the 6th (dusthana)",
-        "display_name": "Vipareeta Raja Yoga (Sarala: the 8th lord Jupiter placed in the 6th (dusthana))",
-        "effects": "Rise precipitated through adversity and its reversal",
+        "description": "Jupiter rules the 8th house and is in the 6th house.",
+        "display_name": "Sarala Vipareeta Raja Yoga",
+        "effects": "Courage, learning, and finishing what one starts",
         "formation_rules": [
           {
-            "description": "Sarala: the 8th lord Jupiter placed in the 6th (dusthana)",
+            "description": "Jupiter rules the 8th house and is in the 6th house.",
+            "facts": [
+              {
+                "houses": [
+                  8,
+                  6
+                ],
+                "kind": "ruler_is_in",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               6,
               8
@@ -4125,8 +4661,8 @@
         "key": "vipareeta_sarala",
         "max_favorable": 3,
         "max_unfavorable": 3,
-        "name": "Vipareeta Raja Yoga",
-        "nature": "mixed",
+        "name": "Sarala Vipareeta Raja Yoga",
+        "nature": "supportive",
         "net_marks": -1,
         "planetary_signature": "jupiter_h6_h8",
         "planets_involved": [
@@ -4160,6 +4696,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -4212,12 +4749,25 @@
           ],
           "status": "indirect"
         },
-        "description": "Mars lords both a kendra and a trikona (4th and 9th)",
-        "display_name": "Mars is Yogakaraka (Mars lords both a kendra and a trikona (4th and 9th))",
-        "effects": "A single graha empowered to confer rank and fortune",
+        "description": "Mars rules the 4th and 9th houses.",
+        "display_name": "Yogakaraka",
+        "effects": "One planet that can bring both rank and good fortune",
         "formation_rules": [
           {
-            "description": "Mars lords both a kendra and a trikona (4th and 9th)",
+            "description": "Mars rules the 4th and 9th houses.",
+            "facts": [
+              {
+                "houses": [
+                  4,
+                  9
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              }
+            ],
             "houses": [
               4,
               9
@@ -4226,7 +4776,7 @@
               "mars"
             ],
             "rule": "yogakaraka.kendra_trikona_lord",
-            "source": "BPHS ch. 34: one graha lording a kendra and a trikona"
+            "source": "BPHS ch. 34"
           }
         ],
         "grade": "weak",
@@ -4272,14 +4822,30 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "nabhasa",
         "dasha_activation": null,
-        "description": "The seven planets fill 6 signs",
-        "display_name": "Dama Yoga (The seven planets fill 6 signs)",
-        "effects": "Fair earnings and helping others",
+        "description": "The seven planets are spread over 6 signs.",
+        "display_name": "Dama Yoga",
+        "effects": "Helping others, and wealth earned honestly",
         "formation_rules": [
           {
-            "description": "The seven planets fill 6 signs",
+            "description": "The seven planets are spread over 6 signs.",
+            "facts": [
+              {
+                "houses": [
+                  1,
+                  2,
+                  3,
+                  6,
+                  10,
+                  12
+                ],
+                "kind": "spread_over_signs",
+                "other": null,
+                "planets": []
+              }
+            ],
             "houses": [
               1,
               2,
@@ -5432,6 +5998,7 @@
     "yoga_catalog_version": 1,
     "yogas": [
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [],
@@ -5461,12 +6028,24 @@
           ],
           "status": "direct"
         },
-        "description": "The 10th from Lagna or Moon occupied by benefics alone",
-        "display_name": "Amala Yoga (a stainless 10th: benefics only)",
-        "effects": "Lasting, unblemished reputation through righteous deeds",
+        "description": "Only helpful planets are in the 10th house (Jupiter).",
+        "display_name": "Amala Yoga",
+        "effects": "A kind, honest character and a good name",
         "formation_rules": [
           {
-            "description": "Only benefics in the 10th from Lagna",
+            "description": "Only helpful planets are in the 10th house (Jupiter).",
+            "facts": [
+              {
+                "houses": [
+                  10
+                ],
+                "kind": "only_helpful_in_house",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               10
             ],
@@ -5512,6 +6091,143 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
+        "category": "special",
+        "dasha_activation": {
+          "aspect_links": [],
+          "direct_lords": [
+            {
+              "level": "pratyantar",
+              "lord": "moon"
+            }
+          ],
+          "dispositor_chains": [
+            {
+              "chain": [
+                "jupiter",
+                "venus",
+                "mercury"
+              ],
+              "level": "maha",
+              "lord": "jupiter"
+            },
+            {
+              "chain": [
+                "rahu",
+                "saturn",
+                "jupiter",
+                "venus",
+                "mercury"
+              ],
+              "level": "antar",
+              "lord": "rahu"
+            }
+          ],
+          "mitigating_factors": [
+            {
+              "house": null,
+              "kind": "combust",
+              "planet": "mercury"
+            },
+            {
+              "house": null,
+              "kind": "lagna_near_cusp",
+              "planet": null
+            }
+          ],
+          "status": "direct"
+        },
+        "description": "The Moon and Mercury are in each other's signs, which ties the 11th and 12th houses together.",
+        "display_name": "Dainya Parivartana Yoga",
+        "effects": "Setbacks, half-finished plans, and trouble from rivals",
+        "formation_rules": [
+          {
+            "description": "The Moon and Mercury are in each other's signs, which ties the 11th and 12th houses together.",
+            "facts": [
+              {
+                "houses": [
+                  11,
+                  12
+                ],
+                "kind": "swap_signs",
+                "other": null,
+                "planets": [
+                  "moon",
+                  "mercury"
+                ]
+              }
+            ],
+            "houses": [
+              11,
+              12
+            ],
+            "planets": [
+              "mercury",
+              "moon"
+            ],
+            "rule": "parivartana.dainya",
+            "source": "Phaladeepika 6.32"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          11,
+          12
+        ],
+        "key": "parivartana_dainya",
+        "max_favorable": 6,
+        "max_unfavorable": 5,
+        "name": "Dainya Parivartana Yoga",
+        "nature": "challenging",
+        "net_marks": 2,
+        "planetary_signature": "mercury_moon_h11_h12",
+        "planets_involved": [
+          "mercury",
+          "moon"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "mercury",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "mercury",
+            "value": "dusthana (house 12)"
+          },
+          {
+            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
+            "factor_type": "combustion",
+            "mark": 1,
+            "planet": "mercury",
+            "value": "combust (5.27 deg from the Sun)"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "moon",
+            "value": "upachaya (house 11)"
+          }
+        ],
+        "strength_pct": 63.64,
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "cancellations": [],
         "category": "chandra",
         "dasha_activation": {
           "aspect_links": [],
@@ -5550,12 +6266,30 @@
           ],
           "status": "direct"
         },
-        "description": "Planets (other than the Sun) on both sides of the Moon",
-        "display_name": "Durudhara Yoga (Planets (other than the Sun) on both sides of the Moon)",
-        "effects": "Resources and supportive company on both sides",
+        "description": "Jupiter is in the sign right before the Moon and Mercury is in the sign right after the Moon.",
+        "display_name": "Durudhara Yoga",
+        "effects": "Comfort, wealth, generosity, and loyal helpers",
         "formation_rules": [
           {
-            "description": "Planets (other than the Sun) on both sides of the Moon",
+            "description": "Jupiter is in the sign right before the Moon and Mercury is in the sign right after the Moon.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "is_right_before",
+                "other": "moon",
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_right_after",
+                "other": "moon",
+                "planets": [
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
               10,
               11,
@@ -5644,127 +6378,7 @@
         "tradition": "classical"
       },
       {
-        "category": "special",
-        "dasha_activation": {
-          "aspect_links": [],
-          "direct_lords": [
-            {
-              "level": "pratyantar",
-              "lord": "moon"
-            }
-          ],
-          "dispositor_chains": [
-            {
-              "chain": [
-                "jupiter",
-                "venus",
-                "mercury"
-              ],
-              "level": "maha",
-              "lord": "jupiter"
-            },
-            {
-              "chain": [
-                "rahu",
-                "saturn",
-                "jupiter",
-                "venus",
-                "mercury"
-              ],
-              "level": "antar",
-              "lord": "rahu"
-            }
-          ],
-          "mitigating_factors": [
-            {
-              "house": null,
-              "kind": "combust",
-              "planet": "mercury"
-            },
-            {
-              "house": null,
-              "kind": "lagna_near_cusp",
-              "planet": null
-            }
-          ],
-          "status": "direct"
-        },
-        "description": "Dainya Parivartana: Moon and Mercury exchange signs (houses 11th and 12th)",
-        "display_name": "Parivartana Yoga (Dainya Parivartana: Moon and Mercury exchange signs (houses 11th and 12th))",
-        "effects": "The two houses' agendas become interlocked and mutually felt",
-        "formation_rules": [
-          {
-            "description": "Dainya Parivartana: Moon and Mercury exchange signs (houses 11th and 12th)",
-            "houses": [
-              11,
-              12
-            ],
-            "planets": [
-              "mercury",
-              "moon"
-            ],
-            "rule": "parivartana.dainya",
-            "source": "Phaladeepika 6.32"
-          }
-        ],
-        "grade": "moderate",
-        "houses_involved": [
-          11,
-          12
-        ],
-        "key": "parivartana_dainya",
-        "max_favorable": 6,
-        "max_unfavorable": 5,
-        "name": "Parivartana Yoga",
-        "nature": "challenging",
-        "net_marks": 2,
-        "planetary_signature": "mercury_moon_h11_h12",
-        "planets_involved": [
-          "mercury",
-          "moon"
-        ],
-        "strength_factors": [
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "mercury",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": 1,
-            "planet": "mercury",
-            "value": "dusthana (house 12)"
-          },
-          {
-            "basis": "Asta (combustion) within the classical orb of the Sun (Surya-Siddhanta tradition; B.V. Raman, Graha and Bhava Balas)",
-            "factor_type": "combustion",
-            "mark": 1,
-            "planet": "mercury",
-            "value": "combust (5.27 deg from the Sun)"
-          },
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "moon",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": 0,
-            "planet": "moon",
-            "value": "upachaya (house 11)"
-          }
-        ],
-        "strength_pct": 63.64,
-        "strength_tier": "structural",
-        "tradition": "classical"
-      },
-      {
+        "cancellations": [],
         "category": "surya",
         "dasha_activation": {
           "aspect_links": [
@@ -5805,12 +6419,22 @@
           ],
           "status": "indirect"
         },
-        "description": "Planets (other than the Moon) in the 12th from the Sun",
-        "display_name": "Vasi Yoga (Planets (other than the Moon) in the 12th from the Sun)",
-        "effects": "Balanced fortunes, eloquence and supportive circumstances",
+        "description": "Venus is in the sign right before the Sun.",
+        "display_name": "Vasi Yoga",
+        "effects": "Skill, generosity, learning, and a good name; the opposite when harsh planets form it",
         "formation_rules": [
           {
-            "description": "Planets (other than the Moon) in the 12th from the Sun",
+            "description": "Venus is in the sign right before the Sun.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "is_right_before",
+                "other": "sun",
+                "planets": [
+                  "venus"
+                ]
+              }
+            ],
             "houses": [
               11,
               12
@@ -5874,6 +6498,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [],
@@ -5922,12 +6547,25 @@
           ],
           "status": "indirect"
         },
-        "description": "Sun-Mercury conjunction",
-        "display_name": "Budha-Aditya Yoga (Sun and Mercury conjunct in Cancer (the 12th))",
-        "effects": "Sharp intellect, administrative and communicative skill",
+        "description": "The Sun and Mercury are together in the 12th house.",
+        "display_name": "Budha-Aditya Yoga",
+        "effects": "A clever, skilful mind and a good name",
         "formation_rules": [
           {
-            "description": "Sun and Mercury conjunct in Cancer (the 12th)",
+            "description": "The Sun and Mercury are together in the 12th house.",
+            "facts": [
+              {
+                "houses": [
+                  12
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "sun",
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
               12
             ],
@@ -5996,6 +6634,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
@@ -6004,12 +6643,25 @@
           "mitigating_factors": [],
           "status": "dormant"
         },
-        "description": "Mars lords both a kendra and a trikona (4th and 9th)",
-        "display_name": "Mars is Yogakaraka (Mars lords both a kendra and a trikona (4th and 9th))",
-        "effects": "A single graha empowered to confer rank and fortune",
+        "description": "Mars rules the 4th and 9th houses.",
+        "display_name": "Yogakaraka",
+        "effects": "One planet that can bring both rank and good fortune",
         "formation_rules": [
           {
-            "description": "Mars lords both a kendra and a trikona (4th and 9th)",
+            "description": "Mars rules the 4th and 9th houses.",
+            "facts": [
+              {
+                "houses": [
+                  4,
+                  9
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              }
+            ],
             "houses": [
               4,
               9
@@ -6018,7 +6670,7 @@
               "mars"
             ],
             "rule": "yogakaraka.kendra_trikona_lord",
-            "source": "BPHS ch. 34: one graha lording a kendra and a trikona"
+            "source": "BPHS ch. 34"
           }
         ],
         "grade": "weak",
@@ -6057,14 +6709,29 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "nabhasa",
         "dasha_activation": null,
-        "description": "The seven planets fill 5 signs",
-        "display_name": "Pasha Yoga (The seven planets fill 5 signs)",
-        "effects": "Skill and talk, with many ties",
+        "description": "The seven planets are spread over 5 signs.",
+        "display_name": "Pasha Yoga",
+        "effects": "Skill at work and many helpers, but also being tied down",
         "formation_rules": [
           {
-            "description": "The seven planets fill 5 signs",
+            "description": "The seven planets are spread over 5 signs.",
+            "facts": [
+              {
+                "houses": [
+                  5,
+                  8,
+                  10,
+                  11,
+                  12
+                ],
+                "kind": "spread_over_signs",
+                "other": null,
+                "planets": []
+              }
+            ],
             "houses": [
               5,
               8,
@@ -7196,6 +7863,7 @@
     "yoga_catalog_version": 1,
     "yogas": [
       {
+        "cancellations": [],
         "category": "special",
         "dasha_activation": {
           "aspect_links": [
@@ -7256,12 +7924,26 @@
           ],
           "status": "direct"
         },
-        "description": "Maha Parivartana: Mercury and Jupiter exchange signs (houses 1st and 7th)",
-        "display_name": "Parivartana Yoga (Maha Parivartana: Mercury and Jupiter exchange signs (houses 1st and 7th))",
-        "effects": "The two houses' agendas become interlocked and mutually felt",
+        "description": "Mercury and Jupiter are in each other's signs, which ties the 1st and 7th houses together.",
+        "display_name": "Maha Parivartana Yoga",
+        "effects": "Wealth, fine things, and influence",
         "formation_rules": [
           {
-            "description": "Maha Parivartana: Mercury and Jupiter exchange signs (houses 1st and 7th)",
+            "description": "Mercury and Jupiter are in each other's signs, which ties the 1st and 7th houses together.",
+            "facts": [
+              {
+                "houses": [
+                  1,
+                  7
+                ],
+                "kind": "swap_signs",
+                "other": null,
+                "planets": [
+                  "mercury",
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               1,
               7
@@ -7282,7 +7964,7 @@
         "key": "parivartana_maha",
         "max_favorable": 6,
         "max_unfavorable": 6,
-        "name": "Parivartana Yoga",
+        "name": "Maha Parivartana Yoga",
         "nature": "supportive",
         "net_marks": 4,
         "planetary_signature": "jupiter_mercury_h1_h7",
@@ -7339,6 +8021,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -7399,12 +8082,48 @@
           ],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Jupiter (kendra lord) and Mercury (trikona lord) in exchange)",
-        "effects": "Authority, rise and recognition",
+        "description": "Jupiter rules the 7th and 10th houses, Mercury rules the 1st and 4th houses, and Jupiter and Mercury are in each other's signs, which ties the 1st and 7th houses together.",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Jupiter (kendra lord) and Mercury (trikona lord) in exchange",
+            "description": "Jupiter rules the 7th and 10th houses, Mercury rules the 1st and 4th houses, and Jupiter and Mercury are in each other's signs, which ties the 1st and 7th houses together.",
+            "facts": [
+              {
+                "houses": [
+                  7,
+                  10
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [
+                  1,
+                  4
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "mercury"
+                ]
+              },
+              {
+                "houses": [
+                  1,
+                  7
+                ],
+                "kind": "swap_signs",
+                "other": null,
+                "planets": [
+                  "jupiter",
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
               1,
               4,
@@ -7416,7 +8135,7 @@
               "mercury"
             ],
             "rule": "raja.kendra_trikona_exchange",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "strong",
@@ -7486,7 +8205,8 @@
         "tradition": "classical"
       },
       {
-        "category": "dosha",
+        "cancellations": [],
+        "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
           "direct_lords": [],
@@ -7494,57 +8214,70 @@
           "mitigating_factors": [],
           "status": "dormant"
         },
-        "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-        "display_name": "Kemadruma Yoga (No planet (other than the Sun) in the 2nd or 12th from the Moon)",
-        "effects": "An unsupported Moon: struggles unless cancelled elsewhere",
+        "description": "Mars rules the 6th house and is in it.",
+        "display_name": "Harsha Vipareeta Raja Yoga",
+        "effects": "Happiness, good fortune, and getting the better of rivals",
         "formation_rules": [
           {
-            "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
+            "description": "Mars rules the 6th house and is in it.",
+            "facts": [
+              {
+                "houses": [
+                  6
+                ],
+                "kind": "ruler_is_home",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              }
+            ],
             "houses": [
-              3
+              6
             ],
             "planets": [
-              "moon"
+              "mars"
             ],
-            "rule": "chandra.kemadruma",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+            "rule": "vipareeta.harsha",
+            "source": "Phaladeepika 6.57; 300IC 105-107"
           }
         ],
         "grade": "moderate",
         "houses_involved": [
-          3
+          6
         ],
-        "key": "kemadruma",
+        "key": "vipareeta_harsha",
         "max_favorable": 3,
-        "max_unfavorable": 2,
-        "name": "Kemadruma Yoga",
-        "nature": "challenging",
+        "max_unfavorable": 3,
+        "name": "Harsha Vipareeta Raja Yoga",
+        "nature": "supportive",
         "net_marks": 0,
-        "planetary_signature": "moon_h3",
+        "planetary_signature": "mars_h6",
         "planets_involved": [
-          "moon"
+          "mars"
         ],
         "strength_factors": [
           {
             "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
             "factor_type": "dignity",
-            "mark": 0,
-            "planet": "moon",
-            "value": "neutral"
+            "mark": 1,
+            "planet": "mars",
+            "value": "own"
           },
           {
             "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
             "factor_type": "house_class",
-            "mark": 0,
-            "planet": "moon",
-            "value": "upachaya (house 3)"
+            "mark": -1,
+            "planet": "mars",
+            "value": "dusthana (house 6)"
           }
         ],
-        "strength_pct": 40.0,
+        "strength_pct": 50.0,
         "strength_tier": "structural",
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
@@ -7587,12 +8320,44 @@
           ],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Jupiter (kendra lord) and Saturn (trikona lord) in mutual_aspect)",
-        "effects": "Authority, rise and recognition",
+        "description": "Jupiter rules the 7th and 10th houses, Saturn rules the 9th house, and Jupiter and Saturn look at each other (a mutual aspect).",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Jupiter (kendra lord) and Saturn (trikona lord) in mutual_aspect",
+            "description": "Jupiter rules the 7th and 10th houses, Saturn rules the 9th house, and Jupiter and Saturn look at each other (a mutual aspect).",
+            "facts": [
+              {
+                "houses": [
+                  7,
+                  10
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [
+                  9
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "saturn"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "look_at_each_other",
+                "other": null,
+                "planets": [
+                  "jupiter",
+                  "saturn"
+                ]
+              }
+            ],
             "houses": [
               1,
               7,
@@ -7604,7 +8369,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "moderate",
@@ -7674,6 +8439,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -7733,12 +8499,46 @@
           ],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Mercury (kendra lord) and Saturn (trikona lord) in conjunction)",
-        "effects": "Authority, rise and recognition",
+        "description": "Mercury rules the 1st and 4th houses, Saturn rules the 9th house, and Mercury and Saturn are together in the 7th house.",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Mercury (kendra lord) and Saturn (trikona lord) in conjunction",
+            "description": "Mercury rules the 1st and 4th houses, Saturn rules the 9th house, and Mercury and Saturn are together in the 7th house.",
+            "facts": [
+              {
+                "houses": [
+                  1,
+                  4
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "mercury"
+                ]
+              },
+              {
+                "houses": [
+                  9
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "saturn"
+                ]
+              },
+              {
+                "houses": [
+                  7
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "mercury",
+                  "saturn"
+                ]
+              }
+            ],
             "houses": [
               1,
               4,
@@ -7750,7 +8550,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "moderate",
@@ -7820,6 +8620,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "surya",
         "dasha_activation": {
           "aspect_links": [
@@ -7880,12 +8681,23 @@
           ],
           "status": "direct"
         },
-        "description": "Planets (other than the Moon) in the 12th from the Sun",
-        "display_name": "Vasi Yoga (Planets (other than the Moon) in the 12th from the Sun)",
-        "effects": "Balanced fortunes, eloquence and supportive circumstances",
+        "description": "Mercury and Saturn are in the sign right before the Sun.",
+        "display_name": "Vasi Yoga",
+        "effects": "Skill, generosity, learning, and a good name; the opposite when harsh planets form it",
         "formation_rules": [
           {
-            "description": "Planets (other than the Moon) in the 12th from the Sun",
+            "description": "Mercury and Saturn are in the sign right before the Sun.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "are_right_before",
+                "other": "sun",
+                "planets": [
+                  "mercury",
+                  "saturn"
+                ]
+              }
+            ],
             "houses": [
               7,
               8
@@ -7979,65 +8791,7 @@
         "tradition": "classical"
       },
       {
-        "category": "raja",
-        "dasha_activation": {
-          "aspect_links": [],
-          "direct_lords": [],
-          "dispositor_chains": [],
-          "mitigating_factors": [],
-          "status": "dormant"
-        },
-        "description": "Harsha: the 6th lord Mars placed in the 6th (dusthana)",
-        "display_name": "Vipareeta Raja Yoga (Harsha: the 6th lord Mars placed in the 6th (dusthana))",
-        "effects": "Rise precipitated through adversity and its reversal",
-        "formation_rules": [
-          {
-            "description": "Harsha: the 6th lord Mars placed in the 6th (dusthana)",
-            "houses": [
-              6
-            ],
-            "planets": [
-              "mars"
-            ],
-            "rule": "vipareeta.harsha",
-            "source": "Phaladeepika 6.57; 300IC 105-107"
-          }
-        ],
-        "grade": "moderate",
-        "houses_involved": [
-          6
-        ],
-        "key": "vipareeta_harsha",
-        "max_favorable": 3,
-        "max_unfavorable": 3,
-        "name": "Vipareeta Raja Yoga",
-        "nature": "mixed",
-        "net_marks": 0,
-        "planetary_signature": "mars_h6",
-        "planets_involved": [
-          "mars"
-        ],
-        "strength_factors": [
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 1,
-            "planet": "mars",
-            "value": "own"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": -1,
-            "planet": "mars",
-            "value": "dusthana (house 6)"
-          }
-        ],
-        "strength_pct": 50.0,
-        "strength_tier": "structural",
-        "tradition": "classical"
-      },
-      {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -8064,12 +8818,25 @@
           ],
           "status": "indirect"
         },
-        "description": "Vimala: the 12th lord Venus placed in the 8th (dusthana)",
-        "display_name": "Vipareeta Raja Yoga (Vimala: the 12th lord Venus placed in the 8th (dusthana))",
-        "effects": "Rise precipitated through adversity and its reversal",
+        "description": "Venus rules the 12th house and is in the 8th house.",
+        "display_name": "Vimala Vipareeta Raja Yoga",
+        "effects": "Saving money, independence, and a good name",
         "formation_rules": [
           {
-            "description": "Vimala: the 12th lord Venus placed in the 8th (dusthana)",
+            "description": "Venus rules the 12th house and is in the 8th house.",
+            "facts": [
+              {
+                "houses": [
+                  12,
+                  8
+                ],
+                "kind": "ruler_is_in",
+                "other": null,
+                "planets": [
+                  "venus"
+                ]
+              }
+            ],
             "houses": [
               8,
               12
@@ -8089,8 +8856,8 @@
         "key": "vipareeta_vimala",
         "max_favorable": 3,
         "max_unfavorable": 3,
-        "name": "Vipareeta Raja Yoga",
-        "nature": "mixed",
+        "name": "Vimala Vipareeta Raja Yoga",
+        "nature": "supportive",
         "net_marks": -1,
         "planetary_signature": "venus_h8_h12",
         "planets_involved": [
@@ -8131,14 +8898,137 @@
         "tradition": "classical"
       },
       {
-        "category": "nabhasa",
-        "dasha_activation": null,
-        "description": "The seven planets fill 5 signs",
-        "display_name": "Pasha Yoga (The seven planets fill 5 signs)",
-        "effects": "Skill and talk, with many ties",
+        "cancellations": [
+          {
+            "description": "Mercury, Jupiter, and Saturn are in angles of the chart (the 1st and 7th houses).",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  1,
+                  7
+                ],
+                "kind": "are_in_angles",
+                "other": null,
+                "planets": [
+                  "mercury",
+                  "jupiter",
+                  "saturn"
+                ]
+              }
+            ],
+            "rule": "kemadruma.planet_in_angle",
+            "source": "BPHS 37.11-13; 300IC 5"
+          },
+          {
+            "description": "Mars is in an angle from the Moon (the 4th sign from it).",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "is_in_angle_from",
+                "other": "moon",
+                "planets": [
+                  "mars"
+                ]
+              }
+            ],
+            "rule": "kemadruma.angle_from_moon",
+            "source": "Phaladeepika 6.5; 300IC 5"
+          }
+        ],
+        "category": "dosha",
+        "dasha_activation": {
+          "aspect_links": [],
+          "direct_lords": [],
+          "dispositor_chains": [],
+          "mitigating_factors": [],
+          "status": "dormant"
+        },
+        "description": "No planet is in the sign right before or right after the Moon (the Sun, Rahu, and Ketu do not count).",
+        "display_name": "Kemadruma Yoga",
+        "effects": "Hard times, money worries, and little support",
         "formation_rules": [
           {
-            "description": "The seven planets fill 5 signs",
+            "description": "No planet is in the sign right before or right after the Moon (the Sun, Rahu, and Ketu do not count).",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "nobody_beside",
+                "other": "moon",
+                "planets": []
+              }
+            ],
+            "houses": [
+              3
+            ],
+            "planets": [
+              "moon"
+            ],
+            "rule": "chandra.kemadruma",
+            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          3
+        ],
+        "key": "kemadruma",
+        "max_favorable": 3,
+        "max_unfavorable": 2,
+        "name": "Kemadruma Yoga",
+        "nature": "challenging",
+        "net_marks": 0,
+        "planetary_signature": "moon_h3",
+        "planets_involved": [
+          "moon"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "moon",
+            "value": "upachaya (house 3)"
+          }
+        ],
+        "strength_pct": 40.0,
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "cancellations": [],
+        "category": "nabhasa",
+        "dasha_activation": null,
+        "description": "The seven planets are spread over 5 signs.",
+        "display_name": "Pasha Yoga",
+        "effects": "Skill at work and many helpers, but also being tied down",
+        "formation_rules": [
+          {
+            "description": "The seven planets are spread over 5 signs.",
+            "facts": [
+              {
+                "houses": [
+                  1,
+                  3,
+                  6,
+                  7,
+                  8
+                ],
+                "kind": "spread_over_signs",
+                "other": null,
+                "planets": []
+              }
+            ],
             "houses": [
               1,
               3,
@@ -9315,6 +10205,138 @@
     "yoga_catalog_version": 1,
     "yogas": [
       {
+        "cancellations": [],
+        "category": "special",
+        "dasha_activation": {
+          "aspect_links": [],
+          "direct_lords": [
+            {
+              "level": "maha",
+              "lord": "saturn"
+            }
+          ],
+          "dispositor_chains": [
+            {
+              "chain": [
+                "rahu",
+                "mercury",
+                "jupiter",
+                "venus"
+              ],
+              "level": "antar",
+              "lord": "rahu"
+            },
+            {
+              "chain": [
+                "rahu",
+                "mercury",
+                "jupiter",
+                "venus"
+              ],
+              "level": "pratyantar",
+              "lord": "rahu"
+            }
+          ],
+          "mitigating_factors": [
+            {
+              "house": 12,
+              "kind": "dusthana",
+              "planet": "rahu"
+            }
+          ],
+          "status": "direct"
+        },
+        "description": "Venus and Saturn are in each other's signs, which ties the 8th and 11th houses together.",
+        "display_name": "Dainya Parivartana Yoga",
+        "effects": "Setbacks, half-finished plans, and trouble from rivals",
+        "formation_rules": [
+          {
+            "description": "Venus and Saturn are in each other's signs, which ties the 8th and 11th houses together.",
+            "facts": [
+              {
+                "houses": [
+                  8,
+                  11
+                ],
+                "kind": "swap_signs",
+                "other": null,
+                "planets": [
+                  "venus",
+                  "saturn"
+                ]
+              }
+            ],
+            "houses": [
+              8,
+              11
+            ],
+            "planets": [
+              "saturn",
+              "venus"
+            ],
+            "rule": "parivartana.dainya",
+            "source": "Phaladeepika 6.32"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          8,
+          11
+        ],
+        "key": "parivartana_dainya",
+        "max_favorable": 6,
+        "max_unfavorable": 6,
+        "name": "Dainya Parivartana Yoga",
+        "nature": "challenging",
+        "net_marks": 0,
+        "planetary_signature": "saturn_venus_h8_h11",
+        "planets_involved": [
+          "saturn",
+          "venus"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 0,
+            "planet": "saturn",
+            "value": "upachaya (house 11)"
+          },
+          {
+            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
+            "factor_type": "retrograde",
+            "mark": -1,
+            "planet": "saturn",
+            "value": "retrograde"
+          },
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "venus",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "venus",
+            "value": "dusthana (house 8)"
+          }
+        ],
+        "strength_pct": 50.0,
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "cancellations": [],
         "category": "dhana",
         "dasha_activation": {
           "aspect_links": [
@@ -9355,12 +10377,25 @@
           ],
           "status": "indirect"
         },
-        "description": "9th lord Jupiter in the 11th",
-        "display_name": "Dhana Yoga (9th lord Jupiter in the 11th)",
-        "effects": "Wealth accumulation through the linked houses",
+        "description": "Jupiter rules the 9th house and is in the 11th house.",
+        "display_name": "Dhana Yoga",
+        "effects": "Earning money and building wealth",
         "formation_rules": [
           {
-            "description": "9th lord Jupiter in the 11th",
+            "description": "Jupiter rules the 9th house and is in the 11th house.",
+            "facts": [
+              {
+                "houses": [
+                  9,
+                  11
+                ],
+                "kind": "ruler_is_in",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               9,
               11
@@ -9369,7 +10404,7 @@
               "jupiter"
             ],
             "rule": "dhana.lord_placed",
-            "source": "300IC 133 (notes): contact between the lords of the 2nd, 5th, 9th and 11th"
+            "source": "300IC 133 (notes)"
           }
         ],
         "grade": "moderate",
@@ -9415,6 +10450,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [
@@ -9461,12 +10497,24 @@
           ],
           "status": "indirect"
         },
-        "description": "Jupiter in a kendra from the Moon",
-        "display_name": "Gajakesari Yoga (Jupiter in the 4th from the Moon)",
-        "effects": "Lasting reputation, intelligence and virtuous standing",
+        "description": "Jupiter is in the 4th sign from the Moon.",
+        "display_name": "Gajakesari Yoga",
+        "effects": "Intelligence, a generous nature, and a good name that lasts",
         "formation_rules": [
           {
-            "description": "Jupiter in the 4th from the Moon",
+            "description": "Jupiter is in the 4th sign from the Moon.",
+            "facts": [
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "is_from",
+                "other": "moon",
+                "planets": [
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               8,
               11
@@ -9537,188 +10585,7 @@
         "tradition": "classical"
       },
       {
-        "category": "dosha",
-        "dasha_activation": {
-          "aspect_links": [
-            {
-              "house_offset": 10,
-              "level": "maha",
-              "lord": "saturn",
-              "target": "moon"
-            }
-          ],
-          "direct_lords": [],
-          "dispositor_chains": [],
-          "mitigating_factors": [],
-          "status": "indirect"
-        },
-        "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-        "display_name": "Kemadruma Yoga (No planet (other than the Sun) in the 2nd or 12th from the Moon)",
-        "effects": "An unsupported Moon: struggles unless cancelled elsewhere",
-        "formation_rules": [
-          {
-            "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-            "houses": [
-              8
-            ],
-            "planets": [
-              "moon"
-            ],
-            "rule": "chandra.kemadruma",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
-          }
-        ],
-        "grade": "moderate",
-        "houses_involved": [
-          8
-        ],
-        "key": "kemadruma",
-        "max_favorable": 3,
-        "max_unfavorable": 2,
-        "name": "Kemadruma Yoga",
-        "nature": "challenging",
-        "net_marks": 1,
-        "planetary_signature": "moon_h8",
-        "planets_involved": [
-          "moon"
-        ],
-        "strength_factors": [
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "moon",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": 1,
-            "planet": "moon",
-            "value": "dusthana (house 8)"
-          }
-        ],
-        "strength_pct": 60.0,
-        "strength_tier": "structural",
-        "tradition": "classical"
-      },
-      {
-        "category": "special",
-        "dasha_activation": {
-          "aspect_links": [],
-          "direct_lords": [
-            {
-              "level": "maha",
-              "lord": "saturn"
-            }
-          ],
-          "dispositor_chains": [
-            {
-              "chain": [
-                "rahu",
-                "mercury",
-                "jupiter",
-                "venus"
-              ],
-              "level": "antar",
-              "lord": "rahu"
-            },
-            {
-              "chain": [
-                "rahu",
-                "mercury",
-                "jupiter",
-                "venus"
-              ],
-              "level": "pratyantar",
-              "lord": "rahu"
-            }
-          ],
-          "mitigating_factors": [
-            {
-              "house": 12,
-              "kind": "dusthana",
-              "planet": "rahu"
-            }
-          ],
-          "status": "direct"
-        },
-        "description": "Dainya Parivartana: Venus and Saturn exchange signs (houses 8th and 11th)",
-        "display_name": "Parivartana Yoga (Dainya Parivartana: Venus and Saturn exchange signs (houses 8th and 11th))",
-        "effects": "The two houses' agendas become interlocked and mutually felt",
-        "formation_rules": [
-          {
-            "description": "Dainya Parivartana: Venus and Saturn exchange signs (houses 8th and 11th)",
-            "houses": [
-              8,
-              11
-            ],
-            "planets": [
-              "saturn",
-              "venus"
-            ],
-            "rule": "parivartana.dainya",
-            "source": "Phaladeepika 6.32"
-          }
-        ],
-        "grade": "moderate",
-        "houses_involved": [
-          8,
-          11
-        ],
-        "key": "parivartana_dainya",
-        "max_favorable": 6,
-        "max_unfavorable": 6,
-        "name": "Parivartana Yoga",
-        "nature": "challenging",
-        "net_marks": 0,
-        "planetary_signature": "saturn_venus_h8_h11",
-        "planets_involved": [
-          "saturn",
-          "venus"
-        ],
-        "strength_factors": [
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "saturn",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": 0,
-            "planet": "saturn",
-            "value": "upachaya (house 11)"
-          },
-          {
-            "basis": "Vakra (retrograde) motion confers high cheshta-bala (BPHS, Shadbala adhyaya)",
-            "factor_type": "retrograde",
-            "mark": -1,
-            "planet": "saturn",
-            "value": "retrograde"
-          },
-          {
-            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
-            "factor_type": "dignity",
-            "mark": 0,
-            "planet": "venus",
-            "value": "neutral"
-          },
-          {
-            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
-            "factor_type": "house_class",
-            "mark": 1,
-            "planet": "venus",
-            "value": "dusthana (house 8)"
-          }
-        ],
-        "strength_pct": 50.0,
-        "strength_tier": "structural",
-        "tradition": "classical"
-      },
-      {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
@@ -9757,12 +10624,45 @@
           ],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Saturn (kendra lord) and Jupiter (trikona lord) in conjunction)",
-        "effects": "Authority, rise and recognition",
+        "description": "Saturn rules the 7th house, Jupiter rules the 9th house, and Saturn and Jupiter are together in the 11th house.",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Saturn (kendra lord) and Jupiter (trikona lord) in conjunction",
+            "description": "Saturn rules the 7th house, Jupiter rules the 9th house, and Saturn and Jupiter are together in the 11th house.",
+            "facts": [
+              {
+                "houses": [
+                  7
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "saturn"
+                ]
+              },
+              {
+                "houses": [
+                  9
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [
+                  11
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "saturn",
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               7,
               9,
@@ -9773,7 +10673,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "moderate",
@@ -9842,6 +10742,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
@@ -9850,12 +10751,25 @@
           "mitigating_factors": [],
           "status": "dormant"
         },
-        "description": "Mars lords both a kendra and a trikona (5th and 10th)",
-        "display_name": "Mars is Yogakaraka (Mars lords both a kendra and a trikona (5th and 10th))",
-        "effects": "A single graha empowered to confer rank and fortune",
+        "description": "Mars rules the 5th and 10th houses.",
+        "display_name": "Yogakaraka",
+        "effects": "One planet that can bring both rank and good fortune",
         "formation_rules": [
           {
-            "description": "Mars lords both a kendra and a trikona (5th and 10th)",
+            "description": "Mars rules the 5th and 10th houses.",
+            "facts": [
+              {
+                "houses": [
+                  5,
+                  10
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              }
+            ],
             "houses": [
               5,
               10
@@ -9864,7 +10778,7 @@
               "mars"
             ],
             "rule": "yogakaraka.kendra_trikona_lord",
-            "source": "BPHS ch. 34: one graha lording a kendra and a trikona"
+            "source": "BPHS ch. 34"
           }
         ],
         "grade": "moderate",
@@ -9903,6 +10817,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [
@@ -9964,12 +10879,25 @@
           ],
           "status": "indirect"
         },
-        "description": "Sun-Mercury conjunction",
-        "display_name": "Budha-Aditya Yoga (Sun and Mercury conjunct in Sagittarius (the 6th))",
-        "effects": "Sharp intellect, administrative and communicative skill",
+        "description": "The Sun and Mercury are together in the 6th house.",
+        "display_name": "Budha-Aditya Yoga",
+        "effects": "A clever, skilful mind and a good name",
         "formation_rules": [
           {
-            "description": "Sun and Mercury conjunct in Sagittarius (the 6th)",
+            "description": "The Sun and Mercury are together in the 6th house.",
+            "facts": [
+              {
+                "houses": [
+                  6
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "sun",
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
               6
             ],
@@ -10038,6 +10966,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -10094,12 +11023,45 @@
           ],
           "status": "indirect"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Venus (kendra lord) and Moon (trikona lord) in conjunction)",
-        "effects": "Authority, rise and recognition",
+        "description": "Venus rules the 4th house, the Moon rules the 1st house, and Venus and the Moon are together in the 8th house.",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Venus (kendra lord) and Moon (trikona lord) in conjunction",
+            "description": "Venus rules the 4th house, the Moon rules the 1st house, and Venus and the Moon are together in the 8th house.",
+            "facts": [
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "venus"
+                ]
+              },
+              {
+                "houses": [
+                  1
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "moon"
+                ]
+              },
+              {
+                "houses": [
+                  8
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "venus",
+                  "moon"
+                ]
+              }
+            ],
             "houses": [
               1,
               4,
@@ -10110,7 +11072,7 @@
               "venus"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "weak",
@@ -10165,6 +11127,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -10209,12 +11172,25 @@
           ],
           "status": "indirect"
         },
-        "description": "Vimala: the 12th lord Mercury placed in the 6th (dusthana)",
-        "display_name": "Vipareeta Raja Yoga (Vimala: the 12th lord Mercury placed in the 6th (dusthana))",
-        "effects": "Rise precipitated through adversity and its reversal",
+        "description": "Mercury rules the 12th house and is in the 6th house.",
+        "display_name": "Vimala Vipareeta Raja Yoga",
+        "effects": "Saving money, independence, and a good name",
         "formation_rules": [
           {
-            "description": "Vimala: the 12th lord Mercury placed in the 6th (dusthana)",
+            "description": "Mercury rules the 12th house and is in the 6th house.",
+            "facts": [
+              {
+                "houses": [
+                  12,
+                  6
+                ],
+                "kind": "ruler_is_in",
+                "other": null,
+                "planets": [
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
               6,
               12
@@ -10234,8 +11210,8 @@
         "key": "vipareeta_vimala",
         "max_favorable": 3,
         "max_unfavorable": 3,
-        "name": "Vipareeta Raja Yoga",
-        "nature": "mixed",
+        "name": "Vimala Vipareeta Raja Yoga",
+        "nature": "supportive",
         "net_marks": -2,
         "planetary_signature": "mercury_h6_h12",
         "planets_involved": [
@@ -10269,14 +11245,160 @@
         "tradition": "classical"
       },
       {
-        "category": "nabhasa",
-        "dasha_activation": null,
-        "description": "The seven planets fill 4 signs",
-        "display_name": "Kedara Yoga (The seven planets fill 4 signs)",
-        "effects": "Being useful to many, work with land",
+        "cancellations": [
+          {
+            "description": "The Moon and Venus are together in the 8th house.",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  8
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "moon",
+                  "venus"
+                ]
+              }
+            ],
+            "rule": "kemadruma.with_moon",
+            "source": "BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3"
+          },
+          {
+            "description": "Mars is in an angle of the chart (the 4th house).",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "is_in_angle",
+                "other": null,
+                "planets": [
+                  "mars"
+                ]
+              }
+            ],
+            "rule": "kemadruma.planet_in_angle",
+            "source": "BPHS 37.11-13; 300IC 5"
+          },
+          {
+            "description": "Jupiter and Saturn are in an angle from the Moon (the 4th sign from it).",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "share_angle_from",
+                "other": "moon",
+                "planets": [
+                  "jupiter",
+                  "saturn"
+                ]
+              }
+            ],
+            "rule": "kemadruma.angle_from_moon",
+            "source": "Phaladeepika 6.5; 300IC 5"
+          }
+        ],
+        "category": "dosha",
+        "dasha_activation": {
+          "aspect_links": [
+            {
+              "house_offset": 10,
+              "level": "maha",
+              "lord": "saturn",
+              "target": "moon"
+            }
+          ],
+          "direct_lords": [],
+          "dispositor_chains": [],
+          "mitigating_factors": [],
+          "status": "indirect"
+        },
+        "description": "No planet is in the sign right before or right after the Moon (the Sun, Rahu, and Ketu do not count).",
+        "display_name": "Kemadruma Yoga",
+        "effects": "Hard times, money worries, and little support",
         "formation_rules": [
           {
-            "description": "The seven planets fill 4 signs",
+            "description": "No planet is in the sign right before or right after the Moon (the Sun, Rahu, and Ketu do not count).",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "nobody_beside",
+                "other": "moon",
+                "planets": []
+              }
+            ],
+            "houses": [
+              8
+            ],
+            "planets": [
+              "moon"
+            ],
+            "rule": "chandra.kemadruma",
+            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+          }
+        ],
+        "grade": "moderate",
+        "houses_involved": [
+          8
+        ],
+        "key": "kemadruma",
+        "max_favorable": 3,
+        "max_unfavorable": 2,
+        "name": "Kemadruma Yoga",
+        "nature": "challenging",
+        "net_marks": 1,
+        "planetary_signature": "moon_h8",
+        "planets_involved": [
+          "moon"
+        ],
+        "strength_factors": [
+          {
+            "basis": "Sign dignity per the BPHS exaltation/own-sign doctrine",
+            "factor_type": "dignity",
+            "mark": 0,
+            "planet": "moon",
+            "value": "neutral"
+          },
+          {
+            "basis": "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+            "factor_type": "house_class",
+            "mark": 1,
+            "planet": "moon",
+            "value": "dusthana (house 8)"
+          }
+        ],
+        "strength_pct": 60.0,
+        "strength_tier": "structural",
+        "tradition": "classical"
+      },
+      {
+        "cancellations": [],
+        "category": "nabhasa",
+        "dasha_activation": null,
+        "description": "The seven planets are spread over 4 signs.",
+        "display_name": "Kedara Yoga",
+        "effects": "Being useful to many people, farming, and wealth",
+        "formation_rules": [
+          {
+            "description": "The seven planets are spread over 4 signs.",
+            "facts": [
+              {
+                "houses": [
+                  4,
+                  6,
+                  8,
+                  11
+                ],
+                "kind": "spread_over_signs",
+                "other": null,
+                "planets": []
+              }
+            ],
             "houses": [
               4,
               6,
@@ -11443,6 +12565,7 @@
     "yoga_catalog_version": 1,
     "yogas": [
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [
@@ -11476,12 +12599,24 @@
           ],
           "status": "indirect"
         },
-        "description": "The 10th from Lagna or Moon occupied by benefics alone",
-        "display_name": "Amala Yoga (a stainless 10th: benefics only)",
-        "effects": "Lasting, unblemished reputation through righteous deeds",
+        "description": "Only helpful planets are in the 10th sign from the Moon (Venus).",
+        "display_name": "Amala Yoga",
+        "effects": "A kind, honest character and a good name",
         "formation_rules": [
           {
-            "description": "Only benefics in the 10th from Moon",
+            "description": "Only helpful planets are in the 10th sign from the Moon (Venus).",
+            "facts": [
+              {
+                "houses": [
+                  10
+                ],
+                "kind": "only_helpful_from",
+                "other": "moon",
+                "planets": [
+                  "venus"
+                ]
+              }
+            ],
             "houses": [
               4
             ],
@@ -11527,6 +12662,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "chandra",
         "dasha_activation": {
           "aspect_links": [
@@ -11560,12 +12696,22 @@
           ],
           "status": "indirect"
         },
-        "description": "A planet (other than the Sun) in the 12th from the Moon",
-        "display_name": "Anapha Yoga (A planet (other than the Sun) in the 12th from the Moon)",
-        "effects": "Health, character and renown",
+        "description": "Saturn is in the sign right before the Moon.",
+        "display_name": "Anapha Yoga",
+        "effects": "Good health, good manners, and a good name",
         "formation_rules": [
           {
-            "description": "A planet (other than the Sun) in the 12th from the Moon",
+            "description": "Saturn is in the sign right before the Moon.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "is_right_before",
+                "other": "moon",
+                "planets": [
+                  "saturn"
+                ]
+              }
+            ],
             "houses": [
               6,
               7
@@ -11629,6 +12775,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "special",
         "dasha_activation": {
           "aspect_links": [
@@ -11662,12 +12809,26 @@
           ],
           "status": "indirect"
         },
-        "description": "Maha Parivartana: Moon and Venus exchange signs (houses 4th and 7th)",
-        "display_name": "Parivartana Yoga (Maha Parivartana: Moon and Venus exchange signs (houses 4th and 7th))",
-        "effects": "The two houses' agendas become interlocked and mutually felt",
+        "description": "The Moon and Venus are in each other's signs, which ties the 4th and 7th houses together.",
+        "display_name": "Maha Parivartana Yoga",
+        "effects": "Wealth, fine things, and influence",
         "formation_rules": [
           {
-            "description": "Maha Parivartana: Moon and Venus exchange signs (houses 4th and 7th)",
+            "description": "The Moon and Venus are in each other's signs, which ties the 4th and 7th houses together.",
+            "facts": [
+              {
+                "houses": [
+                  4,
+                  7
+                ],
+                "kind": "swap_signs",
+                "other": null,
+                "planets": [
+                  "moon",
+                  "venus"
+                ]
+              }
+            ],
             "houses": [
               4,
               7
@@ -11688,7 +12849,7 @@
         "key": "parivartana_maha",
         "max_favorable": 5,
         "max_unfavorable": 6,
-        "name": "Parivartana Yoga",
+        "name": "Maha Parivartana Yoga",
         "nature": "supportive",
         "net_marks": 2,
         "planetary_signature": "moon_venus_h4_h7",
@@ -11731,6 +12892,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
@@ -11752,12 +12914,43 @@
           "mitigating_factors": [],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Saturn (kendra lord) and Jupiter (trikona lord) in mutual_aspect)",
-        "effects": "Authority, rise and recognition",
+        "description": "Saturn rules the 10th house, Jupiter rules the 9th house, and Saturn and Jupiter look at each other (a mutual aspect).",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Saturn (kendra lord) and Jupiter (trikona lord) in mutual_aspect",
+            "description": "Saturn rules the 10th house, Jupiter rules the 9th house, and Saturn and Jupiter look at each other (a mutual aspect).",
+            "facts": [
+              {
+                "houses": [
+                  10
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "saturn"
+                ]
+              },
+              {
+                "houses": [
+                  9
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "look_at_each_other",
+                "other": null,
+                "planets": [
+                  "saturn",
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               6,
               9,
@@ -11769,7 +12962,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "moderate",
@@ -11825,6 +13018,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [],
@@ -11852,12 +13046,23 @@
           ],
           "status": "direct"
         },
-        "description": "The lagna hemmed: only benefics occupy the 12th and 2nd",
-        "display_name": "Shubha Kartari Yoga (The lagna hemmed: only benefics occupy the 12th and 2nd)",
-        "effects": "Protection and support around the self",
+        "description": "Only helpful planets are on both sides of the rising sign (Jupiter and Mercury).",
+        "display_name": "Shubha Kartari Yoga",
+        "effects": "Safety, good health, and a happy life",
         "formation_rules": [
           {
-            "description": "The lagna hemmed: only benefics occupy the 12th and 2nd",
+            "description": "Only helpful planets are on both sides of the rising sign (Jupiter and Mercury).",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "only_helpful_both_sides",
+                "other": null,
+                "planets": [
+                  "jupiter",
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
               2,
               12
@@ -11928,6 +13133,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "surya",
         "dasha_activation": {
           "aspect_links": [
@@ -11966,12 +13172,30 @@
           ],
           "status": "indirect"
         },
-        "description": "Planets (other than the Moon) in the 2nd and 12th from the Sun",
-        "display_name": "Ubhayachari Yoga (Planets (other than the Moon) in the 2nd and 12th from the Sun)",
-        "effects": "Balanced fortunes, eloquence and supportive circumstances",
+        "description": "Mercury is in the sign right before the Sun and Venus is in the sign right after the Sun.",
+        "display_name": "Ubhayachari Yoga",
+        "effects": "High standing and happiness; the opposite when harsh planets form it",
         "formation_rules": [
           {
-            "description": "Planets (other than the Moon) in the 2nd and 12th from the Sun",
+            "description": "Mercury is in the sign right before the Sun and Venus is in the sign right after the Sun.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "is_right_before",
+                "other": "sun",
+                "planets": [
+                  "mercury"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_right_after",
+                "other": "sun",
+                "planets": [
+                  "venus"
+                ]
+              }
+            ],
             "houses": [
               2,
               3,
@@ -12060,6 +13284,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [],
@@ -12081,12 +13306,24 @@
           "mitigating_factors": [],
           "status": "direct"
         },
-        "description": "Vimala: the 12th lord Jupiter placed in the 12th (dusthana)",
-        "display_name": "Vipareeta Raja Yoga (Vimala: the 12th lord Jupiter placed in the 12th (dusthana))",
-        "effects": "Rise precipitated through adversity and its reversal",
+        "description": "Jupiter rules the 12th house and is in it.",
+        "display_name": "Vimala Vipareeta Raja Yoga",
+        "effects": "Saving money, independence, and a good name",
         "formation_rules": [
           {
-            "description": "Vimala: the 12th lord Jupiter placed in the 12th (dusthana)",
+            "description": "Jupiter rules the 12th house and is in it.",
+            "facts": [
+              {
+                "houses": [
+                  12
+                ],
+                "kind": "ruler_is_home",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               12
             ],
@@ -12104,8 +13341,8 @@
         "key": "vipareeta_vimala",
         "max_favorable": 3,
         "max_unfavorable": 3,
-        "name": "Vipareeta Raja Yoga",
-        "nature": "mixed",
+        "name": "Vimala Vipareeta Raja Yoga",
+        "nature": "supportive",
         "net_marks": 0,
         "planetary_signature": "jupiter_h12",
         "planets_involved": [
@@ -12132,14 +13369,31 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "nabhasa",
         "dasha_activation": null,
-        "description": "The seven planets fill 7 signs",
-        "display_name": "Veena Yoga (The seven planets fill 7 signs)",
-        "effects": "Love of music and the arts, and leading others",
+        "description": "The seven planets are spread over 7 signs.",
+        "display_name": "Veena Yoga",
+        "effects": "Love of music and dance, skill, and leading others",
         "formation_rules": [
           {
-            "description": "The seven planets fill 7 signs",
+            "description": "The seven planets are spread over 7 signs.",
+            "facts": [
+              {
+                "houses": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  12
+                ],
+                "kind": "spread_over_signs",
+                "other": null,
+                "planets": []
+              }
+            ],
             "houses": [
               2,
               3,
@@ -13292,6 +14546,7 @@
     "yoga_catalog_version": 1,
     "yogas": [
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [
@@ -13322,12 +14577,24 @@
           "mitigating_factors": [],
           "status": "indirect"
         },
-        "description": "Jupiter in a kendra from the Moon",
-        "display_name": "Gajakesari Yoga (Jupiter in the 10th from the Moon)",
-        "effects": "Lasting reputation, intelligence and virtuous standing",
+        "description": "Jupiter is in the 10th sign from the Moon.",
+        "display_name": "Gajakesari Yoga",
+        "effects": "Intelligence, a generous nature, and a good name that lasts",
         "formation_rules": [
           {
-            "description": "Jupiter in the 10th from the Moon",
+            "description": "Jupiter is in the 10th sign from the Moon.",
+            "facts": [
+              {
+                "houses": [
+                  10
+                ],
+                "kind": "is_from",
+                "other": "moon",
+                "planets": [
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               4,
               7
@@ -13391,6 +14658,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "mahapurusha",
         "dasha_activation": {
           "aspect_links": [
@@ -13421,12 +14689,24 @@
           "mitigating_factors": [],
           "status": "indirect"
         },
-        "description": "Pancha Mahapurusha: the graha in a kendra from lagna in own/exaltation sign",
-        "display_name": "Hamsa Yoga (Jupiter own in the 4th)",
-        "effects": "Wisdom, virtue and respect",
+        "description": "Jupiter is in its own sign in the 4th house.",
+        "display_name": "Hamsa Yoga",
+        "effects": "A fair, good character that people respect",
         "formation_rules": [
           {
-            "description": "Jupiter own in the 4th (kendra from lagna, own/exaltation sign)",
+            "description": "Jupiter is in its own sign in the 4th house.",
+            "facts": [
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "is_at_home",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              }
+            ],
             "houses": [
               4
             ],
@@ -13472,6 +14752,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -13498,12 +14779,46 @@
           "mitigating_factors": [],
           "status": "direct"
         },
-        "description": "A kendra lord and a trikona lord in sambandha",
-        "display_name": "Raja Yoga (Jupiter (kendra lord) and Saturn (trikona lord) in conjunction)",
-        "effects": "Authority, rise and recognition",
+        "description": "Jupiter rules the 4th and 7th houses, Saturn rules the 5th house, and Jupiter and Saturn are together in the 4th house.",
+        "display_name": "Raja Yoga",
+        "effects": "Authority, rank, and recognition",
         "formation_rules": [
           {
-            "description": "Jupiter (kendra lord) and Saturn (trikona lord) in conjunction",
+            "description": "Jupiter rules the 4th and 7th houses, Saturn rules the 5th house, and Jupiter and Saturn are together in the 4th house.",
+            "facts": [
+              {
+                "houses": [
+                  4,
+                  7
+                ],
+                "kind": "rules_houses",
+                "other": null,
+                "planets": [
+                  "jupiter"
+                ]
+              },
+              {
+                "houses": [
+                  5
+                ],
+                "kind": "rules_house",
+                "other": null,
+                "planets": [
+                  "saturn"
+                ]
+              },
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "jupiter",
+                  "saturn"
+                ]
+              }
+            ],
             "houses": [
               4,
               5,
@@ -13514,7 +14829,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
+            "source": "BPHS 41.28 and 39.33-37"
           }
         ],
         "grade": "strong",
@@ -13569,6 +14884,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "auspicious",
         "dasha_activation": {
           "aspect_links": [],
@@ -13602,12 +14918,25 @@
           ],
           "status": "direct"
         },
-        "description": "Sun-Mercury conjunction",
-        "display_name": "Budha-Aditya Yoga (Sun and Mercury conjunct in Libra (the 2nd))",
-        "effects": "Sharp intellect, administrative and communicative skill",
+        "description": "The Sun and Mercury are together in the 2nd house.",
+        "display_name": "Budha-Aditya Yoga",
+        "effects": "A clever, skilful mind and a good name",
         "formation_rules": [
           {
-            "description": "Sun and Mercury conjunct in Libra (the 2nd)",
+            "description": "The Sun and Mercury are together in the 2nd house.",
+            "facts": [
+              {
+                "houses": [
+                  2
+                ],
+                "kind": "share_house",
+                "other": null,
+                "planets": [
+                  "sun",
+                  "mercury"
+                ]
+              }
+            ],
             "houses": [
               2
             ],
@@ -13683,6 +15012,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "raja",
         "dasha_activation": {
           "aspect_links": [
@@ -13720,12 +15050,65 @@
           ],
           "status": "direct"
         },
-        "description": "Debilitation of Sun is cancelled",
-        "display_name": "Neecha Bhanga Raja Yoga (debilitated Sun cancelled: 1 condition(s))",
-        "effects": "Weakness transformed into eventual rise",
+        "description": "The Sun is in its weakest sign in the 2nd house. The sign the Sun is in is where Saturn is strongest, Saturn is in an angle of the chart (the 4th house), and Saturn is in an angle from the Moon (the 10th sign from it).",
+        "display_name": "Neecha Bhanga Raja Yoga",
+        "effects": "A weakness that is made good, and a rise to a high position",
         "formation_rules": [
           {
-            "description": "Saturn (exalted in Libra, the debilitation sign) is in a kendra (4th) from Lagna and Moon",
+            "description": "The Sun is in its weakest sign in the 2nd house.",
+            "facts": [
+              {
+                "houses": [
+                  2
+                ],
+                "kind": "is_debilitated",
+                "other": null,
+                "planets": [
+                  "sun"
+                ]
+              }
+            ],
+            "houses": [
+              2
+            ],
+            "planets": [
+              "sun"
+            ],
+            "rule": "neecha_bhanga.debilitated",
+            "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
+          },
+          {
+            "description": "The sign the Sun is in is where Saturn is strongest, Saturn is in an angle of the chart (the 4th house), and Saturn is in an angle from the Moon (the 10th sign from it).",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "strongest_in_sign_of",
+                "other": "sun",
+                "planets": [
+                  "saturn"
+                ]
+              },
+              {
+                "houses": [
+                  4
+                ],
+                "kind": "is_in_angle",
+                "other": null,
+                "planets": [
+                  "saturn"
+                ]
+              },
+              {
+                "houses": [
+                  10
+                ],
+                "kind": "is_in_angle_from",
+                "other": "moon",
+                "planets": [
+                  "saturn"
+                ]
+              }
+            ],
             "houses": [
               2,
               4
@@ -13789,6 +15172,7 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "surya",
         "dasha_activation": {
           "aspect_links": [
@@ -13839,12 +15223,30 @@
           ],
           "status": "indirect"
         },
-        "description": "Planets (other than the Moon) in the 2nd and 12th from the Sun",
-        "display_name": "Ubhayachari Yoga (Planets (other than the Moon) in the 2nd and 12th from the Sun)",
-        "effects": "Balanced fortunes, eloquence and supportive circumstances",
+        "description": "Mars is in the sign right before the Sun and Venus is in the sign right after the Sun.",
+        "display_name": "Ubhayachari Yoga",
+        "effects": "High standing and happiness; the opposite when harsh planets form it",
         "formation_rules": [
           {
-            "description": "Planets (other than the Moon) in the 2nd and 12th from the Sun",
+            "description": "Mars is in the sign right before the Sun and Venus is in the sign right after the Sun.",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "is_right_before",
+                "other": "sun",
+                "planets": [
+                  "mars"
+                ]
+              },
+              {
+                "houses": [],
+                "kind": "is_right_after",
+                "other": "sun",
+                "planets": [
+                  "venus"
+                ]
+              }
+            ],
             "houses": [
               1,
               2,
@@ -13926,6 +15328,68 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [
+          {
+            "description": "Mars, Jupiter, and Saturn are in angles of the chart (the 1st and 4th houses).",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  1,
+                  4
+                ],
+                "kind": "are_in_angles",
+                "other": null,
+                "planets": [
+                  "mars",
+                  "jupiter",
+                  "saturn"
+                ]
+              }
+            ],
+            "rule": "kemadruma.planet_in_angle",
+            "source": "BPHS 37.11-13; 300IC 5"
+          },
+          {
+            "description": "Mars, Jupiter, and Saturn are in angles from the Moon (the 7th and 10th signs from it).",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  7,
+                  10
+                ],
+                "kind": "are_in_angles_from",
+                "other": "moon",
+                "planets": [
+                  "mars",
+                  "jupiter",
+                  "saturn"
+                ]
+              }
+            ],
+            "rule": "kemadruma.angle_from_moon",
+            "source": "Phaladeepika 6.5; 300IC 5"
+          },
+          {
+            "description": "The Moon is in an angle of the chart (the 7th house).",
+            "effect": "cancels",
+            "facts": [
+              {
+                "houses": [
+                  7
+                ],
+                "kind": "is_in_angle",
+                "other": null,
+                "planets": [
+                  "moon"
+                ]
+              }
+            ],
+            "rule": "kemadruma.moon_in_angle",
+            "source": "Phaladeepika 6.5; Brihat Jataka 13.3"
+          }
+        ],
         "category": "dosha",
         "dasha_activation": {
           "aspect_links": [],
@@ -13934,12 +15398,20 @@
           "mitigating_factors": [],
           "status": "dormant"
         },
-        "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-        "display_name": "Kemadruma Yoga (No planet (other than the Sun) in the 2nd or 12th from the Moon)",
-        "effects": "An unsupported Moon: struggles unless cancelled elsewhere",
+        "description": "No planet is in the sign right before or right after the Moon (the Sun, Rahu, and Ketu do not count).",
+        "display_name": "Kemadruma Yoga",
+        "effects": "Hard times, money worries, and little support",
         "formation_rules": [
           {
-            "description": "No planet (other than the Sun) in the 2nd or 12th from the Moon",
+            "description": "No planet is in the sign right before or right after the Moon (the Sun, Rahu, and Ketu do not count).",
+            "facts": [
+              {
+                "houses": [],
+                "kind": "nobody_beside",
+                "other": "moon",
+                "planets": []
+              }
+            ],
             "houses": [
               7
             ],
@@ -13985,14 +15457,29 @@
         "tradition": "classical"
       },
       {
+        "cancellations": [],
         "category": "nabhasa",
         "dasha_activation": null,
-        "description": "The seven planets fill 5 signs",
-        "display_name": "Pasha Yoga (The seven planets fill 5 signs)",
-        "effects": "Skill and talk, with many ties",
+        "description": "The seven planets are spread over 5 signs.",
+        "display_name": "Pasha Yoga",
+        "effects": "Skill at work and many helpers, but also being tied down",
         "formation_rules": [
           {
-            "description": "The seven planets fill 5 signs",
+            "description": "The seven planets are spread over 5 signs.",
+            "facts": [
+              {
+                "houses": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  7
+                ],
+                "kind": "spread_over_signs",
+                "other": null,
+                "planets": []
+              }
+            ],
             "houses": [
               1,
               2,

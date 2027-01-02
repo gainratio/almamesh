@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from itertools import product
+from itertools import chain, product
 
 from almamesh.constants.astrology import PlanetName
-from almamesh.schemas.astrology import SiderealContext, YogaData
+from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaFact
+from almamesh.yogas.facts import placed, rules
 from almamesh.yogas.lordship import (
     KENDRA_HOUSES,
     TRIKONA_HOUSES,
@@ -13,19 +14,19 @@ from almamesh.yogas.lordship import (
     houses_ruled,
     yogakaraka_planet,
 )
-from almamesh.yogas.primitives import YogaFamily, YogaKind, formation, make_yoga, ordinal, sambandha
+from almamesh.yogas.primitives import YogaFamily, YogaKind, formation, make_yoga, sambandha
 
-_SRC_RAJA = "BPHS 41.28 and 39.33-37: a kendra lord linked with a trikona lord"
-_SRC_YOGAKARAKA = "BPHS ch. 34: one graha lording a kendra and a trikona"
+_SRC_RAJA = "BPHS 41.28 and 39.33-37"
+_SRC_YOGAKARAKA = "BPHS ch. 34"
 
 
-_RAJA = YogaKind("raja", "Raja Yoga", "raja", "supportive", "Authority, rise and recognition")
+_RAJA = YogaKind("raja", "Raja Yoga", "raja", "supportive", "Authority, rank, and recognition")
 _YOGAKARAKA = YogaKind(
     "yogakaraka",
     "Yogakaraka",
     "raja",
     "supportive",
-    "A single graha empowered to confer rank and fortune",
+    "One planet that can bring both rank and good fortune",
 )
 
 
@@ -48,42 +49,37 @@ def _raja_pairs(chart: SiderealContext) -> list[tuple[PlanetName, PlanetName]]:
     return pairs
 
 
-def _raja_yoga(chart: SiderealContext, k_lord: PlanetName, t_lord: PlanetName) -> YogaData:
-    lagna = chart.lagna.sign
-    relation = sambandha(chart.planets[k_lord], chart.planets[t_lord])
-    ruled = set(houses_ruled(k_lord, lagna)) | set(houses_ruled(t_lord, lagna))
-    houses = sorted(ruled & (KENDRA_HOUSES | TRIKONA_HOUSES))
-    placement = sorted({chart.planets[k_lord].house, chart.planets[t_lord].house})
-    description = (
-        f"{k_lord.value.capitalize()} (kendra lord) and {t_lord.value.capitalize()} "
-        f"(trikona lord) in {relation}"
-    )
-    return make_yoga(
-        chart,
-        _RAJA,
-        display_name=f"Raja Yoga ({description})",
-        description="A kendra lord and a trikona lord in sambandha",
-        planets=[k_lord, t_lord],
-        houses=houses + placement,
-        formation_rules=[
-            formation(
-                f"raja.kendra_trikona_{relation}",
-                description,
-                _SRC_RAJA,
-                [k_lord, t_lord],
-                houses + placement,
-            )
-        ],
-    )
+def _rank_houses(chart: SiderealContext, lord: PlanetName) -> list[int]:
+    """The kendras and trikonas this planet rules."""
+    ruled = houses_ruled(lord, chart.lagna.sign)
+    return [house for house in ruled if house in KENDRA_HOUSES | TRIKONA_HOUSES]
+
+
+def _link(pair: list[PlanetPosition], relation: str) -> YogaFact:
+    """How the two lords are linked, as a sentence."""
+    if relation == "conjunction":
+        return placed(pair)
+    planets = [p.name for p in pair]
+    if relation == "exchange":
+        return YogaFact(kind="swap_signs", planets=planets, houses=sorted(p.house for p in pair))
+    return YogaFact(kind="look_at_each_other", planets=planets)
+
+
+def _raja_yoga(chart: SiderealContext, lords: tuple[PlanetName, PlanetName]) -> list[YogaData]:
+    pair = [chart.planets[lord] for lord in lords]
+    relation = sambandha(*pair)
+    if relation is None:
+        return []
+    ruled = [_rank_houses(chart, lord) for lord in lords]
+    facts = [*map(rules, lords, ruled), _link(pair, relation)]
+    houses = [*chain.from_iterable(ruled), *(p.house for p in pair)]
+    why = formation(f"raja.kendra_trikona_{relation}", _SRC_RAJA, facts, pair, houses)
+    return [make_yoga(chart, _RAJA, [why])]
 
 
 def rule_raja_kendra_trikona(chart: SiderealContext) -> list[YogaData]:
     """Kendra-lord + trikona-lord in conjunction/exchange/mutual aspect."""
-    return [
-        _raja_yoga(chart, k_lord, t_lord)
-        for k_lord, t_lord in _raja_pairs(chart)
-        if sambandha(chart.planets[k_lord], chart.planets[t_lord]) is not None
-    ]
+    return [yoga for lords in _raja_pairs(chart) for yoga in _raja_yoga(chart, lords)]
 
 
 def rule_yogakaraka(chart: SiderealContext) -> list[YogaData]:
@@ -91,31 +87,10 @@ def rule_yogakaraka(chart: SiderealContext) -> list[YogaData]:
     planet = yogakaraka_planet(chart.lagna.sign)
     if planet is None:
         return []
-    ruled = set(houses_ruled(planet, chart.lagna.sign))
-    houses = sorted(ruled & frozenset({4, 5, 7, 9, 10}))
-    description = (
-        f"{planet.value.capitalize()} lords both a kendra and a trikona "
-        f"({' and '.join(ordinal(h) for h in houses)})"
-    )
-    return [
-        make_yoga(
-            chart,
-            _YOGAKARAKA,
-            display_name=f"{planet.value.capitalize()} is Yogakaraka ({description})",
-            description=description,
-            planets=[planet],
-            houses=houses,
-            formation_rules=[
-                formation(
-                    "yogakaraka.kendra_trikona_lord",
-                    description,
-                    _SRC_YOGAKARAKA,
-                    [planet],
-                    houses,
-                )
-            ],
-        )
-    ]
+    houses, who = _rank_houses(chart, planet), [chart.planets[planet]]
+    rule = "yogakaraka.kendra_trikona_lord"
+    why = formation(rule, _SRC_YOGAKARAKA, [rules(planet, houses)], who, houses)
+    return [make_yoga(chart, _YOGAKARAKA, [why])]
 
 
 FAMILY = YogaFamily(

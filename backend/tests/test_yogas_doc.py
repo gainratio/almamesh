@@ -97,10 +97,13 @@ def test_every_entry_says_what_became_of_it(heading: str) -> None:
             assert entry.note, entry
 
 
+def _section(title: str) -> str:
+    return DOC.read_text().split(f"\n## {title}\n")[1].split("\n## ")[0]
+
+
 def _yoga_rows() -> dict[str, list[str]]:
     rows: dict[str, list[str]] = {}
-    section = DOC.read_text().split("\n## The yogas\n")[1].split("\n## ")[0]
-    for line in section.splitlines():
+    for line in _section("The yogas").splitlines():
         cells = [cell.strip() for cell in line.strip("|").split("|")]
         if line.startswith("|") and (key := _ids(cells[1])):
             assert key[0] not in rows, f"{key[0]} is listed twice"
@@ -112,12 +115,12 @@ def test_the_yoga_list_is_the_engine_catalogue() -> None:
     assert set(_yoga_rows()) == {kind.key for kind in CATALOG}
 
 
-def test_each_listed_yoga_has_the_engine_name_and_nature() -> None:
+def test_each_listed_yoga_has_the_engine_name_nature_and_meaning() -> None:
     rows = _yoga_rows()
     for kind in CATALOG:
-        name, _, nature, *_ = rows[kind.key]
+        name, _, nature, meaning, *_ = rows[kind.key]
         assert name.startswith(kind.name), kind.key
-        assert nature == kind.nature, kind.key
+        assert (nature, meaning) == (kind.nature, kind.effects), kind.key
 
 
 def test_each_listed_yoga_gives_every_source_the_engine_prints() -> None:
@@ -126,6 +129,25 @@ def test_each_listed_yoga_gives_every_source_the_engine_prints() -> None:
         printed = {rule.source for yoga in examples for rule in yoga.formation_rules}
         for source in printed:
             assert source in rows[key][-1], f"{key}: {source}"
+
+
+WEAKENED = "What cancels or softens a challenging yoga"
+
+
+def test_the_page_lists_everything_that_weakens_a_yoga_with_its_source() -> None:
+    rows = [line for line in _section(WEAKENED).splitlines() if line.startswith("|")][2:]
+    listed = [[cell.strip() for cell in row.strip("|").split("|")] for row in rows]
+    assert [(yoga, effect, source) for yoga, _what, effect, source in listed] == [
+        (kind.name, weakener.effect, weakener.source)
+        for kind in CATALOG
+        for weakener in kind.weakeners
+    ]
+
+
+def test_the_page_names_every_challenging_yoga_the_books_give_no_way_out_of() -> None:
+    no_rule = [k.name for k in CATALOG if k.nature == "challenging" and not k.weakeners]
+    prose = " ".join(_section(WEAKENED).split())
+    assert [name for name in no_rule if name.removesuffix(" Yoga") not in prose] == []
 
 
 def _count(book: str) -> list[int]:

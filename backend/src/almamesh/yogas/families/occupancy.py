@@ -3,7 +3,15 @@
 from __future__ import annotations
 
 from almamesh.constants.astrology import SIGN_LORDS, Dignity, PlanetName, ZodiacSign
-from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaFormationRule
+from almamesh.schemas.astrology import (
+    PlanetPosition,
+    SiderealContext,
+    YogaData,
+    YogaFact,
+    YogaFactKind,
+    YogaFormationRule,
+)
+from almamesh.yogas.facts import dignified, looking_at, placed
 from almamesh.yogas.lordship import KENDRA_HOUSES, sign_of_house
 from almamesh.yogas.primitives import (
     CLASSICAL_SEVEN,
@@ -13,17 +21,22 @@ from almamesh.yogas.primitives import (
     MOON,
     SUN,
     VENUS,
+    Weakener,
     YogaFamily,
     YogaKind,
+    aspects,
     formation,
     hemming_kind,
     make_yoga,
     natural_benefics,
     occupants_of_sign,
+    positions,
 )
 
 _SRC_AMALA = "BPHS 36.5-6; Phaladeepika 6.19"
 _SRC_KARTARI = "Phaladeepika 6.8"
+# A house does well when helpful planets or its own lord are in it or aspect it.
+_SRC_HOUSE_HELPED = "Phaladeepika 15.1"
 _SRC_CHATUSSAGARA = "300IC 8"
 _SRC_SARASWATI = "Phaladeepika 6.26; 300IC 161"
 
@@ -33,126 +46,117 @@ _AMALA = YogaKind(
     "Amala Yoga",
     "auspicious",
     "supportive",
-    "Lasting, unblemished reputation through righteous deeds",
+    "A kind, honest character and a good name",
 )
 _SHUBHA_KARTARI = YogaKind(
     "shubha_kartari",
     "Shubha Kartari Yoga",
     "auspicious",
     "supportive",
-    "Protection and support around the self",
+    "Safety, good health, and a happy life",
 )
+
+
+def _helpers_of_first_house(chart: SiderealContext) -> list[PlanetPosition]:
+    """The benefics, and the ruler of the rising sign."""
+    helpers = natural_benefics(chart) | {chart.lagna.sign_lord}
+    return [p for p in chart.planets.values() if p.name in helpers]
+
+
+def _helper_in_first_house(chart: SiderealContext) -> list[YogaFact]:
+    who = [p for p in _helpers_of_first_house(chart) if p.house == 1]
+    return [placed(who)] if who else []
+
+
+def _helper_sees_first_house(chart: SiderealContext) -> list[YogaFact]:
+    who = [p for p in _helpers_of_first_house(chart) if aspects(p, chart.lagna.sign)]
+    return [looking_at(who, 1)] if who else []
+
+
 _PAPA_KARTARI = YogaKind(
     "papa_kartari",
     "Papa Kartari Yoga",
     "dosha",
     "challenging",
-    "Pressure and constraint around the self",
+    "Pressure from all sides, money worries, and unhappiness",
+    weakeners=(
+        Weakener("kartari.helper_in_first", "softens", _SRC_HOUSE_HELPED, _helper_in_first_house),
+        Weakener(
+            "kartari.helper_sees_first", "softens", _SRC_HOUSE_HELPED, _helper_sees_first_house
+        ),
+    ),
 )
 _CHATUSSAGARA = YogaKind(
     "chatussagara",
     "Chatussagara Yoga",
     "special",
     "supportive",
-    "Stability and renown spanning the four quarters",
+    "A good name that travels far, good health, and wealth",
 )
 _SARASWATI = YogaKind(
     "saraswati",
     "Saraswati Yoga",
     "auspicious",
     "supportive",
-    "Learning, eloquence and creative intelligence",
+    "Learning, writing, and the arts, with respect and wealth",
 )
 
 
-def _benefic_only_tenth(
-    chart: SiderealContext, benefics: set[PlanetName], ref_sign: ZodiacSign
-) -> list[PlanetPosition]:
-    """Occupants of the 10th from ``ref_sign`` IF all are benefic, else []."""
-    occupants = occupants_of_sign(chart, sign_of_house(10, ref_sign), list(PlanetName))
-    if occupants and hemming_kind(occupants, benefics) is True:
-        return occupants
-    return []
+def _helpful_tenth(chart: SiderealContext, start: ZodiacSign) -> list[PlanetPosition]:
+    """Everyone in the 10th from ``start``, when all of them are benefics."""
+    who = occupants_of_sign(chart, sign_of_house(10, start), list(PlanetName))
+    return who if who and hemming_kind(who, natural_benefics(chart)) else []
 
 
-def _amala_reference(
-    chart: SiderealContext,
-    benefics: set[PlanetName],
-    ref_name: str,
-    ref_sign: ZodiacSign,
-) -> tuple[YogaFormationRule, list[PlanetPosition]] | None:
-    """The Amala formation for one reference (Lagna/Moon), or None."""
-    occupants = _benefic_only_tenth(chart, benefics, ref_sign)
-    if not occupants:
-        return None
-    trace = formation(
-        "amala.benefic_only_10th",
-        f"Only benefics in the 10th from {ref_name}",
-        _SRC_AMALA,
-        [p.name for p in occupants],
-        [p.house for p in occupants],
-    )
-    return trace, occupants
-
-
-def _amala_yoga(
-    chart: SiderealContext, fired: list[YogaFormationRule], involved: list[PlanetPosition]
-) -> YogaData:
-    return make_yoga(
-        chart,
-        _AMALA,
-        display_name="Amala Yoga (a stainless 10th: benefics only)",
-        description="The 10th from Lagna or Moon occupied by benefics alone",
-        planets=[p.name for p in involved],
-        houses=[p.house for p in involved],
-        formation_rules=fired,
-    )
+def _amala_clause(
+    who: list[PlanetPosition], kind: YogaFactKind, origin: PlanetName | None
+) -> YogaFormationRule:
+    fact = YogaFact(kind=kind, planets=[p.name for p in who], houses=[10], other=origin)
+    return formation("amala.benefic_only_10th", _SRC_AMALA, [fact], who)
 
 
 def rule_amala(chart: SiderealContext) -> list[YogaData]:
     """Only natural benefics occupying the 10th from Lagna or from the Moon."""
-    benefics = natural_benefics(chart)
-    references = (("Lagna", chart.lagna.sign), ("Moon", chart.planets[MOON].sign))
-    fired: list[YogaFormationRule] = []
-    involved: list[PlanetPosition] = []
-    for ref_name, ref_sign in references:
-        if (result := _amala_reference(chart, benefics, ref_name, ref_sign)) is not None:
-            fired.append(result[0])
-            involved.extend(result[1])
-    if not fired:
-        return []
-    return [_amala_yoga(chart, fired, involved)]
+    starts: tuple[tuple[ZodiacSign, YogaFactKind, PlanetName | None], ...] = (
+        (chart.lagna.sign, "only_helpful_in_house", None),
+        (chart.planets[MOON].sign, "only_helpful_from", MOON),
+    )
+    why = [
+        _amala_clause(who, kind, origin)
+        for start, kind, origin in starts
+        if (who := _helpful_tenth(chart, start))
+    ]
+    return [make_yoga(chart, _AMALA, why)] if why else []
+
+
+def _both_sides_of_lagna(chart: SiderealContext) -> list[PlanetPosition]:
+    """Everyone in the 12th and the 2nd, when both houses are occupied."""
+    twelfth, second = (
+        occupants_of_sign(chart, sign_of_house(house, chart.lagna.sign), list(PlanetName))
+        for house in (12, 2)
+    )
+    return [*twelfth, *second] if twelfth and second else []
 
 
 def rule_kartari(chart: SiderealContext) -> list[YogaData]:
     """Lagna hemmed by pure benefics (Shubha) or pure malefics (Papa)."""
-    twelfth = occupants_of_sign(chart, sign_of_house(12, chart.lagna.sign), list(PlanetName))
-    second = occupants_of_sign(chart, sign_of_house(2, chart.lagna.sign), list(PlanetName))
-    if not twelfth or not second:
+    who = _both_sides_of_lagna(chart)
+    helpful = hemming_kind(who, natural_benefics(chart)) if who else None
+    if helpful is None:
         return []
-    kind = hemming_kind(twelfth + second, natural_benefics(chart))
-    if kind is None:
-        return []
-    return [_kartari_yoga(chart, twelfth + second, shubha=kind)]
+    return [_shubha_kartari(chart, who) if helpful else _papa_kartari(chart, who)]
 
 
-def _kartari_yoga(
-    chart: SiderealContext, occupants: list[PlanetPosition], *, shubha: bool
-) -> YogaData:
-    kind = _SHUBHA_KARTARI if shubha else _PAPA_KARTARI
-    side = "shubha" if shubha else "papa"
-    hemmed_by = "benefics" if shubha else "malefics"
-    description = f"The lagna hemmed: only {hemmed_by} occupy the 12th and 2nd"
-    planets = [p.name for p in occupants]
+def _shubha_kartari(chart: SiderealContext, who: list[PlanetPosition]) -> YogaData:
+    fact = YogaFact(kind="only_helpful_both_sides", planets=[p.name for p in who])
     return make_yoga(
-        chart,
-        kind,
-        display_name=f"{kind.name} ({description})",
-        description=description,
-        planets=planets,
-        houses=[2, 12],
-        formation_rules=[formation(f"kartari.{side}", description, _SRC_KARTARI, planets, [2, 12])],
+        chart, _SHUBHA_KARTARI, [formation("kartari.shubha", _SRC_KARTARI, [fact], who)]
     )
+
+
+def _papa_kartari(chart: SiderealContext, who: list[PlanetPosition]) -> YogaData:
+    fact = YogaFact(kind="only_harsh_both_sides", planets=[p.name for p in who])
+    return make_yoga(chart, _PAPA_KARTARI, [formation("kartari.papa", _SRC_KARTARI, [fact], who)])
 
 
 def _kendra_occupants(chart: SiderealContext) -> list[PlanetPosition]:
@@ -161,30 +165,12 @@ def _kendra_occupants(chart: SiderealContext) -> list[PlanetPosition]:
 
 def rule_chatussagara(chart: SiderealContext) -> list[YogaData]:
     """Every kendra from lagna occupied by at least one classical graha."""
-    in_kendras = _kendra_occupants(chart)
-    if {p.house for p in in_kendras} != set(KENDRA_HOUSES):
+    who = _kendra_occupants(chart)
+    if {p.house for p in who} != KENDRA_HOUSES:
         return []
-    description = "All four kendras (1/4/7/10) occupied by grahas"
-    planets = [p.name for p in in_kendras]
-    return [
-        make_yoga(
-            chart,
-            _CHATUSSAGARA,
-            display_name=f"Chatussagara Yoga ({description})",
-            description=description,
-            planets=planets,
-            houses=sorted(KENDRA_HOUSES),
-            formation_rules=[
-                formation(
-                    "chatussagara.all_kendras_occupied",
-                    description,
-                    _SRC_CHATUSSAGARA,
-                    planets,
-                    sorted(KENDRA_HOUSES),
-                )
-            ],
-        )
-    ]
+    fact = YogaFact(kind="every_angle_filled")
+    why = formation("chatussagara.all_kendras_occupied", _SRC_CHATUSSAGARA, [fact], who)
+    return [make_yoga(chart, _CHATUSSAGARA, [why])]
 
 
 # BPHS naisargika-maitri, Jupiter's row: friends are Sun, Moon, Mars.
@@ -192,52 +178,24 @@ _JUPITER_NAISARGIKA_FRIENDS = frozenset({SUN, MOON, MARS})
 _SARASWATI_HOUSES = frozenset({1, 2, 4, 5, 7, 9, 10})
 
 
-def _jupiter_dignified_for_saraswati(jupiter: PlanetPosition) -> bool:
+def _jupiter_strength(jupiter: PlanetPosition) -> YogaFact | None:
+    """Jupiter in its own, its exaltation or a natural friend's sign, or None."""
     if jupiter.dignity in (Dignity.OWN, Dignity.EXALTED):
-        return True
-    return SIGN_LORDS[jupiter.sign] in _JUPITER_NAISARGIKA_FRIENDS
-
-
-def _saraswati_trio(chart: SiderealContext) -> list[PlanetPosition] | None:
-    """The Mer/Jup/Ven trio when Saraswati's placement + dignity clauses hold."""
-    trio = [chart.planets[p] for p in (MERCURY, JUPITER, VENUS)]
-    if not all(p.house in _SARASWATI_HOUSES for p in trio):
-        return None
-    if not _jupiter_dignified_for_saraswati(chart.planets[JUPITER]):
-        return None
-    return trio
+        return dignified(jupiter)
+    if SIGN_LORDS[jupiter.sign] in _JUPITER_NAISARGIKA_FRIENDS:
+        return YogaFact(kind="is_in_friends_sign", planets=[JUPITER], houses=[jupiter.house])
+    return None
 
 
 def rule_saraswati(chart: SiderealContext) -> list[YogaData]:
     """Jup/Ven/Mer in kendra, trikona or the 2nd, with dignified Jupiter."""
-    trio = _saraswati_trio(chart)
-    if trio is None:
+    trio = positions(chart, (MERCURY, JUPITER, VENUS))
+    strength = _jupiter_strength(chart.planets[JUPITER])
+    if strength is None or not all(p.house in _SARASWATI_HOUSES for p in trio):
         return []
-    description = (
-        "Mercury, Jupiter and Venus in kendra/trikona/2nd with Jupiter in "
-        "own, exaltation or a friend's sign"
-    )
-    planets = [p.name for p in trio]
-    houses = [p.house for p in trio]
-    return [
-        make_yoga(
-            chart,
-            _SARASWATI,
-            display_name=f"Saraswati Yoga ({description})",
-            description=description,
-            planets=planets,
-            houses=houses,
-            formation_rules=[
-                formation(
-                    "saraswati.benefics_kendra_trikona_2nd",
-                    description,
-                    _SRC_SARASWATI,
-                    planets,
-                    houses,
-                )
-            ],
-        )
-    ]
+    rule = "saraswati.benefics_kendra_trikona_2nd"
+    why = formation(rule, _SRC_SARASWATI, [placed(trio), strength], trio)
+    return [make_yoga(chart, _SARASWATI, [why])]
 
 
 FAMILY = YogaFamily(

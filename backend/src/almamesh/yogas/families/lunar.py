@@ -1,9 +1,27 @@
-"""Yogas read from the Moon: Gajakesari, Sunapha/Anapha/Durudhara/Kemadruma, Adhi."""
+"""Yogas read from the Moon: Gajakesari, Sunapha/Anapha/Durudhara/Kemadruma, Adhi.
+
+The texts disagree on what stops Kemadruma. BPHS 37.11-13 asks that no planet be
+with the Moon or in an angle of the chart. Phaladeepika 6.5 reports that others
+excuse a Moon in an angle or with a planet, and planets in an angle from the Moon.
+Raman (300IC 5) reports the same exceptions and uses them. All four count here,
+each with its own source.
+"""
 
 from __future__ import annotations
 
-from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData
-from almamesh.yogas.lordship import sign_of_house
+from collections.abc import Iterable
+
+from almamesh.constants.astrology import PlanetName
+from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaFact
+from almamesh.yogas.facts import (
+    counted_from,
+    in_angles,
+    in_angles_from,
+    placed,
+    right_after,
+    right_before,
+)
+from almamesh.yogas.lordship import KENDRA_HOUSES, sign_of_house
 from almamesh.yogas.primitives import (
     JUPITER,
     MARS,
@@ -11,12 +29,13 @@ from almamesh.yogas.primitives import (
     MOON,
     SATURN,
     VENUS,
+    Weakener,
     YogaFamily,
     YogaKind,
     formation,
     make_yoga,
     occupants_of_sign,
-    ordinal,
+    positions,
     sign_distance,
 )
 
@@ -31,141 +50,153 @@ _GAJAKESARI = YogaKind(
     "Gajakesari Yoga",
     "auspicious",
     "supportive",
-    "Lasting reputation, intelligence and virtuous standing",
+    "Intelligence, a generous nature, and a good name that lasts",
 )
 _SUNAPHA = YogaKind(
-    "sunapha", "Sunapha Yoga", "chandra", "supportive", "Self-earned prosperity and standing"
+    "sunapha",
+    "Sunapha Yoga",
+    "chandra",
+    "supportive",
+    "Money and standing earned by one's own work",
 )
-_ANAPHA = YogaKind("anapha", "Anapha Yoga", "chandra", "supportive", "Health, character and renown")
+_ANAPHA = YogaKind(
+    "anapha", "Anapha Yoga", "chandra", "supportive", "Good health, good manners, and a good name"
+)
 _DURUDHARA = YogaKind(
     "durudhara",
     "Durudhara Yoga",
     "chandra",
     "supportive",
-    "Resources and supportive company on both sides",
+    "Comfort, wealth, generosity, and loyal helpers",
 )
+# The planets that can sit beside the Moon and count.
+_CHANDRA_COUNTABLE = (MARS, MERCURY, JUPITER, VENUS, SATURN)
+
+
+def _someone_with_moon(chart: SiderealContext) -> list[YogaFact]:
+    moon = chart.planets[MOON]
+    who = occupants_of_sign(chart, moon.sign, _CHANDRA_COUNTABLE)
+    return [placed([moon, *who])] if who else []
+
+
+def _someone_in_angle(chart: SiderealContext) -> list[YogaFact]:
+    who = [p for p in positions(chart, _CHANDRA_COUNTABLE) if p.house in KENDRA_HOUSES]
+    return [in_angles(who)] if who else []
+
+
+def _someone_in_angle_from_moon(chart: SiderealContext) -> list[YogaFact]:
+    who = _counted_from_moon(chart, _CHANDRA_COUNTABLE, KENDRA_HOUSES - {1})
+    return [in_angles_from(who, chart.planets[MOON])] if who else []
+
+
+def _moon_in_angle(chart: SiderealContext) -> list[YogaFact]:
+    moon = chart.planets[MOON]
+    return [in_angles([moon])] if moon.house in KENDRA_HOUSES else []
+
+
+def _counted_from_moon(
+    chart: SiderealContext, names: Iterable[PlanetName], numbers: frozenset[int]
+) -> list[PlanetPosition]:
+    """The planets whose sign, counted from the Moon's own as the 1st, is one of ``numbers``."""
+    moon = chart.planets[MOON]
+    return [p for p in positions(chart, names) if sign_distance(moon.sign, p.sign) in numbers]
+
+
 _KEMADRUMA = YogaKind(
     "kemadruma",
     "Kemadruma Yoga",
     "dosha",
     "challenging",
-    "An unsupported Moon: struggles unless cancelled elsewhere",
+    "Hard times, money worries, and little support",
+    weakeners=(
+        Weakener(
+            "kemadruma.with_moon",
+            "cancels",
+            "BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3",
+            _someone_with_moon,
+        ),
+        Weakener(
+            "kemadruma.planet_in_angle", "cancels", "BPHS 37.11-13; 300IC 5", _someone_in_angle
+        ),
+        Weakener(
+            "kemadruma.angle_from_moon",
+            "cancels",
+            "Phaladeepika 6.5; 300IC 5",
+            _someone_in_angle_from_moon,
+        ),
+        Weakener(
+            "kemadruma.moon_in_angle",
+            "cancels",
+            "Phaladeepika 6.5; Brihat Jataka 13.3",
+            _moon_in_angle,
+        ),
+    ),
 )
 _ADHI = YogaKind(
     "adhi",
     "Adhi Yoga",
     "special",
     "supportive",
-    "Leadership, prosperity and the defeat of opposition",
+    "Leading others, lasting wealth, and looking after family",
 )
 
 
 def rule_gajakesari(chart: SiderealContext) -> list[YogaData]:
-    """Jupiter in a kendra (1/4/7/10) counted from the Moon (BPHS)."""
+    """Jupiter in a kendra (1/4/7/10) counted from the Moon."""
     moon, jupiter = chart.planets[MOON], chart.planets[JUPITER]
-    distance = sign_distance(moon.sign, jupiter.sign)
-    if distance not in (1, 4, 7, 10):
+    if sign_distance(moon.sign, jupiter.sign) not in KENDRA_HOUSES:
         return []
-    description = f"Jupiter in the {ordinal(distance)} from the Moon"
-    return [
-        make_yoga(
-            chart,
-            _GAJAKESARI,
-            display_name=f"Gajakesari Yoga ({description})",
-            description="Jupiter in a kendra from the Moon",
-            planets=[MOON, JUPITER],
-            houses=[moon.house, jupiter.house],
-            formation_rules=[
-                formation(
-                    "gajakesari.jupiter_kendra_from_moon",
-                    description,
-                    _SRC_GAJAKESARI,
-                    [MOON, JUPITER],
-                    [moon.house, jupiter.house],
-                )
-            ],
-        )
-    ]
-
-
-_CHANDRA_COUNTABLE = (MARS, MERCURY, JUPITER, VENUS, SATURN)
-
-
-def _chandra_quartet_emission(
-    second: list[PlanetPosition],
-    twelfth: list[PlanetPosition],
-) -> tuple[YogaKind, str, list[PlanetPosition]]:
-    if second and twelfth:
-        return (
-            _DURUDHARA,
-            "Planets (other than the Sun) on both sides of the Moon",
-            second + twelfth,
-        )
-    if second:
-        return (
-            _SUNAPHA,
-            "A planet (other than the Sun) in the 2nd from the Moon",
-            second,
-        )
-    if twelfth:
-        return (
-            _ANAPHA,
-            "A planet (other than the Sun) in the 12th from the Moon",
-            twelfth,
-        )
-    return (
-        _KEMADRUMA,
-        "No planet (other than the Sun) in the 2nd or 12th from the Moon",
-        [],
-    )
+    together = moon.sign == jupiter.sign
+    fact = placed([jupiter, moon]) if together else counted_from([jupiter], moon)
+    rule = "gajakesari.jupiter_kendra_from_moon"
+    why = formation(rule, _SRC_GAJAKESARI, [fact], [moon, jupiter])
+    return [make_yoga(chart, _GAJAKESARI, [why])]
 
 
 def rule_chandra_yogas(chart: SiderealContext) -> list[YogaData]:
-    """Occupancy of the 2nd/12th from the Moon by non-Sun grahas (BPHS)."""
+    """Occupancy of the 2nd/12th from the Moon by non-Sun grahas."""
     moon = chart.planets[MOON]
-    second = occupants_of_sign(chart, sign_of_house(2, moon.sign), _CHANDRA_COUNTABLE)
-    twelfth = occupants_of_sign(chart, sign_of_house(12, moon.sign), _CHANDRA_COUNTABLE)
-    kind, description, others = _chandra_quartet_emission(second, twelfth)
-    planets = [MOON] + [p.name for p in others]
-    houses = [moon.house] + [p.house for p in others]
-    return [
-        make_yoga(
-            chart,
-            kind,
-            display_name=f"{kind.name} ({description})",
-            description=description,
-            planets=planets,
-            houses=houses,
-            formation_rules=[
-                formation(f"chandra.{kind.key}", description, _SRC_CHANDRA_QUARTET, planets, houses)
-            ],
-        )
-    ]
+    after = occupants_of_sign(chart, sign_of_house(2, moon.sign), _CHANDRA_COUNTABLE)
+    before = occupants_of_sign(chart, sign_of_house(12, moon.sign), _CHANDRA_COUNTABLE)
+    if after and before:
+        return [_chandra_yoga(chart, _DURUDHARA, before, after)]
+    if after:
+        return [_chandra_yoga(chart, _SUNAPHA, [], after)]
+    if before:
+        return [_chandra_yoga(chart, _ANAPHA, before, [])]
+    return [_kemadruma(chart)]
+
+
+def _chandra_yoga(
+    chart: SiderealContext,
+    kind: YogaKind,
+    before: list[PlanetPosition],
+    after: list[PlanetPosition],
+) -> YogaData:
+    facts = [right_before(before, MOON)] if before else []
+    facts += [right_after(after, MOON)] if after else []
+    who = [chart.planets[MOON], *before, *after]
+    why = formation(f"chandra.{kind.key}", _SRC_CHANDRA_QUARTET, facts, who)
+    return make_yoga(chart, kind, [why])
+
+
+def _kemadruma(chart: SiderealContext) -> YogaData:
+    alone = YogaFact(kind="nobody_beside", other=MOON)
+    why = formation("chandra.kemadruma", _SRC_CHANDRA_QUARTET, [alone], [chart.planets[MOON]])
+    return make_yoga(chart, _KEMADRUMA, [why])
+
+
+_ADHI_TRIO = (MERCURY, JUPITER, VENUS)
 
 
 def rule_adhi(chart: SiderealContext) -> list[YogaData]:
     """All three natural benefics (Mer/Jup/Ven) in the 6th/7th/8th from Moon."""
-    moon = chart.planets[MOON]
-    trio = (MERCURY, JUPITER, VENUS)
-    distances = {p: sign_distance(moon.sign, chart.planets[p].sign) for p in trio}
-    if not all(d in (6, 7, 8) for d in distances.values()):
+    trio = _counted_from_moon(chart, _ADHI_TRIO, frozenset({6, 7, 8}))
+    if len(trio) < len(_ADHI_TRIO):
         return []
-    description = "Mercury, Jupiter and Venus all in the 6th/7th/8th from the Moon"
-    planets = list(trio)
-    houses = [chart.planets[p].house for p in trio]
-    return [
-        make_yoga(
-            chart,
-            _ADHI,
-            display_name=f"Adhi Yoga ({description})",
-            description=description,
-            planets=planets,
-            houses=houses,
-            formation_rules=[
-                formation("adhi.benefics_678_from_moon", description, _SRC_ADHI, planets, houses)
-            ],
-        )
-    ]
+    fact = counted_from(trio, chart.planets[MOON])
+    why = formation("adhi.benefics_678_from_moon", _SRC_ADHI, [fact], trio)
+    return [make_yoga(chart, _ADHI, [why])]
 
 
 FAMILY = YogaFamily(

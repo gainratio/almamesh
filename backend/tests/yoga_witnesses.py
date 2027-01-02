@@ -95,11 +95,18 @@ def random_charts(count: int = RANDOM_CHARTS) -> tuple[SiderealContext, ...]:
     )
 
 
+def adhi_in_one_sign() -> SiderealContext:
+    """Adhi Yoga with all three helpers in the same sign, too rare for the random charts."""
+    helpers = (PlanetName.MERCURY, PlanetName.JUPITER, PlanetName.VENUS)
+    opposite = dict.fromkeys(helpers, ZodiacSign.LIBRA)
+    return make_chart(ZodiacSign.ARIES, {PlanetName.MOON: ZodiacSign.ARIES, **opposite})
+
+
 @cache
 def every_yoga_seen() -> dict[str, list[YogaData]]:
     """Catalogue key -> every example of that yoga the witness charts formed."""
     seen: dict[str, list[YogaData]] = defaultdict(list)
-    for chart in (*random_charts(), *map(real_chart, REAL_BIRTHS)):
+    for chart in (*random_charts(), *map(real_chart, REAL_BIRTHS), adhi_in_one_sign()):
         for yoga in yogas_in(chart):
             seen[yoga.key].append(yoga)
     return dict(seen)

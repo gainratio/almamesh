@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from almamesh.constants.astrology import Dignity, PlanetName
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData
+from almamesh.yogas.facts import dignified
 from almamesh.yogas.lordship import KENDRA_HOUSES
 from almamesh.yogas.primitives import (
     JUPITER,
@@ -15,7 +16,6 @@ from almamesh.yogas.primitives import (
     YogaKind,
     formation,
     make_yoga,
-    ordinal,
 )
 
 _SRC_MAHAPURUSHA = "Phaladeepika 6.1-4; 300IC 19-23"
@@ -26,44 +26,34 @@ def _kind(key: str, name: str, effects: str) -> YogaKind:
 
 
 _KIND_OF: dict[PlanetName, YogaKind] = {
-    MARS: _kind("ruchaka", "Ruchaka Yoga", "Courage, command and martial accomplishment"),
-    MERCURY: _kind("bhadra", "Bhadra Yoga", "Intellect, learning and eloquence"),
-    JUPITER: _kind("hamsa", "Hamsa Yoga", "Wisdom, virtue and respect"),
-    VENUS: _kind("malavya", "Malavya Yoga", "Refinement, comforts and artistic grace"),
-    SATURN: _kind("sasa", "Sasa Yoga", "Discipline, authority and endurance"),
+    MARS: _kind("ruchaka", "Ruchaka Yoga", "Courage, bold action, and leading others"),
+    MERCURY: _kind(
+        "bhadra", "Bhadra Yoga", "A sharp mind, speaking well, and the respect of learned people"
+    ),
+    JUPITER: _kind("hamsa", "Hamsa Yoga", "A fair, good character that people respect"),
+    VENUS: _kind("malavya", "Malavya Yoga", "Comfort, pleasure, learning, and a happy home"),
+    SATURN: _kind(
+        "sasa", "Sasa Yoga", "Authority and good helpers, but also wanting what others have"
+    ),
 }
 
 
+def _is_mahapurusha(pos: PlanetPosition) -> bool:
+    return pos.house in KENDRA_HOUSES and pos.dignity in (Dignity.OWN, Dignity.EXALTED)
+
+
 def rule_pancha_mahapurusha(chart: SiderealContext) -> list[YogaData]:
-    """Planet in a kendra FROM LAGNA in own or exaltation sign (BPHS)."""
-    out: list[YogaData] = []
-    for planet, kind in _KIND_OF.items():
-        pos = chart.planets[planet]
-        if pos.house not in KENDRA_HOUSES or pos.dignity not in (Dignity.OWN, Dignity.EXALTED):
-            continue
-        out.append(_mahapurusha_yoga(chart, kind, pos))
-    return out
+    """Planet in a kendra FROM LAGNA in own or exaltation sign."""
+    return [
+        _mahapurusha_yoga(chart, kind, chart.planets[planet])
+        for planet, kind in _KIND_OF.items()
+        if _is_mahapurusha(chart.planets[planet])
+    ]
 
 
 def _mahapurusha_yoga(chart: SiderealContext, kind: YogaKind, pos: PlanetPosition) -> YogaData:
-    where = f"{pos.name.value.capitalize()} {pos.dignity.value} in the {ordinal(pos.house)}"
-    return make_yoga(
-        chart,
-        kind,
-        display_name=f"{kind.name} ({where})",
-        description="Pancha Mahapurusha: the graha in a kendra from lagna in own/exaltation sign",
-        planets=[pos.name],
-        houses=[pos.house],
-        formation_rules=[
-            formation(
-                "mahapurusha.kendra_dignity",
-                f"{where} (kendra from lagna, own/exaltation sign)",
-                _SRC_MAHAPURUSHA,
-                [pos.name],
-                [pos.house],
-            )
-        ],
-    )
+    why = formation("mahapurusha.kendra_dignity", _SRC_MAHAPURUSHA, [dignified(pos)], [pos])
+    return make_yoga(chart, kind, [why])
 
 
 FAMILY = YogaFamily(

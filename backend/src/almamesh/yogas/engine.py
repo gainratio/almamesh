@@ -22,7 +22,7 @@ import logging
 from collections.abc import Sequence
 
 from almamesh.schemas.astrology import SiderealContext, YogaData
-from almamesh.yogas.primitives import NamedRule, RuleFn, is_overall_shape
+from almamesh.yogas.primitives import NamedRule, RuleFn, is_cancelled, is_overall_shape
 from almamesh.yogas.rules import CLASSICAL_RULES
 
 logger = logging.getLogger(__name__)
@@ -30,8 +30,14 @@ logger = logging.getLogger(__name__)
 _GRADE_ORDER = {"strong": 0, "moderate": 1, "weak": 2}
 
 
-def _print_order(yoga: YogaData) -> tuple[bool, int, str, str]:
-    return is_overall_shape(yoga), _GRADE_ORDER[yoga.grade], yoga.name, yoga.planetary_signature
+def _print_order(yoga: YogaData) -> tuple[bool, bool, int, str, str]:
+    return (
+        is_overall_shape(yoga),
+        is_cancelled(yoga),
+        _GRADE_ORDER[yoga.grade],
+        yoga.name,
+        yoga.planetary_signature,
+    )
 
 
 class YogaRuleError(Exception):
@@ -56,7 +62,7 @@ class YogaEngine:
         self._rules: Sequence[NamedRule] = CLASSICAL_RULES if rules is None else rules
 
     def evaluate_all_yogas(self) -> list[YogaData]:
-        """All detected yogas, strong first, with the overall chart shape at the end."""
+        """All detected yogas: strong first, then cancelled ones, then the overall shape."""
         detected: list[YogaData] = []
         for rule_id, rule in self._rules:
             detected.extend(self._run_rule(rule_id, rule))

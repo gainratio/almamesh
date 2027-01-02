@@ -12,12 +12,13 @@ from __future__ import annotations
 import random
 import sys
 from collections import Counter
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from typing import NamedTuple
 
 from almamesh.calculations import calculate_sidereal_context
 from almamesh.yogas.catalog import CATALOG
+from almamesh.yogas.primitives import YogaKind, is_cancelled
 
 BIRTHS = 4_000
 SEED = 1930
@@ -44,26 +45,42 @@ def made_up_births(count: int) -> Iterator[Birth]:
         )
 
 
-def count_yogas(births: int) -> Counter[str]:
-    """Yoga key -> the number of charts it forms in, however many times in each."""
-    charts_with: Counter[str] = Counter()
+class Tally(NamedTuple):
+    """Yoga key -> the number of charts, however many times it forms in each."""
+
+    formed: Counter[str]
+    standing: Counter[str]  # formed, and nothing in the chart cancels it
+
+
+def count_yogas(births: int) -> Tally:
+    tally = Tally(Counter(), Counter())
     for birth in made_up_births(births):
-        chart = calculate_sidereal_context(*birth, reference_date=birth.moment)
-        charts_with.update({yoga.key for yoga in chart.yogas})
-    return charts_with
+        yogas = calculate_sidereal_context(*birth, reference_date=birth.moment).yogas
+        tally.formed.update({yoga.key for yoga in yogas})
+        tally.standing.update({yoga.key for yoga in yogas if not is_cancelled(yoga)})
+    return tally
 
 
-def table(charts_with: Mapping[str, int], births: int) -> str:
+def _share(charts: int, births: int) -> str:
+    return f"{100 * charts / births:.1f}%" if charts else "never"
+
+
+def _row(kind: YogaKind, tally: Tally, births: int) -> str:
+    charts = tally.formed[kind.key]
+    can_be_cancelled = any(weakener.effect == "cancels" for weakener in kind.weakeners)
+    left = _share(tally.standing[kind.key], births) if charts and can_be_cancelled else ""
+    cells = (kind.name, kind.key, kind.nature, str(charts), _share(charts, births), left)
+    return f"| {' | '.join(cells)} |".replace("|  |", "| |")
+
+
+def table(tally: Tally, births: int) -> str:
     """Every yoga in the catalogue, the commonest first, as a Markdown table."""
     lines = [
-        "| Yoga | Id | Nature | Charts | Share |",
-        "| --- | --- | --- | ---: | ---: |",
+        "| Yoga | Id | Nature | Charts | Share | Share, when the cancelled ones are left out |",
+        "| --- | --- | --- | ---: | ---: | ---: |",
     ]
-    for kind in sorted(CATALOG, key=lambda kind: -charts_with.get(kind.key, 0)):
-        charts = charts_with.get(kind.key, 0)
-        share = f"{100 * charts / births:.1f}%" if charts else "never"
-        lines.append(f"| {kind.name} | {kind.key} | {kind.nature} | {charts} | {share} |")
-    return "\n".join(lines)
+    commonest_first = sorted(CATALOG, key=lambda kind: -tally.formed[kind.key])
+    return "\n".join([*lines, *(_row(kind, tally, births) for kind in commonest_first)])
 
 
 if __name__ == "__main__":

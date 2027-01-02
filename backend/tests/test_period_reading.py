@@ -223,7 +223,7 @@ def test_natal_lords_state_lordship_and_functional_nature(may: PredictiveContext
     assert lords[PlanetName.MARS].functional is FunctionalNature.MALEFIC
     assert lords[PlanetName.JUPITER].functional is FunctionalNature.MARAKA
     assert lords[PlanetName.RAHU].functional is FunctionalNature.NEUTRAL
-    assert "Vipareeta Raja Yoga" in lords[PlanetName.MARS].yogas
+    assert "Harsha Vipareeta Raja Yoga" in lords[PlanetName.MARS].yogas
     assert lords[PlanetName.JUPITER].yogas.count("Raja Yoga") == 1  # deduplicated
     assert lords[PlanetName.MOON].sign == "leo"
 
