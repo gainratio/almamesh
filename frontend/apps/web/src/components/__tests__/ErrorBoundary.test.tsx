@@ -133,6 +133,8 @@ describe('ErrorBoundary', () => {
     expect(screen.getByText('Updating to the latest version')).toBeTruthy();
     await new Promise((r) => setTimeout(r, 10));
     expect(reload).not.toHaveBeenCalled();
+    // So the card must not say that the page is reloading.
+    expect(document.body.textContent).toContain("If this page doesn't reload by itself, press Reload now.");
   });
 
   it('does NOT auto-reload for a chunk the visitor\'s own navigation cancelled', async () => {

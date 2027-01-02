@@ -53,6 +53,7 @@
   "storage_blocked": {
     "title": "Seu navegador não deixa o AlmaMesh salvar nada",
     "body": "O AlmaMesh guarda seu mapa neste dispositivo, por isso precisa de permissão para salvar dados aqui. Até você permitir, não dá para fazer um mapa nem abrir um backup.",
+    "saved_before": "Já tinha salvado um mapa aqui? Este navegador está bloqueando o armazenamento, por isso o AlmaMesh não consegue abri-lo.",
     "reassure": "Permitir isso só deixa o AlmaMesh guardar seus dados aqui, neste dispositivo.",
     "steps_title": "Como permitir no {{browser}}",
     "no_settings_link": "Uma página da web não consegue abrir as configurações do seu navegador, então esta parte é com você. Leva cerca de um minuto.",
@@ -66,7 +67,7 @@
     "steps": {
       "safari_macos": {
         "open": "Na barra de menus, escolha Safari → Ajustes.",
-        "privacy": "Clique na aba Privacidade.",
+        "advanced": "Clique na aba Avançado. (Em versões antigas do Safari, é a aba Privacidade.)",
         "untick": "Desmarque “Bloquear todos os cookies”.",
         "back": "Volte para esta aba e toque em Verificar de novo.",
         "private": "Use uma janela normal, não uma janela privada: o AlmaMesh não consegue salvar seu mapa nela."
@@ -74,7 +75,7 @@
       "safari_ios": {
         "open": "Abra o app Ajustes.",
         "safari": "Toque em Apps e depois em Safari. (Em versões antigas do iOS, o Safari aparece direto em Ajustes.)",
-        "toggle": "Desative “Bloquear Todos os Cookies”.",
+        "toggle": "Toque em Avançado e desative “Bloquear Todos os Cookies”.",
         "back": "Volte para esta aba e toque em Verificar de novo.",
         "private": "Use uma aba normal, não uma aba privada: o AlmaMesh não consegue salvar seu mapa nela."
       },
@@ -136,7 +137,7 @@
     "reset_app_data": "Redefinir dados do app",
     "reset_hint": "Ainda travado? Isto apaga tudo o que o AlmaMesh salvou neste navegador, inclusive seus mapas, e começa do zero.",
     "update_title": "Atualizando para a versão mais recente",
-    "update_body": "Uma nova versão do AlmaMesh está disponível. Recarregando agora — seus mapas salvos permanecem neste dispositivo.",
+    "update_body": "Uma nova versão do AlmaMesh está disponível. Se esta página não recarregar sozinha, toque em Recarregar agora. Seus mapas salvos permanecem neste dispositivo.",
     "update_reload": "Recarregar agora"
   },
   "update": {

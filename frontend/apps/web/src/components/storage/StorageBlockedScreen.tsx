@@ -158,6 +158,7 @@ export function StorageBlockedScreen({ reason, recheck }: StorageBlockedScreenPr
     <Panel reason={reason}>
       <Headline>{t('storage_blocked.title')}</Headline>
       <p className="mt-3 text-text-body">{t('storage_blocked.body')}</p>
+      <p className="mt-3 text-text-body">{t('storage_blocked.saved_before')}</p>
       <p className="mt-2 text-sm text-text-secondary">{t('storage_blocked.reassure')}</p>
       <h2 className="mt-6 font-display text-lg text-text-primary">
         {t('storage_blocked.steps_title', { browser: t(`storage_blocked.browser.${steps.key}`) })}

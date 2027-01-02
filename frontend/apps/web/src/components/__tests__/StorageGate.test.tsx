@@ -6,7 +6,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import type { PortableStatePersistence } from '@almamesh/store';
+import { getInitialLanguage, useLanguageStore, type PortableStatePersistence } from '@almamesh/store';
 
 const store = vi.hoisted(() => ({
   persistence: 'pending' as PortableStatePersistence,
@@ -50,10 +50,10 @@ const UA = {
 } as const;
 type Browser = keyof typeof UA;
 
-/** A phrase only that browser's steps contain. */
+/** A phrase only that browser's steps contain. The two for Safari name the place where Apple keeps the setting. */
 const SIGNATURE: Record<Browser, string> = {
-  'safari-macos': 'the Privacy tab',
-  'safari-ios': 'Open the Settings app',
+  'safari-macos': 'Click the Advanced tab',
+  'safari-ios': 'Tap Advanced, then turn off “Block All Cookies”',
   chromium: 'Incognito',
   firefox: 'Manage Exceptions',
   other: "In your browser's settings",
@@ -65,9 +65,7 @@ function pretendBrowser(browser: Browser): void {
 }
 
 function stubReload(): Mock<() => void> {
-  const reload = vi.fn<() => void>();
-  vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload });
-  return reload;
+  return vi.spyOn(window.location, 'reload').mockReturnValue(undefined);
 }
 
 function renderGate() {
@@ -93,7 +91,8 @@ afterEach(() => {
   store.checkAgain.mockReset();
   permission.request.mockClear();
   vi.restoreAllMocks();
-  window.history.replaceState(null, '');
+  useLanguageStore.setState({ language: 'en' });
+  window.history.replaceState(null, '', '/');
 });
 
 describe('StorageGate passes through when storage is fine or still starting', () => {
@@ -124,6 +123,14 @@ describe('StorageGate blocks the app when on-device storage is refused', () => {
     const notice = screen.getByTestId('storage-blocked-notice').textContent;
     expect(notice).toMatch(/needs permission to store data on this device/i);
     expect(notice).toMatch(/can't make a chart or open a backup/i);
+  });
+
+  it('tells someone who saved a chart here before why it does not open', () => {
+    store.persistence = 'blocked';
+    renderGate();
+    expect(screen.getByTestId('storage-blocked-notice').textContent).toContain(
+      "Saved a chart here before? This browser is blocking storage, so AlmaMesh can't open it.",
+    );
   });
 
   it('never claims AlmaMesh uses cookies or can open browser settings', () => {
@@ -237,6 +244,19 @@ describe('StorageGate lets the user fix it', () => {
       expect(reload).toHaveBeenCalledOnce();
     },
   );
+
+  // Nothing can keep the chosen language while storage is refused.
+  it('loads the page again in the language the visitor chose', async () => {
+    stubReload();
+    useLanguageStore.setState({ language: 'hi' });
+    store.persistence = 'blocked';
+    renderGate();
+    expect(getInitialLanguage()).toBe('en');
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('storage-check-again-button'));
+    });
+    expect(getInitialLanguage()).toBe('hi');
+  });
 
   it('does not reload when storage opens but the saved data does not: that card has its own button', async () => {
     const reload = stubReload();

@@ -176,11 +176,13 @@ calculator pages and the legal pages work without storage. Any page that needs a
 chart shows a storage block screen instead, with the steps for that browser, an
 "Allow storage" button (`navigator.storage.persist()`), and "Check again". That
 probes OPFS once more. If OPFS still refuses, it loads the page again, because
-Chromium applies a changed setting only to a newly loaded page.
+Chromium applies a changed setting only to a newly loaded page. The address then
+carries the chosen language (`?lang=`), since nothing else can keep it.
 
 When storage is allowed but the saved database cannot be opened, the public pages
 open too, and the landing page says so and offers "Refresh Page". In both cases
-the landing page cannot know who has a chart and greets everyone as new. So
+the landing page cannot know who has a chart and greets everyone as new. So it
+tells people who saved a chart here before why AlmaMesh can't open it, and
 `/onboarding` opens the saved chart of anyone who has one, never the setup form.
 
 The key portability path is deliberately browser-independent: Chrome exports

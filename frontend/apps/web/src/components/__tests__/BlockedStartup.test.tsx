@@ -15,7 +15,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { useLanguageStore } from '@almamesh/store';
+import { SUPPORTED_LANGUAGES, useLanguageStore } from '@almamesh/store';
 
 /** The two ways storage fails at startup, each with what a chart page then says. */
 const FAILURES = [
@@ -95,12 +95,25 @@ describe('the home page when the saved data cannot be opened', () => {
     fireEvent.click(within(notice).getByRole('button', { name: 'Refresh Page' }));
     expect(reload).toHaveBeenCalledOnce();
   });
+});
 
-  it('says nothing about saved data while the browser blocks storage', async () => {
+describe('someone who saved a chart here before, while the browser blocks storage', () => {
+  // This used to be silent: the home page greeted them as a new visitor.
+  it.each(SUPPORTED_LANGUAGES)('reads on the home page why AlmaMesh can not open it (%s)', async (language) => {
     store.persistence = 'blocked';
+    useLanguageStore.setState({ language });
     await open('/');
-    expect(screen.getByTestId('hero-cta')).toBeTruthy();
+    expect(screen.getByTestId('hero-storage-blocked').textContent).toBe(
+      i18n.getFixedT(language)('storage_blocked.saved_before'),
+    );
     expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('is told once, by the message above the page, when storage is allowed but the data does not open', async () => {
+    store.persistence = 'unavailable';
+    await open('/');
+    expect(screen.getByTestId('database-unavailable-notice')).toBeTruthy();
+    expect(screen.queryByTestId('hero-storage-blocked')).toBeNull();
   });
 });
 

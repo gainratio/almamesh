@@ -4,7 +4,7 @@
  * Production-preview probe: AlmaMesh must not go blank when the browser
  * blocks site storage.
  *
- * Safari with "Block all cookies" (Settings > Privacy) makes the Web Storage
+ * Safari with "Block all cookies" (Settings > Advanced) makes the Web Storage
  * getters THROW: reading `window.localStorage` raises
  * `SecurityError: The operation is insecure.`, IndexedDB.open() and OPFS
  * getDirectory() refuse too. On 2026-10-01 a module-init read of
@@ -14,9 +14,11 @@
  *
  * This script reproduces that browser state with an init script, then
  * requires: no uncaught page error anywhere, the public pages rendered as
- * usual, and a visible explanation on /onboarding and /dashboard and after
- * "Generate my chart". A control pass with storage allowed requires the normal
- * onboarding form, no notice, and no page errors.
+ * usual, a word on / for people who saved a chart here before, and a visible
+ * explanation on /onboarding and /dashboard and after starting a chart. "Check
+ * again" must load the page again in the chosen language. A control pass with
+ * storage allowed requires the normal onboarding form, no notice, and no page
+ * errors.
  *
  * `--journey` additionally onboards for real and requires the dashboard chart
  * (persistent profile). Dagger passes it to the Chromium run only: Linux
@@ -202,6 +204,19 @@ async function forgetEarlierRun(context) {
   await page.close()
 }
 
+/** "Check again" loads the page again. Nothing can store the chosen language, so the address must carry it. */
+async function checkAgainInHindi(context) {
+  const { page, pageErrors } = await visit(context, '/')
+  await waitForReact(page)
+  await page.getByTestId('landing-language-select').selectOption('hi')
+  await page.getByTestId('hero-cta').click()
+  await page.getByTestId('storage-check-again-button').click()
+  await page.getByTestId('storage-still-blocked').waitFor({ state: 'visible', timeout: BLOCK_SCREEN_BUDGET_MS })
+  const language = await page.evaluate(() => document.documentElement.lang)
+  invariant(language === 'hi', `"Check again" turned the page from Hindi into "${language}"`)
+  return pageErrors
+}
+
 /** The fault is repaired. One press must open the visitor's own chart. */
 async function expectOwnChart(page, button, label) {
   await page.evaluate((repaired) => { window.name = repaired }, REPAIRED)
@@ -260,9 +275,11 @@ try {
 
   const landing = await visit(blocked, '/')
   await waitForReact(landing.page)
+  invariant(await landing.page.getByTestId('hero-storage-blocked').isVisible(), '/ does not say why a chart saved here before is missing')
   await landing.page.getByTestId('hero-cta').click()
   await expectBlockScreen(landing.page, 'block-all: starting a chart from /')
-  invariant(landing.pageErrors.length === 0, `blocked storage threw when starting a chart: ${landing.pageErrors.join(' | ')}`)
+  const blockedErrors = [...landing.pageErrors, ...await checkAgainInHindi(blocked)]
+  invariant(blockedErrors.length === 0, `blocked storage threw when starting a chart: ${blockedErrors.join(' | ')}`)
 
   for (const path of ['/onboarding', '/dashboard']) {
     const visited = await visit(blocked, path)
