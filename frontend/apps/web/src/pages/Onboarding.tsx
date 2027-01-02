@@ -34,6 +34,7 @@ import { engineErrorCode, ROLLBACK_CODE } from "../lib/engineLifecycle";
 import { RollbackResetGuard } from "../components/RollbackResetGuard";
 import { incompleteDatabases, ResetIncompleteNotice } from "../components/ResetIncompleteNotice";
 import { prepareOnboardingLifeEvents } from "../lib/onboardingLifeEvents";
+import { onboardingPerson } from "../lib/onboardingPerson";
 import {
   isAiUsable,
   resolveConfig,
@@ -186,11 +187,8 @@ export default function OnboardingPage() {
     [],
   );
 
-  // NOTE: The idempotency check (redirect if user has chart) is now handled by
-  // the OnboardingRoute guard in App.tsx. This page can assume the user does NOT have a chart.
-  // Loading state has been removed since the route guard handles it.
-
   // The wizard already knows WHOSE chart this is — stop asking for the name.
+  // They have no chart yet: OnboardingRoute (App.tsx) turned away anyone who has.
   //
   // Every route in leaves an ACTIVE profile behind (the chart-less dashboard's
   // "Add birth details" link, the header switcher, Settings → People, a pasted
@@ -209,23 +207,16 @@ export default function OnboardingPage() {
   // their id (no duplicate profile), prefill their name, and open at the
   // birth-details step.
   const [searchParams] = useSearchParams();
-  const rebuildPersonId = searchParams.get("person");
   useEffect(() => {
     const onboarding = useOnboardingStore.getState();
-    const people = useProfilesStore.getState();
-    const rebuild = rebuildPersonId ? people.profiles[rebuildPersonId] : undefined;
-    if (rebuild) {
-      people.setActiveProfile(rebuild.id);
-      onboarding.setName(rebuild.name);
+    const person = onboardingPerson(searchParams);
+    if (!person) return;
+    if (person.id === searchParams.get("person")) {
+      useProfilesStore.getState().setActiveProfile(person.id);
+      onboarding.setName(person.name);
       onboarding.goToStep(2);
-      return;
-    }
-    if (onboarding.data.name.trim() !== "") {
-      return;
-    }
-    const activeName = people.activeProfileId ? people.profiles[people.activeProfileId]?.name : undefined;
-    if (activeName) {
-      onboarding.setName(activeName);
+    } else if (onboarding.data.name.trim() === "") {
+      onboarding.setName(person.name);
     }
     // Mount-only by design (see above); the param is read once on entry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -248,9 +239,6 @@ export default function OnboardingPage() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [currentStepKey]);
 
-  // IDEMPOTENCY CHECK: Now handled by OnboardingRoute guard in App.tsx
-  // The route guard checks onboarding progress and redirects to /dashboard if has_chart=true.
-  //
   // P5 local-first: there is no backend to sync onboarding progress to or resume
   // from. Onboarding state lives only in the in-memory store for this session;
   // the chart is computed on-device at the end of the flow.
@@ -1082,8 +1070,6 @@ export default function OnboardingPage() {
         return null;
     }
   };
-
-  // NOTE: Loading state for idempotency check removed - OnboardingRoute guard handles it.
 
   return (
     // Fill the viewport MINUS the chrome AppLayout already contributes (sticky

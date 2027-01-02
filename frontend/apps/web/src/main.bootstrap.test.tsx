@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -92,7 +93,7 @@ vi.mock('./providers/AlmaMeshRuntimeProvider', () => ({
     return <div data-testid="runtime-provider-mounted">{children}</div>;
   },
 }));
-vi.mock('./pages/Landing', () => ({ default: () => <div data-testid="landing-mounted" /> }));
+vi.mock('./pages/Landing', () => ({ default: () => <Link to="/onboarding" data-testid="landing-mounted" /> }));
 vi.mock('./App', () => ({
   default: () => {
     boot.app();
@@ -173,11 +174,16 @@ describe('main bootstrap storage/engine ownership', () => {
     expect(window.location.pathname).toBe('/dashboard');
   });
 
-  it('shows the landing page at / while storage is blocked, then opens the app there', async () => {
+  // Nothing on the home page can open storage, so the app always opens further
+  // on, where the visitor met the storage screen.
+  it('leads from the home page to the storage screen, then opens the app at that address', async () => {
     window.history.replaceState({}, '', '/');
     await start();
-    expect(await screen.findByTestId('landing-mounted')).toBeTruthy();
+    const landing = await screen.findByTestId('landing-mounted');
     expect(screen.queryByTestId('storage-blocked-notice')).toBeNull();
+
+    await act(async () => { fireEvent.click(landing); });
+    await act(async () => { fireEvent.click(screen.getByTestId('storage-check-again-button')); });
     expect(boot.provider).not.toHaveBeenCalled();
     expect(boot.app).not.toHaveBeenCalled();
 
@@ -187,7 +193,7 @@ describe('main bootstrap storage/engine ownership', () => {
     });
     expect(screen.getByTestId('app-mounted')).toBeTruthy();
     expect(screen.queryByTestId('landing-mounted')).toBeNull();
-    expect(window.location.pathname).toBe('/');
+    expect(window.location.pathname).toBe('/onboarding');
   });
 
   it('never mounts the engine or App when an initially open database fails hydration', async () => {

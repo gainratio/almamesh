@@ -1,6 +1,9 @@
-import { Suspense, useEffect, type ReactElement, type ReactNode } from 'react'
-import { Route, Routes, Navigate } from 'react-router-dom'
+import { Suspense, useEffect, useState, type ReactElement, type ReactNode } from 'react'
+import { Route, Routes, Navigate, useSearchParams } from 'react-router-dom'
+import { useChartLibraryStore } from '@almamesh/store'
 import { lazyWithRetry } from './lib/lazyWithRetry'
+import { onboardingPerson } from './lib/onboardingPerson'
+import { selectPrimaryStoredChart } from './lib/predictive'
 import { SetAsideNotice } from './components/SetAsideNotice'
 import { InMemoryStorageNotice } from './components/InMemoryStorageNotice'
 import { UpdateBanner } from './components/UpdateBanner'
@@ -67,6 +70,21 @@ function RootRoute() {
   return <HomeLandingPage />
 }
 
+/**
+ * The setup form makes a person's first chart, and its last step saves over any
+ * chart that person has. So someone who has one goes to it instead. Decided
+ * once, on the way in: the form saves a chart too, then opens its own next step.
+ */
+function OnboardingRoute(): ReactElement {
+  const [link] = useSearchParams()
+  const [hasChart] = useState(() => {
+    const { charts } = useChartLibraryStore.getState()
+    return selectPrimaryStoredChart(charts, onboardingPerson(link)?.id) !== undefined
+  })
+
+  return hasChart ? <Navigate to="/dashboard" replace /> : <OnboardingPage />
+}
+
 function NotFoundPage(): ReactElement {
   useEffect(() => {
     const existing = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
@@ -103,7 +121,7 @@ function AppRoutes() {
   return (
     <AppLayout>
       <AnimatedRoutes>
-        <Route path="/onboarding" element={storagePage(<OnboardingPage />)} />
+        <Route path="/onboarding" element={storagePage(<OnboardingRoute />)} />
         <Route path="/onboarding/ai" element={storagePage(<OnboardingAiPage />)} />
         <Route path="/dashboard" element={storagePage(<DashboardPage />)} />
         <Route path="/predictive" element={storagePage(<PredictivePage />)} />
