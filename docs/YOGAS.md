@@ -17,13 +17,12 @@ To find gaps, we went through three books entry by entry. The full answer for ev
 
 | Book | Entries | Yes | Part of another yoga | Left out on purpose | Not yet |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Raman, *Three Hundred Important Combinations* | 300 | 52 | 14 | 97 | 137 |
-| BPHS, chapters 35 to 42 | 156 | 40 | 9 | 4 | 103 |
+| B. V. Raman, Three Hundred Important Combinations | 300 | 52 | 14 | 97 | 137 |
+| Brihat Parashara Hora Shastra, chapters 35 to 42 | 156 | 40 | 9 | 4 | 103 |
 | Phaladeepika, chapter 6 | 74 | 29 | 5 | 1 | 39 |
 
-- **BPHS** is the *Brihat Parashara Hora Shastra*, in R. Santhanam's English translation.
-- **300IC** is *Three Hundred Important Combinations* by B.V. Raman.
-- **Phaladeepika** is by Mantreswara, in V. Subrahmanya Sastri's translation.
+Verse numbers follow R. Santhanam's English edition of the Brihat Parashara Hora Shastra and V. Subrahmanya Sastri's
+English edition of the Phaladeepika. Other editions can number the verses differently.
 
 The same yoga is often in more than one book, so the numbers in this table do not add up to the number of yogas.
 
@@ -82,11 +81,11 @@ One of five planets, in its own sign or its exaltation sign, in house 1, 4, 7 or
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
-| Ruchaka Yoga | `ruchaka` | supportive | Courage, bold action, and leading others | The planet is Mars | Phaladeepika 6.1-4; 300IC 19-23 |
-| Bhadra Yoga | `bhadra` | supportive | A sharp mind, speaking well, and the respect of learned people | The planet is Mercury | Phaladeepika 6.1-4; 300IC 19-23 |
-| Hamsa Yoga | `hamsa` | supportive | A fair, good character that people respect | The planet is Jupiter | Phaladeepika 6.1-4; 300IC 19-23 |
-| Malavya Yoga | `malavya` | supportive | Comfort, pleasure, learning, and a happy home | The planet is Venus | Phaladeepika 6.1-4; 300IC 19-23 |
-| Sasa Yoga | `sasa` | supportive | Authority and good helpers, but also wanting what others have | The planet is Saturn | Phaladeepika 6.1-4; 300IC 19-23 |
+| Ruchaka Yoga | `ruchaka` | supportive | Courage, bold action, and leading others | The planet is Mars | Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23 |
+| Bhadra Yoga | `bhadra` | supportive | A sharp mind, speaking well, and the respect of learned people | The planet is Mercury | Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23 |
+| Hamsa Yoga | `hamsa` | supportive | A fair, good character that people respect | The planet is Jupiter | Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23 |
+| Malavya Yoga | `malavya` | supportive | Comfort, pleasure, learning, and a happy home | The planet is Venus | Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23 |
+| Sasa Yoga | `sasa` | supportive | Authority and good helpers, but also wanting what others have | The planet is Saturn | Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23 |
 
 ### Yogas counted from the Moon
 
@@ -94,12 +93,12 @@ One of five planets, in its own sign or its exaltation sign, in house 1, 4, 7 or
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
-| Gajakesari Yoga | `gajakesari` | supportive | Intelligence, a generous nature, and a good name that lasts | Jupiter is in the 1st, 4th, 7th or 10th sign from the Moon | 300IC 1; Phaladeepika 6.14 (as Kesari) |
-| Sunapha Yoga | `sunapha` | supportive | Money and standing earned by one's own work | One or more of the five is in the 2nd sign from the Moon, and none is in the 12th | Phaladeepika 6.5; BPHS 37.7-13 |
-| Anapha Yoga | `anapha` | supportive | Good health, good manners, and a good name | One or more of the five is in the 12th sign from the Moon, and none is in the 2nd | Phaladeepika 6.5; BPHS 37.7-13 |
-| Durudhara Yoga | `durudhara` | supportive | Comfort, wealth, generosity, and loyal helpers | The five have at least one planet on each side of the Moon, in the 2nd and the 12th | Phaladeepika 6.5; BPHS 37.7-13 |
-| Kemadruma Yoga | `kemadruma` | challenging | Hard times, money worries, and little support | None of the five is in the sign before or after the Moon | Phaladeepika 6.5; BPHS 37.7-13 |
-| Adhi Yoga | `adhi` | supportive | Leading others, lasting wealth, and looking after family | Mercury, Jupiter and Venus are all in the 6th, 7th and 8th signs from the Moon | BPHS 37.5; Phaladeepika 6.42 |
+| Gajakesari Yoga | `gajakesari` | supportive | Intelligence, a generous nature, and a good name that lasts | Jupiter is in the 1st, 4th, 7th or 10th sign from the Moon | B. V. Raman, Three Hundred Important Combinations, number 1; Phaladeepika, chapter 6, verse 14 |
+| Sunapha Yoga | `sunapha` | supportive | Money and standing earned by one's own work | One or more of the five is in the 2nd sign from the Moon, and none is in the 12th | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13 |
+| Anapha Yoga | `anapha` | supportive | Good health, good manners, and a good name | One or more of the five is in the 12th sign from the Moon, and none is in the 2nd | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13 |
+| Durudhara Yoga | `durudhara` | supportive | Comfort, wealth, generosity, and loyal helpers | The five have at least one planet on each side of the Moon, in the 2nd and the 12th | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13 |
+| Kemadruma Yoga | `kemadruma` | challenging | Hard times, money worries, and little support | None of the five is in the sign before or after the Moon | Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13 |
+| Adhi Yoga | `adhi` | supportive | Leading others, lasting wealth, and looking after family | Mercury, Jupiter and Venus are all in the 6th, 7th and 8th signs from the Moon | Brihat Parashara Hora Shastra, chapter 37, verse 5; Phaladeepika, chapter 6, verse 42 |
 
 ### Yogas counted from the Sun
 
@@ -107,17 +106,17 @@ The same five planets, this time next to the Sun.
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
-| Vesi Yoga | `vesi` | mixed | Being truthful and content, with little money; the opposite when harsh planets form it | One or more of the five is in the 2nd sign from the Sun, and none is in the 12th | BPHS 38.1-4; Phaladeepika 6.8 |
-| Vasi Yoga | `vasi` | mixed | Skill, generosity, learning, and a good name; the opposite when harsh planets form it | One or more of the five is in the 12th sign from the Sun, and none is in the 2nd | BPHS 38.1-4; Phaladeepika 6.8 |
-| Ubhayachari Yoga | `ubhayachari` | mixed | High standing and happiness; the opposite when harsh planets form it | The five have at least one planet on each side of the Sun | BPHS 38.1-4; Phaladeepika 6.8 |
+| Vesi Yoga | `vesi` | mixed | Being truthful and content, with little money; the opposite when harsh planets form it | One or more of the five is in the 2nd sign from the Sun, and none is in the 12th | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8 |
+| Vasi Yoga | `vasi` | mixed | Skill, generosity, learning, and a good name; the opposite when harsh planets form it | One or more of the five is in the 12th sign from the Sun, and none is in the 2nd | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8 |
+| Ubhayachari Yoga | `ubhayachari` | mixed | High standing and happiness; the opposite when harsh planets form it | The five have at least one planet on each side of the Sun | Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8 |
 
 ### Two planets in one sign
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
-| Budha-Aditya Yoga | `budha_aditya` | supportive | A clever, skilful mind and a good name | The Sun and Mercury are in the same sign | 300IC 24; Brihat Jataka 14.1 |
-| Chandra-Mangala Yoga | `chandra_mangala` | mixed | A gift for earning money, not always by fair means | The Moon and Mars are in the same sign | 300IC 6; Brihat Jataka 14.2 |
-| Guru-Mangala Yoga | `guru_mangala` | supportive | Leading a town or a community, and earning well | Mars and Jupiter are in the same sign | Brihat Jataka 14.3 |
+| Budha-Aditya Yoga | `budha_aditya` | supportive | A clever, skilful mind and a good name | The Sun and Mercury are in the same sign | B. V. Raman, Three Hundred Important Combinations, number 24; Brihat Jataka, chapter 14, verse 1 |
+| Chandra-Mangala Yoga | `chandra_mangala` | mixed | A gift for earning money, not always by fair means | The Moon and Mars are in the same sign | B. V. Raman, Three Hundred Important Combinations, number 6; Brihat Jataka, chapter 14, verse 2 |
+| Guru-Mangala Yoga | `guru_mangala` | supportive | Leading a town or a community, and earning well | Mars and Jupiter are in the same sign | Brihat Jataka, chapter 14, verse 3 |
 
 ### Yogas made by where helpful and harsh planets sit
 
@@ -125,11 +124,11 @@ Rahu and Ketu count as harsh. The Moon is harsh while it is waning, and Mercury 
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
-| Amala Yoga | `amala` | supportive | A kind, honest character and a good name | Only helpful planets are in the 10th house, or in the 10th sign from the Moon | BPHS 36.5-6; Phaladeepika 6.19 |
-| Shubha Kartari Yoga | `shubha_kartari` | supportive | Safety, good health, and a happy life | Houses 2 and 12 both hold planets, and all of them are helpful | Phaladeepika 6.8 |
-| Papa Kartari Yoga | `papa_kartari` | challenging | Pressure from all sides, money worries, and unhappiness | Houses 2 and 12 both hold planets, and all of them are harsh | Phaladeepika 6.8 |
-| Chatussagara Yoga | `chatussagara` | supportive | A good name that travels far, good health, and wealth | Houses 1, 4, 7 and 10 each hold at least one of the seven planets | 300IC 8 |
-| Saraswati Yoga | `saraswati` | supportive | Learning, writing, and the arts, with respect and wealth | Mercury, Jupiter and Venus are all in houses 1, 2, 4, 5, 7, 9 or 10, with Jupiter in its own sign, its exaltation sign or a friend's sign | Phaladeepika 6.26; 300IC 161 |
+| Amala Yoga | `amala` | supportive | A kind, honest character and a good name | Only helpful planets are in the 10th house, or in the 10th sign from the Moon | Brihat Parashara Hora Shastra, chapter 36, verses 5-6; Phaladeepika, chapter 6, verse 19 |
+| Shubha Kartari Yoga | `shubha_kartari` | supportive | Safety, good health, and a happy life | Houses 2 and 12 both hold planets, and all of them are helpful | Phaladeepika, chapter 6, verse 8 |
+| Papa Kartari Yoga | `papa_kartari` | challenging | Pressure from all sides, money worries, and unhappiness | Houses 2 and 12 both hold planets, and all of them are harsh | Phaladeepika, chapter 6, verse 8 |
+| Chatussagara Yoga | `chatussagara` | supportive | A good name that travels far, good health, and wealth | Houses 1, 4, 7 and 10 each hold at least one of the seven planets | B. V. Raman, Three Hundred Important Combinations, number 8 |
+| Saraswati Yoga | `saraswati` | supportive | Learning, writing, and the arts, with respect and wealth | Mercury, Jupiter and Venus are all in houses 1, 2, 4, 5, 7, 9 or 10, with Jupiter in its own sign, its exaltation sign or a friend's sign | Phaladeepika, chapter 6, verse 26; B. V. Raman, Three Hundred Important Combinations, number 161 |
 
 ### Yogas made by house rulers
 
@@ -137,22 +136,22 @@ Each house is ruled by the planet that rules its sign. Houses 1, 4, 7 and 10 are
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
-| Raja Yoga | `raja` | supportive | Authority, rank, and recognition | The ruler of an angle and the ruler of a trine are in one sign, or in each other's signs, or aspect each other | BPHS 41.28 and 39.33-37 |
-| Yogakaraka | `yogakaraka` | supportive | One planet that can bring both rank and good fortune | One planet rules both an angle (4, 7 or 10) and a trine (5 or 9) | BPHS ch. 34 |
-| Neecha Bhanga Raja Yoga | `neecha_bhanga` | supportive | A weakness that is made good, and a rise to a high position | A planet is in the sign where it is weakest (debilitated), and that weakness is cancelled. One of these is enough: the ruler of that sign is in the 1st, 4th, 7th or 10th from the rising sign or the Moon; the planet that is exalted in that sign is in one of those places; or an exalted planet shares the sign. The Moon is not counted from itself | Phaladeepika 7.26-29; Jataka Parijata 7.13 |
-| Harsha Vipareeta Raja Yoga | `vipareeta_harsha` | supportive | Happiness, good fortune, and getting the better of rivals | The ruler of house 6 is in house 6, 8 or 12 | Phaladeepika 6.57; 300IC 105-107 |
-| Sarala Vipareeta Raja Yoga | `vipareeta_sarala` | supportive | Courage, learning, and finishing what one starts | The ruler of house 8 is in house 6, 8 or 12 | Phaladeepika 6.57; 300IC 105-107 |
-| Vimala Vipareeta Raja Yoga | `vipareeta_vimala` | supportive | Saving money, independence, and a good name | The ruler of house 12 is in house 6, 8 or 12 | Phaladeepika 6.57; 300IC 105-107 |
-| Maha Parivartana Yoga | `parivartana_maha` | supportive | Wealth, fine things, and influence | Two planets are in each other's signs, and neither is in house 3, 6, 8 or 12 | Phaladeepika 6.32 |
-| Khala Parivartana Yoga | `parivartana_khala` | mixed | Ups and downs: good fortune at some times, hardship at others | Two planets are in each other's signs, one of them in house 3 and neither in house 6, 8 or 12 | Phaladeepika 6.32 |
-| Dainya Parivartana Yoga | `parivartana_dainya` | challenging | Setbacks, half-finished plans, and trouble from rivals | Two planets are in each other's signs, and at least one is in house 6, 8 or 12 | Phaladeepika 6.32 |
-| Dhana Yoga | `dhana` | supportive | Earning money and building wealth | Two money-house rulers are in one sign or in each other's houses, or one is in the other's house. The pairs are houses 2 and 5, 2 and 9, 2 and 11, 5 and 11, and 9 and 11 | 300IC 133 (notes) |
+| Raja Yoga | `raja` | supportive | Authority, rank, and recognition | The ruler of an angle and the ruler of a trine are in one sign, or in each other's signs, or aspect each other | Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28 |
+| Yogakaraka | `yogakaraka` | supportive | One planet that can bring both rank and good fortune | One planet rules both an angle (4, 7 or 10) and a trine (5 or 9) | Brihat Parashara Hora Shastra, chapter 34, verse 13 |
+| Neecha Bhanga Raja Yoga | `neecha_bhanga` | supportive | A weakness that is made good, and a rise to a high position | A planet is in the sign where it is weakest (debilitated), and that weakness is cancelled. One of these is enough: the ruler of that sign is in the 1st, 4th, 7th or 10th from the rising sign or the Moon; the planet that is exalted in that sign is in one of those places; or an exalted planet shares the sign. The Moon is not counted from itself | Phaladeepika, chapter 7, verses 26-29; Jataka Parijata, chapter 7, verse 13 |
+| Harsha Vipareeta Raja Yoga | `vipareeta_harsha` | supportive | Happiness, good fortune, and getting the better of rivals | The ruler of house 6 is in house 6, 8 or 12 | Phaladeepika, chapter 6, verse 57; B. V. Raman, Three Hundred Important Combinations, numbers 105-107 |
+| Sarala Vipareeta Raja Yoga | `vipareeta_sarala` | supportive | Courage, learning, and finishing what one starts | The ruler of house 8 is in house 6, 8 or 12 | Phaladeepika, chapter 6, verse 57; B. V. Raman, Three Hundred Important Combinations, numbers 105-107 |
+| Vimala Vipareeta Raja Yoga | `vipareeta_vimala` | supportive | Saving money, independence, and a good name | The ruler of house 12 is in house 6, 8 or 12 | Phaladeepika, chapter 6, verse 57; B. V. Raman, Three Hundred Important Combinations, numbers 105-107 |
+| Maha Parivartana Yoga | `parivartana_maha` | supportive | Wealth, fine things, and influence | Two planets are in each other's signs, and neither is in house 3, 6, 8 or 12 | Phaladeepika, chapter 6, verse 32 |
+| Khala Parivartana Yoga | `parivartana_khala` | mixed | Ups and downs: good fortune at some times, hardship at others | Two planets are in each other's signs, one of them in house 3 and neither in house 6, 8 or 12 | Phaladeepika, chapter 6, verse 32 |
+| Dainya Parivartana Yoga | `parivartana_dainya` | challenging | Setbacks, half-finished plans, and trouble from rivals | Two planets are in each other's signs, and at least one is in house 6, 8 or 12 | Phaladeepika, chapter 6, verse 32 |
+| Dhana Yoga | `dhana` | supportive | Earning money and building wealth | Two money-house rulers are in one sign or in each other's houses, or one is in the other's house. The pairs are houses 2 and 5, 2 and 9, 2 and 11, 5 and 11, and 9 and 11 | B. V. Raman, Three Hundred Important Combinations, number 133, notes |
 
 ### Rahu and Ketu
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
-| Kala Sarpa Yoga (modern name) | `kala_sarpa` | challenging | Setbacks and delays, but also hard work that can lead to the top | All seven planets are on one side of the line between Rahu and Ketu | 300IC Appendix I |
+| Kala Sarpa Yoga (modern name) | `kala_sarpa` | challenging | Setbacks and delays, but also hard work that can lead to the top | All seven planets are on one side of the line between Rahu and Ketu | B. V. Raman, Three Hundred Important Combinations, Appendix I |
 
 ### The overall shape of the chart (Nabhasa yogas)
 
@@ -160,36 +159,36 @@ These look at all seven planets together, without Rahu and Ketu. "Fill houses 1 
 
 | Yoga | Id | Nature | Said to mean | How it forms | Where the rule comes from |
 | --- | --- | --- | --- | --- | --- |
-| Gada Yoga | `gada` | supportive | Hard work that pays, and learning | The planets fill two neighbouring angles: 1 and 4, 4 and 7, 7 and 10, or 10 and 1 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Nabhasa Shakata Yoga | `nabhasa_shakata` | challenging | Hard work for little money, and few friends | The planets fill houses 1 and 7 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Vihaga Yoga | `vihaga` | mixed | Always being on the move, carrying messages, and quarrels | The planets fill houses 4 and 10 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Shringataka Yoga | `shringataka` | mixed | Liking a fight, with happiness and wealth | The planets fill houses 1, 5 and 9 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Hala Yoga | `hala` | challenging | Farm work, little money, and worry | The planets fill houses 2, 6 and 10, or 3, 7 and 11, or 4, 8 and 12 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Kamala Yoga | `kamala` | supportive | Wealth, a good character, and fame | The planets fill houses 1, 4, 7 and 10 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Vapi Yoga | `vapi` | supportive | Saving up wealth that lasts, and happiness | The planets fill houses 2, 5, 8 and 11, or 3, 6, 9 and 12 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Yupa Yoga | `yupa` | supportive | A spiritual life, religious duties, and respect | The planets fill houses 1 to 4 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Ishu Yoga | `ishu` | mixed | Rough trades, such as making weapons or guarding prisoners | The planets fill houses 4 to 7 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Shakti Yoga | `shakti` | challenging | Little money or success, but skill in a fight | The planets fill houses 7 to 10 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Danda Yoga | `danda` | challenging | Little money, being far from family, and serving others | The planets fill houses 10 to 1 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Nauka Yoga | `nauka` | mixed | Wealth, fame, and a living made from water, but being mean with money | The planets fill houses 1 to 7 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Koota Yoga | `koota` | challenging | Little money, cunning, and life in rough places | The planets fill houses 4 to 10 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Nabhasa Chhatra Yoga | `nabhasa_chhatra` | supportive | Kindness to one's own people, with the happiest years first and last | The planets fill houses 7 to 1 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Nabhasa Chapa Yoga | `nabhasa_chapa` | mixed | Secrets, wandering, and bad luck, but happy middle years | The planets fill houses 10 to 4 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Ardha Chandra Yoga | `ardha_chandra` | supportive | Leading others, being well liked, and wealth | The planets fill any other seven houses in a row | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Chakra Yoga | `chakra` | supportive | The highest rank, above other leaders | The planets fill houses 1, 3, 5, 7, 9 and 11 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Samudra Yoga | `samudra` | supportive | Great and lasting wealth, and being loved | The planets fill houses 2, 4, 6, 8, 10 and 12 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Rajju Yoga | `rajju` | mixed | Travel and earning far from home, with a hard streak | All seven planets are in movable signs (Aries, Cancer, Libra, Capricorn), in more than one of them, and no shape above fits | BPHS 35.7 (Ashraya group); Brihat Jataka 12.2 |
-| Nabhasa Musala Yoga | `nabhasa_musala` | supportive | Honour, wisdom, wealth, and a firm character | The same, in fixed signs (Taurus, Leo, Scorpio, Aquarius) | BPHS 35.7 (Ashraya group); Brihat Jataka 12.2 |
-| Nala Yoga | `nala` | supportive | Great skill, saving money, and helping family | The same, in dual signs (Gemini, Virgo, Sagittarius, Pisces) | BPHS 35.7 (Ashraya group); Brihat Jataka 12.2 |
-| Maala Yoga | `maala` | supportive | Happiness, good food, and comfort | Mercury, Jupiter and Venus hold three of houses 1, 4, 7 and 10, and the Sun, Mars and Saturn are in none of them | BPHS 35.8 (Dala group); Brihat Jataka 12.2 |
-| Nabhasa Sarpa Yoga | `nabhasa_sarpa` | challenging | Hardship, little money, and depending on others | The Sun, Mars and Saturn hold three of houses 1, 4, 7 and 10, and Mercury, Jupiter and Venus are in none of them | BPHS 35.8 (Dala group); Brihat Jataka 12.2 |
-| Gola Yoga | `gola` | challenging | Strength, but little money or learning, and sadness | No shape above fits, and the planets are in 1 sign | BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10 |
-| Yuga Yoga | `yuga` | challenging | Going against custom, little money, and being left out | No shape above fits, and the planets are in 2 signs | BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10 |
-| Shula Yoga | `shula` | mixed | Sharpness and courage, but little money | No shape above fits, and the planets are in 3 signs | BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10 |
-| Kedara Yoga | `kedara` | supportive | Being useful to many people, farming, and wealth | No shape above fits, and the planets are in 4 signs | BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10 |
-| Pasha Yoga | `pasha` | mixed | Skill at work and many helpers, but also being tied down | No shape above fits, and the planets are in 5 signs | BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10 |
-| Dama Yoga | `dama` | supportive | Helping others, and wealth earned honestly | No shape above fits, and the planets are in 6 signs | BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10 |
-| Veena Yoga | `veena` | supportive | Love of music and dance, skill, and leading others | No shape above fits, and the planets are in 7 signs | BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10 |
+| Gada Yoga | `gada` | supportive | Hard work that pays, and learning | The planets fill two neighbouring angles: 1 and 4, 4 and 7, 7 and 10, or 10 and 1 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Nabhasa Shakata Yoga | `nabhasa_shakata` | challenging | Hard work for little money, and few friends | The planets fill houses 1 and 7 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Vihaga Yoga | `vihaga` | mixed | Always being on the move, carrying messages, and quarrels | The planets fill houses 4 and 10 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Shringataka Yoga | `shringataka` | mixed | Liking a fight, with happiness and wealth | The planets fill houses 1, 5 and 9 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Hala Yoga | `hala` | challenging | Farm work, little money, and worry | The planets fill houses 2, 6 and 10, or 3, 7 and 11, or 4, 8 and 12 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Kamala Yoga | `kamala` | supportive | Wealth, a good character, and fame | The planets fill houses 1, 4, 7 and 10 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Vapi Yoga | `vapi` | supportive | Saving up wealth that lasts, and happiness | The planets fill houses 2, 5, 8 and 11, or 3, 6, 9 and 12 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Yupa Yoga | `yupa` | supportive | A spiritual life, religious duties, and respect | The planets fill houses 1 to 4 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Ishu Yoga | `ishu` | mixed | Rough trades, such as making weapons or guarding prisoners | The planets fill houses 4 to 7 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Shakti Yoga | `shakti` | challenging | Little money or success, but skill in a fight | The planets fill houses 7 to 10 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Danda Yoga | `danda` | challenging | Little money, being far from family, and serving others | The planets fill houses 10 to 1 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Nauka Yoga | `nauka` | mixed | Wealth, fame, and a living made from water, but being mean with money | The planets fill houses 1 to 7 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Koota Yoga | `koota` | challenging | Little money, cunning, and life in rough places | The planets fill houses 4 to 10 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Nabhasa Chhatra Yoga | `nabhasa_chhatra` | supportive | Kindness to one's own people, with the happiest years first and last | The planets fill houses 7 to 1 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Nabhasa Chapa Yoga | `nabhasa_chapa` | mixed | Secrets, wandering, and bad luck, but happy middle years | The planets fill houses 10 to 4 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Ardha Chandra Yoga | `ardha_chandra` | supportive | Leading others, being well liked, and wealth | The planets fill any other seven houses in a row | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Chakra Yoga | `chakra` | supportive | The highest rank, above other leaders | The planets fill houses 1, 3, 5, 7, 9 and 11 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Samudra Yoga | `samudra` | supportive | Great and lasting wealth, and being loved | The planets fill houses 2, 4, 6, 8, 10 and 12 | Brihat Parashara Hora Shastra, chapter 35, verses 9-15; Brihat Jataka, chapter 12, verses 4-9 |
+| Rajju Yoga | `rajju` | mixed | Travel and earning far from home, with a hard streak | All seven planets are in movable signs (Aries, Cancer, Libra, Capricorn), in more than one of them, and no shape above fits | Brihat Parashara Hora Shastra, chapter 35, verse 7; Brihat Jataka, chapter 12, verse 2 |
+| Nabhasa Musala Yoga | `nabhasa_musala` | supportive | Honour, wisdom, wealth, and a firm character | The same, in fixed signs (Taurus, Leo, Scorpio, Aquarius) | Brihat Parashara Hora Shastra, chapter 35, verse 7; Brihat Jataka, chapter 12, verse 2 |
+| Nala Yoga | `nala` | supportive | Great skill, saving money, and helping family | The same, in dual signs (Gemini, Virgo, Sagittarius, Pisces) | Brihat Parashara Hora Shastra, chapter 35, verse 7; Brihat Jataka, chapter 12, verse 2 |
+| Maala Yoga | `maala` | supportive | Happiness, good food, and comfort | Mercury, Jupiter and Venus hold three of houses 1, 4, 7 and 10, and the Sun, Mars and Saturn are in none of them | Brihat Parashara Hora Shastra, chapter 35, verse 8; Brihat Jataka, chapter 12, verse 2 |
+| Nabhasa Sarpa Yoga | `nabhasa_sarpa` | challenging | Hardship, little money, and depending on others | The Sun, Mars and Saturn hold three of houses 1, 4, 7 and 10, and Mercury, Jupiter and Venus are in none of them | Brihat Parashara Hora Shastra, chapter 35, verse 8; Brihat Jataka, chapter 12, verse 2 |
+| Gola Yoga | `gola` | challenging | Strength, but little money or learning, and sadness | No shape above fits, and the planets are in 1 sign | Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10 |
+| Yuga Yoga | `yuga` | challenging | Going against custom, little money, and being left out | No shape above fits, and the planets are in 2 signs | Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10 |
+| Shula Yoga | `shula` | mixed | Sharpness and courage, but little money | No shape above fits, and the planets are in 3 signs | Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10 |
+| Kedara Yoga | `kedara` | supportive | Being useful to many people, farming, and wealth | No shape above fits, and the planets are in 4 signs | Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10 |
+| Pasha Yoga | `pasha` | mixed | Skill at work and many helpers, but also being tied down | No shape above fits, and the planets are in 5 signs | Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10 |
+| Dama Yoga | `dama` | supportive | Helping others, and wealth earned honestly | No shape above fits, and the planets are in 6 signs | Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10 |
+| Veena Yoga | `veena` | supportive | Love of music and dance, skill, and leading others | No shape above fits, and the planets are in 7 signs | Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10 |
 
 ## What cancels or softens a challenging yoga
 
@@ -198,15 +197,15 @@ count. *Softens* means it counts for less. AlmaMesh looks for these in your char
 
 | Yoga | What weakens it | Effect | Where the rule comes from |
 | --- | --- | --- | --- |
-| Kemadruma Yoga | One of the five is in the same sign as the Moon | cancels | BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3 |
-| Kemadruma Yoga | One of the five is in house 1, 4, 7 or 10 | cancels | BPHS 37.11-13; 300IC 5 |
-| Kemadruma Yoga | One of the five is in the 4th, 7th or 10th sign from the Moon | cancels | Phaladeepika 6.5; 300IC 5 |
-| Kemadruma Yoga | The Moon itself is in house 1, 4, 7 or 10 | cancels | Phaladeepika 6.5; Brihat Jataka 13.3 |
-| Papa Kartari Yoga | A helpful planet, or the ruler of the 1st house, is in the 1st house | softens | Phaladeepika 15.1 |
-| Papa Kartari Yoga | A helpful planet, or the ruler of the 1st house, aspects the 1st house | softens | Phaladeepika 15.1 |
-| Kala Sarpa Yoga | One of the seven planets is in the same sign as Rahu | cancels | 300IC Appendix I |
-| Kala Sarpa Yoga | One of the seven planets is in the same sign as Ketu | cancels | 300IC Appendix I |
-| Kala Sarpa Yoga | The rising sign is on the side that runs from Rahu to Ketu | softens | 300IC Appendix I |
+| Kemadruma Yoga | One of the five is in the same sign as the Moon | cancels | Brihat Parashara Hora Shastra, chapter 37, verses 11-13; Phaladeepika, chapter 6, verse 5; Brihat Jataka, chapter 13, verse 3 |
+| Kemadruma Yoga | One of the five is in house 1, 4, 7 or 10 | cancels | Brihat Parashara Hora Shastra, chapter 37, verses 11-13; B. V. Raman, Three Hundred Important Combinations, number 5 |
+| Kemadruma Yoga | One of the five is in the 4th, 7th or 10th sign from the Moon | cancels | Phaladeepika, chapter 6, verse 5; B. V. Raman, Three Hundred Important Combinations, number 5 |
+| Kemadruma Yoga | The Moon itself is in house 1, 4, 7 or 10 | cancels | Phaladeepika, chapter 6, verse 5; Brihat Jataka, chapter 13, verse 3 |
+| Papa Kartari Yoga | A helpful planet, or the ruler of the 1st house, is in the 1st house | softens | Phaladeepika, chapter 15, verse 1 |
+| Papa Kartari Yoga | A helpful planet, or the ruler of the 1st house, aspects the 1st house | softens | Phaladeepika, chapter 15, verse 1 |
+| Kala Sarpa Yoga | One of the seven planets is in the same sign as Rahu | cancels | B. V. Raman, Three Hundred Important Combinations, Appendix I |
+| Kala Sarpa Yoga | One of the seven planets is in the same sign as Ketu | cancels | B. V. Raman, Three Hundred Important Combinations, Appendix I |
+| Kala Sarpa Yoga | The rising sign is on the side that runs from Rahu to Ketu | softens | B. V. Raman, Three Hundred Important Combinations, Appendix I |
 
 "The five" are Mars, Mercury, Jupiter, Venus and Saturn. For the other challenging yogas (Dainya Parivartana, Nabhasa Shakata, Hala, Shakti, Danda, Koota, Nabhasa Sarpa, Gola
 and Yuga) we found no such rule in these books.
@@ -224,7 +223,7 @@ Each row is one entry in the book. The third column says what became of it:
 - **not yet**: it could be added. A note says if something is missing first.
 - **no yoga**: the verse introduces yogas, says what they bring or says how to judge them.
 
-### Raman's Three Hundred
+### B. V. Raman, Three Hundred Important Combinations
 
 | No. | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
@@ -475,7 +474,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 298-299 | Raja Yoga Bhanga, what cancels a Raja Yoga | not yet | |  |
 | 300 | Gohanta | left out | | Says the person becomes a butcher, which today is simply a job |
 
-### BPHS 35: the shape yogas
+### Brihat Parashara Hora Shastra, chapter 35: the shape yogas
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
@@ -502,7 +501,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 14 | Koota | yes | `koota` | |
 | 14 | Chatra | yes | `nabhasa_chhatra` | |
 | 14 | Chapa | yes | `nabhasa_chapa` | |
-| 14 | Ardha Chandra | yes | `ardha_chandra` | Named here; the rule itself is in Brihat Jataka 12.8 and Raman 79 |
+| 14 | Ardha Chandra | yes | `ardha_chandra` | Named here; the rule itself is in Brihat Jataka, chapter 12, verse 8, and is Raman's number 79 |
 | 15 | Chakra | yes | `chakra` | |
 | 15 | Samudra | yes | `samudra` | |
 | 16-17 | Veena | yes | `veena` | |
@@ -515,7 +514,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 18-49 | What each one was said to bring | no yoga | |  |
 | 50 | These yogas are felt in every period of life | no yoga | | AlmaMesh gives them no dates for this reason |
 
-### BPHS 36: many other yogas
+### Brihat Parashara Hora Shastra, chapter 36: many other yogas
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
@@ -547,7 +546,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 37 | Lagnadhi | not yet | |  |
 | 38-39 | What the rising sign's ruler brings by divisional standing | no yoga | |  |
 
-### BPHS 37: yogas of the Moon
+### Brihat Parashara Hora Shastra, chapter 37: yogas of the Moon
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
@@ -560,7 +559,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 7-10 | Duradhara | yes | `durudhara` | |
 | 11-13 | Kemadruma | yes | `kemadruma` | |
 
-### BPHS 38: yogas of the Sun
+### Brihat Parashara Hora Shastra, chapter 38: yogas of the Sun
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
@@ -570,7 +569,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 2-3 | What each one was said to bring | no yoga | |  |
 | 4 | Helpful planets bring the good results, harsh planets the opposite | no yoga | | Why AlmaMesh marks all three as mixed |
 
-### BPHS 39: Raja yogas
+### Brihat Parashara Hora Shastra, chapter 39: Raja yogas
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
@@ -618,7 +617,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 47 | Jupiter, Venus or Mercury exalted, with a helpful planet in an angle | not yet | |  |
 | 48 | All helpful planets in the angles and all harsh ones in 3, 6 and 11 | not yet | |  |
 
-### BPHS 40: royal association
+### Brihat Parashara Hora Shastra, chapter 40: royal association
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
@@ -638,7 +637,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 14 | Venus and the Moon in the 4th from the Karakamsa | not yet | | Uses the Arudha, Karakamsa or special rising points, which AlmaMesh does not compute |
 | 15 | The 1st ruler with the 5th ruler in an angle or trine | part of | `raja` | |
 
-### BPHS 41: wealth
+### Brihat Parashara Hora Shastra, chapter 41: wealth
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
@@ -662,7 +661,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 28 | Raja: the ruler of an angle linked with the ruler of a trine | yes | `raja` | |
 | 29-34 | How divisional standing grades that Raja Yoga | no yoga | |  |
 
-### BPHS 42: penury
+### Brihat Parashara Hora Shastra, chapter 42: penury
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |
@@ -685,7 +684,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 16-18 | The Sun in house 2 aspected by Saturn | not yet | |  |
 | 16-18 | Saturn in house 2 aspected by the Sun | not yet | |  |
 
-### Phaladeepika 6
+### Phaladeepika, chapter 6
 
 | Verse | In the book | In AlmaMesh? | Id | Note |
 | ---: | --- | --- | --- | --- |

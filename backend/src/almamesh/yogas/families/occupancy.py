@@ -11,6 +11,7 @@ from almamesh.schemas.astrology import (
     YogaFactKind,
     YogaFormationRule,
 )
+from almamesh.yogas.books import bphs, cite, phaladeepika, raman
 from almamesh.yogas.facts import dignified, looking_at, placed
 from almamesh.yogas.lordship import KENDRA_HOUSES, sign_of_house
 from almamesh.yogas.primitives import (
@@ -33,12 +34,12 @@ from almamesh.yogas.primitives import (
     positions,
 )
 
-_SRC_AMALA = "BPHS 36.5-6; Phaladeepika 6.19"
-_SRC_KARTARI = "Phaladeepika 6.8"
+_SRC_AMALA = cite(bphs(36, "5-6"), phaladeepika(6, "19"))
+_SRC_KARTARI = phaladeepika(6, "8")
 # A house does well when helpful planets or its own lord are in it or aspect it.
-_SRC_HOUSE_HELPED = "Phaladeepika 15.1"
-_SRC_CHATUSSAGARA = "300IC 8"
-_SRC_SARASWATI = "Phaladeepika 6.26; 300IC 161"
+_SRC_HOUSE_HELPED = phaladeepika(15, "1")
+_SRC_CHATUSSAGARA = raman("8")
+_SRC_SARASWATI = cite(phaladeepika(6, "26"), raman("161"))
 
 
 _AMALA = YogaKind(

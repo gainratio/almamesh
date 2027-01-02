@@ -6,6 +6,7 @@ from itertools import chain, product
 
 from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaFact
+from almamesh.yogas.books import bphs, cite
 from almamesh.yogas.facts import placed, rules
 from almamesh.yogas.lordship import (
     KENDRA_HOUSES,
@@ -16,8 +17,8 @@ from almamesh.yogas.lordship import (
 )
 from almamesh.yogas.primitives import YogaFamily, YogaKind, formation, make_yoga, sambandha
 
-_SRC_RAJA = "BPHS 41.28 and 39.33-37"
-_SRC_YOGAKARAKA = "BPHS ch. 34"
+_SRC_RAJA = cite(bphs(39, "33-37"), bphs(41, "28"))
+_SRC_YOGAKARAKA = bphs(34, "13")
 
 
 _RAJA = YogaKind("raja", "Raja Yoga", "raja", "supportive", "Authority, rank, and recognition")

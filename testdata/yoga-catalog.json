@@ -93,22 +93,22 @@
         {
           "rule": "kemadruma.with_moon",
           "effect": "cancels",
-          "source": "BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3"
+          "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; Phaladeepika, chapter 6, verse 5; Brihat Jataka, chapter 13, verse 3"
         },
         {
           "rule": "kemadruma.planet_in_angle",
           "effect": "cancels",
-          "source": "BPHS 37.11-13; 300IC 5"
+          "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; B. V. Raman, Three Hundred Important Combinations, number 5"
         },
         {
           "rule": "kemadruma.angle_from_moon",
           "effect": "cancels",
-          "source": "Phaladeepika 6.5; 300IC 5"
+          "source": "Phaladeepika, chapter 6, verse 5; B. V. Raman, Three Hundred Important Combinations, number 5"
         },
         {
           "rule": "kemadruma.moon_in_angle",
           "effect": "cancels",
-          "source": "Phaladeepika 6.5; Brihat Jataka 13.3"
+          "source": "Phaladeepika, chapter 6, verse 5; Brihat Jataka, chapter 13, verse 3"
         }
       ]
     },
@@ -204,12 +204,12 @@
         {
           "rule": "kartari.helper_in_first",
           "effect": "softens",
-          "source": "Phaladeepika 15.1"
+          "source": "Phaladeepika, chapter 15, verse 1"
         },
         {
           "rule": "kartari.helper_sees_first",
           "effect": "softens",
-          "source": "Phaladeepika 15.1"
+          "source": "Phaladeepika, chapter 15, verse 1"
         }
       ]
     },
@@ -332,17 +332,17 @@
         {
           "rule": "kala_sarpa.with_rahu",
           "effect": "cancels",
-          "source": "300IC Appendix I"
+          "source": "B. V. Raman, Three Hundred Important Combinations, Appendix I"
         },
         {
           "rule": "kala_sarpa.with_ketu",
           "effect": "cancels",
-          "source": "300IC Appendix I"
+          "source": "B. V. Raman, Three Hundred Important Combinations, Appendix I"
         },
         {
           "rule": "kala_sarpa.rising_sign",
           "effect": "softens",
-          "source": "300IC Appendix I"
+          "source": "B. V. Raman, Three Hundred Important Combinations, Appendix I"
         }
       ]
     },

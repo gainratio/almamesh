@@ -3,7 +3,7 @@
 The texts disagree on what stops Kemadruma. BPHS 37.11-13 asks that no planet be
 with the Moon or in an angle of the chart. Phaladeepika 6.5 reports that others
 excuse a Moon in an angle or with a planet, and planets in an angle from the Moon.
-Raman (300IC 5) reports the same exceptions and uses them. All four count here,
+Raman (number 5) reports the same exceptions and uses them. All four count here,
 each with its own source.
 """
 
@@ -13,6 +13,7 @@ from collections.abc import Iterable
 
 from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaFact
+from almamesh.yogas.books import bphs, brihat_jataka, cite, phaladeepika, raman
 from almamesh.yogas.facts import (
     counted_from,
     in_angles,
@@ -39,10 +40,11 @@ from almamesh.yogas.primitives import (
     sign_distance,
 )
 
-# BPHS 36.3-4 gives a stricter Gajakesari, which also asks for a benefic link to Jupiter.
-_SRC_GAJAKESARI = "300IC 1; Phaladeepika 6.14 (as Kesari)"
-_SRC_CHANDRA_QUARTET = "Phaladeepika 6.5; BPHS 37.7-13"
-_SRC_ADHI = "BPHS 37.5; Phaladeepika 6.42"
+# Phaladeepika calls it Kesari. BPHS 36.3-4 gives a stricter form, which also asks for a
+# benefic link to Jupiter.
+_SRC_GAJAKESARI = cite(raman("1"), phaladeepika(6, "14"))
+_SRC_CHANDRA_QUARTET = cite(phaladeepika(6, "5"), bphs(37, "7-13"))
+_SRC_ADHI = cite(bphs(37, "5"), phaladeepika(6, "42"))
 
 
 _GAJAKESARI = YogaKind(
@@ -112,22 +114,25 @@ _KEMADRUMA = YogaKind(
         Weakener(
             "kemadruma.with_moon",
             "cancels",
-            "BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3",
+            cite(bphs(37, "11-13"), phaladeepika(6, "5"), brihat_jataka(13, "3")),
             _someone_with_moon,
         ),
         Weakener(
-            "kemadruma.planet_in_angle", "cancels", "BPHS 37.11-13; 300IC 5", _someone_in_angle
+            "kemadruma.planet_in_angle",
+            "cancels",
+            cite(bphs(37, "11-13"), raman("5")),
+            _someone_in_angle,
         ),
         Weakener(
             "kemadruma.angle_from_moon",
             "cancels",
-            "Phaladeepika 6.5; 300IC 5",
+            cite(phaladeepika(6, "5"), raman("5")),
             _someone_in_angle_from_moon,
         ),
         Weakener(
             "kemadruma.moon_in_angle",
             "cancels",
-            "Phaladeepika 6.5; Brihat Jataka 13.3",
+            cite(phaladeepika(6, "5"), brihat_jataka(13, "3")),
             _moon_in_angle,
         ),
     ),

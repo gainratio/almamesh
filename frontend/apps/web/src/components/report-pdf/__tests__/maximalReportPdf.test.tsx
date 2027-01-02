@@ -76,7 +76,7 @@ describe('maximal report PDF acceptance', () => {
   it('builds every maximal chart, period, table, and rectification slice', () => {
     expect(data.planets).toHaveLength(10);
     expect(data.planets.at(-1)?.name).toBe(FINAL_PLANET_SENTINEL);
-    const yogas = data.yogas.groups.flatMap((group) => group.yogas);
+    const yogas = data.yogas.flatMap((group) => group.yogas);
     expect(yogas).toHaveLength(3);
     expect(yogas.at(-1)?.name).toBe(FINAL_YOGA_SENTINEL);
     expect(data.dasha.mahaSequence).toHaveLength(9);

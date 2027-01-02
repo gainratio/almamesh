@@ -6,6 +6,7 @@ from functools import partial
 
 from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import SiderealContext, YogaData, YogaFact
+from almamesh.yogas.books import RAMAN_APPENDIX
 from almamesh.yogas.facts import placed
 from almamesh.yogas.primitives import (
     CLASSICAL_SEVEN,
@@ -18,8 +19,6 @@ from almamesh.yogas.primitives import (
     occupants_of_sign,
     positions,
 )
-
-_SRC_KALA_SARPA = "300IC Appendix I"
 
 
 def _strictly_within_arc(longitude: float, start: float, end: float) -> bool:
@@ -40,7 +39,7 @@ def _lagna_after_rahu(chart: SiderealContext) -> list[YogaFact]:
     return [YogaFact(kind="rising_sign_after_rahu")] if after else []
 
 
-# Raman, 300IC Appendix I: it "does not find a place in the classical astrological
+# Raman, Appendix I: it "does not find a place in the classical astrological
 # literature", hence "modern". His note is also the source of what weakens it.
 _KALA_SARPA = YogaKind(
     "kala_sarpa",
@@ -54,12 +53,12 @@ _KALA_SARPA = YogaKind(
             Weakener(
                 f"kala_sarpa.with_{node.value}",
                 "cancels",
-                _SRC_KALA_SARPA,
+                RAMAN_APPENDIX,
                 partial(_someone_with, node),
             )
             for node in NODES
         ),
-        Weakener("kala_sarpa.rising_sign", "softens", _SRC_KALA_SARPA, _lagna_after_rahu),
+        Weakener("kala_sarpa.rising_sign", "softens", RAMAN_APPENDIX, _lagna_after_rahu),
     ),
 )
 
@@ -81,7 +80,7 @@ def rule_kala_sarpa(chart: SiderealContext) -> list[YogaData]:
         return []
     fact = YogaFact(kind="one_side_of_nodes")
     nodes = positions(chart, NODES)
-    why = formation("kala_sarpa.all_grahas_one_side", _SRC_KALA_SARPA, [fact], nodes)
+    why = formation("kala_sarpa.all_grahas_one_side", RAMAN_APPENDIX, [fact], nodes)
     return [make_yoga(chart, _KALA_SARPA, [why])]
 
 

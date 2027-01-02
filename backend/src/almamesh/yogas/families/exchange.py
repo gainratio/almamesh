@@ -12,6 +12,7 @@ from almamesh.schemas.astrology import (
     YogaFact,
     YogaNature,
 )
+from almamesh.yogas.books import phaladeepika, raman
 from almamesh.yogas.facts import placed, ruler_placed, rules
 from almamesh.yogas.lordship import DUSTHANA_HOUSES, house_lord
 from almamesh.yogas.primitives import (
@@ -23,8 +24,8 @@ from almamesh.yogas.primitives import (
     make_yoga,
 )
 
-_SRC_PARIVARTANA = "Phaladeepika 6.32"
-_SRC_DHANA = "300IC 133 (notes)"
+_SRC_PARIVARTANA = phaladeepika(6, "32")
+_SRC_DHANA = f"{raman('133')}, notes"
 
 
 def _parivartana_kind(name: str, nature: YogaNature, effects: str) -> YogaKind:

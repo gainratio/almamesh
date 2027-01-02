@@ -26,7 +26,7 @@ import {
   personaText,
   type ReportAudience,
 } from '../../lib/reportSelectors';
-import type { YogaList } from '../../lib/yogaList';
+import type { YogaSection } from '../../lib/yogaList';
 import { glyphSafe } from './glyphSafe';
 import type {
   ReportPdfAntarTable,
@@ -37,7 +37,7 @@ import type {
   ReportPdfNarrativeSection,
   ReportPdfNarrativeTitles,
   ReportPdfPlanetRow,
-  ReportPdfYogas,
+  ReportPdfYogaGroup,
 } from './types';
 
 /**
@@ -415,27 +415,24 @@ export function buildDasha(
 
 /** The finished yoga list on paper: the same words, in characters the PDF fonts have. */
 export function buildYogas(
-  { sections, books }: YogaList,
+  sections: readonly YogaSection[],
   stabilityFlagFor?: StabilityFlagFor,
-): ReportPdfYogas {
-  return {
-    groups: sections.map(({ heading, intro, entries }) => ({
-      heading: glyphSafe(heading),
-      intro: glyphSafe(intro),
-      yogas: entries.map(({ id, claimId, name, badges, lines }) => ({
-        id,
-        name: glyphSafe(name),
-        badges: glyphSafe(badges.map(({ text }) => text).join(' · ')),
-        stability: stabilityFlagFor?.(claimId),
-        lines: lines.map(({ kind, label, text }) => ({
-          kind,
-          label: glyphSafe(label),
-          text: glyphSafe(text),
-        })),
+): ReadonlyArray<ReportPdfYogaGroup> {
+  return sections.map(({ heading, intro, entries }) => ({
+    heading: glyphSafe(heading),
+    intro: glyphSafe(intro),
+    yogas: entries.map(({ id, claimId, name, badges, lines }) => ({
+      id,
+      name: glyphSafe(name),
+      badges: glyphSafe(badges.map(({ text }) => text).join(' · ')),
+      stability: stabilityFlagFor?.(claimId),
+      lines: lines.map(({ kind, label, text }) => ({
+        kind,
+        label: glyphSafe(label),
+        text: glyphSafe(text),
       })),
     })),
-    books: glyphSafe(books),
-  };
+  }));
 }
 
 /** Split a prose blob into clean paragraphs (markdown bullets/emphasis stripped). */

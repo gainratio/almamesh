@@ -85,7 +85,7 @@ export function ReportYogas({
 }: ReportYogasProps): ReactElement | null {
   const { t, i18n } = useTranslation('report');
   const { language } = i18n;
-  const { sections, books } = useMemo(
+  const sections = useMemo(
     () => buildYogaList(yogas, t, language),
     [yogas, t, language],
   );
@@ -115,7 +115,6 @@ export function ReportYogas({
       {sections.map((section) => (
         <YogaGroupSection key={section.group} section={section} stability={stability} />
       ))}
-      {hasYogas ? <p className="report-assumptions-intro">{books}</p> : null}
     </section>
   );
 }

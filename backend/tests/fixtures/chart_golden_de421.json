@@ -1023,7 +1023,7 @@
               "moon"
             ],
             "rule": "gajakesari.jupiter_kendra_from_moon",
-            "source": "300IC 1; Phaladeepika 6.14 (as Kesari)"
+            "source": "B. V. Raman, Three Hundred Important Combinations, number 1; Phaladeepika, chapter 6, verse 14"
           }
         ],
         "grade": "strong",
@@ -1142,7 +1142,7 @@
               "moon"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "strong",
@@ -1283,7 +1283,7 @@
               "venus"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "strong",
@@ -1389,7 +1389,7 @@
               "mars"
             ],
             "rule": "mahapurusha.kendra_dignity",
-            "source": "Phaladeepika 6.1-4; 300IC 19-23"
+            "source": "Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23"
           }
         ],
         "grade": "strong",
@@ -1463,7 +1463,7 @@
               "saturn"
             ],
             "rule": "dhana.lord_placed",
-            "source": "300IC 133 (notes)"
+            "source": "B. V. Raman, Three Hundred Important Combinations, number 133, notes"
           }
         ],
         "grade": "moderate",
@@ -1538,7 +1538,7 @@
               "sun"
             ],
             "rule": "dhana.lord_placed",
-            "source": "300IC 133 (notes)"
+            "source": "B. V. Raman, Three Hundred Important Combinations, number 133, notes"
           }
         ],
         "grade": "moderate",
@@ -1633,7 +1633,7 @@
               "mercury"
             ],
             "rule": "neecha_bhanga.debilitated",
-            "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
+            "source": "Phaladeepika, chapter 7, verses 26-29; Jataka Parijata, chapter 7, verse 13"
           },
           {
             "description": "Jupiter rules the sign Mercury is in, and Jupiter is in the same sign as the Moon.",
@@ -1664,7 +1664,7 @@
               "mercury"
             ],
             "rule": "neecha_bhanga.dispositor_in_kendra",
-            "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
+            "source": "Phaladeepika, chapter 7, verses 26-29; Jataka Parijata, chapter 7, verse 13"
           },
           {
             "description": "The sign Mercury is in is where Venus is strongest, and Venus is in an angle of the chart (the 1st house).",
@@ -1697,7 +1697,7 @@
               "venus"
             ],
             "rule": "neecha_bhanga.exaltation_lord_of_sign_in_kendra",
-            "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
+            "source": "Phaladeepika, chapter 7, verses 26-29; Jataka Parijata, chapter 7, verse 13"
           }
         ],
         "grade": "moderate",
@@ -1803,7 +1803,7 @@
               "mercury"
             ],
             "rule": "vipareeta.harsha",
-            "source": "Phaladeepika 6.57; 300IC 105-107"
+            "source": "Phaladeepika, chapter 6, verse 57; B. V. Raman, Three Hundred Important Combinations, numbers 105-107"
           }
         ],
         "grade": "weak",
@@ -1876,7 +1876,7 @@
               "sun"
             ],
             "rule": "surya.vesi",
-            "source": "BPHS 38.1-4; Phaladeepika 6.8"
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
           }
         ],
         "grade": "weak",
@@ -1948,7 +1948,7 @@
               }
             ],
             "rule": "kemadruma.with_moon",
-            "source": "BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3"
+            "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; Phaladeepika, chapter 6, verse 5; Brihat Jataka, chapter 13, verse 3"
           },
           {
             "description": "Mars and Venus are in an angle of the chart (the 1st house).",
@@ -1967,7 +1967,7 @@
               }
             ],
             "rule": "kemadruma.planet_in_angle",
-            "source": "BPHS 37.11-13; 300IC 5"
+            "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; B. V. Raman, Three Hundred Important Combinations, number 5"
           },
           {
             "description": "Mercury is in an angle from the Moon (the 4th sign from it).",
@@ -1985,7 +1985,7 @@
               }
             ],
             "rule": "kemadruma.angle_from_moon",
-            "source": "Phaladeepika 6.5; 300IC 5"
+            "source": "Phaladeepika, chapter 6, verse 5; B. V. Raman, Three Hundred Important Combinations, number 5"
           }
         ],
         "category": "dosha",
@@ -2030,7 +2030,7 @@
               "moon"
             ],
             "rule": "chandra.kemadruma",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+            "source": "Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13"
           }
         ],
         "grade": "weak",
@@ -2108,7 +2108,7 @@
               "venus"
             ],
             "rule": "nabhasa.pasha",
-            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+            "source": "Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10"
           }
         ],
         "grade": "moderate",
@@ -3307,7 +3307,7 @@
               "venus"
             ],
             "rule": "amala.benefic_only_10th",
-            "source": "BPHS 36.5-6; Phaladeepika 6.19"
+            "source": "Brihat Parashara Hora Shastra, chapter 36, verses 5-6; Phaladeepika, chapter 6, verse 19"
           }
         ],
         "grade": "strong",
@@ -3420,7 +3420,7 @@
               "venus"
             ],
             "rule": "mahapurusha.kendra_dignity",
-            "source": "Phaladeepika 6.1-4; 300IC 19-23"
+            "source": "Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23"
           }
         ],
         "grade": "strong",
@@ -3543,7 +3543,7 @@
               "saturn"
             ],
             "rule": "chandra.durudhara",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+            "source": "Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13"
           }
         ],
         "grade": "moderate",
@@ -3726,7 +3726,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "moderate",
@@ -3865,7 +3865,7 @@
               "sun"
             ],
             "rule": "surya.vesi",
-            "source": "BPHS 38.1-4; Phaladeepika 6.8"
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
           }
         ],
         "grade": "moderate",
@@ -4011,7 +4011,7 @@
               "mars"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "weak",
@@ -4171,7 +4171,7 @@
               "sun"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "weak",
@@ -4354,7 +4354,7 @@
               "sun"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "weak",
@@ -4469,7 +4469,7 @@
               "jupiter"
             ],
             "rule": "vipareeta.sarala",
-            "source": "Phaladeepika 6.57; 300IC 105-107"
+            "source": "Phaladeepika, chapter 6, verse 57; B. V. Raman, Three Hundred Important Combinations, numbers 105-107"
           }
         ],
         "grade": "weak",
@@ -4595,7 +4595,7 @@
               "mars"
             ],
             "rule": "yogakaraka.kendra_trikona_lord",
-            "source": "BPHS ch. 34"
+            "source": "Brihat Parashara Hora Shastra, chapter 34, verse 13"
           }
         ],
         "grade": "weak",
@@ -4683,7 +4683,7 @@
               "venus"
             ],
             "rule": "nabhasa.dama",
-            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+            "source": "Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10"
           }
         ],
         "grade": "moderate",
@@ -5872,7 +5872,7 @@
               "jupiter"
             ],
             "rule": "amala.benefic_only_10th",
-            "source": "BPHS 36.5-6; Phaladeepika 6.19"
+            "source": "Brihat Parashara Hora Shastra, chapter 36, verses 5-6; Phaladeepika, chapter 6, verse 19"
           }
         ],
         "grade": "moderate",
@@ -5985,7 +5985,7 @@
               "moon"
             ],
             "rule": "parivartana.dainya",
-            "source": "Phaladeepika 6.32"
+            "source": "Phaladeepika, chapter 6, verse 32"
           }
         ],
         "grade": "moderate",
@@ -6120,7 +6120,7 @@
               "moon"
             ],
             "rule": "chandra.durudhara",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+            "source": "Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13"
           }
         ],
         "grade": "moderate",
@@ -6263,7 +6263,7 @@
               "venus"
             ],
             "rule": "surya.vasi",
-            "source": "BPHS 38.1-4; Phaladeepika 6.8"
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
           }
         ],
         "grade": "moderate",
@@ -6393,7 +6393,7 @@
               "sun"
             ],
             "rule": "budha_aditya.conjunction",
-            "source": "300IC 24; Brihat Jataka 14.1"
+            "source": "B. V. Raman, Three Hundred Important Combinations, number 24; Brihat Jataka, chapter 14, verse 1"
           }
         ],
         "grade": "weak",
@@ -6489,7 +6489,7 @@
               "mars"
             ],
             "rule": "yogakaraka.kendra_trikona_lord",
-            "source": "BPHS ch. 34"
+            "source": "Brihat Parashara Hora Shastra, chapter 34, verse 13"
           }
         ],
         "grade": "weak",
@@ -6568,7 +6568,7 @@
               "venus"
             ],
             "rule": "nabhasa.pasha",
-            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+            "source": "Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10"
           }
         ],
         "grade": "moderate",
@@ -7772,7 +7772,7 @@
               "mercury"
             ],
             "rule": "parivartana.maha",
-            "source": "Phaladeepika 6.32"
+            "source": "Phaladeepika, chapter 6, verse 32"
           }
         ],
         "grade": "strong",
@@ -7954,7 +7954,7 @@
               "mercury"
             ],
             "rule": "raja.kendra_trikona_exchange",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "strong",
@@ -8058,7 +8058,7 @@
               "mars"
             ],
             "rule": "vipareeta.harsha",
-            "source": "Phaladeepika 6.57; 300IC 105-107"
+            "source": "Phaladeepika, chapter 6, verse 57; B. V. Raman, Three Hundred Important Combinations, numbers 105-107"
           }
         ],
         "grade": "moderate",
@@ -8188,7 +8188,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "moderate",
@@ -8369,7 +8369,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "moderate",
@@ -8527,7 +8527,7 @@
               "sun"
             ],
             "rule": "surya.vasi",
-            "source": "BPHS 38.1-4; Phaladeepika 6.8"
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
           }
         ],
         "grade": "moderate",
@@ -8664,7 +8664,7 @@
               "venus"
             ],
             "rule": "vipareeta.vimala",
-            "source": "Phaladeepika 6.57; 300IC 105-107"
+            "source": "Phaladeepika, chapter 6, verse 57; B. V. Raman, Three Hundred Important Combinations, numbers 105-107"
           }
         ],
         "grade": "weak",
@@ -8737,7 +8737,7 @@
               }
             ],
             "rule": "kemadruma.planet_in_angle",
-            "source": "BPHS 37.11-13; 300IC 5"
+            "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; B. V. Raman, Three Hundred Important Combinations, number 5"
           },
           {
             "description": "Mars is in an angle from the Moon (the 4th sign from it).",
@@ -8755,7 +8755,7 @@
               }
             ],
             "rule": "kemadruma.angle_from_moon",
-            "source": "Phaladeepika 6.5; 300IC 5"
+            "source": "Phaladeepika, chapter 6, verse 5; B. V. Raman, Three Hundred Important Combinations, number 5"
           }
         ],
         "category": "dosha",
@@ -8787,7 +8787,7 @@
               "moon"
             ],
             "rule": "chandra.kemadruma",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+            "source": "Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13"
           }
         ],
         "grade": "moderate",
@@ -8865,7 +8865,7 @@
               "venus"
             ],
             "rule": "nabhasa.pasha",
-            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+            "source": "Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10"
           }
         ],
         "grade": "moderate",
@@ -10094,7 +10094,7 @@
               "venus"
             ],
             "rule": "parivartana.dainya",
-            "source": "Phaladeepika 6.32"
+            "source": "Phaladeepika, chapter 6, verse 32"
           }
         ],
         "grade": "moderate",
@@ -10223,7 +10223,7 @@
               "jupiter"
             ],
             "rule": "dhana.lord_placed",
-            "source": "300IC 133 (notes)"
+            "source": "B. V. Raman, Three Hundred Important Combinations, number 133, notes"
           }
         ],
         "grade": "moderate",
@@ -10343,7 +10343,7 @@
               "moon"
             ],
             "rule": "gajakesari.jupiter_kendra_from_moon",
-            "source": "300IC 1; Phaladeepika 6.14 (as Kesari)"
+            "source": "B. V. Raman, Three Hundred Important Combinations, number 1; Phaladeepika, chapter 6, verse 14"
           }
         ],
         "grade": "moderate",
@@ -10492,7 +10492,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "moderate",
@@ -10597,7 +10597,7 @@
               "mars"
             ],
             "rule": "yogakaraka.kendra_trikona_lord",
-            "source": "BPHS ch. 34"
+            "source": "Brihat Parashara Hora Shastra, chapter 34, verse 13"
           }
         ],
         "grade": "moderate",
@@ -10725,7 +10725,7 @@
               "sun"
             ],
             "rule": "budha_aditya.conjunction",
-            "source": "300IC 24; Brihat Jataka 14.1"
+            "source": "B. V. Raman, Three Hundred Important Combinations, number 24; Brihat Jataka, chapter 14, verse 1"
           }
         ],
         "grade": "weak",
@@ -10891,7 +10891,7 @@
               "venus"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "weak",
@@ -11018,7 +11018,7 @@
               "mercury"
             ],
             "rule": "vipareeta.vimala",
-            "source": "Phaladeepika 6.57; 300IC 105-107"
+            "source": "Phaladeepika, chapter 6, verse 57; B. V. Raman, Three Hundred Important Combinations, numbers 105-107"
           }
         ],
         "grade": "weak",
@@ -11082,7 +11082,7 @@
               }
             ],
             "rule": "kemadruma.with_moon",
-            "source": "BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3"
+            "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; Phaladeepika, chapter 6, verse 5; Brihat Jataka, chapter 13, verse 3"
           },
           {
             "description": "Mars is in an angle of the chart (the 4th house).",
@@ -11100,7 +11100,7 @@
               }
             ],
             "rule": "kemadruma.planet_in_angle",
-            "source": "BPHS 37.11-13; 300IC 5"
+            "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; B. V. Raman, Three Hundred Important Combinations, number 5"
           },
           {
             "description": "Jupiter and Saturn are in an angle from the Moon (the 4th sign from it).",
@@ -11119,7 +11119,7 @@
               }
             ],
             "rule": "kemadruma.angle_from_moon",
-            "source": "Phaladeepika 6.5; 300IC 5"
+            "source": "Phaladeepika, chapter 6, verse 5; B. V. Raman, Three Hundred Important Combinations, number 5"
           }
         ],
         "category": "dosha",
@@ -11158,7 +11158,7 @@
               "moon"
             ],
             "rule": "chandra.kemadruma",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+            "source": "Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13"
           }
         ],
         "grade": "moderate",
@@ -11234,7 +11234,7 @@
               "venus"
             ],
             "rule": "nabhasa.kedara",
-            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+            "source": "Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10"
           }
         ],
         "grade": "moderate",
@@ -12443,7 +12443,7 @@
               "venus"
             ],
             "rule": "amala.benefic_only_10th",
-            "source": "BPHS 36.5-6; Phaladeepika 6.19"
+            "source": "Brihat Parashara Hora Shastra, chapter 36, verses 5-6; Phaladeepika, chapter 6, verse 19"
           }
         ],
         "grade": "moderate",
@@ -12540,7 +12540,7 @@
               "saturn"
             ],
             "rule": "chandra.anapha",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+            "source": "Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13"
           }
         ],
         "grade": "moderate",
@@ -12657,7 +12657,7 @@
               "venus"
             ],
             "rule": "parivartana.maha",
-            "source": "Phaladeepika 6.32"
+            "source": "Phaladeepika, chapter 6, verse 32"
           }
         ],
         "grade": "moderate",
@@ -12781,7 +12781,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_mutual_aspect",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "moderate",
@@ -12891,7 +12891,7 @@
               "mercury"
             ],
             "rule": "kartari.shubha",
-            "source": "Phaladeepika 6.8"
+            "source": "Phaladeepika, chapter 6, verse 8"
           }
         ],
         "grade": "moderate",
@@ -13026,7 +13026,7 @@
               "venus"
             ],
             "rule": "surya.ubhayachari",
-            "source": "BPHS 38.1-4; Phaladeepika 6.8"
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
           }
         ],
         "grade": "moderate",
@@ -13150,7 +13150,7 @@
               "jupiter"
             ],
             "rule": "vipareeta.vimala",
-            "source": "Phaladeepika 6.57; 300IC 105-107"
+            "source": "Phaladeepika, chapter 6, verse 57; B. V. Raman, Three Hundred Important Combinations, numbers 105-107"
           }
         ],
         "grade": "moderate",
@@ -13232,7 +13232,7 @@
               "venus"
             ],
             "rule": "nabhasa.veena",
-            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+            "source": "Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10"
           }
         ],
         "grade": "moderate",
@@ -14423,7 +14423,7 @@
               "moon"
             ],
             "rule": "gajakesari.jupiter_kendra_from_moon",
-            "source": "300IC 1; Phaladeepika 6.14 (as Kesari)"
+            "source": "B. V. Raman, Three Hundred Important Combinations, number 1; Phaladeepika, chapter 6, verse 14"
           }
         ],
         "grade": "strong",
@@ -14533,7 +14533,7 @@
               "jupiter"
             ],
             "rule": "mahapurusha.kendra_dignity",
-            "source": "Phaladeepika 6.1-4; 300IC 19-23"
+            "source": "Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23"
           }
         ],
         "grade": "strong",
@@ -14648,7 +14648,7 @@
               "saturn"
             ],
             "rule": "raja.kendra_trikona_conjunction",
-            "source": "BPHS 41.28 and 39.33-37"
+            "source": "Brihat Parashara Hora Shastra, chapter 39, verses 33-37; Brihat Parashara Hora Shastra, chapter 41, verse 28"
           }
         ],
         "grade": "strong",
@@ -14764,7 +14764,7 @@
               "sun"
             ],
             "rule": "budha_aditya.conjunction",
-            "source": "300IC 24; Brihat Jataka 14.1"
+            "source": "B. V. Raman, Three Hundred Important Combinations, number 24; Brihat Jataka, chapter 14, verse 1"
           }
         ],
         "grade": "moderate",
@@ -14894,7 +14894,7 @@
               "sun"
             ],
             "rule": "neecha_bhanga.debilitated",
-            "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
+            "source": "Phaladeepika, chapter 7, verses 26-29; Jataka Parijata, chapter 7, verse 13"
           },
           {
             "description": "The sign the Sun is in is where Saturn is strongest, Saturn is in an angle of the chart (the 4th house), and Saturn is in an angle from the Moon (the 10th sign from it).",
@@ -14937,7 +14937,7 @@
               "sun"
             ],
             "rule": "neecha_bhanga.exaltation_lord_of_sign_in_kendra",
-            "source": "Phaladeepika 7.26-29; Jataka Parijata 7.13"
+            "source": "Phaladeepika, chapter 7, verses 26-29; Jataka Parijata, chapter 7, verse 13"
           }
         ],
         "grade": "moderate",
@@ -15077,7 +15077,7 @@
               "venus"
             ],
             "rule": "surya.ubhayachari",
-            "source": "BPHS 38.1-4; Phaladeepika 6.8"
+            "source": "Brihat Parashara Hora Shastra, chapter 38, verses 1-4; Phaladeepika, chapter 6, verse 8"
           }
         ],
         "grade": "moderate",
@@ -15167,7 +15167,7 @@
               }
             ],
             "rule": "kemadruma.planet_in_angle",
-            "source": "BPHS 37.11-13; 300IC 5"
+            "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; B. V. Raman, Three Hundred Important Combinations, number 5"
           },
           {
             "description": "Mars, Jupiter, and Saturn are in angles from the Moon (the 7th and 10th signs from it).",
@@ -15188,7 +15188,7 @@
               }
             ],
             "rule": "kemadruma.angle_from_moon",
-            "source": "Phaladeepika 6.5; 300IC 5"
+            "source": "Phaladeepika, chapter 6, verse 5; B. V. Raman, Three Hundred Important Combinations, number 5"
           },
           {
             "description": "The Moon is in an angle of the chart (the 7th house).",
@@ -15206,7 +15206,7 @@
               }
             ],
             "rule": "kemadruma.moon_in_angle",
-            "source": "Phaladeepika 6.5; Brihat Jataka 13.3"
+            "source": "Phaladeepika, chapter 6, verse 5; Brihat Jataka, chapter 13, verse 3"
           }
         ],
         "category": "dosha",
@@ -15238,7 +15238,7 @@
               "moon"
             ],
             "rule": "chandra.kemadruma",
-            "source": "Phaladeepika 6.5; BPHS 37.7-13"
+            "source": "Phaladeepika, chapter 6, verse 5; Brihat Parashara Hora Shastra, chapter 37, verses 7-13"
           }
         ],
         "grade": "weak",
@@ -15316,7 +15316,7 @@
               "venus"
             ],
             "rule": "nabhasa.pasha",
-            "source": "BPHS 35.16-17 (Sankhya group); Brihat Jataka 12.10"
+            "source": "Brihat Parashara Hora Shastra, chapter 35, verses 16-17; Brihat Jataka, chapter 12, verse 10"
           }
         ],
         "grade": "moderate",

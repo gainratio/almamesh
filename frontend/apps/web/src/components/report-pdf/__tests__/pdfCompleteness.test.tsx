@@ -67,10 +67,7 @@ const YOGA: ReportPdfYoga = {
 /** The yogas of the PDF with this one card in them. */
 function yogasWith(card: ReportPdfYoga): ReportPdfData['yogas'] {
   const heading = 'Patterns that ask for care';
-  return {
-    groups: [{ heading, intro: 'The tradition links these with harder times.', yogas: [card] }],
-    books: 'BPHS is the Brihat Parashara Hora Shastra.',
-  };
+  return [{ heading, intro: 'The tradition links these with harder times.', yogas: [card] }];
 }
 
 function yogasData(overrides: Record<string, unknown> = {}): ReportPdfData {
@@ -206,6 +203,5 @@ describe('the yoga list on paper', () => {
     expect(container.textContent).toContain(
       'What would weaken it: A helpful planet in the 1st house.',
     );
-    expect(screen.getByText('BPHS is the Brihat Parashara Hora Shastra.')).toBeTruthy();
   });
 });

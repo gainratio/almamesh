@@ -150,13 +150,6 @@ export interface ReportPdfYogaGroup {
   readonly yogas: ReadonlyArray<ReportPdfYoga>;
 }
 
-/** The yoga list of the dashboard and the report, ready for paper. */
-export interface ReportPdfYogas {
-  readonly groups: ReadonlyArray<ReportPdfYogaGroup>;
-  /** Spells out the short names of the books. */
-  readonly books: string;
-}
-
 /**
  * The five LLM-narrative section titles, ALREADY LOCALIZED by the caller (they
  * are the same `report:interpretation.*` strings the on-screen report uses).
@@ -484,7 +477,7 @@ export interface ReportPdfData {
   readonly charts: ReportPdfCharts;
   /** The Vimshottari dasha timeline. */
   readonly dasha: ReportPdfDasha;
-  readonly yogas: ReportPdfYogas;
+  readonly yogas: ReadonlyArray<ReportPdfYogaGroup>;
   /**
    * The LLM's woven yoga story (`integrated_yoga_narrative`), resolved to the
    * reader's voice and split into paragraphs. OPTIONAL — absent on a natal-only

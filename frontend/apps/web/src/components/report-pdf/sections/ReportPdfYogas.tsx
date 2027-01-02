@@ -67,10 +67,9 @@ export function ReportPdfYogas({ data }: ReportPdfYogasProps): ReactElement {
           {paragraph}
         </Text>
       ))}
-      {yogas.groups.map((group) => (
+      {yogas.map((group) => (
         <YogaGroup key={group.heading} group={group} />
       ))}
-      <Text style={s.yogaDetail}>{yogas.books}</Text>
     </View>
   );
 }

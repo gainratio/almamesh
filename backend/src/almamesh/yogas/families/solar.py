@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData
+from almamesh.yogas.books import bphs, cite, phaladeepika
 from almamesh.yogas.facts import right_after, right_before
 from almamesh.yogas.lordship import sign_of_house
 from almamesh.yogas.primitives import (
@@ -19,7 +20,7 @@ from almamesh.yogas.primitives import (
     occupants_of_sign,
 )
 
-_SRC_SURYA_TRIO = "BPHS 38.1-4; Phaladeepika 6.8"
+_SRC_SURYA_TRIO = cite(bphs(38, "1-4"), phaladeepika(6, "8"))
 
 
 _SURYA_COUNTABLE = (MARS, MERCURY, JUPITER, VENUS, SATURN)

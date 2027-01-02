@@ -28,7 +28,7 @@ import type { ReportAudience } from '../../lib/reportSelectors';
 import { rectificationDelta, type RectificationDelta } from '../../lib/rectification';
 import type { StabilityMarker } from '../../lib/stability';
 import type { StrengthProvenance } from '../../lib/strengthProvenance';
-import type { YogaList } from '../../lib/yogaList';
+import type { YogaSection } from '../../lib/yogaList';
 import type {
   ReportPdfAssumptions,
   ReportPdfData,
@@ -98,7 +98,7 @@ export interface BuildReportPdfDataInput {
   /** The full engine chart — drives the planet table, kundli, and dasha. */
   readonly sidereal: SiderealChart;
   /** The chart's yogas, as the screen shows them (see `buildYogaList`). */
-  readonly yogas: YogaList;
+  readonly yogas: readonly YogaSection[];
   /**
    * The structured LLM interpretation (narrative section). OPTIONAL: when it has
    * not been generated yet, the report degrades to its deterministic natal halves

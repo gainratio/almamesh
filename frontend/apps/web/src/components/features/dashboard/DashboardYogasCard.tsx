@@ -74,7 +74,7 @@ export function DashboardYogasCard({ yogas }: DashboardYogasCardProps): ReactEle
   const { t } = useTranslation('dashboard');
   const { t: tr, i18n } = useTranslation('report');
   const { language } = i18n;
-  const { sections, books } = useMemo(
+  const sections = useMemo(
     () => buildYogaList(yogas, tr, language),
     [yogas, tr, language],
   );
@@ -98,7 +98,6 @@ export function DashboardYogasCard({ yogas }: DashboardYogasCardProps): ReactEle
           {sections.map((section) => (
             <YogaGroupSection key={section.group} section={section} />
           ))}
-          <p className="text-xs leading-relaxed text-text-muted-alt">{books}</p>
         </div>
       )}
     </Card>

@@ -148,7 +148,15 @@
       "kala_sarpa": "Diz-se que ele se cancela quando outro planeta divide um signo com Rahu ou Ketu, e se suaviza quando o signo ascendente está no lado que vai de Rahu a Ketu. Nenhuma das duas coisas está neste mapa.",
       "none": "Os livros usados aqui não dão nenhuma regra que o cancele. É um padrão entre muitos no mapa."
     },
-    "books": "Nas fontes, BPHS é o Brihat Parashara Hora Shastra e 300IC é Three Hundred Important Combinations, de B. V. Raman.",
+    "place": {
+      "chapter": "capítulo",
+      "verse": "versículo",
+      "verses": "versículos",
+      "number": "número",
+      "numbers": "números",
+      "Appendix": "Apêndice",
+      "notes": "notas"
+    },
     "strength": {
       "badge": "{{grade}} ({{pct}}%)",
       "mark": "{{planet}} {{condition}} ({{mark}})",

@@ -22,8 +22,13 @@ FIXTURE = Path(__file__).parents[2] / "testdata" / "yoga-catalog.json"
 PINNED_VERSION = 1
 PINNED_KEYS_DIGEST = "01a0497db205c8bf"
 
-# A book and a place in it: "BPHS 35.8", "Phaladeepika 6.1-4", "300IC 24", "BPHS ch. 34".
-CITATION = re.compile(r"(BPHS|Phaladeepika|300IC|Brihat Jataka|Jataka Parijata) (ch\. )?\d+")
+# People see these lines, so the book has its full name: "Phaladeepika, chapter 6, verse 32".
+CITATION = re.compile(
+    r"(Brihat Parashara Hora Shastra|Phaladeepika|Brihat Jataka|Jataka Parijata), "
+    r"chapter \d+, (verse \d+|verses \d+-\d+)"
+    r"|B\. V\. Raman, Three Hundred Important Combinations, "
+    r"(number \d+(, notes)?|numbers \d+-\d+|Appendix I)"
+)
 
 
 def test_every_yoga_in_the_catalogue_can_form() -> None:
@@ -40,21 +45,19 @@ def test_every_printed_yoga_is_the_catalogue_entry_it_claims_to_be() -> None:
             assert yoga.effects == kind.effects
 
 
-def test_everything_that_weakens_a_yoga_is_cited_too() -> None:
-    sources = {weakener.source for kind in CATALOG for weakener in kind.weakeners}
-    assert {s for s in sources if not CITATION.match(s)} == {"300IC Appendix I"}
-
-
-def test_every_classical_yoga_says_where_in_which_book_its_rule_is() -> None:
-    uncited = {
+def _every_source() -> set[str]:
+    reasons = [
         rule.source
         for examples in every_yoga_seen().values()
         for yoga in examples
-        if yoga.tradition == "classical"
         for rule in yoga.formation_rules
-        if not CITATION.match(rule.source)
-    }
-    assert uncited == set()
+    ]
+    weakeners = [weakener.source for kind in CATALOG for weakener in kind.weakeners]
+    return {source for cited in (*reasons, *weakeners) for source in cited.split("; ")}
+
+
+def test_every_rule_names_its_book_in_full_and_the_place_in_it() -> None:
+    assert sorted(s for s in _every_source() if not CITATION.fullmatch(s)) == []
 
 
 def test_catalogue_keys_are_unique() -> None:

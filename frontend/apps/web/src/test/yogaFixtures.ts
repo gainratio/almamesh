@@ -20,7 +20,11 @@ export interface CatalogYoga {
   readonly name: string;
   readonly nature: NonNullable<YogaData['nature']>;
   readonly effects: string;
-  readonly weakeners: readonly { readonly rule: string; readonly effect: string }[];
+  readonly weakeners: readonly {
+    readonly rule: string;
+    readonly effect: string;
+    readonly source: string;
+  }[];
 }
 
 interface Catalog {

@@ -145,7 +145,15 @@
       "kala_sarpa": "It is said to be cancelled when another planet shares a sign with Rahu or Ketu, and softened when the rising sign is on the side that runs from Rahu to Ketu. Neither is true here.",
       "none": "The books used here give no rule that cancels it. It is one pattern among many in the chart."
     },
-    "books": "In the sources, BPHS is the Brihat Parashara Hora Shastra, and 300IC is B. V. Raman's Three Hundred Important Combinations.",
+    "place": {
+      "chapter": "chapter",
+      "verse": "verse",
+      "verses": "verses",
+      "number": "number",
+      "numbers": "numbers",
+      "Appendix": "Appendix",
+      "notes": "notes"
+    },
     "strength": {
       "badge": "{{grade}} ({{pct}}%)",
       "mark": "{{planet}} {{condition}} ({{mark}})",

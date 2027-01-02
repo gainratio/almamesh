@@ -232,7 +232,7 @@ function baseInput(): BuildReportPdfDataInput {
     lagna: CHART.lagna,
     chart: { ayanamsa_value: CHART.ayanamsa_value },
     sidereal: CHART,
-    yogas: { sections: [], books: '' },
+    yogas: [],
     audience: 'you',
     chartCaptions: { rasi: 'Rasi', navamsa: 'Navamsa' },
     formatAntarHeading: (lord) => `Antar-dasas of the ${lord} Maha-dasa`,

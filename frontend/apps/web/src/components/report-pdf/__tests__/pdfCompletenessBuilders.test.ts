@@ -298,7 +298,7 @@ describe('Defect 3 — stability markers survive the reshape', () => {
       stability,
       formatStability,
     });
-    expect(data.yogas.groups[0]?.yogas[0]?.stability).toBe('birth-time sensitive');
+    expect(data.yogas[0]?.yogas[0]?.stability).toBe('birth-time sensitive');
   });
 
   it('carries the domain stability flag onto every domain block', () => {
@@ -326,7 +326,7 @@ describe('Defect 3 — stability markers survive the reshape', () => {
         domainsCtx: DOMAINS_CTX,
       },
     });
-    expect(data.yogas.groups[0]?.yogas[0]?.stability).toBeUndefined();
+    expect(data.yogas[0]?.yogas[0]?.stability).toBeUndefined();
     expect(data.domains?.blocks.every((block) => block.stability === undefined)).toBe(true);
   });
 });
@@ -339,11 +339,11 @@ describe('the yogas in the PDF', () => {
       locale,
     );
     const printed = buildReportPdfData({ ...baseInput(), yogas }).yogas;
-    expect(printed.groups.map(({ heading, intro }) => [heading, intro])).toEqual(
-      yogas.sections.map(({ heading, intro }) => [glyphSafe(heading), glyphSafe(intro)]),
+    expect(printed.map(({ heading, intro }) => [heading, intro])).toEqual(
+      yogas.map(({ heading, intro }) => [glyphSafe(heading), glyphSafe(intro)]),
     );
-    expect(printed.groups.flatMap((group) => group.yogas)).toEqual(
-      yogas.sections
+    expect(printed.flatMap((group) => group.yogas)).toEqual(
+      yogas
         .flatMap(({ entries }) => entries)
         .map(({ id, name, badges, lines }) => ({
           id,
@@ -356,7 +356,6 @@ describe('the yogas in the PDF', () => {
           })),
         })),
     );
-    expect(printed.books).toBe(glyphSafe(yogas.books));
   });
 });
 

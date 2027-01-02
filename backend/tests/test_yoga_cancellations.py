@@ -25,7 +25,7 @@ def _said(yoga: YogaData) -> list[tuple[str, str]]:
     return [(c.effect, c.description) for c in yoga.cancellations]
 
 
-# --- Kemadruma: BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3; 300IC 5 ------------
+# --- Kemadruma: BPHS 37.11-13; Phaladeepika 6.5; Brihat Jataka 13.3; Raman 5 ------------
 
 # Aries rising, the Moon alone in the 3rd house, every other planet out of its reach.
 _LONELY_MOON: dict[PlanetName, Placement] = {
@@ -78,7 +78,7 @@ def test_the_sun_and_the_nodes_do_not_cancel_kemadruma() -> None:
     assert _said(_kemadruma(sun=Z.GEMINI, rahu=Z.LIBRA, ketu=Z.ARIES)) == []
 
 
-# --- Kala Sarpa: 300IC, Appendix I --------------------------------------------------------
+# --- Kala Sarpa: Raman, Appendix I --------------------------------------------------------
 
 _BEHIND_RAHU: dict[PlanetName, Placement] = {
     RAHU: (Z.ARIES, 5.0),

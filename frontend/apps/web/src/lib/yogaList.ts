@@ -59,12 +59,6 @@ export interface YogaSection {
   readonly entries: readonly YogaEntry[];
 }
 
-export interface YogaList {
-  readonly sections: readonly YogaSection[];
-  /** Spells out the short names of the books. */
-  readonly books: string;
-}
-
 /** A reason in the reader's language. Older charts carry only the engine's English. */
 function say(given: YogaFormationRule | YogaCancellation, t: TFunction, locale: string): string {
   return given.facts?.length ? sayFacts(given.facts, t, locale) : given.description;
@@ -121,6 +115,12 @@ function badgesOf(yoga: YogaData, t: TFunction): readonly YogaBadge[] {
   });
 }
 
+/** The words of a citation that are not a name or a number: "chapter 6, verse 32". */
+const PLACE = /\b(?:chapter|verses?|numbers?|Appendix|notes)\b/g;
+
+const sayPlace = (source: string, t: TFunction): string =>
+  source.replace(PLACE, (word) => t(`yogas.place.${word}`));
+
 /** What would weaken a difficult yoga, when nothing in this chart does. */
 function sayRelief(yoga: YogaData, t: TFunction): string {
   if (yoga.nature !== 'challenging' || yoga.cancellations?.length) return '';
@@ -143,7 +143,10 @@ function linesOf(yoga: YogaData, t: TFunction, locale: string): readonly YogaLin
     relief: sayRelief(yoga, t),
     timing: graded && activation && sayActivation(activation, t),
     points: graded && hasStrength(yoga) && sayPoints(yogaStrength(yoga), t, locale),
-    source: once([...reasons, ...cancellations].flatMap(({ source }) => source.split('; ')), '; '),
+    source: sayPlace(
+      once([...reasons, ...cancellations].flatMap(({ source }) => source.split('; ')), '; '),
+      t,
+    ),
   }).map((line) => ({ ...line, label: t(`yogas.labels.${line.kind}`) }));
 }
 
@@ -152,21 +155,18 @@ export function buildYogaList(
   yogas: readonly YogaData[],
   t: TFunction,
   locale: string,
-): YogaList {
-  return {
-    sections: groupYogas(yogas).map(({ group, yogas: members }) => ({
-      group,
-      heading: t(`yogas.groups.${group}.heading`),
-      intro: t(`yogas.groups.${group}.intro`),
-      entries: members.map((yoga, position) => ({
-        id: `${yogaKey(yoga)}-${position}`,
-        claimId: yogaClaimId(yoga.name),
-        name: yoga.name,
-        nature: yoga.nature,
-        badges: badgesOf(yoga, t),
-        lines: linesOf(yoga, t, locale),
-      })),
+): readonly YogaSection[] {
+  return groupYogas(yogas).map(({ group, yogas: members }) => ({
+    group,
+    heading: t(`yogas.groups.${group}.heading`),
+    intro: t(`yogas.groups.${group}.intro`),
+    entries: members.map((yoga, position) => ({
+      id: `${yogaKey(yoga)}-${position}`,
+      claimId: yogaClaimId(yoga.name),
+      name: yoga.name,
+      nature: yoga.nature,
+      badges: badgesOf(yoga, t),
+      lines: linesOf(yoga, t, locale),
     })),
-    books: t('yogas.books'),
-  };
+  }));
 }

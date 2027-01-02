@@ -38,7 +38,7 @@ describe('ReportYogas', () => {
     ]);
     expect(screen.getAllByTestId('report-yoga')).toHaveLength(GOLDEN[CHART].yogas.length);
     expect(text()).toContain('They do not decide what happens in a life.');
-    expect(text()).toContain('BPHS is the Brihat Parashara Hora Shastra');
+    expect(text()).toContain('Source: Brihat Parashara Hora Shastra, chapter 34, verse 13');
   });
 
   it('prints how clearly a yoga shows, with the points that make up the number', () => {

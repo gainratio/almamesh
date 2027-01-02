@@ -3,12 +3,12 @@ import type { YogaData } from '@almamesh/browser/types';
 import { YOGA_GROUP_HEADINGS } from '@almamesh/llm';
 import i18n from '../../i18n/config';
 import { CATALOG, GOLDEN, goldenYoga, SAVED } from '../../test/yogaFixtures';
-import { buildYogaList, type YogaEntry, type YogaLine, type YogaList } from '../yogaList';
+import { buildYogaList, type YogaEntry, type YogaLine, type YogaSection } from '../yogaList';
 
-const list = (yogas: readonly YogaData[], locale = 'en'): YogaList =>
+const list = (yogas: readonly YogaData[], locale = 'en'): readonly YogaSection[] =>
   buildYogaList(yogas, i18n.getFixedT(locale, 'report'), locale);
 
-const entries = ({ sections }: YogaList): readonly YogaEntry[] =>
+const entries = (sections: readonly YogaSection[]): readonly YogaEntry[] =>
   sections.flatMap((section) => section.entries);
 
 const entryOf = (yoga: YogaData, locale = 'en'): YogaEntry => entries(list([yoga], locale))[0];
@@ -24,9 +24,23 @@ const SHAPE = goldenYoga('1972-03-10T08:15:00+00:00', 'pasha');
 const GOOD = goldenYoga('1972-03-10T08:15:00+00:00', 'raja');
 const MANY_REASONS = goldenYoga('1972-03-10T08:15:00+00:00', 'neecha_bhanga');
 
+/** Every citation in the golden charts, and every one that comes with a cancellation. */
+const CITED = [
+  ...Object.values(GOLDEN).flatMap(({ yogas }) => yogas.flatMap((yoga) => yoga.formation_rules)),
+  ...CATALOG.yogas.flatMap(({ weakeners }) => weakeners),
+].map(({ source }) => source);
+
+const BOOKS =
+  /Brihat Parashara Hora Shastra|Phaladeepika|Brihat Jataka|Jataka Parijata|B\. V\. Raman, Three Hundred Important Combinations/g;
+
+const citing = (source: string): YogaData => ({
+  ...DIFFICULT,
+  formation_rules: [{ ...DIFFICULT.formation_rules[0], source }],
+});
+
 describe('buildYogaList', () => {
   it('puts the difficult yogas under their own heading, between the others and the shape', () => {
-    const { sections } = list([SHAPE, DIFFICULT, GOOD]);
+    const sections = list([SHAPE, DIFFICULT, GOOD]);
     expect(sections.map(({ heading, entries: [first] }) => [heading, first.name])).toEqual([
       ['Supportive and mixed patterns', 'Raja Yoga'],
       ['Patterns that ask for care', 'Dainya Parivartana Yoga'],
@@ -35,13 +49,13 @@ describe('buildYogaList', () => {
   });
 
   it('uses the headings that an AI is given', () => {
-    const { sections } = list([SHAPE, DIFFICULT, GOOD]);
+    const sections = list([SHAPE, DIFFICULT, GOOD]);
     expect(Object.fromEntries(sections.map(({ group, heading }) => [group, heading]))).toEqual(YOGA_GROUP_HEADINGS);
   });
 
   it('leaves out a heading with nothing under it', () => {
-    expect(list([GOOD]).sections.map(({ group }) => group)).toEqual(['main']);
-    expect(list([]).sections).toEqual([]);
+    expect(list([GOOD]).map(({ group }) => group)).toEqual(['main']);
+    expect(list([])).toEqual([]);
   });
 
   it.each([
@@ -103,10 +117,29 @@ describe('buildYogaList', () => {
     expect(entry.lines.map(({ kind }) => kind)).toEqual(['meaning', 'reason', 'source']);
   });
 
-  it('names each source once', () => {
+  it('names each source once, with the full name of the book', () => {
     expect(textOf(entryOf(CANCELLED), 'source')).toBe(
-      'Phaladeepika 6.5; BPHS 37.7-13; BPHS 37.11-13; Brihat Jataka 13.3; 300IC 5',
+      'Phaladeepika, chapter 6, verse 5; ' +
+        'Brihat Parashara Hora Shastra, chapter 37, verses 7-13; ' +
+        'Brihat Parashara Hora Shastra, chapter 37, verses 11-13; ' +
+        'Brihat Jataka, chapter 13, verse 3; ' +
+        'B. V. Raman, Three Hundred Important Combinations, number 5',
     );
+  });
+
+  it.each([
+    ['es', 'Phaladeepika, capítulo 6, versículo 32'],
+    ['pt', 'Phaladeepika, capítulo 6, versículo 32'],
+    ['hi', 'Phaladeepika, अध्याय 6, श्लोक 32'],
+  ])('says in %s where in the book the rule is', (locale, place) => {
+    expect(textOf(entryOf(DIFFICULT, locale), 'source')).toBe(place);
+  });
+
+  it.each(['es', 'pt', 'hi'])('leaves only the names of the books as they are, in %s', (locale) => {
+    const said = CITED.map((source) => textOf(entryOf(citing(source), locale), 'source')).join('; ');
+    const words = said.replace(BOOKS, '').match(/[\p{L}\p{M}]+/gu);
+    const places = i18n.getResource(locale, 'report', 'yogas.place') as Record<string, string>;
+    expect(new Set(words)).toEqual(new Set([...Object.values(places), 'I']));
   });
 
   it('marks a name that is not in the old books', () => {

@@ -11,6 +11,7 @@ from almamesh.schemas.astrology import (
     YogaFactKind,
     YogaFormationRule,
 )
+from almamesh.yogas.books import cite, jataka_parijata, phaladeepika, raman
 from almamesh.yogas.facts import dignified, in_angles, in_angles_from, ruler_placed
 from almamesh.yogas.lordship import DUSTHANA_HOUSES, KENDRA_HOUSES, house_lord
 from almamesh.yogas.primitives import (
@@ -24,8 +25,8 @@ from almamesh.yogas.primitives import (
     sign_distance,
 )
 
-_SRC_NEECHA_BHANGA = "Phaladeepika 7.26-29; Jataka Parijata 7.13"
-_SRC_VIPAREETA = "Phaladeepika 6.57; 300IC 105-107"
+_SRC_NEECHA_BHANGA = cite(phaladeepika(7, "26-29"), jataka_parijata(7, "13"))
+_SRC_VIPAREETA = cite(phaladeepika(6, "57"), raman("105-107"))
 
 
 _NEECHA_BHANGA = YogaKind(

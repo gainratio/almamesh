@@ -36,8 +36,9 @@ All notable changes to AlmaMesh are documented here. Format follows
 - **Each yoga says what it means and why it is in your chart.** One plain
   sentence each, in all four languages: "Jupiter and the Moon are together in the
   9th house." It also says whether the tradition calls the yoga supportive, mixed
-  or difficult. The dashboard, the report and the PDF show the same list, with
-  the difficult ones under "Patterns that ask for care".
+  or difficult, and where the rule is written: "Phaladeepika, chapter 6, verse
+  32". The dashboard, the report and the PDF show the same list, with the
+  difficult ones under "Patterns that ask for care".
 - **A difficult yoga shows what takes it away.** When something in your chart
   cancels or softens it, you see that next to the yoga, and a cancelled one no
   longer counts. The AI is told the same, and told never to frighten you or sell

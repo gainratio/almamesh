@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from almamesh.constants.astrology import Dignity, PlanetName
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData
+from almamesh.yogas.books import cite, phaladeepika, raman
 from almamesh.yogas.facts import dignified
 from almamesh.yogas.lordship import KENDRA_HOUSES
 from almamesh.yogas.primitives import (
@@ -18,7 +19,7 @@ from almamesh.yogas.primitives import (
     make_yoga,
 )
 
-_SRC_MAHAPURUSHA = "Phaladeepika 6.1-4; 300IC 19-23"
+_SRC_MAHAPURUSHA = cite(phaladeepika(6, "1-4"), raman("19-23"))
 
 
 def _kind(key: str, name: str, effects: str) -> YogaKind:

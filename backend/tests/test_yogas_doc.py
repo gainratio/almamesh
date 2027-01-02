@@ -22,17 +22,18 @@ COUNTED = ("yes", "part of", "left out", "not yet")
 NOT_A_YOGA = "no yoga"
 
 # The heading each book's table sits under, and how many entries or verses it must cover.
-RAMAN = "Raman's Three Hundred"
+RAMAN = "B. V. Raman, Three Hundred Important Combinations"
+PARASHARA = "Brihat Parashara Hora Shastra"
 CHAPTERS = {
-    "BPHS 35: the shape yogas": 50,
-    "BPHS 36: many other yogas": 39,
-    "BPHS 37: yogas of the Moon": 13,
-    "BPHS 38: yogas of the Sun": 4,
-    "BPHS 39: Raja yogas": 48,
-    "BPHS 40: royal association": 15,
-    "BPHS 41: wealth": 34,
-    "BPHS 42: penury": 18,
-    "Phaladeepika 6": 70,
+    f"{PARASHARA}, chapter 35: the shape yogas": 50,
+    f"{PARASHARA}, chapter 36: many other yogas": 39,
+    f"{PARASHARA}, chapter 37: yogas of the Moon": 13,
+    f"{PARASHARA}, chapter 38: yogas of the Sun": 4,
+    f"{PARASHARA}, chapter 39: Raja yogas": 48,
+    f"{PARASHARA}, chapter 40: royal association": 15,
+    f"{PARASHARA}, chapter 41: wealth": 34,
+    f"{PARASHARA}, chapter 42: penury": 18,
+    "Phaladeepika, chapter 6": 70,
 }
 
 
@@ -159,9 +160,9 @@ def _count(book: str) -> list[int]:
 
 
 def test_the_coverage_counts_are_the_real_counts() -> None:
-    books = (RAMAN, "BPHS", "Phaladeepika")
+    books = (RAMAN, PARASHARA, "Phaladeepika")
     for book, (name, total, *by_status) in zip(books, _tables("Coverage"), strict=True):
-        assert name.startswith(book.split("'")[0])
+        assert name.startswith(book)
         assert [int(n) for n in by_status] == _count(book), name
         assert int(total) == sum(_count(book)), name
 

@@ -30,7 +30,7 @@ import type { ReportAudience } from './reportSelectors';
 import type { ReportChartFields } from './reportData';
 import type { RectificationDelta } from './rectification';
 import { verifyStrengthProvenance, type StrengthProvenance } from './strengthProvenance';
-import type { YogaList } from './yogaList';
+import type { YogaSection } from './yogaList';
 import { canonicalizeFontSubsetTags } from './reportPdfDeterminism';
 import { containsDevanagari } from '../components/report-pdf/glyphSafe';
 
@@ -58,7 +58,7 @@ export interface ReportPdfChrome {
    */
   readonly formatCombustion?: CombustionCopy;
   /** The chart's yogas, as the screen shows them (see `buildYogaList`). */
-  readonly yogas: YogaList;
+  readonly yogas: readonly YogaSection[];
   /** Localized kundli plate captions ("Rāśi · D1" / "Navāṁśa · D9"). */
   readonly chartCaptions: { readonly rasi: string; readonly navamsa: string };
   readonly detailLabels: BirthDetailLabels;

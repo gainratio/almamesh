@@ -6,6 +6,7 @@ from functools import partial
 
 from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import SiderealContext, YogaData, YogaNature
+from almamesh.yogas.books import brihat_jataka, cite, raman
 from almamesh.yogas.facts import placed
 from almamesh.yogas.primitives import (
     JUPITER,
@@ -31,7 +32,7 @@ _BUDHA_ADITYA = _conjunction_kind(
     "supportive",
     "A clever, skilful mind and a good name",
 )
-# 300IC 6 links it with money earned by any means, good or bad, so "mixed".
+# Raman's number 6 links it with money earned by any means, good or bad, so "mixed".
 _CHANDRA_MANGALA = _conjunction_kind(
     "chandra_mangala",
     "Chandra-Mangala Yoga",
@@ -64,8 +65,8 @@ def _rule(kind: YogaKind, a: PlanetName, b: PlanetName, source: str) -> NamedRul
 FAMILY = YogaFamily(
     kinds=(_BUDHA_ADITYA, _CHANDRA_MANGALA, _GURU_MANGALA),
     rules=(
-        _rule(_BUDHA_ADITYA, SUN, MERCURY, "300IC 24; Brihat Jataka 14.1"),
-        _rule(_CHANDRA_MANGALA, MOON, MARS, "300IC 6; Brihat Jataka 14.2"),
-        _rule(_GURU_MANGALA, MARS, JUPITER, "Brihat Jataka 14.3"),
+        _rule(_BUDHA_ADITYA, SUN, MERCURY, cite(raman("24"), brihat_jataka(14, "1"))),
+        _rule(_CHANDRA_MANGALA, MOON, MARS, cite(raman("6"), brihat_jataka(14, "2"))),
+        _rule(_GURU_MANGALA, MARS, JUPITER, brihat_jataka(14, "3")),
     ),
 )
