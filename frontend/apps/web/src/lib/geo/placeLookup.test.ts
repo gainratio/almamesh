@@ -83,6 +83,31 @@ describe('lookupPlaceOffline', () => {
     expect(result.place.latitude).toBeCloseTo(38.107, 2);
   });
 
+  it('finds a city by its old name or by the label it was listed under', async () => {
+    for (const query of ['Bombay', 'bombay india', 'Mumbai (Bombay), Maharashtra, India', 'Mumbai']) {
+      const result = await lookupPlaceOffline(query);
+      expect(result.status, query).toBe('found');
+      if (result.status !== 'found') return;
+      expect(result.place.summary.place_ref).toBe('city:3');
+      expect(result.place.summary.timezone).toBe('Asia/Kolkata');
+    }
+  });
+
+  it('asks which one when an old name is also the name of towns today', async () => {
+    const result = await lookupPlaceOffline('Salisbury');
+    expect(result.status).toBe('ambiguous');
+    if (result.status !== 'ambiguous') return;
+    const labels = result.candidates.map((candidate) => candidate.summary.label);
+    expect(labels).toContain('Salisbury, England, United Kingdom');
+    expect(labels).toContain('Harare (Salisbury), Zimbabwe');
+  });
+
+  it('a town keeps its own name: Jainagar is not Jaipur', async () => {
+    const result = await lookupPlaceOffline('Jainagar');
+    expect(result.status).toBe('found');
+    if (result.status === 'found') expect(result.place.summary.label).toBe('Jainagar, Bihar, India');
+  });
+
   it('returns not_found for text that names no city', async () => {
     expect(await lookupPlaceOffline('Qwxzvbnm')).toEqual({ status: 'not_found' });
     expect(await lookupPlaceOffline('a')).toEqual({ status: 'not_found' });
@@ -128,6 +153,12 @@ describe('listPlacesOffline (the place boxes)', () => {
     expect(novato.region).toBe('California, United States');
     expect(novato.summary.label).toBe('Novato, California, United States');
     expect(novato.summary.timezone).toBe('America/Los_Angeles');
+  });
+
+  it('shows the old name next to the name of today, and the region muted', async () => {
+    const [mumbai] = await listPlacesOffline('Bombay');
+    expect(mumbai.summary.label).toBe('Mumbai (Bombay), Maharashtra, India');
+    expect(mumbai.region).toBe('Maharashtra, India');
   });
 
   it('lists nothing for a qualifier that names no state or country', async () => {

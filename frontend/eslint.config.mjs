@@ -112,10 +112,10 @@ export default defineConfig([
     },
   },
 
-  // Node-only fixture generators that encode bytes. Scoped to these two files
+  // A Node-only fixture generator that encodes bytes. Scoped to this file
   // so the browser-flavoured .mjs globals above stay narrow.
   {
-    files: ["scripts/generate-cities.mjs", "scripts/make-legacy-v2-fixture.mjs"],
+    files: ["scripts/make-legacy-v2-fixture.mjs"],
     languageOptions: {
       globals: { Buffer: "readonly", TextEncoder: "readonly", TextDecoder: "readonly" },
     },

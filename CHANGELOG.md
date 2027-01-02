@@ -94,6 +94,16 @@ All notable changes to AlmaMesh are documented here. Format follows
 - **The report PDF is named by your own day.** On an evening in America the file
   name already had tomorrow's date.
 - The footer text in PDFs no longer touches the line above it.
+- **Old city names find the right city.** "Bombay", "Madras" and "Calcutta" used
+  to list only places abroad as the birthplace. Now the Indian city comes first,
+  under both names: "Mumbai (Bombay), Maharashtra, India". Names in Hindi (मुंबई),
+  Spanish (Nueva York) and Portuguese (Nova York) work too, also without a network.
+  When two cities share a name, both are listed with their region and country, so
+  that you can choose, and a phone no longer cuts those off. This adds 86 KB to
+  the download.
+- **Cities in the offline list have today's names and states**, for example Mysuru,
+  Kochi and Prayagraj. The former names still find them. 237 cities had an outdated
+  state or province, or none: Hanoi was listed under Quang Tri.
 - **Pages about privacy match what the app does.** The privacy page no longer
   describes a Google Drive backup that almamesh.com does not offer, and it lists
   everything AI chat sends. The calculator pages no longer say that nothing is
