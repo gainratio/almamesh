@@ -8,7 +8,7 @@
  */
 import { safeError, safeWarn, type ProcessedBirthData } from '@almamesh/shared-types';
 import { useAyanamsaStore, useChartLibraryStore, useProfilesStore } from '@almamesh/store';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { storedChartReferenceInstant, viewerTimeZone } from '../lib/analysisInstant';
@@ -52,36 +52,33 @@ export function useAssistantPdfExport(): UseAssistantPdfExportResult {
     return () => controller.abort();
   }, []);
 
-  const exportAssistantPdf = useCallback(
-    async (includeBirthDetails: boolean): Promise<boolean> => {
-      const signal = lifetime.current?.signal;
-      if (!stored || !sidereal || !birth || !signal || signal.aborted) return false;
-      setStatus('working');
-      const ayanamsa = storedChartAyanamsa(stored, preferredAyanamsa);
-      const request = buildEnsurePredictiveInput(
-        predictiveProfileKeyOf(stored, activeProfileId),
-        birth,
-        storedChartReferenceInstant(stored, todayDay),
-        {},
-        ayanamsa,
+  const exportAssistantPdf = async (includeBirthDetails: boolean): Promise<boolean> => {
+    const signal = lifetime.current?.signal;
+    if (!stored || !sidereal || !birth || !signal || signal.aborted) return false;
+    setStatus('working');
+    const ayanamsa = storedChartAyanamsa(stored, preferredAyanamsa);
+    const request = buildEnsurePredictiveInput(
+      predictiveProfileKeyOf(stored, activeProfileId),
+      birth,
+      storedChartReferenceInstant(stored, todayDay),
+      {},
+      ayanamsa,
+    );
+    try {
+      await ensurePredictiveForExport(engineCtx, request, signal, { requireProof: false }).catch((error: unknown) =>
+        safeWarn('report.assistant_pdf_sky_facts_missing', error),
       );
-      try {
-        await ensurePredictiveForExport(engineCtx, request, signal, { requireProof: false }).catch((error: unknown) =>
-          safeWarn('report.assistant_pdf_sky_facts_missing', error),
-        );
-        if (signal.aborted) return false;
-        const chart = { ...sidereal, ...predictiveContextsFor(request) };
-        await downloadAssistantPdf(assistantPdfInput({ stored, birth, chart, ayanamsa, includeBirthDetails, t }));
-      } catch (error) {
-        safeError('report.assistant_pdf_failed', error);
-        setStatus('failed');
-        return false;
-      }
-      setStatus('idle');
-      return true;
-    },
-    [stored, sidereal, birth, preferredAyanamsa, activeProfileId, todayDay, engineCtx, t],
-  );
+      if (signal.aborted) return false;
+      const chart = { ...sidereal, ...predictiveContextsFor(request) };
+      await downloadAssistantPdf(assistantPdfInput({ stored, birth, chart, ayanamsa, includeBirthDetails, t }));
+    } catch (error) {
+      safeError('report.assistant_pdf_failed', error);
+      setStatus('failed');
+      return false;
+    }
+    setStatus('idle');
+    return true;
+  };
 
   return { exportAssistantPdf, status, canExport: Boolean(sidereal && birth) };
 }
