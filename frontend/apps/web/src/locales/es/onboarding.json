@@ -18,15 +18,14 @@
   },
   "birth_date": {
     "title": "¿Cuándo naciste?",
-    "subtitle": "Tu fecha de nacimiento determina tu signo solar y mucho más"
+    "subtitle": "Con ella calculamos dónde estaban los planetas ese día."
   },
   "location": {
     "title": "¿Dónde naciste?",
     "subtitle": "El signo que ascendía cuando naciste depende del lugar.",
     "placeholder": "Busca tu ciudad de nacimiento...",
     "timezone_auto_title": "Nosotros buscamos la zona horaria",
-    "timezone_auto_body": "Calculamos la zona horaria a partir de tu ciudad de nacimiento, para situar los planetas en el momento correcto.",
-    "hint": "Empieza a escribir para buscar ciudades de todo el mundo"
+    "timezone_auto_body": "Calculamos la zona horaria a partir de tu ciudad de nacimiento, para situar los planetas en el momento correcto."
   },
   "birth_time": {
     "title": "¿A qué hora naciste?",
@@ -34,41 +33,37 @@
     "location_label": "Lugar de nacimiento",
     "timezone_label": "Zona horaria",
     "placeholder": "Selecciona tu hora de nacimiento",
-    "clock_hint": "Introduce la hora tal como aparecía en el reloj de tu lugar de nacimiento.",
-    "timezone_hint": " Usaremos la zona horaria {{timezone}} para los cálculos.",
-    "estimate_hint": "¿No sabes tu hora exacta de nacimiento? Indica tu mejor estimación.",
-    "confidence_label": "¿Qué tan segura estás de esta hora?",
+    "clock_hint": "Escribe la hora que marcaba el reloj en el lugar donde naciste. De la zona horaria nos encargamos nosotros.",
+    "estimate_hint": "¿No la sabes con exactitud? Pon la hora que te parezca más cercana y elige arriba cuánto puede variar.",
+    "confidence_label": "¿Es exacta esta hora?",
     "confidence": {
       "exact": "Exacta",
-      "approximate": "Aproximada",
-      "rough": "Estimada",
+      "approximate": "Con {{minutes}} minutos de margen",
+      "rough": "Con una hora de margen",
       "unknown": "No la sé"
     },
-    "confidence_margin": "La trataremos como correcta con un margen de ±{{minutes}} min.",
-    "confidence_exact_note": "La trataremos como una hora exacta.",
-    "confidence_unknown_note": "Usaremos el mediodía como valor provisional; podrás ajustarla a mano más tarde en Ajustes.",
+    "confidence_unknown_note": "No pasa nada. Por ahora usaremos las 12 del mediodía, y podrás cambiarla después en Ajustes.",
     "dst_gap": "Las {{time}} no existieron en {{zone}} en esta fecha: los relojes se adelantaron una hora por el horario de verano. Revisa la hora en el registro de nacimiento.",
     "dst_overlap": "Las {{time}} ocurrieron dos veces en {{zone}} en esta fecha (los relojes se atrasaron una hora). ¿Cuál fue?",
     "dst_earlier": "Las primeras {{time}} (horario de verano, {{offset}})",
     "dst_later": "Las segundas {{time}} (horario estándar, {{offset}})"
   },
   "life_events": {
-    "title": "Comparte la historia de tu vida",
-    "subtitle": "Opcional. Anota con tus palabras algunos hechos de tu vida, con su fecha. Se guardan en este dispositivo y después puedes usarlos para comprobar una hora de nacimiento dudosa. Puedes saltarte este paso. Tu carta no lo necesita.",
-    "why_title": "¿Por qué guardarlos?",
-    "why_body": "Los astrólogos comparan los grandes momentos, como una boda, un trabajo nuevo o un hijo, con los periodos planetarios de la carta. Si no tienes clara tu hora de nacimiento, AlmaMesh puede usar después estos hechos para mostrarte qué horas encajan mejor. Nunca cambia tu hora de nacimiento por su cuenta.",
-    "textarea_label": "Cuéntanos sobre los eventos de tu vida:",
+    "title": "¿Tienes dudas sobre tu hora de nacimiento?",
+    "subtitle": "Anota algunas fechas que recuerdes, como una boda o una mudanza. Después, AlmaMesh puede usarlas para mostrarte qué horas de nacimiento encajan mejor. Puedes saltarte este paso.",
+    "textarea_label": "Eventos y fechas que recuerdas",
     "textarea_placeholder": "Por ejemplo: me casé en 2015, tuve mi primer hijo en 2018, cambié de carrera en 2020...",
     "char_count": "{{count}}/5000 caracteres",
-    "privacy_note": "Tus eventos se ordenan en este dispositivo, salvo que hayas conectado una IA. Si la IA está conectada, al pulsar Guardar se envía solo este texto a tu proveedor de IA, que lo convierte en una lista de eventos. Tus datos de nacimiento y tu carta se quedan en este dispositivo.",
-    "min_length_error": "Describe al menos un evento importante de tu vida.",
-    "saved_feedback": "¡Gracias! Tu historia se guardará en este dispositivo junto con tu carta. Más adelante puedes usarla para comprobar tu hora de nacimiento.",
+    "privacy_local": "Lo que escribas se queda en este dispositivo.",
+    "privacy_ai": "Al pulsar Guardar, lo que escribas aquí va al servicio de IA que conectaste, que lo convierte en una lista de eventos. Tus datos de nacimiento y tu carta no se envían con el texto.",
+    "min_length_error": "Escribe un poco más. Basta con un evento y su año.",
+    "saved_feedback": "¡Gracias! Estas fechas se guardarán en este dispositivo junto con tu carta. Después puedes usarlas para comprobar tu hora de nacimiento.",
     "saved_label": "Guardado en este dispositivo:",
-    "inspiration_label": "¿Necesitas inspiración? Prueba un ejemplo:",
+    "inspiration_label": "Ejemplos. Toca uno para copiarlo y cámbialo por tus propias fechas:",
     "helpful_title": "Los eventos que más ayudan:",
     "analyzing": "Guardando...",
     "analyze_continue": "Guardar y continuar",
-    "skip": "Omitir por ahora",
+    "skip": "Saltar este paso",
     "examples": [
       "Me casé en junio de 2015, tuve mi primer hijo en 2018 y cambié de la ingeniería a la docencia en 2020.",
       "Mi padre falleció cuando yo tenía 23 años, compré mi primera casa a los 30 y me mudé de Nueva York a California en 2019.",
@@ -87,13 +82,12 @@
     "title": "Creando tu carta",
     "subtitle": "Esto puede tardar un minuto...",
     "keep_open": "Tu carta se está calculando en este dispositivo. Mantén esta página abierta hasta que se guarde.",
-    "step_counter": "Paso {{current}} de {{total}}",
-    "engine_download_start": "Preparando la descarga del programa de cálculo…",
-    "engine_download": "Descargando el programa de cálculo: {{done}} de {{total}} MB",
+    "engine_download_start": "Preparando la descarga del programa que calcula tu carta…",
+    "engine_download": "Descargando el programa que calcula tu carta, parte 1 de 2: {{done}} de {{total}} MB",
     "engine_retry": "Se cortó la conexión. Intentándolo de nuevo…",
     "engine_verify": "Comprobando la descarga…",
-    "engine_runtime": "Descargando la segunda parte: {{done}} MB hasta ahora",
-    "engine_boot": "Iniciando el programa de cálculo…",
+    "engine_runtime": "Descargando el programa que calcula tu carta, parte 2 de 2: {{done}} MB hasta ahora",
+    "engine_boot": "Iniciando el programa que calcula tu carta…",
     "steps": {
       "positions": "Buscando dónde estaban los planetas",
       "houses": "Calculando tus casas",
@@ -108,14 +102,12 @@
     "go_to_dashboard": "Ir al panel",
     "retry_generation": "Intentar de nuevo",
     "reset_and_reload": "Restablecer y recargar",
-    "reset_hint": "¿Sigue sin funcionar? Esto borra todo lo que AlmaMesh ha guardado en este navegador, incluidas las cartas, y empieza de cero.",
-    "still_warming": "El programa de cálculo todavía se está preparando. Tu carta se creará en cuanto esté listo.",
+    "still_warming": "El programa que calcula tu carta todavía se está preparando. Tu carta se creará en cuanto esté listo.",
     "help": "Si tu carta se terminó, la verás en el panel. Si no, inténtalo de nuevo."
   },
   "ai_step": {
     "title": "Tu carta está lista",
-    "body": "Conecta un modelo de IA para hacer preguntas sobre tu carta. Tu clave se queda en este dispositivo y solo se envía al proveedor que elijas.",
-    "connect": "Conectar IA",
-    "not_now": "Ahora no"
+    "body": "También puedes conectar una IA y hacerle preguntas sobre tu carta. Al hacerlo, tu carta se envía a la empresa de IA que elijas, y esa empresa puede cobrarte.",
+    "connect": "Conectar IA"
   }
 }

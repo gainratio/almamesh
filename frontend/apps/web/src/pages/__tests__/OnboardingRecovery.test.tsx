@@ -45,7 +45,7 @@ function seedReadyToGenerate(): void {
       name: 'Asha',
       birthDate: new Date('1990-01-15T00:00:00'),
       birthTime: '12:00',
-      timeConfidence: 'exact',
+      timeConfidence: 'approximate',
       city: 'Pune',
       state: '',
       country: 'India',
@@ -157,7 +157,7 @@ describe('Onboarding — in-app bootstrap recovery', () => {
     // The error card appears with all three recovery actions.
     const resetButton = await screen.findByTestId('reset-app-data-button');
     // It used to say only "clear the cached engine data", but it deletes charts too.
-    expect(screen.getByText(/deletes everything AlmaMesh has saved in this browser, including any charts/)).toBeTruthy();
+    expect(screen.getByText(/deletes everything AlmaMesh has saved in this browser, including your charts/)).toBeTruthy();
     expect(resetButton).toBeTruthy();
     expect(screen.getByTestId('retry-generation-button')).toBeTruthy();
     expect(screen.getByTestId('go-to-dashboard-button')).toBeTruthy();

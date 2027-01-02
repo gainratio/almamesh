@@ -17,15 +17,14 @@
   },
   "birth_date": {
     "title": "When were you born?",
-    "subtitle": "Your birth date determines your Sun sign and more"
+    "subtitle": "We use it to work out where the planets were that day."
   },
   "location": {
     "title": "Where were you born?",
     "subtitle": "The sign that was rising when you were born depends on where you were.",
     "placeholder": "Search for your birth city...",
     "timezone_auto_title": "We find the time zone for you",
-    "timezone_auto_body": "We work out the time zone from your birth city, so the planets are placed for the right moment.",
-    "hint": "Start typing to search for cities worldwide"
+    "timezone_auto_body": "We work out the time zone from your birth city, so the planets are placed for the right moment."
   },
   "birth_time": {
     "title": "What time were you born?",
@@ -33,41 +32,37 @@
     "location_label": "Birth Location",
     "timezone_label": "Timezone",
     "placeholder": "Select your birth time",
-    "clock_hint": "Enter the time as shown on the clock at your birthplace.",
-    "timezone_hint": " We'll use the {{timezone}} timezone for calculations.",
-    "estimate_hint": "Don't know your exact birth time? Enter your best estimate.",
+    "clock_hint": "Enter the time the clock showed where you were born. We take care of the time zone.",
+    "estimate_hint": "Not sure? Put your best guess, then choose above how close it is.",
     "confidence_label": "How sure are you of this time?",
     "confidence": {
       "exact": "Exact",
-      "approximate": "Approximate",
-      "rough": "Rough",
+      "approximate": "Within {{minutes}} minutes",
+      "rough": "Within an hour",
       "unknown": "I don't know"
     },
-    "confidence_margin": "We'll treat this as correct to within ±{{minutes}} min.",
-    "confidence_exact_note": "We'll treat this as an exact time.",
-    "confidence_unknown_note": "We'll use noon as a placeholder — you can refine it by hand later in Settings.",
+    "confidence_unknown_note": "That's fine. We'll use 12 noon for now, and you can change it later in Settings.",
     "dst_gap": "{{time}} did not exist in {{zone}} on this date: the clocks jumped forward an hour for daylight saving. Please check the time on the birth record.",
     "dst_overlap": "{{time}} happened twice in {{zone}} on this date (the clocks went back an hour). Which one was it?",
     "dst_earlier": "The first {{time}} (daylight time, {{offset}})",
     "dst_later": "The second {{time}} (standard time, {{offset}})"
   },
   "life_events": {
-    "title": "Share Your Life Story",
-    "subtitle": "Optional. Write down a few dated events from your life, in your own words. They are saved on this device, and you can use them later to check an uncertain birth time. You can skip this. Your chart does not need it.",
-    "why_title": "Why save these?",
-    "why_body": "Astrologers compare big moments, such as a marriage, a new job or a child, with the planetary periods in a chart. If you are not sure of your birth time, AlmaMesh can use these events later to show which times fit best. It never changes your birth time by itself.",
-    "textarea_label": "Tell us about your life events:",
+    "title": "Not sure of your birth time?",
+    "subtitle": "Note a few dates you remember, like a wedding or a move. AlmaMesh can use them later to show which birth times fit best. You can skip this.",
+    "textarea_label": "Events and dates you remember",
     "textarea_placeholder": "For example: I got married in 2015, had my first child in 2018, changed careers in 2020...",
     "char_count": "{{count}}/5000 characters",
-    "privacy_note": "Your events are sorted on this device unless you connected AI. If AI is connected, pressing Save sends only this text to your AI provider, which turns it into a list of events. Your birth details and chart stay on this device.",
-    "min_length_error": "Please describe at least one significant life event.",
-    "saved_feedback": "Thanks! Your story will be saved on this device with your chart. You can use it later to check your birth time.",
+    "privacy_local": "What you write stays on this device.",
+    "privacy_ai": "When you press Save, what you write here goes to the AI service you connected, which sorts it into a list of events. Your birth details and your chart are not sent with it.",
+    "min_length_error": "Please write a little more. One event with its year is enough.",
+    "saved_feedback": "Thanks! These dates will be saved on this device with your chart. You can use them later to check your birth time.",
     "saved_label": "Saved on this device:",
-    "inspiration_label": "Need inspiration? Try an example:",
+    "inspiration_label": "Examples. Tap one to copy it, then change it to your own dates:",
     "helpful_title": "Events that help most:",
     "analyzing": "Saving...",
-    "analyze_continue": "Save & Continue",
-    "skip": "Skip for now",
+    "analyze_continue": "Save and continue",
+    "skip": "Skip this step",
     "examples": [
       "I got married in June 2015, had my first child in 2018, and changed careers from engineering to teaching in 2020.",
       "My father passed away when I was 23, I bought my first house at 30, and I relocated from New York to California in 2019.",
@@ -86,12 +81,11 @@
     "title": "Making your chart",
     "subtitle": "This may take a minute...",
     "keep_open": "Your chart is being calculated on this device. Keep this page open until it is saved.",
-    "step_counter": "Step {{current}} of {{total}}",
     "engine_download_start": "Getting ready to download the chart program…",
-    "engine_download": "Downloading the chart program: {{done}} of {{total}} MB",
+    "engine_download": "Downloading the chart program, part 1 of 2: {{done}} of {{total}} MB",
     "engine_retry": "The connection dropped. Trying again…",
     "engine_verify": "Checking the download…",
-    "engine_runtime": "Downloading the second part: {{done}} MB so far",
+    "engine_runtime": "Downloading the chart program, part 2 of 2: {{done}} MB so far",
     "engine_boot": "Starting the chart program…",
     "steps": {
       "positions": "Finding where the planets were",
@@ -107,14 +101,12 @@
     "go_to_dashboard": "Go to Dashboard",
     "retry_generation": "Try again",
     "reset_and_reload": "Reset & reload",
-    "reset_hint": "Still stuck? This deletes everything AlmaMesh has saved in this browser, including any charts, and starts again.",
     "still_warming": "The chart program is still getting ready. Your chart will be made as soon as it is.",
     "help": "If your chart was finished, you will see it on the dashboard. If not, try again."
   },
   "ai_step": {
     "title": "Your chart is ready",
-    "body": "Connect an AI model to ask questions about your chart. Your key stays on this device and is sent only to the provider you choose.",
-    "connect": "Connect AI",
-    "not_now": "Not now"
+    "body": "You can also connect an AI and ask it questions about your chart. This sends your chart to the AI company you choose, and that company may charge you.",
+    "connect": "Connect AI"
   }
 }

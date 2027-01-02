@@ -716,7 +716,7 @@ describe('AiSetupPanel — surface props (showOffChoice, intro)', () => {
     renderPanel();
     const summary = screen.getByTestId('tier-cloud-summary');
     expect(summary.textContent).toBe(
-      'Chart requests leave out your name and birth date, but the planet positions and dates they carry can reveal it.',
+      'Your name and birth date are left out, but the planet positions and dates that are sent can reveal your birth date.',
     );
     const details = screen.getByTestId('tier-cloud-details') as HTMLDetailsElement;
     expect(details.tagName).toBe('DETAILS');

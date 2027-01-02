@@ -30,8 +30,10 @@
     "close": "Close",
     "back": "Back",
     "continue": "Continue",
-    "retry": "Retry"
+    "retry": "Retry",
+    "see_chart": "See my chart"
   },
+  "sign_note": "Your signs here may not match a magazine horoscope. Indian astrology measures the sky from the stars, so many signs come out one earlier: Pisces becomes Aquarius, for example.",
   "nav": {
     "dashboard": "Dashboard",
     "astrologer_view": "Astrologer View",
@@ -128,7 +130,7 @@
     "details": "Error details (dev only)",
     "warning_aria": "warning",
     "reset_app_data": "Reset app data",
-    "reset_hint": "Still stuck after an update? This clears cached data and reloads a fresh copy. Your saved charts may be cleared.",
+    "reset_hint": "Still stuck? This deletes everything AlmaMesh has saved in this browser, including your charts, and starts again.",
     "update_title": "Updating to the latest version",
     "update_body": "A new version of AlmaMesh is available. Reloading now — your saved charts stay on this device.",
     "update_reload": "Reload now"
@@ -155,7 +157,7 @@
   "location": {
     "search_placeholder": "Search for a city...",
     "no_results": "No matching cities found",
-    "offline_hint": "We send the city name to Open-Meteo, which can also see your IP address. Works offline too.",
+    "offline_hint": "When you are online, what you type here goes to Open-Meteo, a free place-search service, which can also see your IP address. When you are offline, AlmaMesh uses its own list of cities.",
     "memory_notice": "This browser won't let AlmaMesh keep the offline city list on this device, so it is held in memory for this visit only.",
     "search_aria": "Search for a city",
     "clear_aria": "Clear location search",
@@ -199,9 +201,9 @@
     "hindi": "हिन्दी"
   },
   "engine_rollback": {
-    "warning": "This site offered an older version of the chart program than the one you already have. That can mean someone is tampering with it. Only clear it if you trust this site and your network.",
-    "confirm_prompt": "Clearing removes this device's protection against the older version. Clear anyway?",
-    "confirm": "Yes, clear it",
+    "warning": "This site offered an older version of the chart program than the one you already have. That can mean someone is tampering with it. Only delete the version you already have if you trust this site and your network.",
+    "confirm_prompt": "If you delete it, this device can no longer refuse the older version. Delete it anyway?",
+    "confirm": "Yes, delete it",
     "cancel": "Cancel"
   },
   "storage": {

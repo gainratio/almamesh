@@ -1,7 +1,7 @@
 {
   "generic": "Desculpe, algo deu errado. Código de erro: {{code}}",
   "chat": "Desculpe, não foi possível processar sua solicitação. Tente novamente. (Erro: {{code}})",
-  "engine_warming": "O programa de cálculo ainda está se preparando. Tente novamente em um momento.",
+  "engine_warming": "O programa que calcula seu mapa ainda está se preparando. Tente novamente em um momento.",
   "needs_regeneration": "Este mapa precisa ser feito de novo antes que você possa fazer perguntas sobre ele.",
   "missing_birth_data": "Dados de nascimento ausentes",
   "missing_timezone": "Fuso horário do local de nascimento ausente",

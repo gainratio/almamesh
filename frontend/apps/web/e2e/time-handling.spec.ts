@@ -76,7 +76,6 @@ async function toTimeStep(page: Page, birth: Birth): Promise<void> {
 async function generateExact(page: Page): Promise<void> {
   await page.getByTestId('confidence-option-exact').click();
   await page.getByTestId('next-button').click();
-  await page.getByTestId('skip-life-events-button').click();
   await passOnboardingAiStep(page, { timeout: 300_000 });
 }
 

@@ -1,7 +1,7 @@
 {
   "generic": "Lo sentimos, algo salió mal. Código de error: {{code}}",
   "chat": "Lo sentimos, no pudimos procesar tu solicitud. Inténtalo de nuevo. (Error: {{code}})",
-  "engine_warming": "El programa de cálculo todavía se está preparando. Inténtalo de nuevo en un momento.",
+  "engine_warming": "El programa que calcula tu carta todavía se está preparando. Inténtalo de nuevo en un momento.",
   "needs_regeneration": "Hay que volver a crear esta carta antes de que puedas hacer preguntas sobre ella.",
   "missing_birth_data": "Faltan los datos de nacimiento",
   "missing_timezone": "Falta la zona horaria del lugar de nacimiento",

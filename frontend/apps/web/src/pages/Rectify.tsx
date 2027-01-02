@@ -13,7 +13,7 @@
  */
 import { useState, useEffect, useMemo, type ReactElement } from 'react';
 import { useLocation, useParams, useNavigate } from 'react-router-dom';
-import { nextAfterRectify } from '../lib/onboardingAiStep';
+import { cameFromSetup, nextAfterRectify } from '../lib/onboardingAiStep';
 import { useTranslation } from 'react-i18next';
 import {
   requestRegeneration,
@@ -39,6 +39,7 @@ import { waitForChartSaved } from '../lib/chartSaved';
 import { EventEntryStep } from '../components/features/rectify/EventEntryStep';
 import { FitProgress } from '../components/features/rectify/FitProgress';
 import { EngineWarming } from '../components/features/rectify/EngineWarming';
+import { RectifyIntro } from '../components/features/rectify/RectifyIntro';
 import { RectifyResults } from '../components/features/rectify/RectifyResults';
 import {
   WindowSelector,
@@ -52,7 +53,9 @@ export function RectifyPage(): ReactElement {
   const { profileId = '' } = useParams<{ profileId: string }>();
   const navigate = useNavigate();
   // From onboarding, the AI step comes next; from anywhere else, the dashboard.
-  const exitTo = nextAfterRectify(useLocation().state);
+  const { state: openedBy } = useLocation();
+  const fromSetup = cameFromSetup(openedBy);
+  const exitTo = nextAfterRectify(openedBy);
   const { t } = useTranslation('rectify');
 
   const {
@@ -69,8 +72,10 @@ export function RectifyPage(): ReactElement {
     retry,
   } = useRectification(profileId);
 
+  // Dates already on file skip the intro, but never for someone who has not
+  // seen their new chart yet: the intro is where setup hands it over.
   const initialStep: WizardStep =
-    useLifeEventsStore.getState().getEvents(profileId).some(isStructuredLifeEvent)
+    !fromSetup && useLifeEventsStore.getState().getEvents(profileId).some(isStructuredLifeEvent)
       ? 'events'
       : 'intro';
   const [step, setStep] = useState<WizardStep>(initialStep);
@@ -292,24 +297,10 @@ export function RectifyPage(): ReactElement {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-semibold text-text-primary">{t('wizard.title')}</h1>
-
-      {step === 'intro' && (
-        <div data-testid="intro-step" className="flex flex-col gap-4">
-          <h2 className="text-xl font-semibold text-text-primary">{t('intro.heading')}</h2>
-          <p className="text-sm text-text-secondary">{t('intro.body')}</p>
-          <p className="rounded-md border border-ui-border bg-background-secondary/40 p-4 text-xs text-text-muted">
-            {t('intro.honesty')}
-          </p>
-          <button
-            type="button"
-            data-testid="intro-start-btn"
-            onClick={() => setStep('events')}
-            className="w-fit rounded-lg bg-accent-primary px-6 py-2 text-sm font-medium text-white"
-          >
-            {t('intro.start')}
-          </button>
-        </div>
+      {step === 'intro' ? (
+        <RectifyIntro fromSetup={fromSetup} onStart={() => setStep('events')} />
+      ) : (
+        <h1 className="mb-6 text-2xl font-semibold text-text-primary">{t('wizard.title')}</h1>
       )}
 
       {step === 'events' && (

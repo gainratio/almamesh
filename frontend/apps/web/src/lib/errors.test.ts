@@ -126,7 +126,7 @@ describe('getEngineWarmingMessage', () => {
   it('returns Spanish in es', async () => {
     await i18n.changeLanguage('es');
     const msg = getEngineWarmingMessage();
-    expect(msg).toContain('programa de cálculo');
+    expect(msg).toContain('programa que calcula tu carta');
     expect(msg).not.toContain('getting ready');
   });
 });
