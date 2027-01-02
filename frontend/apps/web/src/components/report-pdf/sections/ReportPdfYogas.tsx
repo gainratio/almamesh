@@ -43,7 +43,7 @@ function YogaGroup({ group }: { readonly group: ReportPdfYogaGroup }): ReactElem
     <View style={s.narrativeBlock}>
       <View wrap={false} minPresenceAhead={HEADING_AND_CARD_PT}>
         <Text style={s.narrativeHeading}>{group.heading}</Text>
-        <Text style={s.sectionIntro}>{group.intro}</Text>
+        <Text style={s.narrativePara}>{group.intro}</Text>
       </View>
       {group.yogas.map((yoga) => (
         <YogaCard key={yoga.id} yoga={yoga} />
