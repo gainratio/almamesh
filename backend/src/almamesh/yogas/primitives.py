@@ -61,6 +61,26 @@ def aspects(planet: PlanetPosition, sign: ZodiacSign) -> bool:
     return distance in _ASPECT_DISTANCES.get(planet.name, _DEFAULT_ASPECTS)
 
 
+def beside(target: PlanetPosition, others: Iterable[PlanetPosition]) -> list[PlanetPosition]:
+    """Those of ``others`` that share the target's sign."""
+    return [p for p in others if p.sign == target.sign and p.name != target.name]
+
+
+def watching(target: PlanetPosition, others: Iterable[PlanetPosition]) -> list[PlanetPosition]:
+    """Those of ``others`` that aspect the target from another sign."""
+    return [p for p in others if aspects(p, target.sign)]
+
+
+def near(target: PlanetPosition, others: Sequence[PlanetPosition]) -> list[PlanetPosition]:
+    """Those of ``others`` that share the target's sign, then those that aspect it."""
+    return [*beside(target, others), *watching(target, others)]
+
+
+def distinct(planets: Iterable[PlanetPosition]) -> list[PlanetPosition]:
+    """Each planet once, in the order they come."""
+    return list({planet.name: planet for planet in planets}.values())
+
+
 def positions(chart: SiderealContext, names: Iterable[PlanetName]) -> list[PlanetPosition]:
     return [chart.planets[name] for name in names]
 
@@ -200,6 +220,18 @@ def natural_malefics(chart: SiderealContext) -> set[PlanetName]:
 
 def natural_benefics(chart: SiderealContext) -> set[PlanetName]:
     return set(PlanetName) - natural_malefics(chart)
+
+
+def helpful_planets(chart: SiderealContext) -> list[PlanetPosition]:
+    """The natural benefics, always in the same order."""
+    benefics = natural_benefics(chart)
+    return [chart.planets[name] for name in PlanetName if name in benefics]
+
+
+def harsh_planets(chart: SiderealContext) -> list[PlanetPosition]:
+    """The natural malefics, always in the same order."""
+    malefics = natural_malefics(chart)
+    return [chart.planets[name] for name in PlanetName if name in malefics]
 
 
 def occupants_of_sign(

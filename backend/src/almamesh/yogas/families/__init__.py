@@ -8,6 +8,7 @@ from almamesh.yogas.families import (
     nabhasa,
     nodal,
     occupancy,
+    penury,
     raja,
     reversal,
     solar,
@@ -22,6 +23,7 @@ FAMILIES = (
     raja.FAMILY,
     reversal.FAMILY,
     exchange.FAMILY,
+    penury.FAMILY,
     nodal.FAMILY,
     nabhasa.FAMILY,
 )

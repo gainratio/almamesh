@@ -7,7 +7,7 @@ from itertools import chain, product
 from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData, YogaFact
 from almamesh.yogas.books import bphs, cite
-from almamesh.yogas.facts import placed, rules
+from almamesh.yogas.facts import placed, rules, swapped
 from almamesh.yogas.lordship import (
     KENDRA_HOUSES,
     TRIKONA_HOUSES,
@@ -60,10 +60,9 @@ def _link(pair: list[PlanetPosition], relation: str) -> YogaFact:
     """How the two lords are linked, as a sentence."""
     if relation == "conjunction":
         return placed(pair)
-    planets = [p.name for p in pair]
     if relation == "exchange":
-        return YogaFact(kind="swap_signs", planets=planets, houses=sorted(p.house for p in pair))
-    return YogaFact(kind="look_at_each_other", planets=planets)
+        return swapped(*pair)
+    return YogaFact(kind="look_at_each_other", planets=[p.name for p in pair])
 
 
 def _raja_yoga(chart: SiderealContext, lords: tuple[PlanetName, PlanetName]) -> list[YogaData]:

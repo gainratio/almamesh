@@ -22,6 +22,7 @@ ENGLISH: Final[dict[YogaFactKind, str]] = {
     "is_exalted": "{planets} is in its strongest sign in the {houses} house",
     "is_debilitated": "{planets} is in its weakest sign in the {houses} house",
     "is_in_friends_sign": "{planets} is in a friendly planet's sign in the {houses} house",
+    "is_in_rivals_sign": "{planets} is in an unfriendly planet's sign in the {houses} house",
     "is_in_angle": "{planets} is in an angle of the chart (the {houses} house)",
     "share_angle": "{planets} are in an angle of the chart (the {houses} house)",
     "are_in_angles": "{planets} are in angles of the chart (the {houses} houses)",
@@ -33,6 +34,7 @@ ENGLISH: Final[dict[YogaFactKind, str]] = {
     "every_angle_filled": "there is a planet in each of the four angles of the chart "
     "(the 1st, 4th, 7th, and 10th houses)",
     "is_with": "{planets} is in the same sign as {other}",
+    "are_with": "{planets} are in the same sign as {other}",
     "is_from": "{planets} is in the {houses} sign from {other}",
     "share_from": "{planets} are in the {houses} sign from {other}",
     "are_from": "{planets} are in the {houses} signs from {other}",
@@ -47,11 +49,27 @@ ENGLISH: Final[dict[YogaFactKind, str]] = {
     "ruler_is_in": "{planets} rules the {house[0]} house and is in the {house[1]} house",
     "ruler_is_home": "{planets} rules the {houses} house and is in it",
     "rules_sign_of": "{planets} rules the sign {other} is in",
+    "host_of_hard_rulers": "{planets} rules the signs that the rulers of the 6th, 8th, and 12th "
+    "houses are in, and is in one of those houses itself, with a harsh planet beside it or "
+    "looking at it",
+    "hosts_of_hard_rulers": "{planets} rule the signs that the rulers of the 6th, 8th, and 12th "
+    "houses are in, and each of them is in one of those houses itself, with a harsh planet beside "
+    "it or looking at it",
+    "navamsa_ruler_is_in": "{planets} rules the rising sign of the navamsa (the chart of ninth "
+    "parts) and is in the {houses} house",
     "strongest_in_sign_of": "the sign {other} is in is where {planets} is strongest",
     "swap_signs": "{planets} are in each other's signs, which ties the {houses} houses together",
     "look_at_each_other": "{planets} look at each other (a mutual aspect)",
+    "looks_at": "{planets} looks at {other} (an aspect)",
+    "look_at": "{planets} look at {other} (an aspect)",
     "looks_at_house": "{planets} looks at the {houses} house (an aspect)",
     "look_at_house": "{planets} look at the {houses} house (an aspect)",
+    "does_not_look_at_house": "{planets} does not look at the {houses} house",
+    "no_helper_near": "no helpful planet is with {other} or looks at it",
+    "helpful_in_hard_houses": "the helpful planets are all in the difficult houses, "
+    "the 6th, 8th, and 12th ({planets})",
+    "harsh_in_good_houses": "the harsh planets are all in the good houses, "
+    "the 1st, 4th, 5th, 7th, 9th, and 10th ({planets})",
     "only_helpful_in_house": "only helpful planets are in the {houses} house ({planets})",
     "only_helpful_from": "only helpful planets are in the {houses} sign from {other} ({planets})",
     "only_helpful_both_sides": "only helpful planets are on both sides of the rising sign "
@@ -176,20 +194,51 @@ def ruler_placed(ruler: PlanetPosition, house: int) -> YogaFact:
     return YogaFact(kind="ruler_is_in", planets=[ruler.name], houses=[house, ruler.house])
 
 
-def _by_number(one: YogaFactKind, several: YogaFactKind, who: Sequence[PlanetPosition]) -> YogaFact:
-    return YogaFact(kind=one if len(who) == 1 else several, planets=[p.name for p in who])
+def _by_number(
+    one: YogaFactKind,
+    several: YogaFactKind,
+    who: Sequence[PlanetPosition],
+    other: PlanetName | None = None,
+) -> YogaFact:
+    kind = one if len(who) == 1 else several
+    return YogaFact(kind=kind, planets=[p.name for p in who], other=other)
+
+
+def _if_any(
+    one: YogaFactKind, several: YogaFactKind, who: Sequence[PlanetPosition], other: PlanetName
+) -> list[YogaFact]:
+    return [_by_number(one, several, who, other)] if who else []
 
 
 def right_after(who: Sequence[PlanetPosition], other: PlanetName) -> YogaFact:
-    fact = _by_number("is_right_after", "are_right_after", who)
-    return fact.model_copy(update={"other": other})
+    return _by_number("is_right_after", "are_right_after", who, other)
 
 
 def right_before(who: Sequence[PlanetPosition], other: PlanetName) -> YogaFact:
-    fact = _by_number("is_right_before", "are_right_before", who)
-    return fact.model_copy(update={"other": other})
+    return _by_number("is_right_before", "are_right_before", who, other)
 
 
 def looking_at(who: Sequence[PlanetPosition], house: int) -> YogaFact:
     fact = _by_number("looks_at_house", "look_at_house", who)
     return fact.model_copy(update={"houses": [house]})
+
+
+def reaching(who: Sequence[PlanetPosition], target: PlanetPosition) -> list[YogaFact]:
+    """Who is in the target's sign, and who looks at it from another sign."""
+    beside = [p for p in who if p.sign == target.sign]
+    afar = [p for p in who if p.sign != target.sign]
+    return [
+        *_if_any("is_with", "are_with", beside, target.name),
+        *_if_any("looks_at", "look_at", afar, target.name),
+    ]
+
+
+def misplaced_hosts(hosts: Sequence[PlanetPosition]) -> YogaFact:
+    """Planets that rule the signs the dusthana rulers are in, and sit in dusthanas themselves."""
+    return _by_number("host_of_hard_rulers", "hosts_of_hard_rulers", hosts)
+
+
+def swapped(a: PlanetPosition, b: PlanetPosition) -> YogaFact:
+    """The two planets are in each other's signs."""
+    houses = sorted((a.house, b.house))
+    return YogaFact(kind="swap_signs", planets=[a.name, b.name], houses=houses)

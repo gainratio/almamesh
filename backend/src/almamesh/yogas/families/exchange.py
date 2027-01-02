@@ -13,7 +13,7 @@ from almamesh.schemas.astrology import (
     YogaNature,
 )
 from almamesh.yogas.books import phaladeepika, raman
-from almamesh.yogas.facts import placed, ruler_placed, rules
+from almamesh.yogas.facts import placed, ruler_placed, rules, swapped
 from almamesh.yogas.lordship import DUSTHANA_HOUSES, house_lord
 from almamesh.yogas.primitives import (
     CLASSICAL_SEVEN,
@@ -52,11 +52,6 @@ def _parivartana_subtype(houses: set[int]) -> tuple[YogaKind, str]:
     return _MAHA, "maha"
 
 
-def _swap(a: PlanetPosition, b: PlanetPosition) -> YogaFact:
-    houses = sorted((a.house, b.house))
-    return YogaFact(kind="swap_signs", planets=[a.name, b.name], houses=houses)
-
-
 def rule_parivartana(chart: SiderealContext) -> list[YogaData]:
     """Mutual sign exchange between two grahas (Maha/Khala/Dainya)."""
     return [
@@ -68,7 +63,7 @@ def rule_parivartana(chart: SiderealContext) -> list[YogaData]:
 
 def _parivartana_yoga(chart: SiderealContext, a: PlanetPosition, b: PlanetPosition) -> YogaData:
     kind, subtype = _parivartana_subtype({a.house, b.house})
-    why = formation(f"parivartana.{subtype}", _SRC_PARIVARTANA, [_swap(a, b)], [a, b])
+    why = formation(f"parivartana.{subtype}", _SRC_PARIVARTANA, [swapped(a, b)], [a, b])
     return make_yoga(chart, kind, [why])
 
 
@@ -87,7 +82,7 @@ def _dhana_pair(a: PlanetPosition, b: PlanetPosition, house_a: int, house_b: int
     if a.name == b.name:
         return None  # one graha lording both houses is no pair-relation
     if a.house == house_b and b.house == house_a:
-        return _Link("dhana.lords_exchange", [_swap(a, b)], [a, b])
+        return _Link("dhana.lords_exchange", [swapped(a, b)], [a, b])
     if a.sign == b.sign:
         facts = [rules(a.name, [house_a]), rules(b.name, [house_b]), placed([a, b])]
         return _Link("dhana.lords_conjunction", facts, [a, b])

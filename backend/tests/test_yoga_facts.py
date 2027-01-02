@@ -16,6 +16,9 @@ from tests.yoga_witnesses import every_yoga_seen
 SUN, MOON, MARS = PlanetName.SUN, PlanetName.MOON, PlanetName.MARS
 MERCURY, VENUS, SATURN = PlanetName.MERCURY, PlanetName.VENUS, PlanetName.SATURN
 
+# In characters. A longer sentence full of planets and houses has to be read twice.
+LONGEST_REASON = 300
+
 # Words a reader would have to look up. They stay in the code and the docs.
 JARGON = re.compile(
     r"kendra|trikona|dusthana|lagna|graha\b|grahas|dispositor|sambandha|conjunct|lord\b|lords|"
@@ -91,6 +94,14 @@ def test_every_reason_is_made_of_facts() -> None:
         for rule in yoga.formation_rules:
             assert rule.facts, (yoga.key, rule.rule)
             assert rule.description == say(rule.facts)
+
+
+def test_no_reason_says_the_same_thing_twice_or_runs_on() -> None:
+    for yoga in _every_yoga():
+        for rule in yoga.formation_rules:
+            said = [fact.model_dump_json() for fact in rule.facts]
+            assert len(said) == len(set(said)), rule.description
+            assert len(rule.description) <= LONGEST_REASON, rule.description
 
 
 def test_a_yoga_is_described_by_its_reasons() -> None:
