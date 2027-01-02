@@ -1,6 +1,8 @@
+import type { SiderealChart } from '@almamesh/browser/types';
 import i18next from 'i18next';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { formatPredictiveDate } from '../../../lib/predictive';
 import {
   ASSISTANT_CHART,
   ASSISTANT_INPUT,
@@ -13,6 +15,16 @@ import { buildAssistantFile, type AssistantFileInput } from '../assistantFile';
 
 const textOf = (input: AssistantFileInput): string => assistantFileText(buildAssistantFile(input));
 const TEXT = textOf(ASSISTANT_INPUT);
+
+/** The same chart with every instant in the first hours of its month, when Los Angeles is still in the month before. */
+function onTheFirstOfTheMonth(chart: SiderealChart): SiderealChart {
+  const moved = JSON.stringify(chart).replace(/"(\d{4}-\d{2})-\d{2}T[^"]+"/g, '"$1-01T03:00:00+00:00"');
+  return JSON.parse(moved) as SiderealChart;
+}
+
+/** The month a person reads when a screen shows this date. */
+const monthOnScreen = (iso: string): string =>
+  new Date(`${formatPredictiveDate(iso)} UTC`).toISOString().slice(0, 'YYYY-MM'.length);
 
 describe('buildAssistantFile', () => {
   it('puts what the person needs first, then the rules and the facts', () => {
@@ -32,11 +44,31 @@ describe('buildAssistantFile', () => {
     ]);
   });
 
-  it('opens with three lines for the person and five questions to copy', () => {
+  it('opens with whose chart this is, by its signs and never by a name, and how old it is', () => {
+    const [forYou] = buildAssistantFile(ASSISTANT_INPUT).sections;
+    expect(forYou!.lines[0]).toBe('This chart: Gemini rising, Moon in Leo, as of 2026-06-09.');
+  });
+
+  it('tells the person that aspects are not in the file', () => {
+    const [forYou] = buildAssistantFile(ASSISTANT_INPUT).sections;
+    expect(forYou!.lines.at(-1)).toBe('The file does not list aspects (which planets look at each other).');
+  });
+
+  it('has five short paragraphs for the person and five questions', () => {
     const [forYou, questions] = buildAssistantFile(ASSISTANT_INPUT).sections;
-    expect(forYou!.lines).toHaveLength(3);
+    expect(forYou!.lines).toHaveLength(5);
     expect(questions!.lines).toHaveLength(5);
     expect(questions!.lines[0]).toMatch(/^1\. .+\?$/);
+  });
+
+  it('is named by its signs and day, so that two people can tell their files apart, and never by a person', () => {
+    const named = { ...ASSISTANT_INPUT, birthDetails: BIRTH_DETAILS };
+    expect(buildAssistantFile(named).baseName).toBe('almamesh-for-ai-gemini-rising-leo-moon-2026-06-09');
+  });
+
+  it('claims no rising sign in the name of a chart without a birth time', () => {
+    const { baseName } = buildAssistantFile({ ...ASSISTANT_INPUT, birthTime: 'unknown' });
+    expect(baseName).toBe('almamesh-for-ai-leo-moon-2026-06-09');
   });
 
   it('is the same file every time for the same chart', () => {
@@ -46,11 +78,14 @@ describe('buildAssistantFile', () => {
   it('localises what the person reads and keeps the facts in English', () => {
     const spanish = textOf({ ...ASSISTANT_INPUT, t: i18next.getFixedT('es', 'report') });
     expect(spanish).toContain('Preguntas para empezar');
+    expect(spanish).toContain('Esta carta: ascendente Géminis, Luna en Leo, a fecha de 2026-06-09.');
     expect(spanish).toContain('- moon: Leo 23.78° (3rd house)');
   });
 });
 
 describe('the facts', () => {
+  afterEach(() => void vi.unstubAllEnvs());
+
   it('states the method and what "now" means', () => {
     expect(TEXT).toContain('Zodiac: sidereal, Lahiri ayanamsa');
     expect(TEXT).toContain('House system: whole sign');
@@ -65,14 +100,37 @@ describe('the facts', () => {
   });
 
   it.each([
-    [{ confidence: 'exact', rectified: false }, 'Birth time: given as exact'],
-    [{ confidence: 'approximate', rectified: false }, 'Birth time: given as right to within about 15 minutes'],
-    [{ confidence: 'rough', rectified: false }, 'Birth time: given as right to within about 60 minutes'],
-    [{ confidence: 'unknown', rectified: false }, 'Birth time: not known, so the ascendant and every house number are uncertain'],
-    [{ rectified: false }, 'Birth time: no accuracy recorded'],
-    [{ confidence: 'exact', rectified: true }, 'The birth time was adjusted in AlmaMesh to fit dated life events'],
-  ])('reports how sure the birth time is: %j', (birthTime, expected) => {
-    expect(textOf({ ...ASSISTANT_INPUT, birthTime })).toContain(expected);
+    ['exact', 'Birth time: given as exact'],
+    [
+      'approximate',
+      'Birth time: given as right to within 15 minutes, so a period date can be up to 3 months off',
+    ],
+    [
+      'rough',
+      'Birth time: given as right to within 1 hour, so a period date can be up to a year off and the ascendant can be in another sign',
+    ],
+    [
+      'unknown',
+      'Birth time: not known. The chart uses a stand-in, 12:00 noon unless another time was set by hand, so the ascendant, the houses and the position of the Moon may be wrong, and every period can begin years earlier or later than the date given here.',
+    ],
+    ['unrecorded', 'Birth time: no accuracy recorded'],
+    [
+      'fitted',
+      'Birth time: chosen in AlmaMesh as the best fit to dated life events. Treat the ascendant, the houses and the period dates as a best fit too.',
+    ],
+    [
+      'changed',
+      'Birth time: changed by hand after it was first entered. How exact the new time is was not recorded, so treat the ascendant, the houses and the period dates as uncertain.',
+    ],
+  ] as const)('reports how sure the birth time is, and what that means for the dates: %s', (birthTime, expected) => {
+    expect(textOf({ ...ASSISTANT_INPUT, birthTime }).split('\n')).toContain(expected);
+  });
+
+  it('tells the person too that a chart without a birth time is uncertain, and claims no rising sign for it', () => {
+    const [forYou] = buildAssistantFile({ ...ASSISTANT_INPUT, birthTime: 'unknown' }).sections;
+    expect(forYou!.lines[0]).toBe(
+      "This chart: Moon in Leo, as of 2026-06-09. The birth time is not known, so the rising sign, the houses, the Moon's position and all period dates are uncertain. A period can begin years earlier or later.",
+    );
   });
 
   it('gives the ascendant its degree and nakshatra, and warns near a sign edge', () => {
@@ -102,16 +160,50 @@ describe('the facts', () => {
   });
 
   it('dates the current and coming major periods, and every sub-period of the current one', () => {
-    expect(TEXT).toContain('- rahu: 2017-05 -> 2035-05, current');
-    expect(TEXT).toContain('- jupiter: 2035-05 -> 2051-05, future');
-    expect(TEXT).toContain('- venus: past');
+    expect(TEXT).toContain('- rahu: 2017-05 -> 2035-05, current.');
+    expect(TEXT).toContain('- jupiter: 2035-05 -> 2051-05, future.');
+    expect(TEXT).toContain('- venus: past.');
     expect(TEXT).toContain('Sub-periods (antardasha) of the rahu major period: rahu 2017-05 -> 2020-01;');
     expect(TEXT).toContain('mercury 2025-04 -> 2027-11;');
   });
 
   it('says that past periods have no dates, and does not claim that this hides the birth date', () => {
-    expect(TEXT).toContain('Major periods (mahadasha) in order. Dates are left out for the past ones.');
+    expect(TEXT).toContain('Dates are left out for the past ones.');
     expect(TEXT).not.toContain('give away');
+  });
+
+  it("dates the past periods as well once the person has added the birth date itself", () => {
+    const text = textOf({ ...ASSISTANT_INPUT, birthDetails: BIRTH_DETAILS });
+    expect(text).toContain('- venus: 1990-01 -> 1994-05, past.');
+    expect(text).toContain('- rahu: 2017-05 -> 2035-05, current.');
+    expect(text).not.toContain('Dates are left out');
+  });
+
+  it.each(['America/Los_Angeles', 'UTC', 'Asia/Kolkata'])('puts every date in the month the screens show in %s', (timeZone) => {
+    vi.stubEnv('TZ', timeZone);
+    const chart = onTheFirstOfTheMonth(ASSISTANT_CHART);
+    const text = textOf({ ...ASSISTANT_INPUT, chart, birthDetails: BIRTH_DETAILS });
+    const { maha_dasha_sequence: majorPeriods } = chart.dashas;
+    for (const { lord, start_date: start, end_date: end, antar_sequence: subPeriods } of majorPeriods) {
+      expect(text).toContain(`- ${lord}: ${monthOnScreen(start)} -> ${monthOnScreen(end)}, `);
+      if (lord !== 'rahu') continue;
+      for (const sub of subPeriods!) {
+        expect(text).toContain(`${sub.lord} ${monthOnScreen(sub.start_date)} -> ${monthOnScreen(sub.end_date)}`);
+      }
+    }
+    const { events } = chart.transit_context!.timeline;
+    expect(text.match(/^- \d{4}-\d{2}(?=: )/gm)).toEqual(events.map(({ date }) => `- ${monthOnScreen(date)}`));
+    const careerChanges = chart.domains_context!.forecasts.career!.upcoming_windows;
+    expect(text).toContain(`listed above: ${careerChanges.map(({ date, trigger }) => `${monthOnScreen(date)} ${trigger}`).join('; ')}\n`);
+  });
+
+  it("gives every major period the themes of its planet, in the app's own words", () => {
+    expect(TEXT).toContain(
+      '- rahu: 2017-05 -> 2035-05, current. Themes: ambitious reach, unconventional paths, and rapid change',
+    );
+    expect(TEXT).toContain('- venus: past. Themes: relationships, creative work, comfort, and shared harmony');
+    expect(TEXT.match(/^- \w+: .*\b(?:past|current|future)\. Themes: \w.+$/gm)).toHaveLength(9);
+    expect(TEXT).toContain('A planet has the same themes when it rules a sub-period.');
   });
 
   it('gives each period its dates only, with no second, rounded count of the years left', () => {
@@ -124,10 +216,12 @@ describe('the facts', () => {
     expect(TEXT).toMatch(/^- career — strength band: /m);
   });
 
-  it('explains the two figures that are easy to misread', () => {
-    expect(TEXT).toContain(
-      'Vimshopaka bala counts only the charts where a planet is in its own sign. A 0 does not mean that the planet has no strength.',
-    );
+  it('leaves Vimshopaka out, because the engine still gives an exalted planet 0', () => {
+    expect(ASSISTANT_CHART.varga_context_full!.vimshopaka).toHaveLength(9);
+    expect(TEXT).not.toMatch(/vimshopaka/i);
+  });
+
+  it('explains the figure that is easy to misread', () => {
     expect(TEXT).toContain(
       'The bindus of a life area are added up over all its houses. Compare the strength bands of two life areas, not their bindus.',
     );
@@ -172,8 +266,20 @@ describe('the facts', () => {
     expect(text).toContain('Not in this file: current transits, strength figures, divisional charts other than D9');
     expect(text).toContain('- moon: Leo 23.78°');
     expect(text).not.toContain('Divisional charts\n');
-    expect(text).not.toMatch(/Vimshopaka|life area/);
-    expect(TEXT).not.toContain('Not in this file');
+    expect(text).not.toMatch(/bindus/);
+    expect(TEXT).not.toContain('Not in this file: current transits');
+  });
+
+  it('tells the person, in their own language, when those facts are missing', () => {
+    const { transit_context: _t, varga_context_full: _v, strength_context: _s, domains_context: _d, ...natal } = ASSISTANT_CHART;
+    const t = i18next.getFixedT('es', 'report');
+    const [forYou] = buildAssistantFile({ ...ASSISTANT_INPUT, chart: natal, t }).sections;
+    expect(forYou!.lines).toContain(t('assistant_file.missing_sky'));
+    expect(buildAssistantFile({ ...ASSISTANT_INPUT, t }).sections[0]!.lines).not.toContain(t('assistant_file.missing_sky'));
+  });
+
+  it('tells the assistant that aspects are not in the file', () => {
+    expect(TEXT).toContain('Not in this file: aspects (drishti) between the planets of the birth chart.');
   });
 
   it('tells each yoga on one line: its short name, its grade, its planets and why it is there, once', () => {
@@ -248,7 +354,14 @@ describe('what the default file leaves out', () => {
     expect(shared).toContain('Time zone: Asia/Kolkata');
     expect(shared).toContain('Birth place: Delhi, India');
     expect(shared).toContain('because you chose to add them');
-    expect(TEXT).toContain('can still reveal when you were born');
+    expect(TEXT).toContain('anyone who knows astrology can work out when and where you were born');
+  });
+
+  it('never gives the stand-in of an unknown birth time as the birth time', () => {
+    const birthDetails = { ...BIRTH_DETAILS, time: '12:00' };
+    const shared = textOf({ ...ASSISTANT_INPUT, birthTime: 'unknown', birthDetails });
+    expect(shared).toContain('Birth time: not known, the chart uses 12:00 as a stand-in');
+    expect(shared).not.toContain('Birth time: 12:00');
   });
 
   it('leaves out the line for a detail the chart never recorded', () => {

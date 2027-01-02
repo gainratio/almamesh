@@ -18,66 +18,69 @@ const CATALOGS = [
     language: 'en',
     copy: enReport.assistant_file,
     policy: enLegal.privacy.s3_li4,
-    revealsBirth: /can (?:still )?reveal when you were born/,
+    revealsBirth: /anyone who knows astrology can work out when and where you were born/,
+    onlyIfTrusted: /only with people and apps you trust/,
     companySees: /(?:will see|sees) everything/,
     nothingSent: /does not send it anywhere/,
     attach: /attach the PDF.*paper clip or a plus sign/,
-    firstPage: /first page of the PDF/,
   },
   {
     language: 'es',
     copy: esReport.assistant_file,
     policy: esLegal.privacy.s3_li4,
-    revealsBirth: /pueden revelar cuándo naciste/,
+    revealsBirth: /cualquiera que sepa de astrología puede averiguar cuándo y dónde naciste/,
+    onlyIfTrusted: /solo con personas y aplicaciones de confianza/,
     companySees: /(?:verá|ve) todo/,
     nothingSent: /no lo envía a ningún sitio/,
     attach: /adjunta el PDF.*clip o un signo más/,
-    firstPage: /primera página del PDF/,
   },
   {
     language: 'pt',
     copy: ptReport.assistant_file,
     policy: ptLegal.privacy.s3_li4,
-    revealsBirth: /podem revelar quando você nasceu/,
+    revealsBirth: /qualquer pessoa que entenda de astrologia pode descobrir quando e onde você nasceu/,
+    onlyIfTrusted: /só com pessoas e aplicativos em que você confia/,
     companySees: /(?:verá|vê) tudo/,
     nothingSent: /não o envia a lugar nenhum/,
     attach: /anexe o PDF.*clipe ou um sinal de mais/,
-    firstPage: /primeira página do PDF/,
   },
   {
     language: 'hi',
     copy: hiReport.assistant_file,
     policy: hiLegal.privacy.s3_li4,
-    revealsBirth: /आपका जन्म कब हुआ/,
+    revealsBirth: /ज्योतिष जानने वाला कोई भी व्यक्ति .*आपका जन्म कब और कहाँ हुआ/,
+    onlyIfTrusted: /उन्हीं लोगों और ऐप को दें जिन पर आपको भरोसा है/,
     companySees: /सब कुछ/,
     nothingSent: /कहीं नहीं भेजता/,
     attach: /PDF जोड़ें.*पेपर क्लिप या प्लस/,
-    firstPage: /PDF के पहले पन्ने/,
   },
 ] as const;
 
 const ASSISTANTS = ['ChatGPT', 'Claude', 'Gemini', 'Grok', 'Muse', 'Codex'];
 
 describe.each(CATALOGS)('assistant file copy in $language', (catalog) => {
-  const { copy, policy, revealsBirth, companySees, nothingSent, attach, firstPage } = catalog;
+  const { copy, policy, revealsBirth, onlyIfTrusted, companySees, nothingSent, attach } = catalog;
 
   it('names the assistants a person can upload the file to', () => {
     for (const assistant of ASSISTANTS) expect(copy.hint).toContain(assistant);
   });
 
   it('tells someone who has never given a file to an assistant how to attach it', () => {
-    expect(Object.keys(copy.steps)).toEqual(['download', 'attach', 'ask']);
+    expect(Object.keys(copy.steps)).toEqual(['attach', 'ask']);
     expect(copy.steps.attach).toMatch(attach);
     expect(copy.steps.attach).toMatch(/ChatGPT.*Claude/);
-    expect(copy.steps.ask).toMatch(firstPage);
   });
 
-  it('says what the company sees and what the chart can reveal, in all three places', () => {
+  it('says what the company sees and what the chart gives away, in all three places', () => {
     for (const text of [copy.privacy, copy.contents_private, policy]) {
       expect(text).toMatch(companySees);
       expect(text).toMatch(revealsBirth);
     }
     expect(copy.contents_identified).toMatch(companySees);
+  });
+
+  it('asks the person, before and inside the file, to share it only with those they trust', () => {
+    for (const text of [copy.privacy, copy.contents_private, copy.contents_identified]) expect(text).toMatch(onlyIfTrusted);
   });
 
   it('says AlmaMesh itself sends nothing, next to the control and in the policy', () => {

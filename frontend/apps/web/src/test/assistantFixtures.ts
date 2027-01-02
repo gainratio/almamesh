@@ -19,7 +19,7 @@ export const ASSISTANT_INPUT: AssistantFileInput = {
   chart: ASSISTANT_CHART,
   asOf: REPORT_AS_OF,
   ayanamsaName: 'Lahiri',
-  birthTime: { confidence: 'approximate', rectified: false },
+  birthTime: 'approximate',
   t: i18next.getFixedT('en', 'report'),
 };
 

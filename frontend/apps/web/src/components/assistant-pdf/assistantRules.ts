@@ -1,3 +1,5 @@
+import type { AssistantBirthTime } from './types';
+
 /**
  * What the file asks the assistant to do. A person opens the file first, so these
  * are short plain sentences in that person's own voice. The app's prompt for its own
@@ -5,7 +7,7 @@
  */
 const RULES: readonly string[] = [
   'I am the person this chart belongs to. Please follow these rules when you answer my questions about it.',
-  'Use only the facts in this file. Do not recalculate a position, a period or a yoga, and do not add one from memory.',
+  'Use only the facts in this file. Do not recalculate a position, an aspect, a period or a yoga, and do not add one from memory.',
   'After each thing you say about my chart, name the fact behind it in brackets.',
   'If this file does not answer my question, say so plainly.',
   'You may quote any date in this file. Do not work out any other date.',
@@ -20,9 +22,16 @@ const RULES: readonly string[] = [
   'Angles (kendra) are houses 1, 4, 7 and 10. Trines (trikona) are 1, 5 and 9. Growth houses (upachaya) are 3, 6, 10 and 11. Difficult houses (dusthana) are 6, 8 and 12.',
 ];
 
-const WITHHELD_RULE =
-  'I left out my name and my birth date, time and place on purpose. Do not work them out and do not guess them.';
+const UNKNOWN_TIME_RULE =
+  'I do not know my birth time, so the ascendant, the houses, the Moon, the periods and their dates are uncertain. Say so each time you use one of them.';
 
-export function assistantRules(hasBirthDetails: boolean): readonly string[] {
-  return hasBirthDetails ? RULES : [...RULES, WITHHELD_RULE];
+const WITHHELD_RULE =
+  'I left out my name and birth details on purpose. Do not work them out and do not guess them.';
+
+export function assistantRules(birthTime: AssistantBirthTime, hasBirthDetails: boolean): readonly string[] {
+  return [
+    ...RULES,
+    ...(birthTime === 'unknown' ? [UNKNOWN_TIME_RULE] : []),
+    ...(hasBirthDetails ? [] : [WITHHELD_RULE]),
+  ];
 }

@@ -5,18 +5,17 @@
 import type { AssistantFileInput } from '../components/assistant-pdf/assistantFile';
 import { saveBlob } from './saveBlob';
 
-export interface DownloadAssistantPdfInput extends AssistantFileInput {
-  /** Without the extension. Never the person's name: assistants show file names. */
-  readonly fileBaseName: string;
-}
-
-export async function downloadAssistantPdf({ fileBaseName, ...input }: DownloadAssistantPdfInput): Promise<void> {
+/** Resolves with the name the file was saved under, so that the page can tell the person. */
+export async function downloadAssistantPdf(input: AssistantFileInput): Promise<string> {
   const { buildAssistantFile, registerReportFonts, renderAssistantPdf } = await import('../components/assistant-pdf');
   registerReportFonts();
+  const file = buildAssistantFile(input);
   const blob = await renderAssistantPdf({
-    file: buildAssistantFile(input),
+    file,
     footerNote: input.t('assistant_file.footer'),
     creationDate: input.asOf.instant,
   });
-  saveBlob(blob, `${fileBaseName}.pdf`);
+  const fileName = `${file.baseName}.pdf`;
+  saveBlob(blob, fileName);
+  return fileName;
 }

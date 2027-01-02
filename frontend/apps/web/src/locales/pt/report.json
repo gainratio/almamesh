@@ -10,22 +10,29 @@
   "assistant_file": {
     "button": "Baixar para um assistente de IA",
     "hint": "Envie este arquivo ao ChatGPT, Claude, Gemini, Grok, Muse ou Codex e pergunte sobre o seu mapa.",
-    "steps": {
-      "download": "Baixe o PDF com o botão abaixo.",
-      "attach": "Abra o ChatGPT, o Claude ou outro assistente de IA, comece uma conversa nova e anexe o PDF. Na maioria dos aplicativos isso é feito com um clipe ou um sinal de mais ao lado da caixa onde você escreve.",
-      "ask": "Faça a sua pergunta com as suas próprias palavras. Na primeira página do PDF há perguntas que você pode copiar."
-    },
+    "privacy": "O AlmaMesh cria o arquivo neste dispositivo e não o envia a lugar nenhum. A empresa do assistente verá tudo o que está no arquivo que você enviar. Mesmo sem o seu nome e os seus dados de nascimento, qualquer pessoa que entenda de astrologia pode descobrir quando e onde você nasceu pelas posições dos planetas, então compartilhe o arquivo só com pessoas e aplicativos em que você confia.",
     "include_details": "Adicionar meu nome e minha data, hora e local de nascimento",
-    "privacy": "O AlmaMesh cria o arquivo neste dispositivo e não o envia a lugar nenhum. A empresa do assistente verá tudo o que está no arquivo que você enviar. Mesmo sem o seu nome e os seus dados de nascimento, as posições dos planetas e as datas dos períodos podem revelar quando você nasceu.",
     "download": "Baixar o PDF",
     "preparing": "Criando o arquivo…",
+    "wait": "Pode levar até meio minuto. Não saia desta página até o arquivo ser salvo.",
+    "saved": "Salvo como {{file}}. Procure em Downloads ou em Arquivos.",
+    "missing_sky": "Neste arquivo falta: onde os planetas estão hoje, a força de cada um, os mapas divisionais além do D9 e as áreas da vida. O AlmaMesh não conseguiu calcular isso. Crie o arquivo de novo para ter tudo.",
+    "stale": "O AlmaMesh não conseguiu atualizar o mapa para hoje, por isso este arquivo é da data {{date}}. Crie o arquivo de novo daqui a pouco.",
     "error": "Não foi possível criar o arquivo. Tente novamente.",
+    "next": "O que fazer depois",
+    "steps": {
+      "attach": "Abra o ChatGPT, o Claude ou outro assistente de IA, comece uma conversa nova e anexe o PDF. Na maioria dos aplicativos isso é feito com um clipe ou um sinal de mais ao lado da caixa onde você escreve.",
+      "ask": "Faça a sua pergunta com as suas próprias palavras ou copie uma destas:"
+    },
     "title": "Mapa natal para um assistente de IA",
     "for_you": "Para você",
+    "chart": "Este mapa: ascendente em {{rising}}, Lua em {{moon}}, na data de {{date}}.",
+    "chart_without_time": "Este mapa: Lua em {{moon}}, na data de {{date}}. A hora de nascimento não é conhecida, por isso o ascendente, as casas, a posição da Lua e todas as datas dos períodos são incertos. Um período pode começar anos antes ou depois.",
     "what": "Este arquivo contém o seu mapa natal, calculado pelo AlmaMesh, com instruções para um assistente de IA.",
     "how": "Envie-o ao assistente que você usa, como ChatGPT, Claude, Gemini, Grok, Muse ou Codex, e pergunte sobre o seu mapa em qualquer idioma. Abaixo há perguntas para começar. O resto do arquivo está em inglês e é para o assistente.",
-    "contents_private": "O seu nome e a data, a hora e o local do seu nascimento ficaram de fora. Mesmo assim, as posições dos planetas e as datas dos períodos podem revelar quando você nasceu, e a empresa do assistente vê tudo o que está neste arquivo.",
-    "contents_identified": "O seu nome e a data, a hora e o local do seu nascimento estão neste arquivo porque você escolheu adicioná-los. A empresa do assistente vê tudo o que está neste arquivo.",
+    "contents_private": "O seu nome e a data, a hora e o local do seu nascimento ficaram de fora. Mas qualquer pessoa que entenda de astrologia pode descobrir quando e onde você nasceu pelas posições dos planetas, então compartilhe este arquivo só com pessoas e aplicativos em que você confia. A empresa do assistente vê tudo o que está nele.",
+    "contents_identified": "O seu nome e a data, a hora e o local do seu nascimento estão neste arquivo porque você escolheu adicioná-los, então compartilhe-o só com pessoas e aplicativos em que você confia. A empresa do assistente vê tudo o que está nele.",
+    "not_listed": "O arquivo não inclui os aspectos (quais planetas olham uns para os outros).",
     "questions_heading": "Perguntas para começar",
     "questions": {
       "work": "O que o meu mapa diz sobre o tipo de trabalho que combina comigo?",

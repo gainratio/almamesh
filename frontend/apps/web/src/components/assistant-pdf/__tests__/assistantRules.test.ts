@@ -41,7 +41,7 @@ const CARRIED_BY: readonly (readonly [appRule: string, fileLines: readonly strin
   ['7575fb84 TIME PERIODS: never present to', ['As-of date:']],
   ['bbc8b3e3 PERIOD READING: the reading is', ['Be specific', 'After each thing you say', 'Tell me about the difficult parts', 'A chart shows themes']],
   ['fc0d1611 REFLECTION, NOT FORETELLING (A', ['A chart shows themes', 'If I ask when', 'Be specific', 'Tell me about the difficult parts']],
-  ['af47ce59 PRIVACY: never name, guess or ', ['I left out my name']],
+  ['af47ce59 PRIVACY: never name, guess or ', ['I left out my name and birth details']],
   ["67f9dd96 Mirror the user's vocabulary, ", ['Use short, everyday sentences in the language I write in']],
   ['5d59562b OUTPUT DISCIPLINE (ABSOLUTE): ', ['Use only the facts in this file', 'You may quote any date', 'Angles (kendra)']],
   // How the app lays out an answer on its own screen.
@@ -61,10 +61,11 @@ describe('the instructions to the assistant', () => {
     for (const start of starts) expect(FILE_LINES.filter((line) => line.startsWith(start)), start).toHaveLength(1);
   });
 
-  it('are at most 15 short lines that a person can read', () => {
-    expect(RULES.length).toBeGreaterThan(0);
-    expect(RULES.length).toBeLessThanOrEqual(15);
-    for (const line of RULES) {
+  it('are at most 16 short lines that a person can read', () => {
+    const longest = rulesOf({ ...ASSISTANT_INPUT, birthTime: 'unknown' });
+    expect(longest.length).toBeGreaterThan(0);
+    expect(longest.length).toBeLessThanOrEqual(16);
+    for (const line of longest) {
       expect(line.length, line).toBeLessThanOrEqual(180);
       expect(line, 'no shouting').not.toMatch(/[A-Z]{4}/);
       expect(line, 'no words from inside the app').not.toMatch(/\b(?:tool|engine|prompt|fence|finished prose)\b/i);
@@ -74,6 +75,7 @@ describe('the instructions to the assistant', () => {
   it.each([
     ['only this file', /only the facts in this file/],
     ['no recalculating', /do not recalculate/i],
+    ['no aspects, which the file does not have', /Do not recalculate a position, an aspect, a period or a yoga, and do not add one from memory/],
     ['the fact behind each statement', /name the fact behind it in brackets/],
     ['what the file does not answer', /does not answer my question, say so/],
     ['no foretelling', /not say that something will happen or did happen, and do not give odds/],
@@ -89,7 +91,13 @@ describe('the instructions to the assistant', () => {
   ])('cover %s', (_, rule) => expect(RULES.join('\n')).toMatch(rule));
 
   it('ask the assistant not to work out withheld birth details', () => {
-    expect(RULES.join('\n')).toMatch(/left out my name and my birth date, time and place on purpose\. Do not work them out/);
+    expect(RULES.join('\n')).toMatch(/left out my name and birth details on purpose\. Do not work them out/);
+  });
+
+  it('ask it to say so each time it uses something that an unknown birth time makes uncertain', () => {
+    const rule = /^I do not know my birth time, so the ascendant, the houses, the Moon, the periods and their dates are uncertain\. Say so each time you use one of them\.$/m;
+    expect(rulesOf({ ...ASSISTANT_INPUT, birthTime: 'unknown' }).join('\n')).toMatch(rule);
+    expect(RULES.join('\n')).not.toMatch(/do not know my birth time/);
   });
 
   it('drop that request once the person has added the details', () => {

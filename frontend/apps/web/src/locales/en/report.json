@@ -7,22 +7,29 @@
   "assistant_file": {
     "button": "Download for an AI assistant",
     "hint": "Upload this file to ChatGPT, Claude, Gemini, Grok, Muse or Codex and ask about your chart.",
-    "steps": {
-      "download": "Download the PDF with the button below.",
-      "attach": "Open ChatGPT, Claude or another AI assistant, start a new chat and attach the PDF. In most apps you do this with a paper clip or a plus sign next to the box where you type.",
-      "ask": "Ask your question in your own words. The first page of the PDF has questions you can copy."
-    },
+    "privacy": "AlmaMesh makes the file on this device and does not send it anywhere. The company behind the assistant will see everything in the file you upload. Even without your name and birth details, anyone who knows astrology can work out when and where you were born from the planets' positions, so share the file only with people and apps you trust.",
     "include_details": "Add my name, birth date, time and place",
-    "privacy": "AlmaMesh makes the file on this device and does not send it anywhere. The company behind the assistant will see everything in the file you upload. Even without your name and birth details, the planet positions and period dates can reveal when you were born.",
     "download": "Download the PDF",
     "preparing": "Making the file…",
+    "wait": "This can take up to half a minute. Stay on this page until the file is saved.",
+    "saved": "Saved as {{file}}. Look in Downloads or Files.",
+    "missing_sky": "Missing from this file: where the planets are today, how strong each one is, the divisional charts other than D9, and the life areas. AlmaMesh could not calculate them. Make the file again to get them.",
+    "stale": "AlmaMesh could not bring the chart up to today, so this file is as of {{date}}. Make the file again in a moment.",
     "error": "The file could not be made. Please try again.",
+    "next": "What to do next",
+    "steps": {
+      "attach": "Open ChatGPT, Claude or another AI assistant, start a new chat and attach the PDF. In most apps you do this with a paper clip or a plus sign next to the box where you type.",
+      "ask": "Ask your question in your own words, or copy one of these:"
+    },
     "title": "Birth chart for an AI assistant",
     "for_you": "For you",
+    "chart": "This chart: {{rising}} rising, Moon in {{moon}}, as of {{date}}.",
+    "chart_without_time": "This chart: Moon in {{moon}}, as of {{date}}. The birth time is not known, so the rising sign, the houses, the Moon's position and all period dates are uncertain. A period can begin years earlier or later.",
     "what": "This file holds your birth chart, calculated by AlmaMesh, with instructions for an AI assistant.",
     "how": "Upload it to the assistant you use, such as ChatGPT, Claude, Gemini, Grok, Muse or Codex, and ask about your chart in any language. Below are a few questions to start with. The rest of the file is written for the assistant.",
-    "contents_private": "Your name, birth date, birth time and birth place are left out. The planet positions and period dates can still reveal when you were born, and the company behind the assistant sees everything in this file.",
-    "contents_identified": "Your name, birth date, birth time and birth place are in this file because you chose to add them. The company behind the assistant sees everything in this file.",
+    "contents_private": "Your name, birth date, time and place are left out. But anyone who knows astrology can work out when and where you were born from the planets' positions, so share this file only with people and apps you trust. The company behind the assistant sees everything in it.",
+    "contents_identified": "Your name, birth date, time and place are in this file because you chose to add them, so share it only with people and apps you trust. The company behind the assistant sees everything in it.",
+    "not_listed": "The file does not list aspects (which planets look at each other).",
     "questions_heading": "Questions to start with",
     "questions": {
       "work": "What does my chart say about the kind of work that suits me?",

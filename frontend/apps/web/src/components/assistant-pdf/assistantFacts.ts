@@ -5,55 +5,59 @@
  * reduced its dates to months. The engine's raw chart is read only for values
  * that carry no date or place.
  */
-import type { SiderealChart } from '@almamesh/browser/types';
-import { TIME_CONFIDENCE, timeConfidenceMargin, type TimeConfidence } from '@almamesh/constants';
+import type { MahaDashaPeriod, SiderealChart } from '@almamesh/browser/types';
 import {
   buildChartFactsBlock,
+  monthOf,
   predictiveFacts,
-  sanitizeChartForLlm,
-  type AnalysisInstant,
   type SanitizedChart,
   type SanitizedMahaPeriod,
 } from '@almamesh/llm';
 
 import { cuspInfo } from '../../lib/lagnaCusp';
+import enPredictive from '../../locales/en/predictive.json';
 import { yogasSection } from './assistantYogas';
 import type { AssistantBirthTime, AssistantSection } from './types';
 
 export interface AssistantFactsInput {
   readonly chart: SiderealChart;
-  readonly asOf: AnalysisInstant;
   readonly ayanamsaName: string;
   readonly birthTime: AssistantBirthTime;
+  /** True when the birth date itself is in the file, so a date that would reveal it has nothing left to reveal. */
+  readonly hasBirthDetails: boolean;
 }
 
 /** Already in the facts block: D1 as the planets, D9 as the Navamsa. */
 const CHARTS_IN_FACTS_BLOCK: ReadonlySet<string> = new Set(['D1', 'D9']);
 
-/** Two engine figures that look like something they are not, explained for a reader who cannot ask the engine. */
-const EASILY_MISREAD: readonly string[] = [
-  'Vimshopaka bala counts only the charts where a planet is in its own sign. A 0 does not mean that the planet has no strength.',
-  'The bindus of a life area are added up over all its houses. Compare the strength bands of two life areas, not their bindus.',
-];
+/** What a planet stands for when it rules a period: the app's own words, from its page about periods. */
+const PERIOD_THEMES: Readonly<Record<string, { readonly layman: string }>> = enPredictive.subperiod.core;
 
-const NOT_CALCULATED_YET =
-  'Not in this file: current transits, strength figures, divisional charts other than D9, and life-area notes. They had not been calculated when the file was made.';
+/** An engine figure that looks like something it is not, explained for a reader who cannot ask the engine. */
+const BINDUS_ADD_UP =
+  'The bindus of a life area are added up over all its houses. Compare the strength bands of two life areas, not their bindus.';
 
-function isTimeConfidence(value: string | undefined): value is TimeConfidence {
-  return value !== undefined && value in TIME_CONFIDENCE;
-}
+const NO_ASPECTS = 'Not in this file: aspects (drishti) between the planets of the birth chart.';
+const NO_SKY_FACTS =
+  'Not in this file: current transits, strength figures, divisional charts other than D9, and life-area notes. They could not be calculated when the file was made.';
 
-function birthTimeLine({ confidence, rectified }: AssistantBirthTime): string {
-  if (rectified) {
-    return 'The birth time was adjusted in AlmaMesh to fit dated life events. Treat the ascendant and the houses as a best fit.';
-  }
-  if (!isTimeConfidence(confidence)) return 'Birth time: no accuracy recorded';
-  const margin = timeConfidenceMargin(confidence);
-  if (margin === null) return 'Birth time: not known, so the ascendant and every house number are uncertain';
-  return margin === 0
-    ? 'Birth time: given as exact'
-    : `Birth time: given as right to within about ${margin} minutes`;
-}
+/**
+ * What an unsure birth time does to the dates: the Moon moves at most 15.4° a day, and 13°20′ of that
+ * is one whole period of at most 20 years, so 15 minutes are at most 3 months and an hour is at most a year.
+ */
+const BIRTH_TIME_LINES: Readonly<Record<AssistantBirthTime, string>> = {
+  exact: 'Birth time: given as exact',
+  approximate: 'Birth time: given as right to within 15 minutes, so a period date can be up to 3 months off',
+  rough:
+    'Birth time: given as right to within 1 hour, so a period date can be up to a year off and the ascendant can be in another sign',
+  unknown:
+    'Birth time: not known. The chart uses a stand-in, 12:00 noon unless another time was set by hand, so the ascendant, the houses and the position of the Moon may be wrong, and every period can begin years earlier or later than the date given here.',
+  fitted:
+    'Birth time: chosen in AlmaMesh as the best fit to dated life events. Treat the ascendant, the houses and the period dates as a best fit too.',
+  changed:
+    'Birth time: changed by hand after it was first entered. How exact the new time is was not recorded, so treat the ascendant, the houses and the period dates as uncertain.',
+  unrecorded: 'Birth time: no accuracy recorded',
+};
 
 function engineLines({ snapshot }: SiderealChart): readonly string[] {
   if (!snapshot) return ['Engine: AlmaMesh, version not recorded'];
@@ -71,8 +75,9 @@ function methodSection(input: AssistantFactsInput, facts: SanitizedChart): Assis
       'House system: whole sign (each house is one whole sign, counted from the ascendant)',
       ...engineLines(input.chart),
       `As-of date: ${facts.as_of.date}. "Current", "now" and "remaining" in this file are measured from this date. Dates are written year-month.`,
-      birthTimeLine(input.birthTime),
-      ...(facts.predictive ? EASILY_MISREAD : [NOT_CALCULATED_YET]),
+      BIRTH_TIME_LINES[input.birthTime],
+      NO_ASPECTS,
+      facts.predictive ? BINDUS_ADD_UP : NO_SKY_FACTS,
     ],
   };
 }
@@ -108,8 +113,12 @@ function birthChartSection(facts: SanitizedChart): AssistantSection {
   return { heading: 'Planets and periods', lines: buildChartFactsBlock({ ...natal, yogas: [] }).split('\n') };
 }
 
+/** Vimshopaka stays out: the engine counts only a planet's own signs in it, so an exalted planet gets 0. */
 function timingSection({ predictive }: SanitizedChart): AssistantSection | null {
-  const facts = predictiveFacts(predictive);
+  const facts = predictiveFacts({
+    ...predictive,
+    ...(predictive?.vargas && { vargas: { ...predictive.vargas, vimshopaka: [] } }),
+  });
   return facts ? { heading: 'Current sky, strengths and life areas', lines: facts.split('\n') } : null;
 }
 
@@ -123,14 +132,25 @@ function span({ start_month: start, end_month: end }: Period): string {
   return start && end ? `${start} -> ${end}` : '';
 }
 
+/** The engine's own dates, cut to the month like every other date in the file. */
+function monthSpan({ start_date: start, end_date: end }: MahaDashaPeriod): string {
+  return `${monthOf(start)} -> ${monthOf(end)}`;
+}
+
 /** "past", "current" or "future". The rounded years after it would compete with the dates beside it. */
 function stage({ status }: SanitizedMahaPeriod): string {
   return status.replace(/ \(.*\)$/, '');
 }
 
-function majorPeriodsSection({ dashas }: SanitizedChart): AssistantSection | null {
+function majorPeriodLine(row: SanitizedMahaPeriod, dates: string): string {
+  const themes = PERIOD_THEMES[row.lord]?.layman;
+  return `- ${row.lord}: ${[dates, stage(row)].filter(Boolean).join(', ')}.${themes ? ` Themes: ${themes}` : ''}`;
+}
+
+function majorPeriodsSection({ dashas }: SanitizedChart, input: AssistantFactsInput): AssistantSection | null {
   if (!dashas) return null;
   const rows = dashas.maha_dasha_sequence;
+  const dates = input.hasBirthDetails ? input.chart.dashas.maha_dasha_sequence.map(monthSpan) : rows.map(span);
   // The first row starts at birth, so its past sub-periods would pin down the birth month.
   // The facts block still lists that period's current and remaining sub-periods.
   const current = rows.slice(1).find((row) => row.antar_sequence);
@@ -138,8 +158,9 @@ function majorPeriodsSection({ dashas }: SanitizedChart): AssistantSection | nul
   return {
     heading: 'All major periods',
     lines: [
-      'Major periods (mahadasha) in order. Dates are left out for the past ones.',
-      ...rows.map((row) => `- ${row.lord}: ${[span(row), stage(row)].filter(Boolean).join(', ')}`),
+      'Major periods (mahadasha) in order, with the themes of the planet that rules each one. A planet has the same themes when it rules a sub-period.',
+      ...(input.hasBirthDetails ? [] : ['Dates are left out for the past ones.']),
+      ...rows.map((row, index) => majorPeriodLine(row, dates[index] ?? '')),
       ...(subPeriods ? [`Sub-periods (antardasha) of the ${current?.lord} major period: ${subPeriods}`] : []),
     ],
   };
@@ -167,15 +188,14 @@ function signStrengthSection({ strength_context: strength }: SiderealChart): Ass
   };
 }
 
-export function assistantFacts(input: AssistantFactsInput): readonly AssistantSection[] {
-  const facts = sanitizeChartForLlm(input.chart, input.asOf);
+export function assistantFacts(facts: SanitizedChart, input: AssistantFactsInput): readonly AssistantSection[] {
   return [
     methodSection(input, facts),
     ascendantSection(facts),
     birthChartSection(facts),
     yogasSection(facts),
     housesSection(facts),
-    majorPeriodsSection(facts),
+    majorPeriodsSection(facts, input),
     divisionalChartsSection(input.chart),
     signStrengthSection(input.chart),
     timingSection(facts),
