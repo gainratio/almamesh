@@ -1,6 +1,7 @@
 {
   "layout": {
     "back": "Voltar",
+    "home": "Início",
     "last_updated": "Última atualização: {{date}}",
     "privacy_link": "Política de Privacidade",
     "terms_link": "Termos de Serviço",

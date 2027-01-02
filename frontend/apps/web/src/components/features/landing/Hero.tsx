@@ -1,4 +1,4 @@
-import { Suspense, type ReactElement } from 'react';
+import { Suspense, type ReactElement, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cn, buttonVariants } from '../../ui';
@@ -26,8 +26,10 @@ const RestoreFromBackup = lazyWithRetry(async () => {
  *
  * A first-time visitor also gets "Restore from a backup": someone moving to a
  * new phone restores their file here instead of creating a chart first.
+ *
+ * `children` stand right under the example chart.
  */
-export function Hero(): ReactElement {
+export function Hero({ children }: { readonly children?: ReactNode }): ReactElement {
   const { t } = useTranslation('landing');
   const { to, labelKey, intentProps } = useChartCta();
 
@@ -110,6 +112,7 @@ export function Hero(): ReactElement {
         </div>
 
         <SampleChartCard />
+        {children}
       </div>
 
       {/* Fade the hero into the next section. */}

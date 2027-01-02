@@ -13,20 +13,21 @@ interface LegalPageLayoutProps {
   translationNote?: boolean;
 }
 
-/** Back to the page the reader came from. */
-function BackButton() {
+/** Back to the page the reader came from, or home. For someone who came from a search, Back leaves the site. */
+function WayBack() {
   const navigate = useNavigate();
   const { t } = useTranslation('legal');
+  const className = 'text-text-secondary hover:text-text-primary transition-colors text-sm flex items-center gap-1 min-h-11';
   return (
-    <button
-      onClick={() => navigate(-1)}
-      className="text-text-secondary hover:text-text-primary transition-colors text-sm flex items-center gap-1 min-h-11"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-      </svg>
-      {t('layout.back')}
-    </button>
+    <div className="flex items-center gap-6">
+      <button onClick={() => navigate(-1)} className={className}>
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        {t('layout.back')}
+      </button>
+      <Link to="/" className={className}>{t('layout.home')}</Link>
+    </div>
   );
 }
 
@@ -42,14 +43,14 @@ export function LegalPageLayout({ title, lastUpdated, children, lead, translatio
         <header className="bg-background-secondary border-b border-ui-border py-4 px-6">
           <div className="max-w-3xl mx-auto flex items-center justify-between">
             <Logo size="md" linkToHome />
-            <BackButton />
+            <WayBack />
           </div>
         </header>
       )}
 
       {/* Content */}
       <main className="flex-1 max-w-3xl mx-auto px-6 py-12 w-full">
-        {inShell && <div className="mb-6"><BackButton /></div>}
+        {inShell && <div className="mb-6"><WayBack /></div>}
         {isTranslated && (
           <div
             role="note"
@@ -75,6 +76,9 @@ export function LegalPageLayout({ title, lastUpdated, children, lead, translatio
       <footer className="bg-background-secondary border-t border-ui-border py-6 px-6 mt-auto">
         <div className="max-w-3xl mx-auto flex flex-wrap gap-4 md:gap-6 text-sm text-text-muted items-center justify-between">
           <div className="flex flex-wrap gap-4 md:gap-6">
+            <Link to="/" className="hover:text-text-secondary transition-colors">
+              {t('layout.home')}
+            </Link>
             <Link to="/privacy" className="hover:text-text-secondary transition-colors">
               {t('layout.privacy_link')}
             </Link>

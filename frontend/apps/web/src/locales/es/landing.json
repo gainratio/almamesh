@@ -31,7 +31,8 @@
       "mahadasha": "Mahadasha de {{planet}}",
       "antardasha": "Antardasha de {{planet}}",
       "periodCaption": "Un mahadasha es un periodo largo regido por un planeta. Un antardasha es un periodo más corto dentro de él."
-    }
+    },
+    "more": "Más sobre AlmaMesh: cómo funciona, cómo se comprueba y por qué existe"
   },
   "what": {
     "title": "Lo que obtienes",

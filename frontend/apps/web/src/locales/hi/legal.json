@@ -1,6 +1,7 @@
 {
   "layout": {
     "back": "पीछे",
+    "home": "होम",
     "last_updated": "अंतिम अद्यतन: {{date}}",
     "privacy_link": "गोपनीयता नीति",
     "terms_link": "सेवा की शर्तें",
