@@ -51,7 +51,7 @@ describe('CurrentPlaceRow ("Where do you live now?")', () => {
     expect(input().value).toBe('');
     expect(input().getAttribute('aria-describedby')).toBe('current-place-hint');
     expect(screen.getByTestId('current-place-hint').textContent).toBe(
-      'Optional. Saved on this device. If you use AI chat, the AI service gets this city and its time zone.',
+      'Optional. Stays on this device, even when you use AI chat.',
     );
     expect(screen.queryByTestId('current-place-clear')).toBeNull();
     expect(stored()).toBeUndefined();

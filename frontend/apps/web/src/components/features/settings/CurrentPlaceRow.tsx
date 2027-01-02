@@ -3,8 +3,8 @@
  * place box as time travel (the bundled on-device city list, "novato, ca"
  * narrows to Novato, California). Picking a place saves it to the active
  * person at once; Clear removes it. Unset means the app keeps using only the
- * device's zone. Nothing here leaves the device; AI chat later sends the saved
- * place's name and zone (never its coordinates), and the hint says so.
+ * device's zone. Nothing here leaves the device, also not with AI chat
+ * (homePrivacy.ts), and the hint says so.
  */
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

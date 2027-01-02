@@ -95,7 +95,7 @@
     "processing_description": "Computing on-device — this only takes a moment.",
     "current_place_label": "Where do you live now?",
     "current_place_placeholder": "Search for a city",
-    "current_place_hint": "Optional. Saved on this device. If you use AI chat, the AI service gets this city and its time zone.",
+    "current_place_hint": "Optional. Stays on this device, even when you use AI chat.",
     "current_place_clear": "Clear",
     "current_place_saved": "Saved",
     "current_place_failed": "Couldn’t save. Try again."

@@ -98,7 +98,7 @@
     "processing_description": "Calculando en el dispositivo — solo toma un momento.",
     "current_place_label": "¿Dónde vives ahora?",
     "current_place_placeholder": "Busca una ciudad",
-    "current_place_hint": "Opcional. Se guarda en este dispositivo. Si usas el chat con IA, el servicio de IA recibe esta ciudad y su zona horaria.",
+    "current_place_hint": "Opcional. Se queda en este dispositivo, incluso cuando usas el chat con IA.",
     "current_place_clear": "Borrar",
     "current_place_saved": "Guardado",
     "current_place_failed": "No se pudo guardar. Inténtalo de nuevo."
