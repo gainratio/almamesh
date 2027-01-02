@@ -588,7 +588,7 @@
   margin-bottom: 14px;
 }
 
-/* ---- Yogas — an almanac roster ------------------------------------------- */
+/* ---- Yogas --------------------------------------------------------------- */
 .report-yoga-list {
   list-style: none;
   margin: 12px 0 0;
@@ -609,37 +609,58 @@
 }
 
 .report-yoga-name {
+  margin: 0;
   font-family: var(--report-serif);
   font-weight: 580;
   font-size: 1.02rem;
   color: var(--report-ink);
 }
 
-/* The engine's qualitative grade as a small-caps typographic mark. The calibrated
-   strength_pct renders as its own calibrated numeric mark (see .report-strength-pct);
-   this word remains a word — never a fake badge/number in place of the real %. */
-.report-yoga-grade {
-  font-family: var(--report-sans);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--report-gold-deep);
-  white-space: nowrap;
-}
-
-/* The calibrated STRUCTURAL strength (rigor-upgrade §A.1, Tier S): a real,
-   anchored, golden-locked %+band with its epistemic tier and signed factor
-   ledger — the opposite of the banned uncalibrated "77.9". Sits between the
-   grade word and the description. */
-.report-yoga-strength {
-  margin: 5px 0 0;
+/* What kind of yoga it is and how clearly it shows. The words carry it; the
+   colour only repeats them. */
+.report-yoga-badges {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
+  gap: 2px 14px;
+  margin: 2px 0 0;
 }
 
+.report-yoga-badge {
+  font-family: var(--report-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--report-ink-soft);
+}
+
+.report-yoga-badge[data-nature='supportive'] {
+  color: var(--report-gold-deep);
+}
+
+.report-yoga-badge[data-nature='challenging'] {
+  color: var(--report-ink);
+}
+
+.report-yoga-line {
+  margin: 5px 0 0;
+  max-width: var(--report-measure);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--report-ink);
+}
+
+/* Detail for readers who want to check the result. */
+.report-yoga-line:is([data-kind='timing'], [data-kind='points'], [data-kind='source']) {
+  font-size: 0.76rem;
+  color: var(--report-ink-soft);
+}
+
+.report-yoga-label {
+  font-family: var(--report-sans);
+  font-weight: 700;
+  color: var(--report-ink-soft);
+}
+
+/* ---- Marks shared with the life areas ------------------------------------- */
 .report-strength-pct {
   font-family: var(--report-sans);
   font-size: 0.72rem;
@@ -647,12 +668,6 @@
   letter-spacing: 0.06em;
   color: var(--report-gold-deep);
   white-space: nowrap;
-}
-
-.report-strength-band {
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 /* The epistemic tier — a quiet small-caps label so the % never over-claims. */
@@ -676,8 +691,6 @@
   color: var(--report-ink-soft);
 }
 
-/* Grade + stability chip sit together on the right of the head. */
-.report-yoga-marks,
 .report-domain-marks {
   display: inline-flex;
   align-items: baseline;
@@ -706,43 +719,6 @@
 .report-stability-chip[data-variant='sensitive'] {
   color: var(--report-gold-deep);
   border-color: var(--report-gold-deep);
-}
-
-.report-yoga-meaning {
-  margin: 5px 0 0;
-  max-width: var(--report-measure);
-  font-size: 0.87rem;
-  line-height: 1.5;
-  color: var(--report-ink);
-}
-
-.report-yoga-label {
-  font-family: var(--report-sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--report-ink-soft);
-}
-
-.report-yoga-desc {
-  margin: 4px 0 0;
-  max-width: var(--report-measure);
-  font-size: 0.82rem;
-  color: var(--report-ink-soft);
-}
-
-/* One-line formation basis + its classical citation (engine words verbatim). */
-.report-yoga-basis {
-  margin: 3px 0 0;
-  max-width: var(--report-measure);
-  font-size: 0.78rem;
-  color: var(--report-ink-soft);
-}
-
-.report-yoga-source {
-  font-style: italic;
-  color: var(--report-ink-faint, var(--report-ink-soft));
 }
 
 /* ---- Interpretation ------------------------------------------------------ */

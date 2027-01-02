@@ -64,6 +64,7 @@ function pdfData(stored: ReturnType<typeof storedAtR>) {
     lagna: chart.lagna,
     chart: { ayanamsa_value: chart.ayanamsa_value },
     sidereal: stored.sidereal_chart,
+    yogas: { sections: [], books: '' },
     audience: 'you',
     chartCaptions: { rasi: 'Rasi', navamsa: 'Navamsa' },
     detailLabels: {

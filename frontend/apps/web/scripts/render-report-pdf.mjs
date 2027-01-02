@@ -63,6 +63,7 @@ const { domainClaimId, reportStabilityMarkers, yogaClaimId } = await import(
   '../src/lib/stability.ts'
 );
 const { cuspInfo } = await import('../src/lib/lagnaCusp.ts');
+const { buildYogaList } = await import('../src/lib/yogaList.ts');
 const { DOMAINS_CTX, STRENGTH_CTX, TRANSIT_CTX, VARGA_CTX_FULL } = await import(
   '../src/test/predictiveFixtures.ts'
 );
@@ -263,10 +264,8 @@ const LABELS = {
   dashaSequenceLabel: 'Maha-Daśā Sequence',
 
   yogasEyebrow: 'Section VI',
-  yogasTitle: 'Yogas & Combinations',
-  yogasIntro:
-    'The named planetary combinations the engine identifies in this chart, with their classical ' +
-    'grade. A yoga is a tendency, never a verdict.',
+  yogasTitle: enReport.yogas.heading,
+  yogasIntro: enReport.yogas.primer,
 
   narrativeEyebrow: 'Section VII',
   narrativeTitle: 'Interpretation',
@@ -396,7 +395,7 @@ async function main() {
     houses: buildHouses(chart),
     charts: buildCharts(chart, d1Geometry, { rasi: 'Rāśi · D1', navamsa: 'Navāṁśa · D9' }),
     dasha: buildDasha(chart, (lord) => `Antar-daśās of the ${lord} Mahā-daśā`),
-    yogas: buildYogas(chart, stabilityFlagFor),
+    yogas: buildYogas(buildYogaList(chart.yogas, translators.tr, 'en'), stabilityFlagFor),
     // Natal-only fixture omits the narrative entirely (undefined) — the
     // Interpretation page still renders, carrying `narrativeAbsentNote` instead
     // of a reading; the full fixture builds the reading as usual. Section titles
@@ -434,7 +433,7 @@ async function main() {
   await renderToFile(createElement(ReportDocument, { data }), OUT_FILE);
   console.log(`✅ Wrote ${OUT_FILE} (fixture=${FIXTURE})`);
   console.log(
-    `   planets=${data.planets.length} houses=${data.houses.length} yogas=${data.yogas.length} ` +
+    `   planets=${data.planets.length} houses=${data.houses.length} yogas=${chart.yogas.length} ` +
       `maha=${data.dasha.mahaSequence.length} antarTables=${data.dasha.antarTables.length} ` +
       `narrative=${data.narrative ? data.narrative.length : 'absent-note'} ` +
       `yogaNarrative=${data.yogaNarrative ? data.yogaNarrative.length : 'omitted'} ` +

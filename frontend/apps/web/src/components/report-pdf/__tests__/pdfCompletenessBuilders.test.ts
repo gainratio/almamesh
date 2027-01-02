@@ -21,7 +21,10 @@ import { buildReportPdfData, type BuildReportPdfDataInput } from '../buildReport
 import { ReportDocument } from '../ReportDocument';
 import { ReportPdfNarrative } from '../sections/ReportPdfNarrative';
 import { domainClaimId, reportStabilityMarkers, yogaClaimId } from '../../../lib/stability';
+import { buildYogaList } from '../../../lib/yogaList';
 import { DOMAINS_CTX } from '../../../test/predictiveFixtures';
+import { GOLDEN } from '../../../test/yogaFixtures';
+import { glyphSafe } from '../glyphSafe';
 import type { ReportPdfLabels } from '../types';
 
 const CHART: SiderealChart = {
@@ -168,6 +171,7 @@ function baseInput(): Omit<BuildReportPdfDataInput, 'interpretation'> {
     lagna: CHART.lagna,
     chart: { ayanamsa_value: CHART.ayanamsa_value },
     sidereal: CHART,
+    yogas: buildYogaList(CHART.yogas, i18n.getFixedT('en', 'report'), 'en'),
     audience: 'you',
     chartCaptions: { rasi: 'Rasi', navamsa: 'Navamsa' },
     detailLabels: {
@@ -294,7 +298,7 @@ describe('Defect 3 — stability markers survive the reshape', () => {
       stability,
       formatStability,
     });
-    expect(data.yogas[0]?.stability).toBe('birth-time sensitive');
+    expect(data.yogas.groups[0]?.yogas[0]?.stability).toBe('birth-time sensitive');
   });
 
   it('carries the domain stability flag onto every domain block', () => {
@@ -322,8 +326,37 @@ describe('Defect 3 — stability markers survive the reshape', () => {
         domainsCtx: DOMAINS_CTX,
       },
     });
-    expect(data.yogas[0]?.stability).toBeUndefined();
+    expect(data.yogas.groups[0]?.yogas[0]?.stability).toBeUndefined();
     expect(data.domains?.blocks.every((block) => block.stability === undefined)).toBe(true);
+  });
+});
+
+describe('the yogas in the PDF', () => {
+  it.each(['en', 'es', 'pt', 'hi'])('are the list on the screen, in %s, word for word', (locale) => {
+    const yogas = buildYogaList(
+      GOLDEN['1972-03-10T08:15:00+00:00'].yogas,
+      i18n.getFixedT(locale, 'report'),
+      locale,
+    );
+    const printed = buildReportPdfData({ ...baseInput(), yogas }).yogas;
+    expect(printed.groups.map(({ heading, intro }) => [heading, intro])).toEqual(
+      yogas.sections.map(({ heading, intro }) => [glyphSafe(heading), glyphSafe(intro)]),
+    );
+    expect(printed.groups.flatMap((group) => group.yogas)).toEqual(
+      yogas.sections
+        .flatMap(({ entries }) => entries)
+        .map(({ id, name, badges, lines }) => ({
+          id,
+          name,
+          badges: badges.map(({ text }) => glyphSafe(text)).join(' · '),
+          lines: lines.map(({ kind, label, text }) => ({
+            kind,
+            label: glyphSafe(label),
+            text: glyphSafe(text),
+          })),
+        })),
+    );
+    expect(printed.books).toBe(glyphSafe(yogas.books));
   });
 });
 

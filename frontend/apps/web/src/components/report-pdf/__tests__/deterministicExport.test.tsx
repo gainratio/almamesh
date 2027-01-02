@@ -70,7 +70,7 @@ function reportInput(comprehensive?: typeof COMPREHENSIVE) {
   return {
     personName: 'Asha Rao', audienceLabel: 'For You', subtitle: 'subtitle', kicker: 'kicker',
     generatedAt: GENERATED_AT,
-    birth: BIRTH, lagna: CHART.lagna, chart: { ayanamsa_value: CHART.ayanamsa_value }, sidereal: CHART,
+    birth: BIRTH, lagna: CHART.lagna, chart: { ayanamsa_value: CHART.ayanamsa_value }, sidereal: CHART, yogas: { sections: [], books: '' },
     interpretation: INTERPRETATION, audience: 'you' as const,
     chartCaptions: { rasi: 'Rasi', navamsa: 'Navamsa' },
     detailLabels: { dateOfBirth: 'Date of Birth', timeOfBirth: 'Time of Birth', placeOfBirth: 'Place of Birth', ascendant: 'Ascendant' },

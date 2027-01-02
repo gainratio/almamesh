@@ -164,6 +164,7 @@ function baseInput(birth: ProcessedBirthData): Omit<BuildReportPdfDataInput, 'in
     lagna: CHART.lagna,
     chart: { ayanamsa_value: CHART.ayanamsa_value },
     sidereal: CHART,
+    yogas: { sections: [], books: '' },
     audience: 'you',
     chartCaptions: { rasi: 'Rasi', navamsa: 'Navamsa' },
     detailLabels: {

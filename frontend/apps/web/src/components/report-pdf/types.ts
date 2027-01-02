@@ -15,6 +15,7 @@
  */
 
 import type { ChartGeometry } from '@almamesh/store';
+import type { YogaLine } from '../../lib/yogaList';
 
 /** The pair of kundli charts (D1 Rāśi + optional D9 Navāṁśa), as geometry. */
 export interface ReportPdfCharts {
@@ -130,52 +131,30 @@ export interface ReportPdfHouseRow {
   readonly occupants: string;
 }
 
-/** One yoga — name, classification, and description, all pre-formatted. */
+/** One yoga. Every string is already in the reader's language. */
 export interface ReportPdfYoga {
-  /** Display name, e.g. "Malavya Yoga". */
+  /** Different for every card, even for two yogas of one name. */
+  readonly id: string;
   readonly name: string;
-  /** Category + grade chip text, e.g. "Mahapurusha · Strong". */
-  readonly classification: string;
-  /** The descriptive sentence(s) for this yoga. */
-  readonly description: string;
-  /** Planets involved, pre-formatted, e.g. "Venus". */
-  readonly signature: string;
-  /** Grade, used to tint the chip ("strong" | "moderate" | "weak"). */
-  readonly grade: string;
-  /**
-   * Calibrated structural-strength headline, e.g. "91% · Strong · structural
-   * estimate". Empty string for bundles stored before the calibrated-strength
-   * upgrade (renderer omits the line).
-   */
-  readonly strength: string;
-  /**
-   * Signed factor ledger, e.g. "Jupiter exalted +1 · Moon kendra +1 · net +3 of
-   * max +5". Empty when strength is absent or the yoga has no non-neutral marks.
-   */
-  readonly strengthLedger: string;
-  /**
-   * The birth-time stability flag for THIS yoga, pre-localized — the same words
-   * the on-screen `StabilityChip` prints ("birth-time stable" / "birth-time
-   * sensitive"). OPTIONAL: absent when no stability markers were supplied
-   * (older payloads), and the card then renders exactly as it did before.
-   */
+  /** What kind of yoga it is and how clearly it shows: "Asks for care · Shows in part (50%)". */
+  readonly badges: string;
+  /** Whether it depends on the exact birth time, in the words of the screen's chip. */
   readonly stability?: string;
-  /**
-   * Deterministic Vimshottari dasha activation breakdown (status, direct lords,
-   * dispositor chains, Parashari aspects, mitigating factors), pre-localized.
-   * OPTIONAL: absent when `yoga.dasha_activation` is absent on older bundles.
-   */
-  readonly activation?: string;
-  /**
-   * Plain-language reflective explanation ("What it means: ..."), pre-localized.
-   * OPTIONAL: absent on minimal synthetic unit-test fixtures.
-   */
-  readonly meaning?: string;
-  /**
-   * Chart-specific formation basis + classical citation ("In this chart: ... — BPHS").
-   * OPTIONAL: absent when `formation_rules` is empty or in synthetic fixtures.
-   */
-  readonly basis?: string;
+  readonly lines: ReadonlyArray<YogaLine>;
+}
+
+/** The yogas under one heading. */
+export interface ReportPdfYogaGroup {
+  readonly heading: string;
+  readonly intro: string;
+  readonly yogas: ReadonlyArray<ReportPdfYoga>;
+}
+
+/** The yoga list of the dashboard and the report, ready for paper. */
+export interface ReportPdfYogas {
+  readonly groups: ReadonlyArray<ReportPdfYogaGroup>;
+  /** Spells out the short names of the books. */
+  readonly books: string;
 }
 
 /**
@@ -505,8 +484,7 @@ export interface ReportPdfData {
   readonly charts: ReportPdfCharts;
   /** The Vimshottari dasha timeline. */
   readonly dasha: ReportPdfDasha;
-  /** The engine's yogas. */
-  readonly yogas: ReadonlyArray<ReportPdfYoga>;
+  readonly yogas: ReportPdfYogas;
   /**
    * The LLM's woven yoga story (`integrated_yoga_narrative`), resolved to the
    * reader's voice and split into paragraphs. OPTIONAL — absent on a natal-only

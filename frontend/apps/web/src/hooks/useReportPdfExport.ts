@@ -58,12 +58,11 @@ import { buildOmittedSectionsValue, sectionNumeral } from '../lib/reportSections
 import { domainClaimId, reportStabilityMarkers, yogaClaimId } from '../lib/stability';
 import { downloadReportPdf, type ReportPdfChrome } from '../lib/downloadReportPdf';
 import { buildEvidenceLedger, yogaDependsOnHouses } from '../lib/evidence';
-import { formatYogaBasisLine, formatYogaMeaningLine } from '../lib/yogaGlossary';
 import { buildEvidenceSection } from '../components/report-pdf/buildEvidenceSection';
 import { buildRectificationPdf } from '../components/report-pdf/buildRectificationPdf';
 import { glyphSafe } from '../components/report-pdf/glyphSafe';
 import { ayanamsaDisplayName } from '../lib/reportData';
-import { formatYogaActivation } from '../lib/yogaActivation';
+import { buildYogaList } from '../lib/yogaList';
 import type { ReportAudience } from '../lib/reportSelectors';
 
 /** A short ISO date (YYYY-MM-DD) for the PDF file/title. */
@@ -370,9 +369,7 @@ export function useReportPdfExport(audience: ReportAudience): UseReportPdfExport
             note: ({ planet, separation, orb }) =>
               t('pdf.combustion_note', { planet, separation, orb }),
           },
-          formatYogaActivation: (yoga) => formatYogaActivation(yoga, t, tp),
-          formatYogaMeaning: (yoga) => formatYogaMeaningLine(yoga, t),
-          formatYogaBasis: (yoga) => formatYogaBasisLine(yoga, t),
+          yogas: buildYogaList(sidereal.yogas, t, i18n.language),
           chartCaptions: {
             rasi: t('charts.rasi_caption'),
             navamsa: t('charts.navamsa_caption'),

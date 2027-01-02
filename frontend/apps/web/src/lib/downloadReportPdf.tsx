@@ -6,12 +6,7 @@
  * saves `AlmaMesh — <Name> (<date>).pdf`. No astrology is computed here.
  */
 
-import type {
-  DomainStrengthReceipt,
-  LagnaData,
-  SiderealChart,
-  YogaData,
-} from '@almamesh/browser/types';
+import type { DomainStrengthReceipt, LagnaData, SiderealChart } from '@almamesh/browser/types';
 import type {
   DomainsCtx,
   ProcessedBirthData,
@@ -35,6 +30,7 @@ import type { ReportAudience } from './reportSelectors';
 import type { ReportChartFields } from './reportData';
 import type { RectificationDelta } from './rectification';
 import { verifyStrengthProvenance, type StrengthProvenance } from './strengthProvenance';
+import type { YogaList } from './yogaList';
 import { canonicalizeFontSubsetTags } from './reportPdfDeterminism';
 import { containsDevanagari } from '../components/report-pdf/glyphSafe';
 
@@ -61,12 +57,8 @@ export interface ReportPdfChrome {
    * to English rather than to silence: a dimmed row is what this replaced.
    */
   readonly formatCombustion?: CombustionCopy;
-  /** Optional localized formatter for `yoga.dasha_activation`. */
-  readonly formatYogaActivation?: (yoga: YogaData) => string | undefined;
-  /** Optional localized plain-language yoga meaning formatter. */
-  readonly formatYogaMeaning?: (yoga: YogaData) => string | undefined;
-  /** Optional localized chart-formation + classical-source formatter. */
-  readonly formatYogaBasis?: (yoga: YogaData) => string | undefined;
+  /** The chart's yogas, as the screen shows them (see `buildYogaList`). */
+  readonly yogas: YogaList;
   /** Localized kundli plate captions ("Rāśi · D1" / "Navāṁśa · D9"). */
   readonly chartCaptions: { readonly rasi: string; readonly navamsa: string };
   readonly detailLabels: BirthDetailLabels;
@@ -83,7 +75,7 @@ export interface DownloadReportPdfInput {
   readonly birth: ProcessedBirthData;
   readonly lagna: LagnaData;
   readonly chart: ReportChartFields;
-  /** The full engine chart — drives the planet table, kundli, dasha, and yogas. */
+  /** The full engine chart — drives the planet table, kundli, and dasha. */
   readonly sidereal: SiderealChart;
   /**
    * The structured LLM interpretation (narrative section). OPTIONAL: when absent
@@ -210,9 +202,7 @@ export async function downloadReportPdf(input: DownloadReportPdfInput): Promise<
     formatAntarHeading: input.chrome.formatAntarHeading,
     formatPratyantarHeading: input.chrome.formatPratyantarHeading,
     formatCombustion: input.chrome.formatCombustion,
-    formatYogaActivation: input.chrome.formatYogaActivation,
-    formatYogaMeaning: input.chrome.formatYogaMeaning,
-    formatYogaBasis: input.chrome.formatYogaBasis,
+    yogas: input.chrome.yogas,
     detailLabels: input.chrome.detailLabels,
     chromeLabels: input.chrome.chromeLabels,
     comprehensive: input.comprehensive

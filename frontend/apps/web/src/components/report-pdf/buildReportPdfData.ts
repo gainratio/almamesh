@@ -6,7 +6,7 @@
  * out of the PDF layer).
  */
 
-import type { LagnaData, SiderealChart, YogaData } from '@almamesh/browser/types';
+import type { LagnaData, SiderealChart } from '@almamesh/browser/types';
 import type {
   DomainsCtx,
   ProcessedBirthData,
@@ -28,6 +28,7 @@ import type { ReportAudience } from '../../lib/reportSelectors';
 import { rectificationDelta, type RectificationDelta } from '../../lib/rectification';
 import type { StabilityMarker } from '../../lib/stability';
 import type { StrengthProvenance } from '../../lib/strengthProvenance';
+import type { YogaList } from '../../lib/yogaList';
 import type {
   ReportPdfAssumptions,
   ReportPdfData,
@@ -94,8 +95,10 @@ export interface BuildReportPdfDataInput {
   readonly birth: ProcessedBirthData;
   readonly lagna: LagnaData;
   readonly chart: ReportChartFields;
-  /** The full engine chart — drives the planet table, kundli, dasha, and yogas. */
+  /** The full engine chart — drives the planet table, kundli, and dasha. */
   readonly sidereal: SiderealChart;
+  /** The chart's yogas, as the screen shows them (see `buildYogaList`). */
+  readonly yogas: YogaList;
   /**
    * The structured LLM interpretation (narrative section). OPTIONAL: when it has
    * not been generated yet, the report degrades to its deterministic natal halves
@@ -155,12 +158,6 @@ export interface BuildReportPdfDataInput {
    * defect (a dimmed row) this replaced.
    */
   readonly formatCombustion?: CombustionCopy;
-  /** Optional localized formatter for `yoga.dasha_activation` (falls back to English). */
-  readonly formatYogaActivation?: (yoga: YogaData) => string | undefined;
-  /** Optional localized plain-language yoga meaning formatter (falls back to English). */
-  readonly formatYogaMeaning?: (yoga: YogaData) => string | undefined;
-  /** Optional localized chart-formation + classical-source formatter (falls back to English). */
-  readonly formatYogaBasis?: (yoga: YogaData) => string | undefined;
   readonly detailLabels: BirthDetailLabels;
   readonly chromeLabels: ReportPdfLabels;
   /**
@@ -322,13 +319,7 @@ export function buildReportPdfData(input: BuildReportPdfDataInput): ReportPdfDat
       input.formatAntarHeading,
       input.formatPratyantarHeading,
     ),
-    yogas: buildYogas(
-      input.sidereal,
-      stabilityFlagFor,
-      input.formatYogaActivation,
-      input.formatYogaMeaning,
-      input.formatYogaBasis,
-    ),
+    yogas: buildYogas(input.yogas, stabilityFlagFor),
     yogaNarrative: input.interpretation
       ? buildYogaNarrative(
           input.interpretation,

@@ -55,19 +55,28 @@ function narrativeData(overrides: Record<string, unknown> = {}): ReportPdfData {
 }
 
 const YOGA: ReportPdfYoga = {
-  name: 'Gaja Kesari Yoga',
-  classification: 'Raja · Strong',
-  description: 'Jupiter in a kendra from the Moon.',
-  signature: 'Jupiter · Moon',
-  grade: 'strong',
-  strength: '75% · Strong · structural estimate',
-  strengthLedger: 'Jupiter exalted +1 · net +2 on the -3...+3 scale',
+  id: 'papa_kartari-0',
+  name: 'Papa Kartari Yoga',
+  badges: 'Asks for care · Shows in part (50%)',
+  lines: [
+    { kind: 'meaning', label: 'What the tradition says', text: 'Pressure from all sides.' },
+    { kind: 'relief', label: 'What would weaken it', text: 'A helpful planet in the 1st house.' },
+  ],
 };
+
+/** The yogas of the PDF with this one card in them. */
+function yogasWith(card: ReportPdfYoga): ReportPdfData['yogas'] {
+  const heading = 'Patterns that ask for care';
+  return {
+    groups: [{ heading, intro: 'The tradition links these with harder times.', yogas: [card] }],
+    books: 'BPHS is the Brihat Parashara Hora Shastra.',
+  };
+}
 
 function yogasData(overrides: Record<string, unknown> = {}): ReportPdfData {
   return {
     labels: NARRATIVE_LABELS,
-    yogas: [YOGA],
+    yogas: yogasWith(YOGA),
     ...overrides,
   } as unknown as ReportPdfData;
 }
@@ -141,7 +150,7 @@ describe('Defect 1 — the Interpretation section never silently vanishes', () =
 
 describe('Defect 3 — the birth-time stability marker reaches the PDF', () => {
   it('prints a yoga stability flag when one was supplied', () => {
-    const data = yogasData({ yogas: [{ ...YOGA, stability: 'birth-time sensitive' }] });
+    const data = yogasData({ yogas: yogasWith({ ...YOGA, stability: 'birth-time sensitive' }) });
     render(<ReportPdfYogas data={data} />);
     expect(screen.getByText('birth-time sensitive')).toBeTruthy();
   });
@@ -149,24 +158,7 @@ describe('Defect 3 — the birth-time stability marker reaches the PDF', () => {
   it('renders exactly as before when no yoga stability marker exists', () => {
     render(<ReportPdfYogas data={yogasData()} />);
     expect(screen.queryByText(/birth-time/)).toBeNull();
-    expect(screen.getByText('Gaja Kesari Yoga')).toBeTruthy();
-  });
-
-  it('prints plain-language yoga meaning and chart-specific basis when supplied', () => {
-    const data = yogasData({
-      yogas: [
-        {
-          ...YOGA,
-          meaning: 'What it means: Jupiter placed in an angular house from the Moon.',
-          basis: 'In this chart: Jupiter in the 4th from the Moon — BPHS',
-        },
-      ],
-    });
-    render(<ReportPdfYogas data={data} />);
-    expect(
-      screen.getByText('What it means: Jupiter placed in an angular house from the Moon.'),
-    ).toBeTruthy();
-    expect(screen.getByText('In this chart: Jupiter in the 4th from the Moon — BPHS')).toBeTruthy();
+    expect(screen.getByText('Papa Kartari Yoga')).toBeTruthy();
   });
 
   it('prints a life-domain stability flag when one was supplied', () => {
@@ -201,6 +193,19 @@ describe('Defect 4 — the woven yoga narrative is printed', () => {
 
   it('degrades cleanly when the woven narrative is absent', () => {
     render(<ReportPdfYogas data={yogasData()} />);
-    expect(screen.getByText('Gaja Kesari Yoga')).toBeTruthy();
+    expect(screen.getByText('Papa Kartari Yoga')).toBeTruthy();
+  });
+});
+
+describe('the yoga list on paper', () => {
+  it('prints the heading, what kind of yoga it is, and every line with its label', () => {
+    const { container } = render(<ReportPdfYogas data={yogasData()} />);
+    expect(screen.getByText('Patterns that ask for care')).toBeTruthy();
+    expect(screen.getByText('Asks for care · Shows in part (50%)')).toBeTruthy();
+    expect(container.textContent).toContain('What the tradition says: Pressure from all sides.');
+    expect(container.textContent).toContain(
+      'What would weaken it: A helpful planet in the 1st house.',
+    );
+    expect(screen.getByText('BPHS is the Brihat Parashara Hora Shastra.')).toBeTruthy();
   });
 });

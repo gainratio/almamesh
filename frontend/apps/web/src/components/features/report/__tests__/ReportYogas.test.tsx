@@ -1,168 +1,82 @@
-/**
- * ReportYogas — the calibrated STRUCTURAL strength slot (rigor-upgrade Stage 1)
- * AND the per-yoga birth-time stability chip (Stage-4 stable-vs-lagna).
- *
- * Both suites drive the real component with the real i18n config (English), so
- * the assertions target the rendered report exactly as a reader sees it.
- *
- * Stage 1: the "NN% · band" headline, the "structural estimate" tier label, and
- * the signed factor ledger. Bundles stored before the upgrade (no strength
- * fields) must render NO strength block — the presence guard, verified.
- *
- * Stage 4: when a per-claim stability marker is supplied, each yoga shows an
- * honest "birth-time stable / sensitive" WORD (never a number). Absent a marker
- * (older stored payloads), no chip renders and the grade still shows. Synthetic
- * data only.
- */
-import '../../../../i18n/config';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
-import type { YogaData, YogaStrengthFactor } from '@almamesh/browser/types';
-
-import { ReportYogas } from '../ReportYogas';
+import i18n from '../../../../i18n/config';
 import { reportStabilityMarkers, yogaClaimId } from '../../../../lib/stability';
+import { GOLDEN, goldenYoga, SAVED } from '../../../../test/yogaFixtures';
+import { ReportYogas } from '../ReportYogas';
 
-const factor = (
-  factor_type: string,
-  planet: string,
-  value: string,
-  mark: number,
-): YogaStrengthFactor => ({ factor_type, planet, value, basis: 'BPHS', mark });
+const CHART = '1988-08-08T01:14:00+00:00';
+const GOOD = goldenYoga('1972-03-10T08:15:00+00:00', 'raja');
+const DIFFICULT = goldenYoga(CHART, 'parivartana_dainya');
+const CANCELLED = goldenYoga('1972-03-10T08:15:00+00:00', 'kemadruma');
 
-const baseYoga: YogaData = {
-  name: 'Gajakesari Yoga',
-  display_name: 'Gajakesari Yoga',
-  category: 'auspicious',
-  description: 'Jupiter in a kendra from the Moon.',
-  effects: 'Lasting reputation.',
-  grade: 'strong',
-  strength_factors: [factor('dignity', 'jupiter', 'exalted', 1)],
-  planets_involved: ['jupiter', 'moon'],
-  houses_involved: [1, 4],
-  planetary_signature: 'jupiter_moon_h1_h4',
-  formation_rules: [
-    { rule: 'gajakesari', description: 'Jupiter in the 1st from the Moon', source: 'BPHS', planets: [], houses: [] },
-  ],
-};
+const text = (): string => screen.getByTestId('report-yogas').textContent ?? '';
 
-const strongYoga: YogaData = {
-  ...baseYoga,
-  net_marks: 4,
-  max_favorable: 5,
-  max_unfavorable: 6,
-  strength_pct: 90.91,
-  strength_tier: 'structural',
-  strength_factors: [
-    factor('dignity', 'jupiter', 'exalted', 1),
-    factor('house_class', 'jupiter', 'kendra (house 1)', 1),
-    factor('retrograde', 'jupiter', 'retrograde', 1),
-    factor('house_class', 'moon', 'kendra (house 4)', 1),
-  ],
-};
+describe('ReportYogas', () => {
+  afterEach(() => i18n.changeLanguage('en'));
 
-describe('ReportYogas — calibrated structural strength', () => {
-  it('renders the NN% · band headline, the tier label, and the signed ledger', () => {
-    const { getByTestId } = render(<ReportYogas yogas={[strongYoga]} audience="you" />);
-    const block = getByTestId('report-yoga-strength');
-    const text = block.textContent ?? '';
-    expect(text).toContain('91%'); // 90.91 rounds to the whole-number headline
-    expect(text).toContain('strong'); // band word (>=75%)
-    expect(text).toContain('structural estimate'); // epistemic tier — never over-claims
-    expect(text).toContain('Jupiter exalted +1'); // signed factor ledger, engine words
-    expect(text).toContain('Moon kendra (house 4) +1');
-    // INVERTED, deliberately: this line used to assert 'net +4 of max +5' — ONE
-    // bound — while the engine's percentage divides by max_favorable +
-    // max_unfavorable (5 + 6 = 11). A reader checking 4/5 got 80%, not the 91%
-    // printed above it. The old assertion pinned that unreproducible display as
-    // correct, so it is replaced by one that requires BOTH bounds.
-    expect(text).toContain('net +4 on the −6…+5 scale');
-    // And the arithmetic the printed line now supports must land on the headline:
-    expect(Math.round((100 * (4 - -6)) / (5 - -6))).toBe(91);
+  it('lists every yoga of the chart under a heading that says what kind it is', () => {
+    render(<ReportYogas yogas={GOLDEN[CHART].yogas} audience="you" />);
+    const headings = screen.getAllByRole('heading', { level: 3 });
+    expect(headings.map(({ textContent }) => textContent)).toEqual([
+      'Supportive and mixed patterns',
+      'Patterns that ask for care',
+      'The overall shape of the chart',
+    ]);
+    expect(screen.getAllByTestId('report-yoga')).toHaveLength(GOLDEN[CHART].yogas.length);
+    expect(text()).toContain('They do not decide what happens in a life.');
+    expect(text()).toContain('BPHS is the Brihat Parashara Hora Shastra');
   });
 
-  it('renders NO strength block for a pre-upgrade bundle (presence guard)', () => {
-    const { queryByTestId, getByTestId } = render(<ReportYogas yogas={[baseYoga]} audience="you" />);
-    expect(getByTestId('report-yogas')).toBeTruthy(); // the section still renders
-    expect(queryByTestId('report-yoga-strength')).toBeNull(); // but no fabricated %
+  it('prints how clearly a yoga shows, with the points that make up the number', () => {
+    render(<ReportYogas yogas={[GOOD]} audience="you" />);
+    expect(text()).toContain('Shows strongly (82%)');
+    expect(text()).toContain('Total +3 on a scale from −6 to +5.');
+    // Anyone can check the number: 3 is 9 steps up a scale of 11.
+    expect(Math.round((100 * (3 + 6)) / (5 + 6))).toBe(82);
   });
 
-  it('shows the SAME two-ended scale when the net is unfavorable (it does not flip)', () => {
-    const weak: YogaData = {
-      ...baseYoga,
-      grade: 'weak',
-      net_marks: -2,
-      max_favorable: 2,
-      max_unfavorable: 2,
-      strength_pct: 0,
-      strength_tier: 'structural',
-      strength_factors: [
-        factor('dignity', 'sun', 'debilitated', -1),
-        factor('house_class', 'sun', 'dusthana (house 6)', -1),
-      ],
-    };
-    const { getByTestId } = render(<ReportYogas yogas={[weak]} audience="you" />);
-    // Was /net −2 of min −2/ — the display switched which single bound it showed
-    // depending on the sign of the net, which made the denominator look like it
-    // changed too. It never did: the scale is always [−max_unfavorable, +max_favorable].
-    const text = within(getByTestId('report-yoga-strength')).getByText(/net −2 on the −2…\+2 scale/);
-    expect(text).toBeTruthy();
+  it('says in words that a yoga is a difficult one, and what would weaken it', () => {
+    render(<ReportYogas yogas={[DIFFICULT]} audience="you" />);
+    const row = within(screen.getByTestId('report-yoga'));
+    expect(row.getByText('Asks for care')).toBeTruthy();
+    expect(row.getByText(/The books used here give no rule that cancels it/)).toBeTruthy();
   });
-});
 
-const YOGA = {
-  name: 'gaja_kesari',
-  display_name: 'Gaja-Kesari',
-  category: 'raja',
-  description: 'A benefic Moon–Jupiter configuration.',
-  effects: 'Wisdom and standing.',
-  grade: 'strong',
-  strength_factors: [],
-  planets_involved: ['Jupiter', 'Moon'],
-  houses_involved: [1],
-  planetary_signature: 'gk-sig',
-  formation_rules: [{ rule: 'r', description: 'd', source: 'BPHS', planets: [], houses: [] }],
-} as unknown as YogaData;
+  it('prints what cancels a cancelled yoga, and no strength for it', () => {
+    render(<ReportYogas yogas={[CANCELLED]} audience="you" />);
+    expect(text()).toContain('Cancelled in this chart');
+    expect(text()).toContain('The Moon and Jupiter are together in the 9th house.');
+    expect(text()).not.toContain('%');
+  });
 
-describe('ReportYogas — stability chip', () => {
-  it('marks a yoga birth-time STABLE when the lagna is clear of a cusp', () => {
-    const stability = reportStabilityMarkers(
-      [{ claimId: yogaClaimId('gaja_kesari'), houseDependent: true }],
-      false,
-    );
-    render(<ReportYogas yogas={[YOGA]} audience="you" stability={stability} />);
+  it('speaks the reader’s language', async () => {
+    await i18n.changeLanguage('hi');
+    render(<ReportYogas yogas={[DIFFICULT]} audience="you" />);
+    expect(text()).toContain('सावधानी माँगने वाले योग');
+    expect(text()).toContain('एक-दूसरे की राशि में हैं');
+  });
+
+  it('still prints a chart saved by an older version', () => {
+    const { yogas } = SAVED[0];
+    render(<ReportYogas yogas={yogas} audience="you" />);
+    expect(screen.getAllByTestId('report-yoga')).toHaveLength(yogas.length);
+  });
+
+  it.each([
+    ['stable', false],
+    ['sensitive', true],
+  ] as const)('marks a yoga birth-time %s', (variant, nearCusp) => {
+    const claimId = yogaClaimId(GOOD.name);
+    const stability = reportStabilityMarkers([{ claimId, houseDependent: true }], nearCusp);
+    render(<ReportYogas yogas={[GOOD]} audience="you" stability={stability} />);
     const chip = screen.getByTestId('report-stability-chip');
-    expect(chip.getAttribute('data-variant')).toBe('stable');
-    expect(chip.textContent).toContain('stable');
+    expect(chip.getAttribute('data-variant')).toBe(variant);
+    expect(chip.textContent).toContain(variant);
   });
 
-  it('marks a yoga birth-time SENSITIVE when the lagna sits on a cusp', () => {
-    const stability = reportStabilityMarkers(
-      [{ claimId: yogaClaimId('gaja_kesari'), houseDependent: true }],
-      true,
-    );
-    render(<ReportYogas yogas={[YOGA]} audience="you" stability={stability} />);
-    const chip = screen.getByTestId('report-stability-chip');
-    expect(chip.getAttribute('data-variant')).toBe('sensitive');
-    expect(chip.textContent).toContain('sensitive');
-  });
-
-  it('renders no chip when no stability marker is supplied', () => {
-    render(<ReportYogas yogas={[YOGA]} audience="you" />);
+  it('leaves the birth-time mark out when nobody worked it out', () => {
+    render(<ReportYogas yogas={[GOOD]} audience="you" />);
     expect(screen.queryByTestId('report-stability-chip')).toBeNull();
-    // the grade still renders
-    expect(screen.getByTestId('report-yogas').textContent).toContain('strong');
-  });
-
-  it('renders the plain-language primer, meaning, and deduplicated multi-rule basis', () => {
-    render(<ReportYogas yogas={[strongYoga]} audience="you" />);
-    expect(screen.getByTestId('report-yogas-primer').textContent).toContain(
-      'named geometric pattern of planets and houses',
-    );
-    expect(screen.getByTestId('report-yoga-meaning').textContent).toContain(
-      'What it means: Jupiter placed in an angular house from the Moon',
-    );
-    const basis = screen.getByTestId('report-yoga-basis');
-    expect(basis.textContent).toContain('In this chart: Jupiter in the 1st from the Moon');
-    expect(basis.querySelector('cite')?.textContent).toBe('BPHS');
   });
 });

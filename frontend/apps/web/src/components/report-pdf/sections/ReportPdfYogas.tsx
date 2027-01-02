@@ -1,47 +1,60 @@
 /**
- * ReportPdfYogas — the LLM's woven yoga story (when a reading exists) over the
- * engine's yoga formations, each a self-contained card with its name, a
- * category·grade chip, the descriptive sentence, an optional birth-time
- * stability flag, and a mono planetary-signature footer. Cards `wrap={false}`
- * so a single yoga never splits across a page break (react-pdf paginates the
- * flow — no CSS `break-inside` bug).
+ * ReportPdfYogas: the woven yoga story (when a reading exists), then the yoga list
+ * of the dashboard and the report, one card each. A card never splits over two pages.
  */
 
 import type { ReactElement } from 'react';
 import { Text, View } from '@react-pdf/renderer';
+import type { YogaLine } from '../../../lib/yogaList';
 import { useReportStyles } from '../theme';
-import type { ReportPdfData, ReportPdfYoga } from '../types';
+import type { ReportPdfData, ReportPdfYoga, ReportPdfYogaGroup } from '../types';
 import { ReportPdfHeading } from './ReportPdfHeading';
 
 interface ReportPdfYogasProps {
   readonly data: ReportPdfData;
 }
 
-function YogaCard({ yoga }: { yoga: ReportPdfYoga }): ReactElement {
+/** For readers who want to check the result, so in smaller print. */
+const DETAIL: ReadonlySet<YogaLine['kind']> = new Set(['timing', 'points', 'source']);
+
+/** Room for a heading and its first card, so a heading never ends a page. */
+const HEADING_AND_CARD_PT = 120;
+
+function YogaCard({ yoga }: { readonly yoga: ReportPdfYoga }): ReactElement {
   const s = useReportStyles();
   return (
     <View style={s.yogaCard} wrap={false}>
-      <View style={s.yogaHead}>
-        <Text style={s.yogaName}>{yoga.name}</Text>
-        <Text style={s.yogaChip}>{yoga.classification}</Text>
-      </View>
-      {/* Honesty furniture, mirrored from the screen's StabilityChip: does this
-          verdict survive both candidate ascendants? Absent markers print nothing. */}
+      <Text style={s.yogaName}>{yoga.name}</Text>
+      <Text style={s.yogaBadges}>{yoga.badges}</Text>
       {yoga.stability ? <Text style={s.yogaStability}>{yoga.stability}</Text> : null}
-      {yoga.strength ? <Text style={s.yogaPct}>{yoga.strength}</Text> : null}
-      {yoga.strengthLedger ? <Text style={s.yogaLedger}>{yoga.strengthLedger}</Text> : null}
-      {yoga.activation ? <Text style={s.yogaLedger}>{yoga.activation}</Text> : null}
-      {yoga.meaning ? <Text style={s.yogaMeaning}>{yoga.meaning}</Text> : null}
-      <Text style={s.yogaDesc}>{yoga.description}</Text>
-      {yoga.basis ? <Text style={s.yogaBasis}>{yoga.basis}</Text> : null}
-      {yoga.signature ? <Text style={s.yogaSignature}>{yoga.signature}</Text> : null}
+      {yoga.lines.map(({ kind, label, text }) => (
+        <Text key={kind} style={DETAIL.has(kind) ? s.yogaDetail : s.yogaLine}>
+          <Text style={s.yogaLabel}>{label}: </Text>
+          {text}
+        </Text>
+      ))}
+    </View>
+  );
+}
+
+function YogaGroup({ group }: { readonly group: ReportPdfYogaGroup }): ReactElement {
+  const s = useReportStyles();
+  return (
+    <View style={s.narrativeBlock}>
+      <View wrap={false} minPresenceAhead={HEADING_AND_CARD_PT}>
+        <Text style={s.narrativeHeading}>{group.heading}</Text>
+        <Text style={s.sectionIntro}>{group.intro}</Text>
+      </View>
+      {group.yogas.map((yoga) => (
+        <YogaCard key={yoga.id} yoga={yoga} />
+      ))}
     </View>
   );
 }
 
 export function ReportPdfYogas({ data }: ReportPdfYogasProps): ReactElement {
   const s = useReportStyles();
-  const { yogas, yogaNarrative, labels } = data;
+  const { yogas, yogaNarrative = [], labels } = data;
   return (
     <View>
       <ReportPdfHeading
@@ -49,17 +62,15 @@ export function ReportPdfYogas({ data }: ReportPdfYogasProps): ReactElement {
         title={labels.yogasTitle}
         intro={labels.yogasIntro}
       />
-      {/* The LLM's integrated yoga narrative — prose about the engine's OWN
-          formed yogas, printed above the cards it describes. Absent on a
-          natal-only report; the cards then stand alone, exactly as before. */}
-      {(yogaNarrative ?? []).map((para, index) => (
+      {yogaNarrative.map((paragraph, index) => (
         <Text key={`yoga-narrative-${index}`} style={s.narrativePara}>
-          {para}
+          {paragraph}
         </Text>
       ))}
-      {yogas.map((yoga, index) => (
-        <YogaCard key={`${index}-${yoga.name}-${yoga.signature}`} yoga={yoga} />
+      {yogas.groups.map((group) => (
+        <YogaGroup key={group.heading} group={group} />
       ))}
+      <Text style={s.yogaDetail}>{yogas.books}</Text>
     </View>
   );
 }

@@ -405,16 +405,14 @@ async function main() {
     `note="${cuspNote.replace(/\n/g, ' ').slice(0, 180)}"`,
   )
 
-  const yogasSection = await page.locator('[data-testid="report-yogas"]').innerText().catch(() => '')
-  const yogaCites = await page.locator('[data-testid="report-yogas"] cite').count()
-  const yogaGradeMarks = (yogasSection.match(/\b(strong|moderate|weak)\b/gi) ?? []).length
+  const yogaRows = await page.locator('[data-testid="report-yoga"]').count()
+  const yogaReasons = await page
+    .locator('[data-testid="report-yoga"] [data-kind="reason"]')
+    .count()
   record(
-    'D2 — report yogas: grades + citations, NO "%" and NO "100"',
-    yogaGradeMarks > 0 &&
-      yogaCites > 0 &&
-      !yogasSection.includes('%') &&
-      !yogasSection.includes('100'),
-    `gradeMarks=${yogaGradeMarks} citations=${yogaCites} pctFree=${!yogasSection.includes('%')} hundredFree=${!yogasSection.includes('100')}`,
+    'D2 — report yogas: every yoga says why it is in the chart',
+    yogaRows > 0 && yogaReasons === yogaRows,
+    `yogas=${yogaRows} reasons=${yogaReasons}`,
   )
 
   const d9 = await page.evaluate(() => {
