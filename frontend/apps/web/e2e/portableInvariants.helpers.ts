@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, type BrowserContext, type Page, type Route } from '@playwright/test';
 import type { EventDatePrecision, LifeEventCategory } from '@almamesh/shared-types';
 import { generalAnswer, toolCallSse } from './stubChatProvider';
-import { fillBirthDate } from '../scripts/birthDateFields.mjs';
+import { fillBirthDate, shownDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 /**
@@ -334,7 +334,7 @@ export async function expectOnboardingEvents(
   for (const [index, event] of expectedEvents.entries()) {
     await expect(summaries.nth(index)).toHaveValue(event.summary);
     const row = rows.nth(index);
-    await expect(row.locator('input[type="date"]')).toHaveValue(event.date);
+    await expect.poll(() => shownDate(row)).toBe(event.date);
     await expect(row.getByRole('combobox', { name: 'Category', exact: true })).toHaveValue(event.category);
     await expect(row.getByRole('combobox', { name: 'Date precision', exact: true })).toHaveValue(event.precision);
   }

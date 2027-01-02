@@ -37,6 +37,12 @@ export function digitsOf(typed: string): string {
     .replace(/\D/g, '');
 }
 
+/** These parts as they are; each of the others holds `rest`. */
+function only(parts: readonly DatePart[], fields: DateFields, rest: string): DateFields {
+  const held = (part: DatePart): string => (parts.includes(part) ? fields[part] : rest);
+  return { day: held('day'), month: held('month'), year: held('year') };
+}
+
 /** How many days the typed month has in the typed year. */
 export function daysInMonth({ month, year }: DateFields): number {
   return new Date(Date.UTC(Number(year), Number(month), 0)).getUTCDate();
@@ -50,8 +56,17 @@ function latestToday(now: number): string {
   return new Date(now + FURTHEST_AHEAD_MS).toISOString().slice(0, 'YYYY-MM-DD'.length);
 }
 
-export function readDateFields(fields: DateFields, now = Date.now()): DateReading {
+/**
+ * The day in the fields. Someone who is asked only for a month or a year gives no day, and
+ * then the first day of it is stored: 2018-06-01 for June 2018.
+ */
+export function readDateFields(
+  typed: DateFields,
+  asked: readonly DatePart[] = DATE_PARTS,
+  now = Date.now(),
+): DateReading {
   const refuse = (problem: DateProblem): DateReading => ({ isoDay: '', problem });
+  const fields = only(asked, typed, '1');
   const { day, month, year } = fields;
   if (day === '' || month === '' || year === '') return refuse('missing');
   if (year.length !== YEAR_DIGITS) return refuse('year_digits');
@@ -61,9 +76,12 @@ export function readDateFields(fields: DateFields, now = Date.now()): DateReadin
   return isoDay > latestToday(now) ? refuse('future') : { isoDay, problem: null };
 }
 
-/** The fields that show a stored day, or empty ones when there is none. */
-export function fieldsOf(isoDay: string): DateFields {
+/**
+ * The fields that show a stored day, or empty ones when there is none. Parts that nobody gave
+ * (the 1 in 2018-06-01 for June 2018) stay empty when `known` leaves them out.
+ */
+export function fieldsOf(isoDay: string, known: readonly DatePart[] = DATE_PARTS): DateFields {
   const [year = '', month = '', day = ''] = isoDay.split('-');
   const withoutZero = (digits: string): string => digits.replace(/^0/, '');
-  return { day: withoutZero(day), month: withoutZero(month), year };
+  return only(known, { day: withoutZero(day), month: withoutZero(month), year }, '');
 }

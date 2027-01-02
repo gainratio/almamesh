@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { type DateFields, daysInMonth, digitsOf, fieldsOf, readDateFields } from './dateFields';
+import { DATE_PARTS, type DateFields, type DatePart, daysInMonth, digitsOf, fieldsOf, readDateFields } from './dateFields';
 
 /** New Year's Day 2027, 15:00 in New Jersey: already 2 January in India. */
 const NOW = Date.parse('2027-01-01T20:00:00Z');
 
 const typed = (day: string, month: string, year: string): DateFields => ({ day, month, year });
-const dayOf = (fields: DateFields): string => readDateFields(fields, NOW).isoDay;
-const problemOf = (fields: DateFields): string | null => readDateFields(fields, NOW).problem;
+const read = (fields: DateFields, asked: readonly DatePart[] = DATE_PARTS) => readDateFields(fields, asked, NOW);
+const dayOf = (fields: DateFields): string => read(fields).isoDay;
+const problemOf = (fields: DateFields): string | null => read(fields).problem;
 
 describe('three date fields', () => {
   it('make one day, with or without leading zeros', () => {
@@ -19,13 +20,13 @@ describe('three date fields', () => {
 
   it('are no date until all three are filled in', () => {
     for (const fields of [typed('', '11', '1990'), typed('5', '', '1990'), typed('5', '11', ''), typed('', '', '')]) {
-      expect(readDateFields(fields, NOW)).toEqual({ isoDay: '', problem: 'missing' });
+      expect(read(fields)).toEqual({ isoDay: '', problem: 'missing' });
     }
   });
 
   it('are no date while the year has fewer than four digits', () => {
     for (const year of ['1', '90', '199']) {
-      expect(readDateFields(typed('5', '11', year), NOW)).toEqual({ isoDay: '', problem: 'year_digits' });
+      expect(read(typed('5', '11', year))).toEqual({ isoDay: '', problem: 'year_digits' });
     }
   });
 
@@ -39,7 +40,7 @@ describe('three date fields', () => {
       [typed('0', '1', '1990'), 31],
     ];
     for (const [fields, days] of impossible) {
-      expect(readDateFields(fields, NOW)).toEqual({ isoDay: '', problem: 'no_such_day' });
+      expect(read(fields)).toEqual({ isoDay: '', problem: 'no_such_day' });
       expect(daysInMonth(fields)).toBe(days);
     }
     expect(dayOf(typed('29', '2', '2024'))).toBe('2024-02-29');
@@ -55,7 +56,22 @@ describe('three date fields', () => {
     expect(dayOf(typed('1', '1', '2027'))).toBe('2027-01-01');
     // Born this morning in India, typed the same moment in New Jersey.
     expect(dayOf(typed('2', '1', '2027'))).toBe('2027-01-02');
-    expect(readDateFields(typed('3', '1', '2027'), NOW)).toEqual({ isoDay: '', problem: 'future' });
+    expect(read(typed('3', '1', '2027'))).toEqual({ isoDay: '', problem: 'future' });
+  });
+});
+
+describe('when only a part of the date is asked for', () => {
+  it('that part stands for the first day of it', () => {
+    expect(read(typed('', '6', '2018'), ['month', 'year']).isoDay).toBe('2018-06-01');
+    expect(read(typed('', '', '2018'), ['year']).isoDay).toBe('2018-01-01');
+  });
+
+  it('the rest is not looked at', () => {
+    expect(read(typed('31', '6', '2018'), ['month', 'year']).isoDay).toBe('2018-06-01');
+  });
+
+  it('the part itself still has to be there', () => {
+    expect(read(typed('12', '', '2018'), ['month', 'year'])).toEqual({ isoDay: '', problem: 'missing' });
   });
 });
 
@@ -67,6 +83,10 @@ describe('the fields for a stored day', () => {
 
   it('are empty when there is no day', () => {
     expect(fieldsOf('')).toEqual(typed('', '', ''));
+  });
+
+  it('leave out the parts that nobody gave', () => {
+    expect(fieldsOf('2018-06-01', ['month', 'year'])).toEqual(typed('', '6', '2018'));
   });
 });
 

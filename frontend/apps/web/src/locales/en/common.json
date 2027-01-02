@@ -227,6 +227,6 @@
     "year_digits": "Write the year with four digits.",
     "too_early": "The year must be {{first}} or later.",
     "no_such_day": "{{month}} has {{days}} days.",
-    "future": "This day is in the future."
+    "future": "This date is in the future."
   }
 }

@@ -20,7 +20,7 @@ import { LocationSearch, type LocationResult } from "../components/shared/Locati
 import { Logo } from "../components/ui/Logo";
 import { RestoreFromBackup } from "../components/features/backup/RestoreFromBackup";
 import { useOnboardingStatus } from "../hooks/useOnboardingStatus";
-import { BirthDateFields } from "../components/BirthDateFields";
+import { DateFieldset } from "../components/DateFieldset";
 import { EngineBootProgress } from "../components/EngineBootProgress";
 import { TimePicker } from "../components/TimePicker";
 import { LocalTimeCheck } from "../components/shared/LocalTimeCheck";
@@ -769,7 +769,8 @@ export default function OnboardingPage() {
               <h2 className="text-2xl font-bold text-text-primary mb-2">{t("birth_date.title")}</h2>
               <p className="text-text-secondary">{t("birth_date.subtitle")}</p>
             </div>
-            <BirthDateFields
+            <DateFieldset
+              kind="birth"
               legend={t("steps.birth_date")}
               legendClassName="sr-only"
               boxClassName="px-3 py-4 text-lg"

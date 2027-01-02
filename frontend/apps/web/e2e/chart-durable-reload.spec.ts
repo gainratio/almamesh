@@ -19,7 +19,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, expect, test as base, webkit, type Page } from "@playwright/test";
-import { fillBirthDate } from '../scripts/birthDateFields.mjs';
+import { fillBirthDate, fillDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 /**
@@ -128,7 +128,7 @@ async function rectifyAndConfirm(page: Page): Promise<void> {
   await page.getByRole("button", { name: /enter events manually instead/i }).click();
   await page.getByRole("button", { name: /add event/i }).click();
   const row = page.getByTestId("event-row").last();
-  await row.locator('input[type="date"]').fill("2010-06-15");
+  await fillDate(row, "2010-06-15");
   await row.locator('select[aria-label="Category"]').selectOption({ value: "career_change" });
   await page.getByRole("button", { name: /find my rising sign/i }).click();
   const start = page.getByTestId("window-start-btn");

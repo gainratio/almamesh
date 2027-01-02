@@ -78,6 +78,11 @@ All notable changes to AlmaMesh are documented here. Format follows
   the year.
 - **Lists of life events show only what you said about the date**: "2018", "June
   2018" or "12 June 2018", never a day that was made up.
+- **The birth-time page asks only for the part of a date you know.** It had the browser's
+  own date box. That one puts the month first on a browser in US English, also when the
+  app is in Hindi or Spanish, and it always wants a day. Now a life event has the same
+  fields as the birth date: "Month only" asks for a month and a year, "Year only" for a
+  year. When you travel to a day, the page also says that day in words.
 - **Historical chat and today's outlook use their own dates.** A historical
   thread no longer substitutes current dasha markers for the selected period,
   and an explicit question about today reads today's facts. Failed answers,

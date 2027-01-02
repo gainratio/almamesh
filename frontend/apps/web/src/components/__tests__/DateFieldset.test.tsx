@@ -1,36 +1,44 @@
 import i18n from '../../i18n/config';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { fieldsOf, type Language, readDateFields, useLanguageStore } from '@almamesh/store';
+import { DATE_PARTS, type DatePart, fieldsOf, type Language, readDateFields, useLanguageStore } from '@almamesh/store';
 
-import { BirthDateFields } from '../BirthDateFields';
+import { DateFieldset } from '../DateFieldset';
 
 async function setLanguage(language: Language): Promise<void> {
   useLanguageStore.setState({ language });
   await i18n.changeLanguage(language);
 }
 
+interface Shown {
+  readonly stored?: string;
+  readonly browser?: string;
+  readonly asked?: readonly DatePart[];
+  readonly kind?: 'birth' | 'event';
+}
+
 /** The fields on a page that keeps what was typed, as setup and Settings do. */
-function show({ stored = '', browser = 'en-IN' } = {}) {
+function show({ stored = '', browser = 'en-IN', asked = DATE_PARTS, kind = 'birth' }: Shown = {}) {
   vi.spyOn(navigator, 'language', 'get').mockReturnValue(browser);
   let typed = fieldsOf(stored);
   function Page() {
     const [fields, setFields] = useState(typed);
     typed = fields;
-    return <BirthDateFields legend="Born on" legendClassName="" boxClassName="" fields={fields} onChange={setFields} />;
+    const look = { legendClassName: '', boxClassName: '' };
+    return <DateFieldset kind={kind} legend="Born on" {...look} asked={asked} fields={fields} onChange={setFields} />;
   }
   render(<Page />);
-  const [day, month, year] = (['bday-day', 'bday-month', 'bday-year'] as const).map(
-    (token) => document.querySelector<HTMLInputElement | HTMLSelectElement>(`[autocomplete="${token}"]`)!,
+  const [day, month, year] = DATE_PARTS.map(
+    (part) => document.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${part}"]`)!,
   );
-  return { user: userEvent.setup(), dayNow: () => readDateFields(typed).isoDay, day, month, year };
+  return { user: userEvent.setup(), dayNow: () => readDateFields(typed, asked).isoDay, day, month, year };
 }
 
 const labels = () => screen.getAllByText((_, element) => element?.tagName === 'LABEL').map((label) => label.textContent);
 
-describe('BirthDateFields', () => {
+describe('DateFieldset', () => {
   afterEach(async () => {
     vi.restoreAllMocks();
     await setLanguage('en');
@@ -57,7 +65,7 @@ describe('BirthDateFields', () => {
     ['5', 'November', '90', 'Write the year with four digits.'],
     ['31', 'April', '1990', 'April 1990 has 30 days.'],
     ['29', 'February', '1990', 'February 1990 has 28 days.'],
-    ['5', 'November', '2990', 'This day is in the future.'],
+    ['5', 'November', '2990', 'This date is in the future.'],
     ['5', 'November', '1890', 'The year must be 1900 or later.'],
   ])('%s %s %s is no date, and says why: %s', async (typedDay, typedMonth, typedYear, sentence) => {
     const { user, dayNow, day, month, year } = show();
@@ -110,6 +118,25 @@ describe('BirthDateFields', () => {
     await user.selectOptions(month, '4');
     await user.type(year, '1990');
     expect(screen.getByText(sentence)).toBeTruthy();
+  });
+
+  it('ask only for the parts that are wanted, and miss only those', async () => {
+    const { user, dayNow, month, year } = show({ asked: ['month', 'year'] });
+    expect(labels()).toEqual(['Month', 'Year']);
+    await user.type(year, '2018');
+    expect(screen.getByText('Still to fill in: month.')).toBeTruthy();
+    await user.selectOptions(month, 'June');
+    expect(dayNow()).toBe('2018-06-01');
+  });
+
+  it('take the birthday the browser knows, but only for a birthday', () => {
+    const filledInBy = (kind: 'birth' | 'event') => {
+      const { day, month, year } = show({ kind });
+      return [day, month, year].map((field) => field.getAttribute('autocomplete'));
+    };
+    expect(filledInBy('birth')).toEqual(['bday-day', 'bday-month', 'bday-year']);
+    cleanup();
+    expect(filledInBy('event')).toEqual(['off', 'off', 'off']);
   });
 
   it('are one named group of labelled fields, with the number keys for day and year', () => {

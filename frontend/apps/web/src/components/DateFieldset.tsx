@@ -12,16 +12,22 @@ import {
 } from '@almamesh/store';
 
 import { useDateWords } from '../hooks/useDateWords';
+import { cn } from './ui/cn';
 
-interface BirthDateFieldsProps {
-  /** Names the three fields as one group. */
+interface DateFieldsetProps {
+  /** The browser may fill in a birthday that it knows, but not the day of an event. */
+  readonly kind: 'birth' | 'event';
+  /** Names the fields as one group. */
   readonly legend: string;
   readonly legendClassName: string;
-  /** Height and text size, so the boxes match the ones beside them. */
+  /** What makes the labels and the boxes match the ones beside them. */
+  readonly labelClassName?: string;
   readonly boxClassName: string;
   /** What is typed so far. `readDateFields` reads the day from it. */
   readonly fields: DateFields;
   readonly onChange: (fields: DateFields) => void;
+  /** The parts to ask for, where someone may know only the month or the year. */
+  readonly asked?: readonly DatePart[];
 }
 
 /**
@@ -37,36 +43,47 @@ const BOX =
 const UNFINISHED: ReadonlySet<DateProblem | null> = new Set<DateProblem | null>(['missing', 'year_digits']);
 
 /**
- * A birth date as three plain fields: day, month by name, year. The month is a word, so
+ * A date as three plain fields: day, month by name, year. The month is a word, so
  * 5 November cannot be taken for 11 May in any country, browser or language.
  *
  * This is what GOV.UK ("Date input") and the US Web Design System ("Memorable date")
  * advise for a date people know by heart. Both also say not to jump to the next field
  * while someone types, so this does not.
  */
-export function BirthDateFields({ legend, legendClassName, boxClassName, fields, onChange }: BirthDateFieldsProps) {
+export function DateFieldset({
+  kind,
+  legend,
+  legendClassName,
+  labelClassName,
+  boxClassName,
+  fields,
+  onChange,
+  asked = DATE_PARTS,
+}: DateFieldsetProps) {
   const { t } = useTranslation('common');
   const { order, monthNames, problemIn } = useDateWords();
   const id = useId();
-  const isBlank = DATE_PARTS.every((part) => fields[part] === '');
-  const tone = UNFINISHED.has(readDateFields(fields).problem) ? 'text-text-secondary' : 'text-status-warning';
+  const shown = order.filter((part) => asked.includes(part));
+  const isBlank = shown.every((part) => fields[part] === '');
+  const tone = UNFINISHED.has(readDateFields(fields, asked).problem) ? 'text-text-secondary' : 'text-status-warning';
 
   return (
-    <fieldset className="min-w-0" aria-describedby={`${id}-problem`} data-testid="birth-date-input">
+    <fieldset className="min-w-0" aria-describedby={`${id}-problem`} data-testid={`${kind}-date-input`}>
       <legend className={legendClassName}>{legend}</legend>
       <div className="flex flex-wrap gap-2">
-        {order.map((part) => {
+        {shown.map((part) => {
           const box = {
             id: `${id}-${part}`,
+            name: part,
             value: fields[part],
-            autoComplete: `bday-${part}`,
-            className: `${BOX} ${boxClassName}`,
+            autoComplete: kind === 'birth' ? `bday-${part}` : 'off',
+            className: cn(BOX, boxClassName),
             onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
               onChange({ ...fields, [part]: digitsOf(event.target.value) }),
           };
           return (
             <div key={part} className={`flex flex-col ${WIDTH[part]}`}>
-              <label htmlFor={box.id} className="mb-1 text-sm text-text-secondary">
+              <label htmlFor={box.id} className={cn('mb-1 text-sm text-text-secondary', labelClassName)}>
                 {t(`date_fields.${part}`)}
               </label>
               {part === 'month' ? (
@@ -86,7 +103,7 @@ export function BirthDateFields({ legend, legendClassName, boxClassName, fields,
         })}
       </div>
       <p id={`${id}-problem`} aria-live="polite" className={`mt-2 min-h-5 text-sm ${tone}`}>
-        {isBlank ? '' : problemIn(fields)}
+        {isBlank ? '' : problemIn(fields, asked)}
       </p>
     </fieldset>
   );

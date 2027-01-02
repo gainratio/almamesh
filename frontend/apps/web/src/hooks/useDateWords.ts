@@ -17,7 +17,7 @@ interface DateWords {
   /** January to December. */
   readonly monthNames: readonly string[];
   /** Why these fields hold no day, in one sentence; '' when they do hold one. */
-  readonly problemIn: (fields: DateFields) => string;
+  readonly problemIn: (fields: DateFields, asked?: readonly DatePart[]) => string;
 }
 
 const MONTH_FIRST: readonly DatePart[] = ['month', 'day', 'year'];
@@ -40,13 +40,15 @@ export function useDateWords(): DateWords {
   const locale = birthDateLocale(language, navigator.language);
   const order = locale === 'en-US' ? MONTH_FIRST : DATE_PARTS;
 
-  const problemIn = (fields: DateFields): string => {
-    const { problem } = readDateFields(fields);
+  const problemIn = (fields: DateFields, asked: readonly DatePart[] = DATE_PARTS): string => {
+    const { problem } = readDateFields(fields, asked);
     if (problem === null) return '';
     if (problem === 'no_such_day') {
       return t('date_fields.no_such_day', { month: monthAndYear(fields, locale), days: daysInMonth(fields) });
     }
-    const blank = order.filter((part) => fields[part] === '').map((part) => t(`date_fields.${part}`).toLowerCase());
+    const blank = order
+      .filter((part) => asked.includes(part) && fields[part] === '')
+      .map((part) => t(`date_fields.${part}`).toLowerCase());
     return t(`date_fields.${problem}`, { first: FIRST_YEAR, parts: new Intl.ListFormat(locale).format(blank) });
   };
 

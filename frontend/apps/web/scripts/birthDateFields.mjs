@@ -1,18 +1,39 @@
 /**
- * The birth date, as the browser gates fill it in: day, month and year, in setup and in
- * Settings. The fields are found by what they ask for, so this works in every language
- * and in either order.
+ * Dates, as the browser gates fill them in: day, month and year. The fields are found by
+ * their names, so this works in every language and in either order.
  */
 
 /**
+ * @param {import('playwright').Locator} fields what holds the three fields, such as one life event
+ * @param {string} isoDay YYYY-MM-DD
+ * @returns {Promise<void>}
+ */
+export async function fillDate(fields, isoDay) {
+  const [year, month, day] = isoDay.split('-').map((digits) => String(Number(digits)))
+  await fields.locator('[name="day"]').fill(day)
+  await fields.locator('[name="month"]').selectOption(month)
+  await fields.locator('[name="year"]').fill(year)
+}
+
+/**
+ * The day the fields show, as YYYY-MM-DD.
+ *
+ * @param {import('playwright').Locator} fields
+ * @returns {Promise<string>}
+ */
+export async function shownDate(fields) {
+  const held = (part) => fields.locator(`[name="${part}"]`).inputValue()
+  const [year, month, day] = [await held('year'), await held('month'), await held('day')]
+  return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
+}
+
+/**
+ * The birth date, in setup and in Settings.
+ *
  * @param {import('playwright').Page} page
  * @param {string} isoDay YYYY-MM-DD
  * @returns {Promise<void>}
  */
 export async function fillBirthDate(page, isoDay) {
-  const [year, month, day] = isoDay.split('-').map((digits) => String(Number(digits)))
-  const field = (part) => page.locator(`[data-testid="birth-date-input"] [autocomplete="bday-${part}"]`)
-  await field('day').fill(day)
-  await field('month').selectOption(month)
-  await field('year').fill(year)
+  await fillDate(page.getByTestId('birth-date-input'), isoDay)
 }

@@ -23,7 +23,7 @@ import {
   useRectificationRecordsStore,
 } from '@almamesh/store';
 import { TIME_CONFIDENCE, type TimeConfidence } from '@almamesh/constants';
-import { BirthDateFields } from '../../components/BirthDateFields';
+import { DateFieldset } from '../../components/DateFieldset';
 import { LocationSearch } from '../../components/shared/LocationSearch';
 import { LocalTimeCheck } from '../../components/shared/LocalTimeCheck';
 import { type BirthDetails, birthDetailsFromBirthData } from './birthDetailsFromBirthData';
@@ -558,7 +558,8 @@ export default function ProfileSettings() {
           />
         </div>
 
-        <BirthDateFields
+        <DateFieldset
+          kind="birth"
           legend={t('settings:profile.birth_date_label')}
           legendClassName="block text-sm font-medium text-text-primary mb-2"
           boxClassName="px-3 py-2.5"

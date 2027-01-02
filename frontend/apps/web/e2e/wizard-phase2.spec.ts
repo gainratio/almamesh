@@ -3,6 +3,7 @@ import { writeFileSync, mkdirSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { bootEngine, seedChart, waitForEngineReady, type SeedBirthSpec } from './interpretation.helpers';
+import { fillDate } from '../scripts/birthDateFields.mjs';
 
 /**
  * Task 16: Phase-2 Rectification Wizard — LIVE end-to-end validation.
@@ -201,12 +202,12 @@ test.describe('Phase-2 Rectification Wizard', () => {
       await page.locator('button').filter({ hasText: /add event/i }).click();
       await page.waitForTimeout(350);
       const lastRow = page.locator('[data-testid="event-row"]').last();
-      await lastRow.locator('input[type="date"]').fill(ev.date);
+      await fillDate(lastRow, ev.date);
       await page.waitForTimeout(120);
       // EventRow has two <select>s (Category + Date precision); target Category by aria-label.
       await lastRow.locator('select[aria-label="Category"]').selectOption({ value: ev.category });
       await page.waitForTimeout(120);
-      await lastRow.locator('input[type="text"]').fill(ev.note);
+      await lastRow.getByLabel('Note (optional)').fill(ev.note);
       await page.waitForTimeout(120);
       console.log(`[wizard-phase2] event ${i + 1}: ${ev.date} / ${ev.category}`);
     }
@@ -535,12 +536,12 @@ test.describe('Phase-2 Rectification Wizard', () => {
       await page.locator('button').filter({ hasText: /add event/i }).click();
       await page.waitForTimeout(350);
       const lastRow = page.locator('[data-testid="event-row"]').last();
-      await lastRow.locator('input[type="date"]').fill(ev.date);
+      await fillDate(lastRow, ev.date);
       await page.waitForTimeout(120);
       // EventRow has two <select>s (Category + Date precision); target Category by aria-label.
       await lastRow.locator('select[aria-label="Category"]').selectOption({ value: ev.category });
       await page.waitForTimeout(120);
-      await lastRow.locator('input[type="text"]').fill(ev.note);
+      await lastRow.getByLabel('Note (optional)').fill(ev.note);
       await page.waitForTimeout(120);
       console.log(`[wizard-window] event ${i + 1}: ${ev.date} / ${ev.category}`);
     }

@@ -117,14 +117,11 @@ export function GatheredTray({
                 </div>
                 <EventRow
                   event={event}
-                  onDateChange={(date) => editEvent(profileId, event.id, { date })}
+                  onDateChange={(date, precision) => editEvent(profileId, event.id, { date, precision })}
                   onCategoryChange={(category: LifeEventCategory | undefined) =>
                     editEvent(profileId, event.id, { category })
                   }
                   onNoteChange={(note) => editEvent(profileId, event.id, { note })}
-                  onPrecisionChange={(precision) =>
-                    editEvent(profileId, event.id, { precision })
-                  }
                   onDelete={() => removeEvent(profileId, event.id)}
                 />
               </div>

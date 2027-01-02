@@ -193,6 +193,27 @@ describe('GatheredTray', () => {
     spy.mockRestore();
   });
 
+  it('expanded: an event known only by its year is saved that way, and only once it is whole', () => {
+    seedEvents([STRUCTURED_2]);
+    render(
+      <GatheredTray
+        profileId={PROFILE_ID}
+        expanded={true}
+        onToggle={vi.fn()}
+        onContinue={vi.fn()}
+      />,
+    );
+    const saved = () => {
+      const [{ date, precision }] = useLifeEventsStore.getState().getEvents(PROFILE_ID);
+      return { date, precision };
+    };
+    fireEvent.change(screen.getByLabelText('Date precision'), { target: { value: 'year' } });
+    expect(saved()).toEqual({ date: '2015-01-01', precision: 'year' });
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '201' } });
+    expect(saved()).toEqual({ date: '', precision: 'year' });
+    expect(screen.getByRole('button', { name: /rising sign/i }).hasAttribute('disabled')).toBe(true);
+  });
+
   it('expanded: clicking "Add event" calls addEvent for the profile', () => {
     seedEvents([STRUCTURED_1]);
     const spy = vi.spyOn(useLifeEventsStore.getState(), 'addEvent');

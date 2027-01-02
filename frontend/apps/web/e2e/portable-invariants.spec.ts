@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openNodeSqlDatabase } from '@gainratio/browser/sql/node';
 import { openBackup } from '../../../packages/store/src/backupSealing';
+import { fillDate, shownDate } from '../scripts/birthDateFields.mjs';
 
 import {
   test,
@@ -270,7 +271,7 @@ async function rectify(page: Page, profileId: string): Promise<void> {
   await openRectifyEvents(page, profileId);
   await page.locator('button').filter({ hasText: /add event/i }).click();
   const row = page.getByTestId('event-row').last();
-  await row.locator('input[type="date"]').fill('2018-09-10');
+  await fillDate(row, '2018-09-10');
   await row.locator('select[aria-label="Category"]').selectOption({ value: 'relocation' });
   await page.getByTestId('event-summary-input').last().fill(EVENT_SUMMARY);
   await page.locator('button').filter({ hasText: /find my rising sign/i }).click();
@@ -488,7 +489,7 @@ test('onboarding retains captured events with a late observer', async ({ browser
   await expect(a.page.getByTestId('event-summary-input')).toHaveValue('I got married on 2015-06-20');
   const row = a.page.getByTestId('event-row');
   await expect(row).toHaveCount(1);
-  await expect(row.locator('input[type="date"]')).toHaveValue('2015-06-20');
+  await expect.poll(() => shownDate(row)).toBe('2015-06-20');
   await expect(row.getByRole('combobox', { name: 'Category', exact: true })).toHaveValue('marriage');
   await expect(row.getByRole('combobox', { name: 'Date precision', exact: true })).toHaveValue('exact');
   expect(a.llmCalls, 'onboarding event extraction stays on device without AI').toEqual([]);
