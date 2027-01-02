@@ -67,6 +67,10 @@ vi.mock('../../components/features/dashboard', () => ({
   ReadingGrounding: () => null,
 }));
 
+// The page loads the chat panel's code in the background. Loading it for real
+// stops whichever test is running for a second or more on a busy machine.
+vi.mock('../../components/features/chat/FloatingChatPanel', () => ({ default: () => null }));
+
 import { downloadReportPdf } from '../../lib/downloadReportPdf';
 import { readLocalPrimaryChart } from '../../lib/localChartRead';
 import DashboardPage from '../Dashboard';
