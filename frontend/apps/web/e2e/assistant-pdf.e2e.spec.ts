@@ -44,7 +44,7 @@ const FILE_NAME_WITH_BIRTH_DETAILS = 'almamesh-for-ai-cancer-rising-pisces-moon-
 const FOOTER = { footerNote: 'AlmaMesh · Birth chart for an AI assistant', footerFromPage: 1 };
 
 /** A made-up person with a made-up birth, and every way the two could show up in a file. */
-const PERSON: Native = { name: 'Mira Example', date: '03141994', time: '0320', meridiem: 'p', city: 'Mumbai' };
+const PERSON: Native = { name: 'Mira Example', birthDay: '1994-03-14', time: '0320', meridiem: 'p', city: 'Mumbai' };
 const BIRTH_DETAILS = [
   'Name: Mira Example',
   'Birth date: 1994-03-14',
