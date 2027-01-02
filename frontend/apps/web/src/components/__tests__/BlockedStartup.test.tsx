@@ -38,13 +38,10 @@ import i18n from '../../i18n/config';
 import { PUBLIC_ROUTE_PATHS } from '../../seo/routeHead';
 import { BlockedStartup } from '../BlockedStartup';
 
-function renderAt(path: string): void {
+/** Opens an address and waits for the parts of the page that load later, however long they take. */
+async function open(path: string): Promise<void> {
   window.history.replaceState({}, '', path);
   render(<BlockedStartup />);
-}
-
-/** Every lazy part of the page has loaded, so "it is not there" means something. */
-async function settle(): Promise<void> {
   await act(() => vi.dynamicImportSettled());
 }
 
@@ -58,30 +55,29 @@ describe.each(FAILURES)('BlockedStartup while storage is $persistence', ({ persi
   beforeEach(() => { store.persistence = persistence; });
 
   it.each(PUBLIC_ROUTE_PATHS)('shows the page at %s', async (path) => {
-    renderAt(path);
-    expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
+    await open(path);
+    expect(screen.getByRole('heading', { level: 1 })).toBeTruthy();
     expect(screen.queryByTestId('storage-blocked-notice')).toBeNull();
     expect(screen.getByTestId('update-banner-mounted')).toBeTruthy();
   });
 
   it.each(['/onboarding', '/dashboard', '/settings/data'])('says what is wrong at %s', async (path) => {
-    renderAt(path);
-    const notice = await screen.findByTestId('storage-blocked-notice');
+    await open(path);
+    const notice = screen.getByTestId('storage-blocked-notice');
     expect(notice.getAttribute('data-reason')).toBe(reason);
     expect(screen.getByTestId('update-banner-mounted')).toBeTruthy();
   });
 
   it('says what is wrong once the visitor starts a chart', async () => {
-    renderAt('/');
-    fireEvent.click(await screen.findByTestId('hero-cta'));
+    await open('/');
+    fireEvent.click(screen.getByTestId('hero-cta'));
     expect(await screen.findByTestId('storage-blocked-notice')).toBeTruthy();
     expect(window.location.pathname).toBe('/onboarding');
   });
 
   it('does not offer to restore a backup that could not be saved', async () => {
-    renderAt('/');
-    await screen.findByTestId('hero-cta');
-    await settle();
+    await open('/');
+    expect(screen.getByTestId('hero-cta')).toBeTruthy();
     expect(screen.queryByTestId('first-run-restore')).toBeNull();
   });
 });
@@ -89,8 +85,8 @@ describe.each(FAILURES)('BlockedStartup while storage is $persistence', ({ persi
 describe('the home page when the saved data cannot be opened', () => {
   it('says so above the page and offers to refresh it', async () => {
     store.persistence = 'unavailable';
-    renderAt('/');
-    expect(await screen.findByTestId('hero-cta')).toBeTruthy();
+    await open('/');
+    expect(screen.getByTestId('hero-cta')).toBeTruthy();
     const notice = screen.getByRole('alert');
     expect(notice.textContent).toContain(i18n.t('storage_unavailable.title'));
 
@@ -102,16 +98,16 @@ describe('the home page when the saved data cannot be opened', () => {
 
   it('says nothing about saved data while the browser blocks storage', async () => {
     store.persistence = 'blocked';
-    renderAt('/');
-    expect(await screen.findByTestId('hero-cta')).toBeTruthy();
+    await open('/');
+    expect(screen.getByTestId('hero-cta')).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
   });
 });
 
 describe('BlockedStartup', () => {
   it('changes the language of the page', async () => {
-    renderAt('/');
-    fireEvent.change(await screen.findByTestId('landing-language-select'), { target: { value: 'hi' } });
+    await open('/');
+    fireEvent.change(screen.getByTestId('landing-language-select'), { target: { value: 'hi' } });
     await waitFor(() => expect(document.documentElement.lang).toBe('hi'));
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/[\u0900-\u097F]/);
   });

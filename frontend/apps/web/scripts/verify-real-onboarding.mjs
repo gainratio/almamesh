@@ -131,18 +131,15 @@ async function main() {
   // ---- Step 5: birth time (MUI X v8 TimePicker sections) + confidence ----
   await page.waitForSelector('[data-testid="birth-time-input"]', { timeout: 15_000 })
   await driveSectionField(page, 'birth-time-input', REF.time, REF.meridiem)
-  // 'exact' confidence → the flow routes to /dashboard (not /rectify).
+  // 'exact' confidence → no life-events step, and the flow routes to
+  // /dashboard (not /rectify).
   await page.getByTestId('confidence-option-exact').click()
   await page.waitForSelector('[data-testid="next-button"]:not([disabled])', { timeout: 10_000 })
   record('4 — birth time committed via section spinbuttons + confidence=exact', true, `${REF.time}${REF.meridiem}`)
   await shot(page, '04-time.png')
   await page.getByTestId('next-button').click()
 
-  // ---- Step 6: life events → skip ----
-  await page.waitForSelector('[data-testid="skip-life-events-button"]', { timeout: 15_000 })
-  await page.getByTestId('skip-life-events-button').click()
-
-  // ---- Step 7: generating → REAL engine bootstrap + compute ----
+  // ---- Step 6: generating → REAL engine bootstrap + compute ----
   // Success navigates to /dashboard; a bootstrap/compute failure surfaces the
   // recovery card (retry/reset). Race the two so a failure fails FAST with the
   // on-screen error instead of hanging to the timeout.
@@ -152,7 +149,7 @@ async function main() {
   const outcome = await Promise.race([
     passOnboardingAiStep(page, { timeout: 180_000 }).then((via) => {
       // No AI is set up in this fresh profile, so the AI step must show first.
-      record('5a — no AI set up: the onboarding AI step shows, and "Not now" reaches /dashboard', via === 'ai-step', `via=${via}`)
+      record('5a — no AI set up: the onboarding AI step shows, and "See my chart" reaches /dashboard', via === 'ai-step', `via=${via}`)
       return 'dashboard'
     }),
     page
@@ -171,7 +168,7 @@ async function main() {
     return finish(browser)
   }
 
-  // ---- Step 8: dashboard renders a real chart ----
+  // ---- Step 7: dashboard renders a real chart ----
   await page.waitForSelector('[data-testid="identity-strip"]', { timeout: 30_000 })
   const hasChartViz = await page.locator('[data-testid="chart-visualization"]').count()
   const stripText = (await page.locator('[data-testid="identity-strip"]').innerText())

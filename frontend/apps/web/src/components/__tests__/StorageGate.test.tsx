@@ -118,13 +118,12 @@ describe('StorageGate blocks the app when on-device storage is refused', () => {
     expect(screen.queryByTestId('ephemeral-storage-notice')).toBeNull();
   });
 
-  it('says plainly that AlmaMesh needs permission and cannot run without it', () => {
+  it('says plainly that AlmaMesh needs permission, and what you cannot do without it', () => {
     store.persistence = 'blocked';
     renderGate();
-    const notice = screen.getByTestId('storage-blocked-notice');
-    expect(notice.textContent).toContain(
-      "AlmaMesh needs permission to store data on this device so SQLite can save your chart. Until you allow it, AlmaMesh (including Import and Export) can't run.",
-    );
+    const notice = screen.getByTestId('storage-blocked-notice').textContent;
+    expect(notice).toMatch(/needs permission to store data on this device/i);
+    expect(notice).toMatch(/can't make a chart or open a backup/i);
   });
 
   it('never claims AlmaMesh uses cookies or can open browser settings', () => {
@@ -219,7 +218,7 @@ describe('StorageGate lets the user fix it', () => {
   // visitor has allowed storage. Only a reload can tell "still blocked" apart
   // from "allowed by now".
   it.each(['storage-check-again-button', 'storage-allow-button'])(
-    'reloads once when storage is still refused, then says "Still blocked" (%s)',
+    'reloads once when storage is still refused, then says it is still blocked (%s)',
     async (button) => {
       const reload = stubReload();
       store.persistence = 'blocked';
@@ -233,7 +232,7 @@ describe('StorageGate lets the user fix it', () => {
       beforeReload.unmount();
       renderGate();
       const result = screen.getByTestId('storage-still-blocked');
-      expect(result.textContent).toContain('Still blocked');
+      expect(result.textContent).toContain('still blocking it');
       expect(document.activeElement).toBe(result);
       expect(reload).toHaveBeenCalledOnce();
     },
@@ -253,7 +252,7 @@ describe('StorageGate lets the user fix it', () => {
 
   // A recheck that finds storage allowed while SQLite is still opening resolves
   // 'pending'. That is not "still blocked": if a later open is refused again,
-  // the screen must come back without a stale "Still blocked" from this check.
+  // the screen must come back without a stale "still blocking it" from this check.
   it('a recheck that resolves pending is not reported as still blocked', async () => {
     store.persistence = 'blocked';
     store.nextOnCheck = 'pending';
@@ -315,7 +314,7 @@ describe('StorageGate when SQLite cannot run at all', () => {
     renderGate();
     const notice = screen.getByTestId('storage-blocked-notice');
     expect(notice.getAttribute('data-reason')).toBe('database-unavailable');
-    expect(notice.textContent).toContain('cannot access its on-device database');
+    expect(notice.textContent).toContain("can't open your saved data");
     expect(screen.queryByTestId('storage-steps')).toBeNull();
     expect(screen.queryByText('dashboard chart')).toBeNull();
   });

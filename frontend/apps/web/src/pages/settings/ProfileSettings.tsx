@@ -831,7 +831,11 @@ export default function ProfileSettings() {
             onChange={(loc) => handleFieldChange('birth_location', loc)}
             placeholder={t('settings:profile.location_placeholder')}
           />
-          <p className="text-text-muted text-xs mt-2">{t('settings:profile.location_hint')}</p>
+          <p className="text-text-muted text-xs mt-2">
+            {currentDetails.location?.timezone
+              ? t('settings:profile.location_zone', { zone: currentDetails.location.timezone })
+              : t('settings:profile.location_hint')}
+          </p>
           {currentDetails.location && !currentDetails.location.timezone && (
             <p
               role="status"

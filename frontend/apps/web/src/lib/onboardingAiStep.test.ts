@@ -2,13 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   AI_SETUP_REQUIRED_IN_ONBOARDING,
   ONBOARDING_AI_PATH,
+  cameFromSetup,
   nextAfterRectify,
   routeAfterChart,
 } from './onboardingAiStep';
 
 describe('onboarding AI step routing', () => {
   it('ships skippable: the "AI is mandatory" flag defaults to off', () => {
-    // Pinned to the literal the product promise makes today ("Not now" is shown).
+    // Pinned to the literal the product promise makes today ("See my chart" is shown).
     expect(AI_SETUP_REQUIRED_IN_ONBOARDING).toBe(false);
   });
 
@@ -22,6 +23,13 @@ describe('onboarding AI step routing', () => {
 
   it('skips the AI step when AI is already set up', () => {
     expect(routeAfterChart(true)).toBe('/dashboard');
+  });
+
+  it('knows when setup opened the birth-time check, with or without AI connected', () => {
+    expect(cameFromSetup({ next: '/onboarding/ai' })).toBe(true);
+    expect(cameFromSetup({ next: '/dashboard' })).toBe(true);
+    expect(cameFromSetup(null)).toBe(false);
+    expect(cameFromSetup({})).toBe(false);
   });
 
   it('rectify follows the onboarding hint when it came from onboarding', () => {

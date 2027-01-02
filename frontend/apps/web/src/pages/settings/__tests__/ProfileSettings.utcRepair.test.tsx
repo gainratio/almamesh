@@ -140,6 +140,7 @@ describe('ProfileSettings — repair a chart saved with the old UTC fallback', (
     renderPage();
     fireEvent.click(await screen.findByRole('button', { name: /Use Asia\/Kolkata/ }));
     await waitFor(() => expect(screen.queryByTestId('utc-zone-repair')).toBeNull());
+    expect(screen.getByText('Time zone: Asia/Kolkata')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Confirm & Regenerate' }));
     await waitFor(() => expect(emitted).toHaveLength(1));

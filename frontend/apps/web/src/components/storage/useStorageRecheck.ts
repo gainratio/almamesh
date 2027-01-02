@@ -24,7 +24,7 @@ function checkedBeforeReload(): boolean {
 
 /**
  * Chromium keeps refusing until the page is loaded again, also after the visitor
- * has allowed storage. The new page opens the app, or says "Still blocked".
+ * has allowed storage. The new page opens the app, or says that it is still blocked.
  */
 function checkWithReload(): void {
   window.history.replaceState({ ...window.history.state, [CHECKED_KEY]: true }, '');

@@ -3,7 +3,7 @@
  * with full key-tree parity (en authoritative), and the on-device AI tier copy
  * has been removed everywhere it once appeared:
  *   - settings `ai.*` + `tiers.*` blocks: identical key trees ×3, new keys present
- *   - rectify `chat.gated_note`: reworded to "needs an AI model" (no on-device tier)
+ *   - rectify `chat.gated_note`: says to connect an AI first (no on-device tier)
  *   - dashboard "Connect an AI model" card: present ×3, no on-device AI option line
  *   - landing "Bring your own AI" body: states the no-AI default ×3
  */
@@ -60,13 +60,13 @@ describe('AI settings locale parity', () => {
     expect(en).not.toContain('cloud_badge');
   });
 
-  it('rectify gate copy reworded to "needs an AI model", no on-device tier ×3', () => {
+  it('rectify gate copy says to connect an AI first, no on-device tier ×3', () => {
     const notes = [enRectify, esRectify, ptRectify].map(
       (c) => ((c as Catalog).chat as Catalog).gated_note as string,
     );
-    expect(notes[0]).toMatch(/needs an AI model/);
-    expect(notes[1]).toMatch(/necesita un modelo de IA/);
-    expect(notes[2]).toMatch(/precisa de um modelo de IA/);
+    expect(notes[0]).toMatch(/first connect one in AI settings/);
+    expect(notes[1]).toMatch(/primero conecta una en los ajustes de IA/);
+    expect(notes[2]).toMatch(/primeiro conecte uma nas configurações de IA/);
     // The deleted on-device AI tier is no longer named as an option.
     expect(notes[0]).not.toMatch(/on-device AI/i);
     expect(notes[1]).not.toMatch(/IA en el dispositivo/i);
@@ -89,15 +89,15 @@ describe('AI settings locale parity', () => {
     ).toMatch(/calculated on-device/i);
   });
 
-  it('landing "Bring your own AI" body states the no-AI default ×3', () => {
+  it('landing "Add AI if you want it" body says AI is off until turned on ×3', () => {
     const bodies = [enLanding, esLanding, ptLanding].map((c) => {
       const features = (c as Catalog).features as Catalog;
       const items = features.items as Array<{ body: string }>;
       return items[1].body;
     });
-    expect(bodies[0]).toMatch(/Default: no AI/);
-    expect(bodies[1]).toMatch(/Por defecto: sin IA/);
-    expect(bodies[2]).toMatch(/Por padrão: sem IA/);
+    expect(bodies[0]).toMatch(/AI is off until you turn it on/);
+    expect(bodies[1]).toMatch(/La IA está apagada hasta que la actives/);
+    expect(bodies[2]).toMatch(/A IA fica desligada até você ativar/);
     // No on-device narration option remains.
     expect(bodies[0]).not.toMatch(/on-device/i);
   });

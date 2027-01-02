@@ -8,10 +8,8 @@ interface HowStep {
 
 /**
  * HOW it works — three honest steps (enter details → compute locally → explore),
- * closed by two load-bearing data notes: the zero-egress note (the chart engine
- * makes no network calls; the optional AI only narrates) and the portability
- * note (no server copy means you export + carry your own data across devices —
- * the flip side of the no-centralization promise).
+ * closed by two notes on the visitor's data: what goes over the internet, and how
+ * to move a chart to another device when no server holds a copy of it.
  */
 export function HowItWorksSection(): ReactElement {
   const { t } = useTranslation('landing');
@@ -20,7 +18,7 @@ export function HowItWorksSection(): ReactElement {
   return (
     <section className="relative mx-auto w-full max-w-6xl px-5 py-24 md:px-8" aria-labelledby="how-title">
       <div className="mb-14 max-w-2xl">
-        <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">04 — The flow</p>
+        <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">04</p>
         <h2
           id="how-title"
           className="font-display text-3xl font-light leading-tight text-text-primary sm:text-4xl"
