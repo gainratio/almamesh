@@ -64,6 +64,16 @@ All notable changes to AlmaMesh are documented here. Format follows
   network code yet.
 
 ### Fixed
+- **The birth date is asked as day, month and year, and the month is a word.** The old
+  box put the month first in every language. Someone in India, Spain or Brazil who
+  typed 10/03/1972 for 10 March got a chart for 3 October, and nothing on the page
+  said so. If you cleared the date or typed half of it, the last one stayed in use.
+  Now there are three plain fields, you pick the month by name, and only a whole,
+  real date counts. The birth-time step shows the date in words before the chart is
+  made, and the report says it the same way. Settings has the same fields. It saves
+  nothing while the date is not right, and says in one sentence what is missing. What
+  you typed for one person is no longer in the form of the next one, in Settings or in
+  setup.
 - **Pages about privacy match what the app does.** The privacy page no longer
   describes a Google Drive backup that almamesh.com does not offer, and it lists
   everything AI chat sends. The calculator pages no longer say that nothing is

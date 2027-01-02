@@ -1,9 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useLanguageStore } from '@almamesh/store';
 import {
   activeLocale,
+  birthDateLocale,
   formatBirthDateForDisplay,
   formatBirthTimeForDisplay,
+  formatCalendarDate,
   formatDisplayDate,
   formatDisplayTime,
   localeForLanguage,
@@ -13,6 +15,7 @@ import {
 // changes the language must restore 'en' so the en-US assertions below hold.
 afterEach(() => {
   useLanguageStore.setState({ language: 'en' });
+  vi.restoreAllMocks();
 });
 
 describe('localeForLanguage', () => {
@@ -37,40 +40,80 @@ describe('activeLocale', () => {
   });
 });
 
+describe('birthDateLocale', () => {
+  it.each([
+    ['es', 'es-ES'],
+    ['pt', 'pt-BR'],
+    ['hi', 'hi-IN'],
+  ] as const)('an app in %s puts the day first, even in an American browser', (language, locale) => {
+    expect(birthDateLocale(language, 'en-US')).toBe(locale);
+  });
+
+  it.each(['en-US', 'en', 'es-US', 'en-CA', 'fr-CA', 'en-PH', 'fil'])(
+    'English in a browser set to %s puts the month first',
+    (browser) => expect(birthDateLocale('en', browser)).toBe('en-US'),
+  );
+
+  it.each([
+    ...['en-IN', 'hi-IN', 'kn', 'kn-IN', 'ml-IN', 'pa-IN', 'ta-IN'],
+    ...['en-NP', 'en-LK', 'en-BD', 'en-GB', 'en-AU', 'en-ZA', 'fr-FR', 'es-MX', 'pt-BR'],
+  ])('English in a browser set to %s puts the day first', (browser) =>
+    expect(birthDateLocale('en', browser)).toBe('en-GB'),
+  );
+
+  it('copes with a browser language Intl refuses to read', () => {
+    // Headless Chromium on Linux really reports this.
+    expect(birthDateLocale('en', 'en-US@posix')).toBe('en-US');
+  });
+});
+
 describe('formatBirthDateForDisplay', () => {
+  function inLanguage(language: 'en' | 'es' | 'pt' | 'hi', browser = 'en-US'): void {
+    useLanguageStore.setState({ language });
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue(browser);
+  }
+
+  it('says the month as a word, so 10 March cannot be read as 3 October', () => {
+    inLanguage('en', 'en-IN');
+    expect(formatBirthDateForDisplay('1972-03-10')).toBe('10 March 1972');
+    inLanguage('en', 'en-US');
+    expect(formatBirthDateForDisplay('1972-03-10')).toBe('March 10, 1972');
+  });
+
+  it('uses the month names of the app language', () => {
+    inLanguage('es');
+    expect(formatBirthDateForDisplay('1972-03-10')).toBe('10 de marzo de 1972');
+    inLanguage('pt');
+    expect(formatBirthDateForDisplay('1972-03-10')).toBe('10 de março de 1972');
+    inLanguage('hi');
+    expect(formatBirthDateForDisplay('1972-03-10')).toMatch(/^10 मार्च,? 1972$/);
+  });
+
   it('keeps the birth-local date for an IST 06:44 birth regardless of browser tz', () => {
     // birth_datetime_local as written by toBirthData(): tz-naive wall clock
-    expect(formatBirthDateForDisplay('1988-08-08T06:44:00')).toBe('08/08/1988');
+    expect(formatBirthDateForDisplay('1988-08-08T06:44:00')).toBe('August 8, 1988');
   });
 
+  it('gives back text that is not a date unchanged', () => {
+    expect(formatBirthDateForDisplay('unknown')).toBe('unknown');
+  });
+});
+
+describe('formatCalendarDate', () => {
   it('does not roll a date-only string back through UTC', () => {
-    expect(formatBirthDateForDisplay('1988-08-08')).toBe('08/08/1988');
+    expect(formatCalendarDate('1988-08-08')).toBe('08/08/1988');
   });
 
-  it('never silently rolls the calendar date back a day', () => {
+  it('keeps the calendar day of a tz-naive wall clock', () => {
     // defensive: even if a legacy chart stored a Z-instant, never silently roll back
-    expect(formatBirthDateForDisplay('1988-08-08T06:44:00')).not.toBe('08/07/1988');
+    expect(formatCalendarDate('1988-08-08T06:44:00')).toBe('08/08/1988');
   });
 
-  it('renders es-ES in day/month/year order while preserving the tz-naive date', () => {
-    useLanguageStore.setState({ language: 'es' });
-    // es-ES numeric date = DD/MM/YYYY; Aug 8 must stay 08/08 (never roll to 07).
-    expect(formatBirthDateForDisplay('1988-08-08T06:44:00')).toBe('08/08/1988');
-  });
-
-  it('renders pt-BR in day/month/year order while preserving the tz-naive date', () => {
-    useLanguageStore.setState({ language: 'pt' });
-    expect(formatBirthDateForDisplay('1988-08-08T06:44:00')).toBe('08/08/1988');
-  });
-
-  it('preserves the day even at the western-tz rollover boundary in every locale', () => {
-    for (const lang of ['en', 'es', 'pt', 'hi'] as const) {
-      useLanguageStore.setState({ language: lang });
-      // a date-only string must surface "08" (Aug 8) in the output, never "07".
-      const out = formatBirthDateForDisplay('1988-08-08');
-      expect(out).toContain('08');
-      expect(out).not.toContain('07');
-      expect(out).toContain('1988');
+  it('follows the day/month/year order of the app language', () => {
+    for (const language of ['es', 'pt', 'hi'] as const) {
+      useLanguageStore.setState({ language });
+      const [day, month, year] = formatCalendarDate('1988-08-07').split('/').map(Number);
+      expect([day, month, year]).toEqual([7, 8, 1988]);
     }
   });
 });

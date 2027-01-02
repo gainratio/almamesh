@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  readDateFields,
   requestRegeneration,
   UNKNOWN_TIME_CLOCK,
   type BirthMeta,
@@ -19,11 +20,11 @@ import { LocationSearch, type LocationResult } from "../components/shared/Locati
 import { Logo } from "../components/ui/Logo";
 import { RestoreFromBackup } from "../components/features/backup/RestoreFromBackup";
 import { useOnboardingStatus } from "../hooks/useOnboardingStatus";
-import { BirthDatePicker } from "../components/BirthDatePicker";
+import { BirthDateFields } from "../components/BirthDateFields";
 import { EngineBootProgress } from "../components/EngineBootProgress";
 import { TimePicker } from "../components/TimePicker";
 import { LocalTimeCheck } from "../components/shared/LocalTimeCheck";
-import { formatLocalDate } from "../lib/dates";
+import { formatBirthDateForDisplay } from "../lib/dates";
 import { useOnboardingStore } from "../stores/onboarding";
 import { getUserFriendlyError, getEngineWarmingMessage } from "../lib/errors";
 import { resolveReadyEngine } from "../lib/resolveReadyEngine";
@@ -255,6 +256,8 @@ export default function OnboardingPage() {
   // whose birth time is exact never sees it.
   const steps = data.timeConfidence === "exact" ? allSteps.slice(0, -1) : allSteps;
 
+  const birthDay = readDateFields(data.birthDate).isoDay;
+
   const currentStepIndex = STEP_KEYS.indexOf(currentStepKey);
   const progressPercent = ((currentStepIndex + 1) / steps.length) * 100;
 
@@ -278,16 +281,6 @@ export default function OnboardingPage() {
   // Handle form value changes
   const handleNameChange = (value: string) => {
     setName(value);
-  };
-
-  const handleBirthDatePickerChange = (date: Date | null) => {
-    // BirthDatePicker buffers in-progress edits internally and only emits
-    // complete, in-range dates — incomplete edits (including cleared
-    // sections) never reach this handler. The null guard is defensive: the
-    // store setter is non-null and canProceed gates Continue on birthDate.
-    if (date) {
-      setBirthDate(date);
-    }
   };
 
   const handleBirthTimeChange = (value: string) => {
@@ -758,12 +751,13 @@ export default function OnboardingPage() {
               <h2 className="text-2xl font-bold text-text-primary mb-2">{t("birth_date.title")}</h2>
               <p className="text-text-secondary">{t("birth_date.subtitle")}</p>
             </div>
-            <div data-testid="birth-date-input">
-              <BirthDatePicker
-                value={data.birthDate}
-                onChange={handleBirthDatePickerChange}
-              />
-            </div>
+            <BirthDateFields
+              legend={t("steps.birth_date")}
+              legendClassName="sr-only"
+              boxClassName="px-3 py-4 text-lg"
+              fields={data.birthDate}
+              onChange={setBirthDate}
+            />
           </div>
         );
 
@@ -775,10 +769,14 @@ export default function OnboardingPage() {
               <p className="text-text-secondary">{t("birth_time.subtitle")}</p>
             </div>
 
-            {/* Location & Timezone Summary */}
+            {/* The date, place and timezone this time belongs to, to check before the chart is made */}
             {data.city && (
-              <div className="bg-background-tertiary border border-ui-border rounded-lg p-4">
-                <div className="flex items-center justify-between">
+              <div data-testid="birth-summary" className="bg-background-tertiary border border-ui-border rounded-lg p-4 space-y-3">
+                <div>
+                  <p className="text-text-muted text-xs uppercase tracking-wide mb-1">{t("steps.birth_date")}</p>
+                  <p className="text-text-primary font-medium">{formatBirthDateForDisplay(birthDay)}</p>
+                </div>
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-text-muted text-xs uppercase tracking-wide mb-1">{t("birth_time.location_label")}</p>
                     <p className="text-text-primary font-medium">
@@ -804,9 +802,9 @@ export default function OnboardingPage() {
 
             {/* Daylight-saving edges: a gap time is refused, a repeated hour
                 needs the user's choice. Next stays disabled until resolved. */}
-            {data.birthDate && data.timezone && (
+            {data.timezone && (
               <LocalTimeCheck
-                date={formatLocalDate(data.birthDate)}
+                date={birthDay}
                 time={data.timeConfidence === "unknown" ? UNKNOWN_TIME_CLOCK : data.birthTime}
                 timeZone={data.timezone}
                 fold={data.dstFold}

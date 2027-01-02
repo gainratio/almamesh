@@ -87,7 +87,6 @@
     "regeneration_required_description": "Cambiar la fecha, la hora o el lugar de nacimiento vuelve a calcular tu carta en el dispositivo.",
     "save_changes": "Guardar cambios",
     "name_required": "El nombre es obligatorio",
-    "birth_date_required": "La fecha de nacimiento es obligatoria",
     "birth_time_required": "La hora de nacimiento es obligatoria",
     "birth_location_required": "El lugar de nacimiento es obligatorio",
     "update_failed": "No se pudieron actualizar los datos de nacimiento",

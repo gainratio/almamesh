@@ -7,6 +7,7 @@
  * exit-gate hooks).
  */
 import { expect, type APIRequestContext, type BrowserContext, type Page, type Request, type Worker } from '@playwright/test';
+import { fillBirthDate } from '../../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../../scripts/onboardingAiStep.mjs';
 
 /**
@@ -74,11 +75,22 @@ async function typeSections(page: Page, testId: string, digits: string, trailing
   if (trailing) await page.keyboard.type(trailing, { delay: 50 });
 }
 
+/**
+ * Releases up to 2026-12 had one date box with sections, not three fields. The two checks
+ * named at `skipLifeEventsIfAsked` still drive one.
+ */
+export async function enterBirthDate(page: Page): Promise<void> {
+  const date = page.getByTestId('birth-date-input');
+  await date.waitFor();
+  if ((await date.locator('[role="spinbutton"]').count()) > 0) await typeSections(page, 'birth-date-input', '08081988');
+  else await fillBirthDate(page, '1988-08-08');
+}
+
 /** The real, hook-free onboarding: name, date, city, and an exact birth time. */
 export async function generateChart(page: Page): Promise<void> {
   await page.getByTestId('name-input').fill('Reference Native');
   await page.getByTestId('next-button').click();
-  await typeSections(page, 'birth-date-input', '08081988');
+  await enterBirthDate(page);
   await page.getByTestId('next-button').click();
   await page.getByTestId('location-search-input').fill('Bengaluru');
   await page.locator('[role="option"]').first().click();

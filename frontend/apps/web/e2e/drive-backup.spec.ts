@@ -18,7 +18,7 @@ import {
 
 const PERSON: Native = {
   name: 'Drive Priya',
-  date: '08081988',
+  birthDay: '1988-08-08',
   time: '0644',
   meridiem: 'a',
   city: 'Bengaluru',

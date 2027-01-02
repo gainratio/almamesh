@@ -10,18 +10,8 @@ import { create, StateCreator } from 'zustand';
 import type { TimeConfidence } from '@almamesh/constants';
 import { safeError } from '@almamesh/shared-types';
 import { type DstFold, resolveLocalTime } from './adapters/localBirthTime';
-
-/**
- * Format a Date as YYYY-MM-DD in LOCAL timezone (not UTC)
- * IMPORTANT: Do NOT use toISOString().split('T')[0] as it converts to UTC
- * which can shift dates by a day depending on timezone
- */
-function formatLocalDate(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
+import { type DateFields, fieldsOf, readDateFields } from './dateFields';
+import { useProfilesStore } from './profiles';
 
 /**
  * Callback type for saving onboarding progress after each step.
@@ -45,9 +35,10 @@ function effectiveClock(data: OnboardingData): string {
 
 function localTimeStatusOf(data: OnboardingData): LocalTimeStatus {
   const clock = effectiveClock(data);
-  if (!data.birthDate || clock.length < 4 || !data.timezone) return 'incomplete';
+  const { isoDay } = readDateFields(data.birthDate);
+  if (!isoDay || clock.length < 4 || !data.timezone) return 'incomplete';
   try {
-    return resolveLocalTime(formatLocalDate(data.birthDate), clock, data.timezone).kind;
+    return resolveLocalTime(isoDay, clock, data.timezone).kind;
   } catch {
     return 'incomplete'; // malformed clock or unknown zone: other checks own that
   }
@@ -63,7 +54,7 @@ export interface OnboardingData {
   name: string;
 
   // Step 2: Birth Date
-  birthDate: Date | null;
+  birthDate: DateFields; // as typed: read the day with `readDateFields`
 
   // Step 3: Birth Time
   birthTime: string; // HH:MM format
@@ -110,7 +101,7 @@ export interface OnboardingStore {
 
   // Data updates with optional save
   setName: (name: string) => void;
-  setBirthDate: (date: Date) => void;
+  setBirthDate: (fields: DateFields) => void;
   setBirthTime: (time: string, confidence: TimeConfidence) => void;
   setDstFold: (fold: DstFold) => void;
   /** Whether the entered local time maps to one, zero or two instants. */
@@ -151,7 +142,7 @@ export interface OnboardingStore {
 
 const initialData: OnboardingData = {
   name: '',
-  birthDate: null,
+  birthDate: fieldsOf(''),
   birthTime: '',
   timeConfidence: 'exact',
   city: '',
@@ -209,9 +200,9 @@ export const onboardingStoreCreator: StateCreator<OnboardingStore> = (set, get) 
     }));
   },
 
-  setBirthDate: (date: Date) => {
+  setBirthDate: (fields: DateFields) => {
     set((state) => ({
-      data: { ...state.data, birthDate: date, dstFold: undefined },
+      data: { ...state.data, birthDate: fields, dstFold: undefined },
       error: null,
     }));
   },
@@ -316,7 +307,7 @@ export const onboardingStoreCreator: StateCreator<OnboardingStore> = (set, get) 
       case 1:
         return data.name.trim().length >= 1;
       case 2:
-        return data.birthDate !== null;
+        return readDateFields(data.birthDate).problem === null;
       case 3:
         return data.city.trim().length >= 1;
       case 4:
@@ -335,13 +326,11 @@ export const onboardingStoreCreator: StateCreator<OnboardingStore> = (set, get) 
 
   getFormattedBirthData: () => {
     const { data } = get();
+    const { isoDay } = readDateFields(data.birthDate);
 
-    if (!data.birthDate || !data.latitude || !data.longitude) {
+    if (!isoDay || !data.latitude || !data.longitude) {
       return null;
     }
-
-    // Format date as YYYY-MM-DD in local timezone
-    const date = formatLocalDate(data.birthDate);
 
     // Unknown -> noon, exactly as the confidence note promises; a time typed
     // before switching to "unknown" is never sent.
@@ -353,7 +342,7 @@ export const onboardingStoreCreator: StateCreator<OnboardingStore> = (set, get) 
 
     return {
       name: data.name,
-      date,
+      date: isoDay,
       time,
       latitude: data.latitude,
       longitude: data.longitude,
@@ -371,3 +360,13 @@ export const onboardingStoreCreator: StateCreator<OnboardingStore> = (set, get) 
  * Onboarding status is fetched from API endpoint.
  */
 export const useOnboardingStore = create<OnboardingStore>()(onboardingStoreCreator);
+
+/**
+ * Setup belongs to the person it was typed for, so it starts over when another person takes
+ * over. Two changes of the active person are not that: the people on this device being read
+ * from the disk, and the first person being created, out of this setup, while their chart is made.
+ */
+useProfilesStore.subscribe((now, before) => {
+  const { isLoading: makingChart, reset } = useOnboardingStore.getState();
+  if (before.hydrated && !makingChart && now.activeProfileId !== before.activeProfileId) reset();
+});

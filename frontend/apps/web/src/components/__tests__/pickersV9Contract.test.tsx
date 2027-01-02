@@ -1,5 +1,5 @@
 /**
- * MUI X Date Pickers v9 contract for both onboarding pickers.
+ * MUI X Date Pickers v9 contract for the birth-time box.
  *
  * v9 renders a sectioned (contenteditable) field, not an <input>. Two v8-era
  * props are therefore dead: `textField.placeholder` leaked onto the root div as
@@ -11,7 +11,6 @@ import '../../i18n/config';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from '@testing-library/react';
 
-import { BirthDatePicker } from '../BirthDatePicker';
 import { TimePicker } from '../TimePicker';
 
 let errorSpy: ReturnType<typeof vi.spyOn>;
@@ -29,23 +28,22 @@ function sectionTexts(container: HTMLElement): string[] {
   );
 }
 
-describe.each([
-  ['BirthDatePicker', () => <BirthDatePicker value={null} onChange={() => {}} />, ['MM', 'DD', 'YYYY']],
-  ['TimePicker', () => <TimePicker value="" onChange={() => {}} />, ['hh', 'mm', 'aa']],
-])('%s on MUI X v9', (_name, ui, sections) => {
+const emptyTimePicker = () => render(<TimePicker value="" onChange={() => {}} />);
+
+describe('TimePicker on MUI X v9', () => {
   it('logs no MUI X prop warnings or React unknown-attribute errors', () => {
-    render(ui());
+    emptyTimePicker();
     const logged = [...errorSpy.mock.calls, ...warnSpy.mock.calls].flat().join('\n');
     expect(logged).not.toMatch(/MUI X|no longer supported|unknown|React does not recognize/i);
   });
 
   it('does not leak a placeholder attribute onto the field root', () => {
-    const { container } = render(ui());
+    const { container } = emptyTimePicker();
     expect(container.querySelector('[placeholder]')).toBeNull();
   });
 
   it('shows the empty-section placeholders', () => {
-    const { container } = render(ui());
-    expect(sectionTexts(container)).toEqual(sections);
+    const { container } = emptyTimePicker();
+    expect(sectionTexts(container)).toEqual(['hh', 'mm', 'aa']);
   });
 });
