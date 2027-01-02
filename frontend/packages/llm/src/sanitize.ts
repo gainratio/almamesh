@@ -12,9 +12,10 @@
 //     pratyantar_sequence) crosses at MONTH precision ("YYYY-MM" — the same
 //     granularity as the predictive contexts) and ONLY for non-past periods,
 //     so birth-adjacent calendar dates still never leak.
-//   - Keep all astrological content: planets, signs, houses, lagna, yogas.
+//   - Keep all astrological content: planets, signs, houses, lagna, and what each
+//     yoga is, why it is here and what weakens it (`SanitizedYoga`).
 //
-// Anything not explicitly relativized is passed through structurally unchanged.
+// Anything else is passed through structurally unchanged.
 
 import type {
   DashaPeriod,
@@ -30,7 +31,12 @@ import type {
   VargottamaFlag,
   VimshopakaScore,
   VimshottariDasha,
+  YogaCancellation,
+  YogaData,
+  YogaFormationRule,
+  YogaStrengthFactor,
 } from "@almamesh/browser/types";
+import { showsStrength, type GroupableYoga, type YogaTradition } from "@almamesh/shared-types";
 
 // Identifier fields that correlate to a specific user/chart and are never needed
 // to render an interpretation. Mirrors `_CANONICAL_IDENTIFIER_FIELDS` plus the
@@ -47,9 +53,7 @@ export const IDENTIFIER_FIELDS: readonly string[] = [
 // `is_combust`) are REQUIRED, typed `PlanetPosition` fields — pure astrology,
 // nothing identifying — so the allowlist rebuild passes them through verbatim
 // as part of `planets`. The facts block reads them for the engine-computed
-// "House lordships" line. Likewise each yoga's qualitative trace (grade +
-// strength_factors + formation_rules) is engine prose with no dates, passed
-// through verbatim via `yogas`.
+// "House lordships" line.
 
 const DAYS_PER_YEAR = 365;
 const DAYS_PER_MONTH = 30;
@@ -325,6 +329,25 @@ function localIsoDate(instant: Date): string {
   return `${instant.getFullYear()}-${pad(instant.getMonth() + 1)}-${pad(instant.getDate())}`;
 }
 
+/**
+ * One yoga as an AI is told about it. The percentage stays out, so a model can't
+ * weigh a number that the reader can check on the screen. The running periods stay
+ * out too: a prompt without timing must not get them through its yogas.
+ */
+export interface SanitizedYoga extends GroupableYoga {
+  readonly name: string;
+  readonly tradition?: YogaTradition;
+  /** What the tradition says about it. */
+  readonly effects: string;
+  /** Missing when something cancels the yoga, and for the overall shape of the chart. */
+  readonly grade?: YogaData["grade"];
+  readonly strength_factors?: readonly Pick<YogaStrengthFactor, "planet" | "value" | "basis">[];
+  readonly planets_involved: readonly string[];
+  readonly houses_involved: readonly number[];
+  readonly formation_rules: readonly Pick<YogaFormationRule, "description" | "source">[];
+  readonly cancellations?: readonly Pick<YogaCancellation, "effect" | "description">[];
+}
+
 export interface SanitizedChart {
   /** Which instant "current"/"remaining" below are relative to. */
   readonly as_of: SanitizedAsOf;
@@ -332,7 +355,7 @@ export interface SanitizedChart {
   readonly lagna: SiderealChart["lagna"];
   readonly planets: SiderealChart["planets"];
   readonly houses: SiderealChart["houses"];
-  readonly yogas: SiderealChart["yogas"];
+  readonly yogas: readonly SanitizedYoga[];
   readonly dashas?: SanitizedDashas;
   /** D9 Navamsa (signs + lords only — nothing date-bearing to relativize). */
   readonly navamsa?: NavamsaChart;
@@ -588,6 +611,27 @@ function sanitizeDomainHouses(ctx: LifeDomainsContext): Readonly<Record<string, 
   );
 }
 
+function sanitizeYoga(yoga: YogaData): SanitizedYoga {
+  const graded = showsStrength(yoga);
+  return {
+    name: yoga.name,
+    nature: yoga.nature,
+    tradition: yoga.tradition === "modern" ? yoga.tradition : undefined,
+    category: yoga.category,
+    effects: yoga.effects,
+    grade: graded ? yoga.grade : undefined,
+    strength_factors: graded
+      ? yoga.strength_factors.map(({ planet, value, basis }) => ({ planet, value, basis }))
+      : undefined,
+    planets_involved: yoga.planets_involved,
+    houses_involved: yoga.houses_involved,
+    formation_rules: yoga.formation_rules.map(({ description, source }) => ({ description, source })),
+    cancellations: yoga.cancellations?.length
+      ? yoga.cancellations.map(({ effect, description }) => ({ effect, description }))
+      : undefined,
+  };
+}
+
 /** Compact every PRESENT predictive context, or undefined when none exist. */
 function sanitizePredictive(chart: SiderealChart): SanitizedPredictive | undefined {
   const transits = chart.transit_context;
@@ -628,7 +672,7 @@ export function sanitizeChartForLlm(
     lagna: chart.lagna,
     planets: chart.planets,
     houses: chart.houses,
-    yogas: chart.yogas,
+    yogas: chart.yogas.map(sanitizeYoga),
     // D9 navamsa carries only signs + lords — no dates, nothing to relativize.
     ...(chart.navamsa ? { navamsa: chart.navamsa } : {}),
     // Predictive contexts compacted to month precision; absent when not emitted.

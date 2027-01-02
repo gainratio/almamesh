@@ -1,133 +1,54 @@
 /**
- * Pure presentation formatter for deterministic `YogaDashaActivation` emitted
- * by the Python engine (`almamesh.yogas.activation`). Recomputes zero astrology.
+ * Which periods running today touch a yoga, in the reader's language. The engine
+ * (`almamesh.yogas.activation`) has worked it all out; this only says it.
  */
 
 import type { TFunction } from 'i18next';
 import type {
   YogaAspectLink,
+  YogaDashaActivation,
   YogaDashaLevel,
-  YogaDashaLink,
-  YogaData,
-  YogaDispositorChain,
   YogaMitigatingFactor,
 } from '@almamesh/browser/types';
-import { grahaName } from './predictiveEventCopy';
+import { ordinal, planetInSentence } from './yogaFacts';
 
-const cap = (word: string): string => (word ? word.charAt(0).toUpperCase() + word.slice(1) : '');
+/** An aspect to the first house from a planet is the planet's own sign: they are together. */
+const SAME_SIGN = 1;
 
-const EN_LEVEL: Readonly<Record<YogaDashaLevel, string>> = {
-  maha: 'Mahā',
-  antar: 'Antar',
-  pratyantar: 'Pratyantar',
-};
-
-function levelWord(level: YogaDashaLevel, tr?: TFunction): string {
-  if (!tr) return EN_LEVEL[level];
-  return tr(`dasha.${level}`);
+/** "Jupiter (Mahā-daśā)", or a chain of rulers: "Venus → Mars (Antar-daśā)". */
+function period(planets: readonly string[], level: YogaDashaLevel, t: TFunction): string {
+  return t('yogas.activation.period', {
+    planets: planets.map((planet) => planetInSentence(planet, t)).join(' → '),
+    level: t(`dasha.${level}`),
+  });
 }
 
-function planetWord(planet: string, tp?: TFunction): string {
-  return tp ? grahaName(tp, planet) : cap(planet);
+function aspect({ lord, level, target, house_offset: offset }: YogaAspectLink, t: TFunction): string {
+  return t(`yogas.activation.${offset === SAME_SIGN ? 'with' : 'looks_at'}`, {
+    lord: planetInSentence(lord, t),
+    level: t(`dasha.${level}`),
+    target: planetInSentence(target, t),
+    place: ordinal(offset, t),
+  });
 }
 
-function formatDirect(links: readonly YogaDashaLink[], tr?: TFunction, tp?: TFunction): string {
-  return links
-    .map((link) => `${levelWord(link.level, tr)} (${planetWord(link.lord, tp)})`)
-    .join(', ');
+function mitigation({ kind, planet, house }: YogaMitigatingFactor, t: TFunction): string {
+  return t(`yogas.activation.mitigation.${kind}`, {
+    planet: planet ? planetInSentence(planet, t) : '',
+    house: house ? ordinal(house, t) : '',
+  });
 }
 
-function formatChains(
-  chains: readonly YogaDispositorChain[],
-  tr?: TFunction,
-  tp?: TFunction,
-): string {
-  return chains
-    .map(
-      (c) =>
-        `${levelWord(c.level, tr)} (${c.chain.map((p) => planetWord(p, tp)).join(' → ')})`,
-    )
-    .join(', ');
-}
-
-function formatAspects(links: readonly YogaAspectLink[], tr?: TFunction, tp?: TFunction): string {
-  return links
-    .map((a) => {
-      const level = levelWord(a.level, tr);
-      const lord = planetWord(a.lord, tp);
-      const target = planetWord(a.target, tp);
-      if (a.house_offset === 1) {
-        return tr
-          ? tr('yogas.activation.aspect_conjunction', { level, lord, target })
-          : `${level} ${lord} conjunct ${target}`;
-      }
-      return tr
-        ? tr('yogas.activation.aspect_drishti', { level, lord, target, offset: a.house_offset })
-        : `${level} ${lord} -> ${target} (house ${a.house_offset} aspect)`;
-    })
-    .join(', ');
-}
-
-function formatMitigations(
-  factors: readonly YogaMitigatingFactor[],
-  tr?: TFunction,
-  tp?: TFunction,
-): string {
-  return factors
-    .map((m) => {
-      const planet = m.planet ? planetWord(m.planet, tp) : '';
-      switch (m.kind) {
-        case 'combust':
-          return tr ? tr('yogas.activation.mitigation.combust', { planet }) : `${planet} combust`;
-        case 'debilitated':
-          return tr
-            ? tr('yogas.activation.mitigation.debilitated', { planet })
-            : `${planet} debilitated`;
-        case 'dusthana':
-          return tr
-            ? tr('yogas.activation.mitigation.dusthana', { planet, house: m.house ?? '' })
-            : `${planet} in house ${m.house ?? ''}`;
-        case 'lagna_near_cusp':
-          return tr
-            ? tr('yogas.activation.mitigation.lagna_near_cusp')
-            : 'ascendant near sign boundary';
-      }
-    })
-    .join(', ');
-}
-
-/** Localized (or English-fallback when `tr` is omitted) deterministic yoga activation line. */
-export function formatYogaActivation(
-  yoga: YogaData,
-  tr?: TFunction,
-  tp?: TFunction,
-): string | undefined {
-  const act = yoga.dasha_activation;
-  if (!act) return undefined;
-  const label = tr ? tr('yogas.activation.label') : 'Daśā activation';
-  const status = tr
-    ? tr(`yogas.activation.status.${act.status}`)
-    : act.status === 'direct'
-      ? 'Active (direct)'
-      : act.status === 'indirect'
-        ? 'Active (dispositor / aspect)'
-        : 'Dormant in running period';
-  const parts: string[] = [`${label}: ${status}`];
-  if (act.direct_lords.length > 0) {
-    const items = formatDirect(act.direct_lords, tr, tp);
-    parts.push(tr ? tr('yogas.activation.direct_prefix', { items }) : `Direct: ${items}`);
-  }
-  if (act.dispositor_chains.length > 0) {
-    const items = formatChains(act.dispositor_chains, tr, tp);
-    parts.push(tr ? tr('yogas.activation.dispositor_prefix', { items }) : `Dispositor: ${items}`);
-  }
-  if (act.aspect_links.length > 0) {
-    const items = formatAspects(act.aspect_links, tr, tp);
-    parts.push(tr ? tr('yogas.activation.aspect_prefix', { items }) : `Aspect: ${items}`);
-  }
-  if (act.mitigating_factors.length > 0) {
-    const items = formatMitigations(act.mitigating_factors, tr, tp);
-    parts.push(tr ? tr('yogas.activation.mitigating_prefix', { items }) : `Qualifying: ${items}`);
-  }
-  return parts.join(' · ');
+/** One sentence for each way a running period reaches the yoga. Its badge says the status. */
+export function sayActivation(activation: YogaDashaActivation, t: TFunction): string {
+  const found: Readonly<Record<string, readonly string[]>> = {
+    direct: activation.direct_lords.map(({ lord, level }) => period([lord], level, t)),
+    dispositor: activation.dispositor_chains.map(({ chain, level }) => period(chain, level, t)),
+    aspect: activation.aspect_links.map((link) => aspect(link, t)),
+    mitigating: activation.mitigating_factors.map((factor) => mitigation(factor, t)),
+  };
+  return Object.entries(found)
+    .filter(([, items]) => items.length > 0)
+    .map(([way, items]) => t(`yogas.activation.${way}`, { items: items.join('; ') }))
+    .join(' ');
 }

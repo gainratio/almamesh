@@ -84,15 +84,13 @@ const CHART: SanitizedChart = {
   houses: {},
   yogas: [
     {
-      name: "Gaja Kesari Yoga",
-      display_name: "Gaja Kesari Yoga (Jupiter in the 1st from the Moon)",
+      name: "Gajakesari Yoga",
+      nature: "supportive",
       category: "auspicious",
-      description: "Jupiter angular to the Moon.",
-      effects: "Wisdom and prosperity.",
+      effects: "Intelligence, a generous nature, and a good name that lasts",
       grade: "moderate",
       strength_factors: [
         {
-          factor_type: "dignity",
           planet: "jupiter",
           value: "exalted",
           basis: "Sign dignity per the BPHS exaltation/own-sign doctrine",
@@ -100,15 +98,22 @@ const CHART: SanitizedChart = {
       ],
       planets_involved: ["jupiter", "moon"],
       houses_involved: [1, 4],
-      planetary_signature: "jupiter_moon_h1_h4",
       formation_rules: [
-        {
-          rule: "chandra.gaja_kesari",
-          description: "Jupiter in the 1st from the Moon",
-          source: "BPHS, Chandra-yoga adhyaya",
-          planets: ["jupiter", "moon"],
-          houses: [1],
-        },
+        { description: "Jupiter is in the 1st sign from the Moon.", source: "BPHS 36.3-4" },
+      ],
+    },
+    {
+      name: "Kemadruma Yoga",
+      nature: "challenging",
+      category: "dosha",
+      effects: "Hard times, money worries, and little support",
+      planets_involved: ["moon"],
+      houses_involved: [4],
+      formation_rules: [
+        { description: "No planet is in the sign right before or right after the Moon.", source: "BPHS 37.11-12" },
+      ],
+      cancellations: [
+        { effect: "cancels", description: "The Moon is in an angle of the chart (the 4th house)." },
       ],
     },
   ],

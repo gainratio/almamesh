@@ -36,9 +36,7 @@
       "d9_sign": "scorpio",
       "d10_sign": "pisces",
       "vargottama": false,
-      "yogas": [
-        "Kemadruma Yoga"
-      ]
+      "yogas": []
     },
     "mars": {
       "rules": [
@@ -56,7 +54,7 @@
       "d10_sign": "pisces",
       "vargottama": false,
       "yogas": [
-        "Vipareeta Raja Yoga"
+        "Harsha Vipareeta Raja Yoga"
       ]
     },
     "mercury": {
@@ -75,7 +73,7 @@
       "d10_sign": "taurus",
       "vargottama": false,
       "yogas": [
-        "Parivartana Yoga",
+        "Maha Parivartana Yoga",
         "Raja Yoga",
         "Vasi Yoga"
       ]
@@ -96,7 +94,7 @@
       "d10_sign": "virgo",
       "vargottama": false,
       "yogas": [
-        "Parivartana Yoga",
+        "Maha Parivartana Yoga",
         "Raja Yoga"
       ]
     },
@@ -116,7 +114,7 @@
       "d10_sign": "scorpio",
       "vargottama": false,
       "yogas": [
-        "Vipareeta Raja Yoga"
+        "Vimala Vipareeta Raja Yoga"
       ]
     },
     "saturn": {

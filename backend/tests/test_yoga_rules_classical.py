@@ -331,6 +331,18 @@ class TestNeechaBhanga:
         assert "neecha_bhanga.dispositor_in_kendra" not in ids
         assert MARS in bhanga[0].planets_involved
 
+    def test_the_moon_is_not_in_a_kendra_from_itself(self) -> None:
+        # Mars is weak in Cancer, the Moon's sign. Counting the Moon from its own
+        # place would put it "in a kendra from the Moon" in every such chart.
+        weak_mars = {MARS: CANCER, JUPITER: LEO}
+        assert "Neecha Bhanga Raja Yoga" not in names_for(ARIES, {**weak_mars, MOON: GEMINI})
+        in_the_7th = yogas_for(ARIES, {**weak_mars, MOON: LIBRA})
+        (bhanga,) = by_name(in_the_7th, "Neecha Bhanga Raja Yoga")
+        assert bhanga.formation_rules[1].description == (
+            "The Moon rules the sign Mars is in, and "
+            "the Moon is in an angle of the chart (the 7th house)."
+        )
+
     def test_silent_when_no_planet_is_debilitated(self) -> None:
         assert "Neecha Bhanga Raja Yoga" not in names_for(LEO)
 
@@ -355,7 +367,7 @@ class TestVipareetaRajaYoga:
 
     def test_harsha_for_6th_lord_in_the_12th(self) -> None:
         yogas = yogas_for(AQUARIUS, {MOON: CAPRICORN})
-        vip = by_name(yogas, "Vipareeta Raja Yoga")
+        vip = by_name(yogas, "Harsha Vipareeta Raja Yoga")
         assert len(vip) == 1
         assert "vipareeta.harsha" in rule_ids(vip[0])
         assert vip[0].planets_involved == [MOON]
@@ -363,17 +375,17 @@ class TestVipareetaRajaYoga:
 
     def test_sarala_for_8th_lord_in_its_own_8th(self) -> None:
         yogas = yogas_for(ARIES, {MARS: SCORPIO})
-        vip = by_name(yogas, "Vipareeta Raja Yoga")
+        vip = by_name(yogas, "Sarala Vipareeta Raja Yoga")
         assert any("vipareeta.sarala" in rule_ids(y) for y in vip)
 
     def test_vimala_for_12th_lord_in_the_6th(self) -> None:
         yogas = yogas_for(TAURUS, {MARS: LIBRA})
-        vip = by_name(yogas, "Vipareeta Raja Yoga")
+        vip = by_name(yogas, "Vimala Vipareeta Raja Yoga")
         assert any("vipareeta.vimala" in rule_ids(y) for y in vip)
 
     def test_silent_when_dusthana_lords_avoid_dusthanas(self) -> None:
         names = names_for(CAPRICORN, {MERCURY: LIBRA, SUN: TAURUS, JUPITER: AQUARIUS})
-        assert "Vipareeta Raja Yoga" not in names
+        assert [name for name in names if "Vipareeta" in name] == []
 
 
 class TestParivartana:
@@ -382,19 +394,19 @@ class TestParivartana:
 
     def test_maha_parivartana_for_a_5_11_exchange(self) -> None:
         yogas = yogas_for(ARIES, {SATURN: LEO, SUN: AQUARIUS})
-        pari = by_name(yogas, "Parivartana Yoga")
+        pari = by_name(yogas, "Maha Parivartana Yoga")
         assert len(pari) == 1
         assert "parivartana.maha" in rule_ids(pari[0])
 
     def test_dainya_parivartana_when_a_dusthana_house_is_exchanged(self) -> None:
         yogas = yogas_for(ARIES, {MERCURY: LIBRA, VENUS: VIRGO})
-        pari = by_name(yogas, "Parivartana Yoga")
+        pari = by_name(yogas, "Dainya Parivartana Yoga")
         assert len(pari) == 1
         assert "parivartana.dainya" in rule_ids(pari[0])
 
     def test_khala_parivartana_when_the_3rd_house_is_exchanged(self) -> None:
         yogas = yogas_for(ARIES, {MERCURY: AQUARIUS, SATURN: GEMINI})
-        pari = by_name(yogas, "Parivartana Yoga")
+        pari = by_name(yogas, "Khala Parivartana Yoga")
         assert len(pari) == 1
         assert "parivartana.khala" in rule_ids(pari[0])
 
@@ -573,22 +585,23 @@ class TestEngineOutputContract:
                 assert yoga.grade in {"strong", "moderate", "weak"}
                 assert all(r.source for r in yoga.formation_rules)
 
-    def test_output_is_sorted_strong_first_then_by_name(self) -> None:
+    def test_output_is_strong_first_with_the_overall_shape_of_the_chart_last(self) -> None:
         order = {"strong": 0, "moderate": 1, "weak": 2}
         yogas = yogas_for(ARIES, {JUPITER: CANCER, MOON: CAPRICORN})
-        ranks = [order[y.grade] for y in yogas]
+        ranks = [(y.category == "nabhasa", order[y.grade]) for y in yogas]
         assert ranks == sorted(ranks)
+        assert ranks[-1][0], "every chart has an overall shape"
 
     def test_deleted_pseudo_yogas_never_appear(self) -> None:
-        # Rules deleted in the audit (no faithful classical formation rule)
-        # must not resurface for any of these charts.
+        # Names the old engine printed without a rule any text supports. A name
+        # leaves this list only when a cited rule for it arrives: "Shakti Yoga"
+        # did (BPHS 35.11, four houses from the 7th; see test_yoga_nabhasa.py).
         banned = {
             "Pushkala Yoga",
             "Kahal Yoga",
             "Kesari Yoga",
             "Lakshmi Yoga",
             "Parvati Yoga",
-            "Shakti Yoga",
             "Durga Yoga",
             "Mahabhagya Yoga",
             "Dwi-Panchaka Yoga",

@@ -126,9 +126,9 @@
     "force_field_title": "Campo de força planetário",
     "force_field_unavailable": "Este navegador não consegue desenhar a visualização 3D aqui. Seu mapa, logo abaixo, tem tudo.",
     "kundli_title": "Kundli e posição planetária",
-    "yogas_title": "Yogas principais identificados",
-    "yogas_subtitle": "Padrões planetários clássicos calculados no seu dispositivo, explicados em linguagem simples.",
-    "yogas_empty": "No mapa D1 não se formou nenhum yoga clássico deste catálogo."
+    "yogas_title": "Yogas do seu mapa",
+    "yogas_subtitle": "Padrões de planetas com nome próprio, calculados no seu dispositivo.",
+    "yogas_empty": "Este mapa não tem nenhum dos yogas que o AlmaMesh procura."
   },
   "time_travel": {
     "sheet_intro": "Escolha um momento. O painel vai mostrar esse momento.",

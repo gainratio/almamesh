@@ -7,7 +7,7 @@
  * adapters — the same geometry the on-screen SVGs consume.
  */
 
-import type { SiderealChart, YogaData } from '@almamesh/browser/types';
+import type { SiderealChart } from '@almamesh/browser/types';
 import type { VedicInterpretation } from '@almamesh/shared-types';
 import {
   buildChartGeometry,
@@ -26,11 +26,8 @@ import {
   personaText,
   type ReportAudience,
 } from '../../lib/reportSelectors';
-import { hasStrength, yogaStrength } from '../../lib/yogaStrength';
-import { formatYogaActivation } from '../../lib/yogaActivation';
-import { formatYogaBasisLine, formatYogaMeaningLine } from '../../lib/yogaGlossary';
+import type { YogaSection } from '../../lib/yogaList';
 import { glyphSafe } from './glyphSafe';
-import { yogaClaimId } from '../../lib/stability';
 import type {
   ReportPdfAntarTable,
   ReportPdfCharts,
@@ -40,7 +37,7 @@ import type {
   ReportPdfNarrativeSection,
   ReportPdfNarrativeTitles,
   ReportPdfPlanetRow,
-  ReportPdfYoga,
+  ReportPdfYogaGroup,
 } from './types';
 
 /**
@@ -416,81 +413,26 @@ export function buildDasha(
   return { mahaSequence, currentFocus, antarTables };
 }
 
-const GRADE_TITLE: Readonly<Record<string, string>> = {
-  strong: 'Strong',
-  moderate: 'Moderate',
-  weak: 'Weak',
-};
-
-/** ASCII-safe signed integer for the PDF font (no Unicode minus glyph needed). */
-const pdfSign = (n: number): string => (n >= 0 ? `+${n}` : `-${Math.abs(n)}`);
-
-/**
- * The calibrated STRUCTURAL strength headline + signed ledger for the PDF card.
- * Empty strings for bundles stored before the calibrated-strength upgrade, so
- * the card silently omits the line (mirrors the web's presence guard).
- *
- * The ledger always names the FULL achievable scale — the engine's percentage
- * divides by max_favorable + max_unfavorable, so printing a single bound left
- * the arithmetic unreproducible on paper too.
- */
-function buildYogaStrength(yoga: YogaData): { strength: string; strengthLedger: string } {
-  if (!hasStrength(yoga)) {
-    return { strength: '', strengthLedger: '' };
-  }
-  const view = yogaStrength(yoga);
-  const band = GRADE_TITLE[view.band] ?? titleCase(view.band);
-  const strength = glyphSafe(`${view.pct}% · ${band} · structural estimate`);
-  const scale = `net ${pdfSign(view.net)} on the ${pdfSign(view.min)}...${pdfSign(view.max)} scale`;
-  const marks = view.entries
-    .map((entry) => `${titleCase(entry.planet)} ${entry.value} ${pdfSign(entry.mark)}`)
-    .join(' · ');
-  return { strength, strengthLedger: glyphSafe(marks ? `${marks} · ${scale}` : scale) };
-}
-
-/**
- * Build the yoga cards (engine yogas → name + category·grade + strength + desc).
- *
- * `stabilityFlagFor` optionally supplies each yoga's pre-localized birth-time
- * stability mark — the same honesty furniture the screen's `StabilityChip`
- * shows. Omit it and every card is byte-identical to before.
- */
+/** The finished yoga list on paper: the same words, in characters the PDF fonts have. */
 export function buildYogas(
-  chart: SiderealChart,
+  sections: readonly YogaSection[],
   stabilityFlagFor?: StabilityFlagFor,
-  formatActivation?: (yoga: YogaData) => string | undefined,
-  formatMeaning?: (yoga: YogaData) => string | undefined,
-  formatBasis?: (yoga: YogaData) => string | undefined,
-): ReadonlyArray<ReportPdfYoga> {
-  return chart.yogas.map((yoga) => {
-    const category = titleCase(yoga.category.replace(/_/g, ' '));
-    const grade = GRADE_TITLE[yoga.grade] ?? titleCase(yoga.grade);
-    const planets = yoga.planets_involved.map(titleCase).join(' · ');
-    // The clean `name` is the card title; `display_name` appends a parenthetical
-    // formation that duplicates the description, so we drop it. The 4 distinct
-    // "Dhana Yoga" rows stay distinguishable via their description line.
-    const stability = stabilityFlagFor?.(yogaClaimId(yoga.name));
-    const rawActivation = formatActivation
-      ? formatActivation(yoga)
-      : formatYogaActivation(yoga);
-    const activation = rawActivation ? glyphSafe(rawActivation) : undefined;
-    const rawMeaning = formatMeaning ? formatMeaning(yoga) : formatYogaMeaningLine(yoga);
-    const meaning = rawMeaning ? glyphSafe(rawMeaning) : undefined;
-    const rawBasis = formatBasis ? formatBasis(yoga) : formatYogaBasisLine(yoga);
-    const basis = rawBasis ? glyphSafe(rawBasis) : undefined;
-    return {
-      name: glyphSafe(yoga.name),
-      classification: glyphSafe(category ? `${category} · ${grade}` : grade),
-      description: glyphSafe(yoga.description || yoga.effects),
-      signature: glyphSafe(planets),
-      grade: yoga.grade,
-      ...buildYogaStrength(yoga),
-      ...(stability ? { stability } : {}),
-      ...(activation ? { activation } : {}),
-      ...(meaning ? { meaning } : {}),
-      ...(basis ? { basis } : {}),
-    };
-  });
+): ReadonlyArray<ReportPdfYogaGroup> {
+  return sections.map(({ heading, intro, entries }) => ({
+    heading: glyphSafe(heading),
+    intro: glyphSafe(intro),
+    yogas: entries.map(({ id, claimId, name, badges, lines }) => ({
+      id,
+      name: glyphSafe(name),
+      badges: glyphSafe(badges.map(({ text }) => text).join(' · ')),
+      stability: stabilityFlagFor?.(claimId),
+      lines: lines.map(({ kind, label, text }) => ({
+        kind,
+        label: glyphSafe(label),
+        text: glyphSafe(text),
+      })),
+    })),
+  }));
 }
 
 /** Split a prose blob into clean paragraphs (markdown bullets/emphasis stripped). */

@@ -100,7 +100,7 @@ function statementOf(factor: ChartFactor): string {
     case 'dasha':
       return `${factor.level} dasha of ${factor.lord}${factor.current ? ' (running)' : ''}`;
     case 'yoga':
-      return `${factor.name} yoga present`;
+      return `${factor.name} present${factor.nature ? ` (${factor.nature})` : ''}`;
     case 'yogaStrength':
       return `${factor.name} strength ${num(factor.strengthPct)}%`;
   }
@@ -126,7 +126,7 @@ function evidenceOf(factor: ChartFactor, timeZone?: string): string {
     case 'dasha':
       return `${formatDashaBoundaryDay(factor.startIso, timeZone)} to ${formatDashaBoundaryDay(factor.endIso, timeZone)}, ${num(factor.durationYears)} years, convention=${factor.convention}`;
     case 'yoga':
-      return `grade=${factor.grade}, category=${factor.category}, houses ${listOr(factor.housesInvolved)}, planets ${listOr(factor.planetsInvolved)}${activationEvidence(factor.dashaActivation)}`;
+      return `grade=${factor.grade}, houses ${listOr(factor.housesInvolved)}, planets ${listOr(factor.planetsInvolved)}${activationEvidence(factor.dashaActivation)}`;
     case 'yogaStrength':
       return `net marks ${factor.netMarks} (max favorable ${factor.maxFavorable}, max unfavorable ${factor.maxUnfavorable})`;
   }

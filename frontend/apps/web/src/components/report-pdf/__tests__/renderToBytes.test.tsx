@@ -64,7 +64,7 @@ function baseInput(rectification?: ReturnType<typeof buildRectificationPdf>) {
   return {
     personName: 'Asha Rao', audienceLabel: 'For You', subtitle: 'subtitle', kicker: 'kicker',
     generatedAt: '1990-03-30T06:30:00Z',
-    birth: BIRTH, lagna: CHART.lagna, chart: { ayanamsa_value: CHART.ayanamsa_value }, sidereal: CHART,
+    birth: BIRTH, lagna: CHART.lagna, chart: { ayanamsa_value: CHART.ayanamsa_value }, sidereal: CHART, yogas: [],
     interpretation: INTERPRETATION, audience: 'you' as const,
     chartCaptions: { rasi: 'Rasi', navamsa: 'Navamsa' },
     detailLabels: { dateOfBirth: 'Date of Birth', timeOfBirth: 'Time of Birth', placeOfBirth: 'Place of Birth', ascendant: 'Ascendant' },

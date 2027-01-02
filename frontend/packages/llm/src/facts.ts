@@ -15,6 +15,7 @@ import type {
   SanitizedDatedPeriod,
   SanitizedMahaPeriod,
 } from "./sanitize";
+import { yogaBlock } from "./yoga-facts";
 
 /**
  * One planet's line:
@@ -276,31 +277,6 @@ function navamsaBlock(chart: SanitizedChart): string {
   return ["D9 Navamsa (engine-computed divisional chart):", lagna, ...planetLines].join("\n");
 }
 
-/**
- * One yoga line, engine words only:
- * "- Gaja Kesari Yoga (…) [moderate] (planets: jupiter, moon) — basis: Jupiter
- *  in the 1st from the Moon". The grade is the engine's qualitative grade. The
- * contract DOES carry a numeric `strength_pct`, and the report prints it — but
- * this fact sheet deliberately withholds it, so the model can never re-weight or
- * re-derive a number the reader can already check against the engine. The basis
- * is the first formation rule's own description (guarded for older payloads).
- */
-function yogaLine(yoga: SanitizedChart["yogas"][number]): string {
-  const title = yoga.display_name || yoga.name;
-  const planets = yoga.planets_involved.join(", ");
-  const firstRule = yoga.formation_rules[0];
-  const basis = firstRule ? ` — basis: ${firstRule.description}` : "";
-  return `- ${title} [${yoga.grade}] (planets: ${planets})${basis}`;
-}
-
-/** The detected-yogas block, if any yogas were found. */
-function yogaBlock(chart: SanitizedChart): string {
-  if (chart.yogas.length === 0) {
-    return "";
-  }
-  return ["Detected yogas:", ...chart.yogas.map(yogaLine)].join("\n");
-}
-
 /** The ascendant (lagna) line. */
 function lagnaLine(chart: SanitizedChart): string {
   return `Ascendant (Lagna): ${chart.lagna.sign}, lord ${chart.lagna.sign_lord}`;
@@ -326,7 +302,7 @@ export function buildChartFactsBlock(chart: SanitizedChart): string {
     datedCurrentBlock(chart),
     upcomingPeriodsBlock(chart),
     navamsaBlock(chart),
-    yogaBlock(chart),
+    yogaBlock(chart.yogas),
     // The delimited engine predictive block ("" when no contexts are present,
     // keeping the output byte-identical to the natal-only facts).
     // Under a period basis it would be today's sky labelled as the period: the

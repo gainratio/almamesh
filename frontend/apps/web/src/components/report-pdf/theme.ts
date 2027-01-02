@@ -718,41 +718,18 @@ export const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     backgroundColor: palette.card,
   },
-  yogaHead: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-    marginBottom: 3,
-  },
   yogaName: {
     fontFamily: FONT_DISPLAY,
     fontWeight: 600,
     fontSize: type.lead,
     color: palette.inkSoft,
   },
-  yogaChip: {
-    fontFamily: FONT_MONO,
-    fontSize: type.micro,
-    letterSpacing: 0.8,
-    textTransform: 'uppercase',
-    color: palette.brassDeep,
-  },
-  /* Calibrated structural strength headline (NN% · band · structural estimate). */
-  yogaPct: {
+  /* What kind of yoga it is and how clearly it shows, in words. */
+  yogaBadges: {
     marginBottom: 3,
-    fontFamily: FONT_MONO,
-    fontSize: type.micro,
-    letterSpacing: 0.6,
-    textTransform: 'uppercase',
+    fontWeight: 600,
+    fontSize: type.caption,
     color: palette.brassDeep,
-  },
-  /* The signed factor ledger, auditable to the %. */
-  yogaLedger: {
-    marginBottom: 3,
-    fontFamily: FONT_MONO,
-    fontSize: type.micro,
-    letterSpacing: 0.4,
-    color: palette.faint,
   },
   /* Birth-time stability flag — the paper twin of the screen's StabilityChip. */
   yogaStability: {
@@ -763,31 +740,22 @@ export const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: palette.faint,
   },
-  yogaMeaning: {
+  yogaLine: {
     marginTop: 2,
-    marginBottom: 3,
     fontSize: type.small,
     color: palette.ink,
-    lineHeight: 1.55,
-  },
-  yogaDesc: {
-    fontSize: type.small,
-    color: palette.inkSoft,
     lineHeight: 1.5,
   },
-  yogaBasis: {
+  /* Detail for readers who want to check the result. */
+  yogaDetail: {
     marginTop: 2,
     fontSize: type.micro,
-    color: palette.inkSoft,
+    color: palette.muted,
     lineHeight: 1.45,
   },
-  yogaSignature: {
-    marginTop: space.xs,
-    fontFamily: FONT_MONO,
-    fontSize: type.micro,
-    letterSpacing: 0.6,
-    color: palette.faint,
-    textTransform: 'uppercase',
+  yogaLabel: {
+    fontWeight: 600,
+    color: palette.muted,
   },
 
   /* ── Interpretation narrative ─────────────────────────────── */

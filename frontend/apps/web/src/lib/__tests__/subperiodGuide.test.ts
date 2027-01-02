@@ -1,10 +1,10 @@
 import { findLaymanJargon } from '@almamesh/llm/layman-jargon';
 import { reflectionIssues } from '@almamesh/llm/reflection';
-import type { TransitCtx } from '@almamesh/shared-types';
+import type { TransitCtx, YogaNature } from '@almamesh/shared-types';
 import { beforeEach, describe, expect, it } from 'vitest';
 import i18n from '../../i18n/config';
 import { formatPredictiveWindowBound } from '../predictive';
-import { buildSubperiodGuide, type SubperiodPlanetFact } from '../subperiodGuide';
+import { buildSubperiodGuide, type SubperiodPlanetFact, type SubperiodYogaFact } from '../subperiodGuide';
 
 const LORDS = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'] as const;
 
@@ -97,7 +97,7 @@ describe('buildSubperiodGuide', () => {
       endDate: '2027-01-31',
       audience: 'layman',
       planets: SAMPLE_PLANETS,
-      yogas: [{ display_name: 'Malavya Yoga', planets_involved: ['venus'] }],
+      yogas: [{ name: 'Malavya Yoga', category: 'mahapurusha', planets_involved: ['venus'] }],
       transitCtx: SAMPLE_TRANSITS,
       t: i18n.t,
     });
@@ -214,10 +214,47 @@ describe('buildSubperiodGuide', () => {
       endDate: '2026-01-01',
       audience: 'layman',
       planets: null,
-      yogas: [{ display_name: 'Malavya Yoga', planets_involved: ['venus'] }],
+      yogas: [{ name: 'Malavya Yoga', category: 'mahapurusha', planets_involved: ['venus'] }],
       t: i18n.t,
     });
     expect(missingPlanet.bullets).toHaveLength(1);
+  });
+
+  describe('the yogas of a period lord, for an astrologer', () => {
+    const of = (planets_involved: readonly string[]) =>
+      (name: string, nature: YogaNature, more: Partial<SubperiodYogaFact> = {}): SubperiodYogaFact =>
+        ({ name, nature, category: 'special', planets_involved, ...more });
+    const ofSaturn = of(['saturn', 'venus']);
+    const YOGAS = [
+      ofSaturn('Raja Yoga', 'supportive'),
+      of(['mars'])('Ruchaka Yoga', 'supportive'),
+      ofSaturn('Sasa Yoga', 'supportive'),
+      ofSaturn('Amala Yoga', 'supportive'),
+      ofSaturn('Dainya Parivartana Yoga', 'challenging'),
+      ofSaturn('Kemadruma Yoga', 'challenging', { cancellations: [{ effect: 'cancels' }] }),
+      ofSaturn('Pasha Yoga', 'mixed', { category: 'nabhasa' }),
+    ];
+
+    it.each([
+      ['en', 'Natal yogas: Raja Yoga, Sasa Yoga, Dainya Parivartana Yoga (asks for care)'],
+      ['es', 'Yogas natales: Raja Yoga, Sasa Yoga, Dainya Parivartana Yoga (pide cuidado)'],
+      ['pt', 'Yogas natais: Raja Yoga, Sasa Yoga, Dainya Parivartana Yoga (pede cuidado)'],
+      ['hi', 'जन्म योग: Raja Yoga, Sasa Yoga, Dainya Parivartana Yoga (सावधानी माँगता है)'],
+    ])('are the clearest two that count, and every difficult one, marked as such in %s', (locale, expected) => {
+      const { bullets } = buildSubperiodGuide({
+        mahaLord: 'saturn',
+        subLord: 'saturn',
+        level: 'antar',
+        startDate: '2025-01-01',
+        endDate: '2026-01-01',
+        audience: 'astrologer',
+        planets: SAMPLE_PLANETS,
+        yogas: YOGAS,
+        t: i18n.getFixedT(locale),
+      });
+      expect(bullets.join('\n')).toContain(expected);
+      expect(bullets.join('\n')).not.toMatch(/Amala|Ruchaka|Kemadruma|Pasha/);
+    });
   });
 
   it('passes reflectionIssues() across all 4 locales and findLaymanJargon() on every English layman output', async () => {

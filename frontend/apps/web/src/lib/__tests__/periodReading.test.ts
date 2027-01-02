@@ -75,7 +75,7 @@ describe('the period reading (get_period_reading)', () => {
     expect(lords[1]).toEqual({
       lord: 'venus', level: ['pratyantar'], rules: [5, 12],
       natal: { house: 8, sign: 'capricorn', dignity: 'neutral', strength: 'weak', combust: true },
-      functional: 'benefic', d9_sign: 'pisces', d10_sign: 'scorpio', yogas: ['Vipareeta Raja Yoga'],
+      functional: 'benefic', d9_sign: 'pisces', d10_sign: 'scorpio', yogas: ['Vimala Vipareeta Raja Yoga'],
       transit: { sign: 'pisces', from_moon: 8, from_lagna: 10, sav: 27, bav: 5, retro: false },
     });
     expect(lords[0]?.transit?.bav).toBeNull();

@@ -19,6 +19,7 @@
  */
 
 import type { SiderealChart, YogaDashaActivation, YogaData } from '@almamesh/browser/types';
+import { showsStrength, type YogaNature } from '@almamesh/shared-types';
 
 import { combustionOrbDeg } from './combustionOrbs';
 import { resolveCuspProximity } from '../lagnaCusp';
@@ -104,8 +105,9 @@ export type ChartFactor =
   | (FactorMeta & {
       readonly kind: 'yoga';
       readonly name: string;
-      readonly grade: string;
-      readonly category: string;
+      /** Missing on charts saved before yogas had one. */
+      readonly nature?: YogaNature;
+      readonly grade: YogaData['grade'];
       readonly housesInvolved: readonly number[];
       readonly planetsInvolved: readonly string[];
       readonly dashaActivation?: YogaDashaActivation | null;
@@ -302,9 +304,19 @@ function dashaFactors(chart: SiderealChart): ChartFactor[] {
   return factors;
 }
 
+/**
+ * The yogas a conclusion may rest on: none that something cancels, and not the shape of
+ * the whole chart. Ids go by name, and a chart can hold several Raja yogas, so each name
+ * counts once. The engine lists the clearest first.
+ */
+function citableYogas({ yogas }: SiderealChart): readonly YogaData[] {
+  const counted = yogas.filter(showsStrength);
+  return counted.filter(({ name }, position) => counted.findIndex((yoga) => yoga.name === name) === position);
+}
+
 function yogaFactors(chart: SiderealChart): ChartFactor[] {
   const factors: ChartFactor[] = [];
-  for (const yoga of chart.yogas) {
+  for (const yoga of citableYogas(chart)) {
     const forks = yogaDependsOnHouses(yoga);
     factors.push({
       kind: 'yoga',
@@ -312,8 +324,8 @@ function yogaFactors(chart: SiderealChart): ChartFactor[] {
       factorClass: 'rule',
       cuspInvariant: !forks,
       name: yoga.name,
+      nature: yoga.nature,
       grade: yoga.grade,
-      category: yoga.category,
       housesInvolved: yoga.houses_involved,
       planetsInvolved: yoga.planets_involved,
       ...(yoga.dasha_activation != null ? { dashaActivation: yoga.dasha_activation } : {}),

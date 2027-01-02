@@ -86,17 +86,23 @@ calculate_sidereal_context(birth_dt, latitude, longitude, *, reference_date=...)
 Yogas are a **typed, cited, fully-traced** rule registry — NOT a YAML/template machine
 (that produced mislabeled, traceless yogas and was deleted in the audit).
 
-- `rules.py` — `CLASSICAL_RULES`: each rule is a typed `Callable[[SiderealContext], list[YogaData]]`
-  that implements a classical formation condition faithfully (Mahapurusha, distinct-lord Raja,
-  traced Neecha Bhanga, Yogakaraka, Vipareeta, Chandra/Surya quartets, …) with an inline BPHS /
-  Phaladeepika / UK / 300IC citation, or it does not exist. Rules that hinge on judgment-dependent
-  clauses ("strong lagna lord") were deleted rather than approximated.
+- `families/` — one module per family of yogas (`lunar.py`, `raja.py`, `nabhasa.py`, …). Each ends in a
+  `FAMILY` that lists its `YogaKind`s (id, name, nature, tradition, effects) and its rules. A rule is a typed
+  `Callable[[SiderealContext], list[YogaData]]` that states a formation condition exactly, with chapter and
+  verse, or it does not exist. Rules that ask for a "strong" planet without defining it are left out.
+- `rules.py` — `CLASSICAL_RULES`: the rules of every family, in order.
+- `catalog.py` — `CATALOG`: every yoga the engine can print, and `CATALOG_VERSION`. Adding, removing or
+  redefining a yoga means raising the version (a test insists), so saved charts are recomputed. Then run
+  `uv run python -m tests.regen_yoga_catalog`, which writes `testdata/yoga-catalog.json` for the web tests.
+- [`docs/YOGAS.md`](../../../docs/YOGAS.md) — every yoga in plain words, and what was left out. A test compares it
+  with the engine. `uv run python -m tests.yoga_frequency` counts how often each yoga forms in 4,000 made-up births.
 - `lordship.py` — whole-sign lordship + `yogakaraka_planet` (the classical six).
 - `combustion.py` — classical asta orbs (Moon 12°, Mars 17°, Mercury 14°/12°R, Jupiter 11°,
   Venus 10°/8°R, Saturn 15°); fail-loud, no invented default orb.
-- `factors.py` — **qualitative** grade (`strong`/`moderate`/`weak`) from a documented count of
-  real, computable factors (dignity, combustion, retrograde, house class). **NEVER a percentage
-  or pseudo-precise number.**
+- `factors.py` — the one strength rule. Real, computable factors (dignity, combustion, retrograde, house
+  class) each add or take one mark. The marks give a percentage of the yoga's own possible range, and the
+  word (`strong`/`moderate`/`weak`) is read from that percentage. For a challenging yoga every mark counts the
+  other way, so "strong" always means "shows clearly", never "the planets do well".
 - `engine.py` — runs the registry; a rule's `ValueError` → typed `YogaRuleError` (surfaceable
   defect), anything else propagates (genuine bug). `detect_yogas` degrades gracefully so one bad
   rule never nukes the whole chart.

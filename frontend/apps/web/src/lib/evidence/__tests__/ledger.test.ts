@@ -14,6 +14,7 @@ import { validateAnnotations } from '../annotations';
 import { buildObservations } from '../observations';
 import { buildEvidenceSection } from '../../../components/report-pdf/buildEvidenceSection';
 import { maximalReportT } from '../../../components/report-pdf/__tests__/maximalReportFixture';
+import { GOLDEN } from '../../../test/yogaFixtures';
 import { formatPredictiveDate } from '../../predictive';
 import { nearCuspChart, secureLagnaChart } from './evidenceFixtures';
 
@@ -473,6 +474,30 @@ describe('observations must distinguish THIS chart from any other', () => {
     expect(ids).not.toContain('retrograde:rahu');
     // A genuinely retrograde graha still earns its row.
     expect(ids).toContain('retrograde:saturn');
+  });
+});
+
+describe('the yogas that a conclusion may cite', () => {
+  const chart = GOLDEN['1972-03-10T08:15:00+00:00'];
+
+  it('are the ones that count: none that something cancels, and not the shape of the whole chart', () => {
+    const { factorIds, observationIds } = buildObservations(chart);
+    expect(observationIds).toContain('yoga:Ruchaka Yoga');
+    for (const name of ['Kemadruma Yoga', 'Pasha Yoga']) {
+      expect(chart.yogas.map((yoga) => yoga.name)).toContain(name);
+      expect([...factorIds].filter((id) => id.includes(name))).toEqual([]);
+    }
+  });
+
+  it('give each name one row, about the clearest yoga of that name', () => {
+    const [clearest] = chart.yogas;
+    const fainter = { ...clearest, grade: 'weak', planets_involved: ['saturn'] } as const;
+    const rows = buildObservations({ ...chart, yogas: [clearest, fainter] }).observations.filter(
+      ({ primary }) => primary.kind === 'yoga',
+    );
+    expect(rows.map(({ primary }) => primary)).toMatchObject([
+      { name: clearest.name, grade: clearest.grade, planetsInvolved: clearest.planets_involved },
+    ]);
   });
 });
 

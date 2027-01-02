@@ -123,16 +123,15 @@ describe('ReportView', () => {
     renderReport('astrologer');
     const yogas = screen.getByTestId('report-yogas');
     // Both engine-emitted yogas render: only FORMED yogas exist in the contract.
-    expect(
-      within(yogas).getByText('Gaja-Kesari Yoga (Jupiter in a kendra from the Moon)'),
-    ).toBeTruthy();
-    expect(
-      within(yogas).getByText('Vipareeta Raja Yoga (Harsha: the 6th lord in the 8th)'),
-    ).toBeTruthy();
+    const names = within(yogas).getAllByRole('heading', { level: 4 });
+    expect(names.map((name) => name.textContent)).toEqual([
+      'Gaja-Kesari Yoga',
+      'Vipareeta Raja Yoga',
+    ]);
     // This legacy fixture predates the calibrated field, so the grade remains
     // useful on its own and no percentage is invented by the renderer.
-    expect(within(yogas).getByText('moderate')).toBeTruthy();
-    expect(within(yogas).getByText('weak')).toBeTruthy();
+    expect(within(yogas).getByText('Shows in part')).toBeTruthy();
+    expect(within(yogas).getByText('Shows weakly')).toBeTruthy();
     expect(yogas.textContent ?? '').not.toMatch(/%/);
     // One-line basis + classical citation from the engine's formation trace.
     expect(

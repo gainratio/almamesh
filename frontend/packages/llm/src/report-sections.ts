@@ -3,7 +3,12 @@
 // of the ALREADY-SANITIZED chart each one may see. Slices are reshapes of
 // sanitize.ts output only: no astrology is computed here.
 
-import type { LifeDomain, Persona, TitledPersona } from "@almamesh/shared-types";
+import {
+  yogasOfPlanet,
+  type LifeDomain,
+  type Persona,
+  type TitledPersona,
+} from "@almamesh/shared-types";
 
 import { asLayman, asPersona, asRecord, asString, parsePersona, parseTitledPersonas } from "./persona-parse";
 import { computeQuarters, type Quarter, type QuarterKey } from "./quarters";
@@ -15,6 +20,7 @@ import type {
   SanitizedFusion,
   SanitizedHouseLord,
   SanitizedSadeSati,
+  SanitizedYoga,
 } from "./sanitize";
 
 export type ReportTimelineSectionKey = "current_period" | "year_ahead" | "life_outlook_1" | "life_outlook_2";
@@ -100,12 +106,17 @@ interface LordFacts {
   readonly is_yogakaraka?: boolean;
   readonly is_combust?: boolean;
   readonly is_retrograde?: boolean;
-  /** Names of LISTED yogas this graha takes part in. */
+  /** Names of LISTED yogas this graha takes part in, the challenging ones marked. */
   readonly yogas: readonly string[];
 }
 
+/** The name is all a timeline section reads of a yoga, so a challenging one says so. */
+function yogaLabel({ name, nature }: SanitizedYoga): string {
+  return nature === "challenging" ? `${name} (challenging)` : name;
+}
+
 function lordFacts(chart: SanitizedChart, lord: string): LordFacts {
-  const yogas = chart.yogas.filter((yoga) => yoga.planets_involved.includes(lord)).map((yoga) => yoga.name);
+  const yogas = yogasOfPlanet(chart.yogas, lord).map(yogaLabel);
   const planet = chart.planets[lord];
   if (!planet) return { lord, yogas };
   return {

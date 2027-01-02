@@ -68,6 +68,7 @@ from almamesh.schemas.astrology import (
     YogaData,
     YogaStrengthFactor,
 )
+from almamesh.yogas.catalog import CATALOG_VERSION
 from almamesh.yogas.combustion import (
     combustion_orb_deg,
     combustion_separation_deg,
@@ -859,6 +860,7 @@ def calculate_sidereal_context(
             navamsa=_calculate_navamsa(lagna_data.longitude, planets),
         )
         context.yogas = detect_yogas(context)
+        context.yoga_catalog_version = CATALOG_VERSION
 
         return context
 

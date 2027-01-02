@@ -448,15 +448,68 @@ describe("sanitizeChartForLlm — per-planet engine lordship fields", () => {
       expect(planet.is_combust).toBe(realChart.planets[key].is_combust);
     }
   });
+});
 
-  it("passes each yoga's qualitative trace (grade + factors + rules) through verbatim", () => {
-    const sanitized = sanitizeChartForLlm(realChart, { basis: "chart", instant: NOW });
-    expect(sanitized.yogas).toEqual(realChart.yogas);
-    for (const yoga of sanitized.yogas) {
-      expect(["strong", "moderate", "weak"]).toContain(yoga.grade);
-      expect(yoga.strength_factors.length).toBeGreaterThanOrEqual(1);
-      expect(yoga.formation_rules.length).toBeGreaterThanOrEqual(1);
-    }
+// CONTRACT REVERSED (2027-01): yogas used to pass through verbatim. The prompts
+// then carried the `strength_pct` they said had been left out, and each yoga's
+// running periods reached the natal sections, which must carry no timing.
+describe("sanitizeChartForLlm — what an AI is told about a yoga", () => {
+  const chart = goldenCharts["1972-03-10T08:15:00+00:00"]!;
+  const sanitized = sanitizeChartForLlm(chart, { basis: "chart", instant: NOW });
+  const yogaNamed = (name: string): unknown => {
+    const yoga = sanitized.yogas.find((candidate) => candidate.name === name);
+    return JSON.parse(JSON.stringify(yoga));
+  };
+
+  it("says what it is, why it is here, and how clearly it shows", () => {
+    expect(yogaNamed("Ruchaka Yoga")).toEqual({
+      name: "Ruchaka Yoga",
+      nature: "supportive",
+      category: "mahapurusha",
+      effects: "Courage, bold action, and leading others",
+      grade: "strong",
+      strength_factors: [
+        { planet: "mars", value: "own", basis: "Sign dignity per the BPHS exaltation/own-sign doctrine" },
+        {
+          planet: "mars",
+          value: "kendra (house 1)",
+          basis: "Whole-sign house class from the lagna (kendra/trikona/upachaya/dusthana)",
+        },
+      ],
+      planets_involved: ["mars"],
+      houses_involved: [1],
+      formation_rules: [
+        {
+          description: "Mars is in its own sign in the 1st house.",
+          source:
+            "Phaladeepika, chapter 6, verses 1-4; B. V. Raman, Three Hundred Important Combinations, numbers 19-23",
+        },
+      ],
+    });
+  });
+
+  it("says what cancels a difficult yoga, and gives it no grade", () => {
+    expect(yogaNamed("Kemadruma Yoga")).toMatchObject({
+      nature: "challenging",
+      cancellations: [
+        { effect: "cancels", description: "The Moon and Jupiter are together in the 9th house." },
+        { effect: "cancels", description: "Mars and Venus are in an angle of the chart (the 1st house)." },
+        { effect: "cancels", description: "Mercury is in an angle from the Moon (the 4th sign from it)." },
+      ],
+    });
+    expect(yogaNamed("Kemadruma Yoga")).not.toHaveProperty("grade");
+    expect(yogaNamed("Kemadruma Yoga")).not.toHaveProperty("strength_factors");
+  });
+
+  it("gives the overall shape of the chart no grade either", () => {
+    expect(yogaNamed("Pasha Yoga")).toMatchObject({ nature: "mixed", category: "nabhasa" });
+    expect(yogaNamed("Pasha Yoga")).not.toHaveProperty("grade");
+  });
+
+  it.each(Object.keys(goldenCharts))("leaves out the percentage and the running period (%s)", (birth) => {
+    const { yogas } = sanitizeChartForLlm(goldenCharts[birth]!, { basis: "chart", instant: NOW });
+    expect(yogas.length).toBe(goldenCharts[birth]!.yogas.length);
+    expect(JSON.stringify(yogas)).not.toMatch(/strength_pct|net_marks|dasha_activation|"facts"/);
   });
 });
 

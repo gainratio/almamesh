@@ -42,8 +42,8 @@ export interface Observation {
  * Which computed factors get promoted to observations. Deliberately bounded:
  * every non-neutral dignity, every combustion, every retrogradation, every
  * lordship that matters, the running dasha at all three levels, the ascendant,
- * and every yoga the engine formed. Not "everything", which would bury the
- * reader, and not a model's pick, which would be unaccountable.
+ * and every yoga that counts. Not "everything", which would bury the reader,
+ * and not a model's pick, which would be unaccountable.
  */
 function observationFactorIds(chart: SiderealChart, factors: readonly ChartFactor[]): string[] {
   const ids: string[] = ['lagna'];

@@ -27,6 +27,7 @@ import { buildEvidenceLedger } from '../../../lib/evidence';
 import { cuspInfo } from '../../../lib/lagnaCusp';
 import { rectificationDelta } from '../../../lib/rectification';
 import { sectionNumeral } from '../../../lib/reportSections';
+import { buildYogaList } from '../../../lib/yogaList';
 import { buildEvidenceSection } from '../buildEvidenceSection';
 import { buildRectificationPdf } from '../buildRectificationPdf';
 import { buildReportPdfData } from '../buildReportPdfData';
@@ -598,6 +599,7 @@ export function buildMaximalReportPdfData(): ReportPdfData {
     lagna: CHART.lagna,
     chart: { ayanamsa_value: CHART.ayanamsa_value },
     sidereal: CHART,
+    yogas: buildYogaList(CHART.yogas, tr, 'en'),
     interpretation: INTERPRETATION,
     audience: 'you',
     chartCaptions: {

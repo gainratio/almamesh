@@ -17,12 +17,19 @@ bounded mark lattice, not a probability and not empirically validated life outco
 
 Strength rule (documented, not tunable) — ONE rule, applied once:
 
-1. net = favorable - unfavorable marks, summed over all involved planets.
+1. net = the sum of the marks over all involved planets.
 2. strength_pct = 100 * (net + max_unfavorable) / (max_favorable + max_unfavorable),
    a linear map of the net onto the yoga's OWN achievable [-M-, +M+] range. Both
    bounds are emitted so a reader can reproduce the number from the printed ledger.
 3. grade = a bucketing of that same percentage: strong >= 75%, moderate >= 40%,
    else weak (``band_for_pct``).
+
+Strength answers one question for every yoga: how firmly does this pattern show?
+A mark is +1 when a factor adds to the pattern and -1 when it takes from it. A
+planet in good shape adds to a supportive (or mixed) yoga and takes from a
+challenging one, so for a challenging yoga every mark has the opposite sign and
+the two ends of the scale swap. Steps 2 and 3 stay the same. "Strong" on a
+challenging yoga therefore means "clearly felt", never "the planets do well".
 
 The word is derived from the number, never computed alongside it. A yoga can
 therefore never print "45% . weak": see ``tests/test_yoga_grade_band_agreement``,
@@ -31,10 +38,13 @@ which enumerates the achievable lattice and asserts agreement at every point.
 
 from __future__ import annotations
 
+from typing import Final
+
 from almamesh.constants.astrology import Dignity, PlanetName
 from almamesh.schemas.astrology import (
     PlanetPosition,
     YogaGrade,
+    YogaNature,
     YogaStrengthFactor,
 )
 from almamesh.yogas.combustion import COMBUSTION_ORBS_DEG
@@ -184,12 +194,20 @@ def _net_marks(pos: PlanetPosition) -> int:
     return favorable - unfavorable
 
 
-def factors_for(positions: list[PlanetPosition]) -> list[YogaStrengthFactor]:
-    """All observed factors across the involved planets, in planet order."""
-    out: list[YogaStrengthFactor] = []
-    for pos in positions:
-        out.extend(planet_factors(pos))
-    return out
+# Which way a planet in good shape pushes a yoga of each nature.
+_GOOD_SHAPE: Final[dict[YogaNature, int]] = {"supportive": 1, "mixed": 1, "challenging": -1}
+
+
+def factors_for(
+    positions: list[PlanetPosition], nature: YogaNature = "supportive"
+) -> list[YogaStrengthFactor]:
+    """All observed factors across the involved planets, marked for this nature."""
+    push = _GOOD_SHAPE[nature]
+    return [
+        factor.model_copy(update={"mark": push * factor.mark})
+        for pos in positions
+        for factor in planet_factors(pos)
+    ]
 
 
 def _max_favorable(pos: PlanetPosition) -> int:
@@ -217,15 +235,20 @@ def _strength_pct(net: int, max_favorable: int, max_unfavorable: int) -> float:
     return round(min(100.0, max(0.0, raw)), 2)
 
 
-def favorability(positions: list[PlanetPosition]) -> tuple[int, int, int, float]:
+def favorability(
+    positions: list[PlanetPosition], nature: YogaNature = "supportive"
+) -> tuple[int, int, int, float]:
     """Signed net marks, the yoga's own max-favorable/max-unfavorable range, and
     the calibrated structural strength %.
 
-    Returns ``(net, max_favorable, max_unfavorable, strength_pct)``.
+    Returns ``(net, max_favorable, max_unfavorable, strength_pct)``, where
+    "favorable" means "adds to this pattern" (see the module docstring).
     """
-    net = sum(_net_marks(pos) for pos in positions)
-    max_favorable = sum(_max_favorable(pos) for pos in positions)
-    max_unfavorable = sum(_max_unfavorable(pos) for pos in positions)
+    push = _GOOD_SHAPE[nature]
+    net = push * sum(_net_marks(pos) for pos in positions)
+    ups = sum(_max_favorable(pos) for pos in positions)
+    downs = sum(_max_unfavorable(pos) for pos in positions)
+    max_favorable, max_unfavorable = (ups, downs) if push > 0 else (downs, ups)
     pct = _strength_pct(net, max_favorable, max_unfavorable)
     return net, max_favorable, max_unfavorable, pct
 
@@ -244,11 +267,11 @@ def band_for_pct(pct: float) -> YogaGrade:
     return "weak"
 
 
-def grade_for(positions: list[PlanetPosition]) -> YogaGrade:
+def grade_for(positions: list[PlanetPosition], nature: YogaNature = "supportive") -> YogaGrade:
     """The qualitative grade, derived from the SAME number the report prints.
 
     The word is a bucketing of ``strength_pct`` and nothing else, so "45% · weak"
     is unreachable by construction (see ``tests/test_yoga_grade_band_agreement``,
     which enumerates the achievable lattice and asserts it at every point).
     """
-    return band_for_pct(favorability(positions)[3])
+    return band_for_pct(favorability(positions, nature)[3])

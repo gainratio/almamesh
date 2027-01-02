@@ -13,6 +13,9 @@ import type { PlanetName } from './energy';
 // Imported locally for the mesh-edge contract below; re-exported via `export *`.
 import type { MemberRelationship } from './mesh';
 
+// Used by the yoga contract below; re-exported via `export *`.
+import type { YogaCancellationEffect, YogaNature, YogaTradition } from './yogas';
+
 export * from './safeDiagnostics';
 
 // Animation types for 3D Dasha visualization
@@ -35,6 +38,9 @@ export * from './backup';
 
 // Mesh relationship vocabulary (anchor "self" + backend-aligned member values).
 export * from './mesh';
+
+// Which heading a yoga goes under, and whether something cancels it.
+export * from './yogas';
 
 // Chat types for Assistant UI integration
 export type {
@@ -859,7 +865,8 @@ export type YogaCategory =
   | 'surya'
   | 'auspicious'
   | 'dosha'
-  | 'special';
+  | 'special'
+  | 'nabhasa';
 
 /** The closed vocabulary of observed factors behind a yoga's grade. */
 export type YogaFactorType = 'dignity' | 'combustion' | 'retrograde' | 'house_class';
@@ -880,6 +887,14 @@ export interface YogaStrengthFactorData {
   mark?: number;
 }
 
+/** One fact about the chart, as data, so the app can say it in the reader's language. */
+export interface YogaFactData {
+  kind: string;
+  planets: PlanetName[];
+  houses: number[];
+  other?: PlanetName | null;
+}
+
 /** An explicit formation clause that fired, with its classical source. */
 export interface YogaFormationRuleData {
   rule: string;
@@ -887,6 +902,17 @@ export interface YogaFormationRuleData {
   source: string;
   planets: PlanetName[];
   houses: number[];
+  /** What `description` says, as data. Absent on charts saved before it existed. */
+  facts?: YogaFactData[];
+}
+
+/** Something in this chart that cancels or softens a difficult yoga. */
+export interface YogaCancellationData {
+  rule: string;
+  effect: YogaCancellationEffect;
+  description: string;
+  source: string;
+  facts: YogaFactData[];
 }
 
 /**
@@ -896,6 +922,11 @@ export interface YogaFormationRuleData {
  * fields no longer exist anywhere in the contract.
  */
 export interface YogaData {
+  /** The yoga's id in `testdata/yoga-catalog.json`. Like the three below, absent on older charts. */
+  key?: string;
+  nature?: YogaNature;
+  tradition?: YogaTradition;
+  cancellations?: YogaCancellationData[];
   name: string;
   display_name: string;
   category: YogaCategory;

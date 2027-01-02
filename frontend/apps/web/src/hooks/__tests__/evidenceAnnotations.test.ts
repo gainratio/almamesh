@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 import type { SiderealChart } from '@almamesh/browser/types';
 import type { ProviderConfig } from '@almamesh/llm';
 
+import { GOLDEN } from '../../test/yogaFixtures';
 import { buildObservationPrompts, canRequestEvidenceAnnotations } from '../evidenceAnnotations';
 
 const CHART = {
@@ -109,6 +110,13 @@ describe('buildObservationPrompts', () => {
     expect(dasha?.statement).toContain('saturn');
     expect(dasha?.evidence).toContain('2020-01-01');
     expect(dasha?.evidence).toContain('2039-01-01');
+  });
+
+  it('tells the AI which yogas are difficult, and how clearly each one shows', () => {
+    const { observations } = buildObservationPrompts(GOLDEN['1988-08-08T01:14:00+00:00']);
+    const dainya = observations.find(({ id }) => id === 'yoga:Dainya Parivartana Yoga');
+    expect(dainya?.statement).toBe('Dainya Parivartana Yoga present (challenging)');
+    expect(dainya?.evidence).toMatch(/^grade=moderate, houses 11\/12, planets mercury\/moon, dasha_activation=/);
   });
 
   it('produces a non-empty statement and evidence for every observation', () => {

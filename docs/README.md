@@ -20,6 +20,8 @@ Start with the top-level docs:
   one-command quality gate.
 - **[ARCHITECTURE](ARCHITECTURE.md)** — the signed-bundle → OPFS SQLite → Pyodide
   flow in one Mermaid diagram.
+- **[The yogas AlmaMesh looks for](YOGAS.md)** — every yoga, its exact rule and
+  source, and what is left out and why.
 - **[Tech stack](tech-stack.md)** — the local-first engine + bundle delivery +
   in-browser Pyodide architecture, with the real commands.
 - **[Frontend README](../frontend/README.md)** — the Bun monorepo, the

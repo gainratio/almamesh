@@ -302,6 +302,22 @@ describe("siderealChartToChartData", () => {
     expect(ui?.formation_rules[0].source).toBe(engine.formation_rules[0].source);
   });
 
+  it("keeps whether a yoga is good or difficult, why it is there, and what cancels it", () => {
+    expect(astro.yoga_ctx).toHaveLength(delhiChart.yogas.length);
+    delhiChart.yogas.forEach((engine, index) => {
+      const ui = astro.yoga_ctx?.[index];
+      expect(ui?.key).toBe(engine.key);
+      expect(ui?.nature).toBe(engine.nature);
+      expect(ui?.tradition).toBe(engine.tradition);
+      expect(ui?.formation_rules).toEqual(engine.formation_rules);
+      expect(ui?.cancellations).toEqual(engine.cancellations);
+    });
+    // The Delhi chart holds both a difficult yoga and what cancels it.
+    const kemadruma = astro.yoga_ctx?.find((yoga) => yoga.key === "kemadruma");
+    expect(kemadruma?.nature).toBe("challenging");
+    expect(kemadruma?.cancellations?.map((c) => c.effect)).toEqual(["cancels", "cancels"]);
+  });
+
   it("carries NO fake numeric yoga strength: strength/effective_strength/is_active are gone", () => {
     for (const yoga of astro.yoga_ctx ?? []) {
       expect(yoga).not.toHaveProperty("strength");

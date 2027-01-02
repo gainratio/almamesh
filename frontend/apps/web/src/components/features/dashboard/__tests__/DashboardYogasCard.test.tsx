@@ -1,64 +1,83 @@
-import '../../../../i18n/config';
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import type { YogaData } from '@almamesh/browser/types';
+import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { colors } from '@almamesh/constants';
+import i18n from '../../../../i18n/config';
+import { contrast, READABLE } from '../../../../test/contrast';
+import { GOLDEN, goldenYoga } from '../../../../test/yogaFixtures';
 import { DashboardYogasCard } from '../DashboardYogasCard';
 
-const RAJA_YOGA: YogaData = {
-  name: 'Raja Yoga',
-  display_name: 'Raja Yoga (Sun–Venus)',
-  category: 'raja',
-  description: 'A kendra lord and a trikona lord in sambandha.',
-  effects: 'Authority and purpose.',
-  grade: 'moderate',
-  strength_factors: [],
-  net_marks: 0,
-  max_favorable: 3,
-  max_unfavorable: 3,
-  strength_pct: 50,
-  strength_tier: 'structural',
-  planets_involved: ['sun', 'venus'],
-  houses_involved: [9],
-  planetary_signature: 'sun_venus_h9',
-  formation_rules: [
-    {
-      rule: 'raja.kendra_trikona_conjunction',
-      description: 'Sun (kendra lord) and Venus (trikona lord) in conjunction',
-      source: 'BPHS, Raja-yoga adhyaya',
-      planets: ['sun', 'venus'],
-      houses: [9],
-    },
-  ],
-  dasha_activation: {
-    status: 'direct',
-    direct_lords: [{ level: 'antar', lord: 'venus' }],
-    dispositor_chains: [],
-    aspect_links: [],
-    mitigating_factors: [],
-  },
-};
+const CHART = '1988-08-08T01:14:00+00:00';
+const DIFFICULT = goldenYoga(CHART, 'parivartana_dainya');
+const CANCELLED = goldenYoga('1972-03-10T08:15:00+00:00', 'kemadruma');
+
+const texts = (elements: readonly HTMLElement[]): readonly (string | null)[] =>
+  elements.map(({ textContent }) => textContent);
 
 describe('DashboardYogasCard', () => {
-  it('renders plain-language yoga primer, meaning, strength badge, activation status, and classical source', () => {
-    render(<DashboardYogasCard yogas={[RAJA_YOGA]} />);
-    expect(screen.getByTestId('dashboard-yogas-card')).toBeTruthy();
-    expect(screen.getByTestId('dashboard-yogas-primer').textContent).toContain(
-      'named geometric pattern of planets and houses',
-    );
-    expect(screen.getByText('Raja Yoga (Sun–Venus)')).toBeTruthy();
-    expect(screen.getByText('50% · moderate')).toBeTruthy();
-    expect(screen.getByText('Active (direct)')).toBeTruthy();
-    expect(screen.getByTestId('dashboard-yoga-meaning').textContent).toContain(
-      'Links an angular house of action and structure',
-    );
-    const basis = screen.getByTestId('dashboard-yoga-basis');
-    expect(basis.textContent).toContain('Sun (kendra lord) and Venus (trikona lord) in conjunction');
-    expect(basis.querySelector('cite')?.textContent).toBe('BPHS, Raja-yoga adhyaya');
+  afterEach(async () => {
+    cleanup();
+    await i18n.changeLanguage('en');
   });
 
-  it('renders an honest empty message when no yogas formed', () => {
+  it('lists every yoga of the chart under a heading that says what kind it is', () => {
+    render(<DashboardYogasCard yogas={GOLDEN[CHART].yogas} />);
+    expect(texts(screen.getAllByRole('heading', { level: 4 }))).toEqual([
+      'Supportive and mixed patterns',
+      'Patterns that ask for care',
+      'The overall shape of the chart',
+    ]);
+    expect(screen.getAllByRole('heading', { level: 5 })).toHaveLength(GOLDEN[CHART].yogas.length);
+    expect(screen.getByTestId('dashboard-yogas-primer').textContent).toContain(
+      'They do not decide what happens in a life.',
+    );
+  });
+
+  it('says in words that a yoga is a difficult one, what it means, why, and what would help', () => {
+    render(<DashboardYogasCard yogas={[DIFFICULT]} />);
+    const row = within(screen.getByTestId('dashboard-yoga-item'));
+    expect(row.getByText('Asks for care')).toBeTruthy();
+    expect(texts(row.getAllByRole('term'))).toEqual([
+      'What the tradition says',
+      'Why it is in this chart',
+      'What would weaken it',
+      'Source',
+    ]);
+    expect(texts(row.getAllByRole('definition')).slice(0, 2)).toEqual([
+      'Setbacks, half-finished plans, and trouble from rivals.',
+      DIFFICULT.description,
+    ]);
+  });
+
+  it('shows what cancels a cancelled yoga right beside it', () => {
+    render(<DashboardYogasCard yogas={[CANCELLED]} />);
+    const row = within(screen.getByTestId('dashboard-yoga-item'));
+    expect(row.getByText('Cancelled in this chart')).toBeTruthy();
+    expect(row.getByText('What cancels it here')).toBeTruthy();
+    expect(row.getByText(/The Moon and Jupiter are together in the 9th house/)).toBeTruthy();
+  });
+
+  it.each([
+    ['Supportive', goldenYoga(CHART, 'amala')],
+    ['Mixed', goldenYoga(CHART, 'pasha')],
+    ['Asks for care', DIFFICULT],
+  ])('prints "%s" in a colour that can be read', (label, yoga) => {
+    render(<DashboardYogasCard yogas={[yoga]} />);
+    const [, group, shade] = /text-(text|status|accent)-([\w-]+)/.exec(screen.getByText(label).className) ?? [];
+    const palette: Readonly<Record<string, Readonly<Record<string, string>>>> = colors;
+    expect(contrast(palette[group][shade], colors.background.secondary)).toBeGreaterThan(READABLE);
+  });
+
+  it('speaks the reader’s language', async () => {
+    await i18n.changeLanguage('es');
+    render(<DashboardYogasCard yogas={[DIFFICULT]} />);
+    expect(screen.getByText('Patrones que piden cuidado')).toBeTruthy();
+    expect(screen.getByText('Pide cuidado')).toBeTruthy();
+    expect(screen.getByText(/están cada uno en el signo del otro/)).toBeTruthy();
+  });
+
+  it('says so when the chart has none of them', () => {
     render(<DashboardYogasCard yogas={[]} />);
-    expect(screen.getByText(/No classical yogas from this catalog formed/)).toBeTruthy();
+    expect(screen.getByText('None of the yogas AlmaMesh looks for is in this chart.')).toBeTruthy();
     expect(screen.queryByTestId('dashboard-yogas-primer')).toBeNull();
   });
 });

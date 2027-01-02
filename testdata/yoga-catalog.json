@@ -1,0 +1,620 @@
+{
+  "version": 1,
+  "yogas": [
+    {
+      "key": "ruchaka",
+      "name": "Ruchaka Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "Courage, bold action, and leading others",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "bhadra",
+      "name": "Bhadra Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "A sharp mind, speaking well, and the respect of learned people",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "hamsa",
+      "name": "Hamsa Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "A fair, good character that people respect",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "malavya",
+      "name": "Malavya Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "Comfort, pleasure, learning, and a happy home",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "sasa",
+      "name": "Sasa Yoga",
+      "category": "mahapurusha",
+      "nature": "supportive",
+      "effects": "Authority and good helpers, but also wanting what others have",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "gajakesari",
+      "name": "Gajakesari Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Intelligence, a generous nature, and a good name that lasts",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "sunapha",
+      "name": "Sunapha Yoga",
+      "category": "chandra",
+      "nature": "supportive",
+      "effects": "Money and standing earned by one's own work",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "anapha",
+      "name": "Anapha Yoga",
+      "category": "chandra",
+      "nature": "supportive",
+      "effects": "Good health, good manners, and a good name",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "durudhara",
+      "name": "Durudhara Yoga",
+      "category": "chandra",
+      "nature": "supportive",
+      "effects": "Comfort, wealth, generosity, and loyal helpers",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "kemadruma",
+      "name": "Kemadruma Yoga",
+      "category": "dosha",
+      "nature": "challenging",
+      "effects": "Hard times, money worries, and little support",
+      "tradition": "classical",
+      "weakeners": [
+        {
+          "rule": "kemadruma.with_moon",
+          "effect": "cancels",
+          "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; Phaladeepika, chapter 6, verse 5; Brihat Jataka, chapter 13, verse 3"
+        },
+        {
+          "rule": "kemadruma.planet_in_angle",
+          "effect": "cancels",
+          "source": "Brihat Parashara Hora Shastra, chapter 37, verses 11-13; B. V. Raman, Three Hundred Important Combinations, number 5"
+        },
+        {
+          "rule": "kemadruma.angle_from_moon",
+          "effect": "cancels",
+          "source": "Phaladeepika, chapter 6, verse 5; B. V. Raman, Three Hundred Important Combinations, number 5"
+        },
+        {
+          "rule": "kemadruma.moon_in_angle",
+          "effect": "cancels",
+          "source": "Phaladeepika, chapter 6, verse 5; Brihat Jataka, chapter 13, verse 3"
+        }
+      ]
+    },
+    {
+      "key": "adhi",
+      "name": "Adhi Yoga",
+      "category": "special",
+      "nature": "supportive",
+      "effects": "Leading others, lasting wealth, and looking after family",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "budha_aditya",
+      "name": "Budha-Aditya Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "A clever, skilful mind and a good name",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "chandra_mangala",
+      "name": "Chandra-Mangala Yoga",
+      "category": "auspicious",
+      "nature": "mixed",
+      "effects": "A gift for earning money, not always by fair means",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "guru_mangala",
+      "name": "Guru-Mangala Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Leading a town or a community, and earning well",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "vesi",
+      "name": "Vesi Yoga",
+      "category": "surya",
+      "nature": "mixed",
+      "effects": "Being truthful and content, with little money; the opposite when harsh planets form it",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "vasi",
+      "name": "Vasi Yoga",
+      "category": "surya",
+      "nature": "mixed",
+      "effects": "Skill, generosity, learning, and a good name; the opposite when harsh planets form it",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "ubhayachari",
+      "name": "Ubhayachari Yoga",
+      "category": "surya",
+      "nature": "mixed",
+      "effects": "High standing and happiness; the opposite when harsh planets form it",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "amala",
+      "name": "Amala Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "A kind, honest character and a good name",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "shubha_kartari",
+      "name": "Shubha Kartari Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Safety, good health, and a happy life",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "papa_kartari",
+      "name": "Papa Kartari Yoga",
+      "category": "dosha",
+      "nature": "challenging",
+      "effects": "Pressure from all sides, money worries, and unhappiness",
+      "tradition": "classical",
+      "weakeners": [
+        {
+          "rule": "kartari.helper_in_first",
+          "effect": "softens",
+          "source": "Phaladeepika, chapter 15, verse 1"
+        },
+        {
+          "rule": "kartari.helper_sees_first",
+          "effect": "softens",
+          "source": "Phaladeepika, chapter 15, verse 1"
+        }
+      ]
+    },
+    {
+      "key": "chatussagara",
+      "name": "Chatussagara Yoga",
+      "category": "special",
+      "nature": "supportive",
+      "effects": "A good name that travels far, good health, and wealth",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "saraswati",
+      "name": "Saraswati Yoga",
+      "category": "auspicious",
+      "nature": "supportive",
+      "effects": "Learning, writing, and the arts, with respect and wealth",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "raja",
+      "name": "Raja Yoga",
+      "category": "raja",
+      "nature": "supportive",
+      "effects": "Authority, rank, and recognition",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "yogakaraka",
+      "name": "Yogakaraka",
+      "category": "raja",
+      "nature": "supportive",
+      "effects": "One planet that can bring both rank and good fortune",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "neecha_bhanga",
+      "name": "Neecha Bhanga Raja Yoga",
+      "category": "raja",
+      "nature": "supportive",
+      "effects": "A weakness that is made good, and a rise to a high position",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "vipareeta_harsha",
+      "name": "Harsha Vipareeta Raja Yoga",
+      "category": "raja",
+      "nature": "supportive",
+      "effects": "Happiness, good fortune, and getting the better of rivals",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "vipareeta_sarala",
+      "name": "Sarala Vipareeta Raja Yoga",
+      "category": "raja",
+      "nature": "supportive",
+      "effects": "Courage, learning, and finishing what one starts",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "vipareeta_vimala",
+      "name": "Vimala Vipareeta Raja Yoga",
+      "category": "raja",
+      "nature": "supportive",
+      "effects": "Saving money, independence, and a good name",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "parivartana_maha",
+      "name": "Maha Parivartana Yoga",
+      "category": "special",
+      "nature": "supportive",
+      "effects": "Wealth, fine things, and influence",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "parivartana_khala",
+      "name": "Khala Parivartana Yoga",
+      "category": "special",
+      "nature": "mixed",
+      "effects": "Ups and downs: good fortune at some times, hardship at others",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "parivartana_dainya",
+      "name": "Dainya Parivartana Yoga",
+      "category": "special",
+      "nature": "challenging",
+      "effects": "Setbacks, half-finished plans, and trouble from rivals",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "dhana",
+      "name": "Dhana Yoga",
+      "category": "dhana",
+      "nature": "supportive",
+      "effects": "Earning money and building wealth",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "kala_sarpa",
+      "name": "Kala Sarpa Yoga",
+      "category": "dosha",
+      "nature": "challenging",
+      "effects": "Setbacks and delays, but also hard work that can lead to the top",
+      "tradition": "modern",
+      "weakeners": [
+        {
+          "rule": "kala_sarpa.with_rahu",
+          "effect": "cancels",
+          "source": "B. V. Raman, Three Hundred Important Combinations, Appendix I"
+        },
+        {
+          "rule": "kala_sarpa.with_ketu",
+          "effect": "cancels",
+          "source": "B. V. Raman, Three Hundred Important Combinations, Appendix I"
+        },
+        {
+          "rule": "kala_sarpa.rising_sign",
+          "effect": "softens",
+          "source": "B. V. Raman, Three Hundred Important Combinations, Appendix I"
+        }
+      ]
+    },
+    {
+      "key": "gada",
+      "name": "Gada Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Hard work that pays, and learning",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "nabhasa_shakata",
+      "name": "Nabhasa Shakata Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Hard work for little money, and few friends",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "vihaga",
+      "name": "Vihaga Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Always being on the move, carrying messages, and quarrels",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "shringataka",
+      "name": "Shringataka Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Liking a fight, with happiness and wealth",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "hala",
+      "name": "Hala Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Farm work, little money, and worry",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "kamala",
+      "name": "Kamala Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Wealth, a good character, and fame",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "vapi",
+      "name": "Vapi Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Saving up wealth that lasts, and happiness",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "yupa",
+      "name": "Yupa Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "A spiritual life, religious duties, and respect",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "ishu",
+      "name": "Ishu Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Rough trades, such as making weapons or guarding prisoners",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "shakti",
+      "name": "Shakti Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Little money or success, but skill in a fight",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "danda",
+      "name": "Danda Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Little money, being far from family, and serving others",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "nauka",
+      "name": "Nauka Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Wealth, fame, and a living made from water, but being mean with money",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "koota",
+      "name": "Koota Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Little money, cunning, and life in rough places",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "nabhasa_chhatra",
+      "name": "Nabhasa Chhatra Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Kindness to one's own people, with the happiest years first and last",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "nabhasa_chapa",
+      "name": "Nabhasa Chapa Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Secrets, wandering, and bad luck, but happy middle years",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "ardha_chandra",
+      "name": "Ardha Chandra Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Leading others, being well liked, and wealth",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "chakra",
+      "name": "Chakra Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "The highest rank, above other leaders",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "samudra",
+      "name": "Samudra Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Great and lasting wealth, and being loved",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "rajju",
+      "name": "Rajju Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Travel and earning far from home, with a hard streak",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "nabhasa_musala",
+      "name": "Nabhasa Musala Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Honour, wisdom, wealth, and a firm character",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "nala",
+      "name": "Nala Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Great skill, saving money, and helping family",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "maala",
+      "name": "Maala Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Happiness, good food, and comfort",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "nabhasa_sarpa",
+      "name": "Nabhasa Sarpa Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Hardship, little money, and depending on others",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "gola",
+      "name": "Gola Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Strength, but little money or learning, and sadness",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "yuga",
+      "name": "Yuga Yoga",
+      "category": "nabhasa",
+      "nature": "challenging",
+      "effects": "Going against custom, little money, and being left out",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "shula",
+      "name": "Shula Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Sharpness and courage, but little money",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "kedara",
+      "name": "Kedara Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Being useful to many people, farming, and wealth",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "pasha",
+      "name": "Pasha Yoga",
+      "category": "nabhasa",
+      "nature": "mixed",
+      "effects": "Skill at work and many helpers, but also being tied down",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "dama",
+      "name": "Dama Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Helping others, and wealth earned honestly",
+      "tradition": "classical",
+      "weakeners": []
+    },
+    {
+      "key": "veena",
+      "name": "Veena Yoga",
+      "category": "nabhasa",
+      "nature": "supportive",
+      "effects": "Love of music and dance, skill, and leading others",
+      "tradition": "classical",
+      "weakeners": []
+    }
+  ]
+}

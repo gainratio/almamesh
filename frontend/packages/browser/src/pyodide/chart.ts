@@ -130,15 +130,38 @@ export interface YogaStrengthFactor {
   readonly mark?: number;
 }
 
+/** One fact about the chart, as data, so the app can say it in the reader's language. */
+export interface YogaFact {
+  /** Which sentence to use; the engine's `YogaFactKind`. */
+  readonly kind: string;
+  readonly planets: readonly string[];
+  readonly houses: readonly number[];
+  /** The planet counted from, as in "the 4th sign from the Moon". */
+  readonly other?: string | null;
+}
+
 /** An explicit formation clause that fired, with its classical source. */
 export interface YogaFormationRule {
   /** Machine id, e.g. "dhana.lord_placed". */
   readonly rule: string;
+  /** The engine's plain English sentence, made from `facts`. */
   readonly description: string;
-  /** Classical citation, e.g. "BPHS, Dhana-yoga adhyaya: ...". */
+  /** Book and place, e.g. "Phaladeepika, chapter 6, verse 5". */
   readonly source: string;
   readonly planets: readonly string[];
   readonly houses: readonly number[];
+  /** Absent on charts saved before the engine gave its reasons as data. */
+  readonly facts?: readonly YogaFact[];
+}
+
+/** Something in this chart that cancels or softens a difficult yoga. */
+export interface YogaCancellation {
+  /** Machine id, e.g. "kemadruma.with_moon". */
+  readonly rule: string;
+  readonly effect: "cancels" | "softens";
+  readonly description: string;
+  readonly source: string;
+  readonly facts: readonly YogaFact[];
 }
 
 export type YogaDashaLevel = "maha" | "antar" | "pratyantar";
@@ -181,11 +204,19 @@ export interface YogaDashaActivation {
  * A detected yoga with a complete, honest trace. Every list is min-length-1 by
  * backend schema (a trace-less yoga is schema-impossible). `category` is the
  * engine's closed vocabulary: "mahapurusha" | "raja" | "dhana" | "chandra" |
- * "surya" | "auspicious" | "dosha" | "special". The old numeric `strength` /
+ * "surya" | "auspicious" | "dosha" | "special" | "nabhasa". The old numeric `strength` /
  * `effective_strength` / `is_active` fields no longer exist — only formed
  * yogas are emitted, graded qualitatively.
  */
 export interface YogaData {
+  /** The yoga's id in `testdata/yoga-catalog.json`. Like the three below, absent on older charts. */
+  readonly key?: string;
+  /** What the old books say about it. */
+  readonly nature?: "supportive" | "challenging" | "mixed";
+  /** "modern" for a name people use today that is not in the old books. */
+  readonly tradition?: "classical" | "modern";
+  /** What cancels or softens it in this chart; empty when nothing does. */
+  readonly cancellations?: readonly YogaCancellation[];
   readonly name: string;
   readonly display_name: string;
   readonly category: string;
@@ -268,6 +299,8 @@ export interface SiderealChart {
   readonly houses: Readonly<Record<string, HouseCusp>>;
   readonly dashas: VimshottariDasha;
   readonly yogas: readonly YogaData[];
+  /** Which list of yogas the engine looked for. Absent on charts saved before it was numbered. */
+  readonly yoga_catalog_version?: number;
   /** D9 Navamsa divisional chart. Additive; null when the engine omits it. */
   readonly navamsa: NavamsaChart | null;
 

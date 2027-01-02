@@ -18,6 +18,7 @@ import type {
   MahaDashaPeriod,
   SiderealChart,
   YogaData as EngineYogaData,
+  YogaFact as EngineYogaFact,
 } from "@almamesh/browser/types";
 import type {
   ChartData,
@@ -32,6 +33,7 @@ import type {
   VimshottariDashaData,
   YogaCategory,
   YogaData,
+  YogaFactData,
   ZodiacSign,
 } from "@almamesh/shared-types";
 import type { TimeConfidence } from "@almamesh/constants";
@@ -364,6 +366,15 @@ function toNavamsaVargaCtx(chart: SiderealChart): VargaContext | undefined {
   return { D1: d1, D9: d9 };
 }
 
+function toYogaFacts(facts: readonly EngineYogaFact[]): YogaFactData[] {
+  return facts.map((fact) => ({
+    kind: fact.kind,
+    planets: fact.planets.map((p) => p as PlanetName),
+    houses: [...fact.houses],
+    other: fact.other as PlanetName | null | undefined,
+  }));
+}
+
 /**
  * Reshape one engine yoga into the UI `YogaData` — field-for-field, verbatim.
  * The engine emits ONLY formed yogas with a qualitative `grade`, the numeric
@@ -374,6 +385,13 @@ function toNavamsaVargaCtx(chart: SiderealChart): VargaContext | undefined {
  */
 function toYogaData(yoga: EngineYogaData): YogaData {
   return {
+    key: yoga.key,
+    nature: yoga.nature,
+    tradition: yoga.tradition,
+    cancellations: yoga.cancellations?.map((cancellation) => ({
+      ...cancellation,
+      facts: toYogaFacts(cancellation.facts),
+    })),
     name: yoga.name,
     display_name: yoga.display_name,
     category: yoga.category as YogaCategory,
@@ -403,6 +421,7 @@ function toYogaData(yoga: EngineYogaData): YogaData {
       source: rule.source,
       planets: rule.planets.map((p) => p as PlanetName),
       houses: [...rule.houses],
+      facts: rule.facts && toYogaFacts(rule.facts),
     })),
   };
 }

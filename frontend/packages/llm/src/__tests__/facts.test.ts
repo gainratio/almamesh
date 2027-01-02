@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 
+import type { SiderealChart } from "@almamesh/browser/types";
+
+import golden from "../../../../../backend/tests/fixtures/chart_golden_de421.json";
 import { buildChartFactsBlock, hasUpcomingRoadAheadWindows } from "../facts";
-import type { SanitizedChart, SanitizedPredictive } from "../sanitize";
+import {
+  sanitizeChartForLlm,
+  type SanitizedChart,
+  type SanitizedPredictive,
+  type SanitizedYoga,
+} from "../sanitize";
+import { YOGA_RULE } from "../yoga-facts";
 
 // A hand-built SanitizedChart fixture carrying ONLY the astrological fields the
 // sanitizer emits, plus a smuggled identifier so we can prove the facts block
@@ -64,14 +73,11 @@ const CHART: SanitizedChart = {
   yogas: [
     {
       name: "Gaja Kesari Yoga",
-      display_name: "Gaja Kesari Yoga (Jupiter in the 1st from the Moon)",
       category: "auspicious",
-      description: "Jupiter angular to the Moon.",
       effects: "Wisdom and prosperity.",
       grade: "moderate",
       strength_factors: [
         {
-          factor_type: "dignity",
           planet: "jupiter",
           value: "exalted",
           basis: "Sign dignity per the BPHS exaltation/own-sign doctrine",
@@ -79,15 +85,8 @@ const CHART: SanitizedChart = {
       ],
       planets_involved: ["jupiter", "moon"],
       houses_involved: [1, 4],
-      planetary_signature: "jupiter_moon_h1_h4",
       formation_rules: [
-        {
-          rule: "chandra.gaja_kesari",
-          description: "Jupiter in the 1st from the Moon",
-          source: "BPHS, Chandra-yoga adhyaya",
-          planets: ["jupiter", "moon"],
-          houses: [1],
-        },
+        { description: "Jupiter in the 1st from the Moon", source: "BPHS, Chandra-yoga adhyaya" },
       ],
     },
   ],
@@ -120,15 +119,6 @@ describe("buildChartFactsBlock", () => {
     const block = buildChartFactsBlock(CHART);
     expect(block).toMatch(/sun/i); // maha lord
     expect(block).toMatch(/mercury/i); // antar lord
-  });
-
-  it("emits each yoga honestly: display name, [grade], planets, formation basis", () => {
-    const block = buildChartFactsBlock(CHART);
-    expect(block).toContain("Gaja Kesari Yoga (Jupiter in the 1st from the Moon)");
-    expect(block).toContain("[moderate]");
-    expect(block).toMatch(/planets: jupiter, moon/);
-    // The first formation rule's description is the engine's own basis line.
-    expect(block).toContain("basis: Jupiter in the 1st from the Moon");
   });
 
   it("never emits a numeric/undefined yoga strength (the field no longer exists)", () => {
@@ -677,10 +667,54 @@ describe("buildChartFactsBlock — engine-dated current + upcoming periods", () 
       "- Mahadasha: sun (48 months remaining)",
       "- Antardasha: mercury (9 months remaining)",
       "",
-      "Detected yogas:",
-      "- Gaja Kesari Yoga (Jupiter in the 1st from the Moon) [moderate] (planets: jupiter, moon) — basis: Jupiter in the 1st from the Moon",
+      YOGA_RULE,
+      "Supportive and mixed patterns:",
+      "- Gaja Kesari Yoga [moderate]: Wisdom and prosperity. Why: Jupiter in the 1st from the Moon.",
     ].join("\n");
     expect(buildChartFactsBlock(CHART)).toBe(expected);
     expect(buildChartFactsBlock(CHART)).not.toContain("engine-dated");
+  });
+});
+
+describe("buildChartFactsBlock — yogas", () => {
+  const INSTANT = { basis: "chart", instant: new Date("2026-01-01T00:00:00Z") } as const;
+  const chart = sanitizeChartForLlm(
+    (golden as Record<string, SiderealChart>)["1972-03-10T08:15:00+00:00"]!,
+    INSTANT,
+  );
+  const yogaBlock = (yogas: readonly SanitizedYoga[]): string =>
+    buildChartFactsBlock({ ...chart, yogas }).split("\n\n").at(-1)!;
+  const named = (...names: string[]): SanitizedYoga[] =>
+    chart.yogas.filter((yoga) => names.includes(yoga.name));
+
+  it("says what each one means, why it is here and what weakens it, the difficult ones apart", () => {
+    expect(yogaBlock(named("Ruchaka Yoga", "Kemadruma Yoga", "Pasha Yoga"))).toBe(
+      [
+        YOGA_RULE,
+        "Supportive and mixed patterns:",
+        "- Ruchaka Yoga [supportive, strong]: Courage, bold action, and leading others. Why: Mars is in its own sign in the 1st house.",
+        "Patterns that ask for care:",
+        "- Kemadruma Yoga [challenging, cancelled]: Hard times, money worries, and little support. Why: No planet is in the sign right before or right after the Moon (the Sun, Rahu, and Ketu do not count). Cancelled: The Moon and Jupiter are together in the 9th house. Mars and Venus are in an angle of the chart (the 1st house). Mercury is in an angle from the Moon (the 4th sign from it).",
+        "The overall shape of the chart:",
+        "- Pasha Yoga [mixed]: Skill at work and many helpers, but also being tied down. Why: The seven planets are spread over 5 signs.",
+      ].join("\n"),
+    );
+  });
+
+  it("gives every reason of a yoga that has more than one", () => {
+    const block = yogaBlock(named("Neecha Bhanga Raja Yoga"));
+    expect(block).toContain("Why: Mercury is in its weakest sign in the 12th house. Jupiter rules the sign");
+    expect(block).toContain("Venus is in an angle of the chart (the 1st house).");
+  });
+
+  it("says what softens a yoga, and when its name is a modern one", () => {
+    const [kemadruma] = named("Kemadruma Yoga");
+    const softened = { effect: "softens", description: "Jupiter is in the 1st house." } as const;
+    const block = yogaBlock([
+      { ...kemadruma!, name: "Kala Sarpa Yoga", tradition: "modern", grade: "weak", cancellations: [softened] },
+    ]);
+    expect(block).toContain("- Kala Sarpa Yoga [challenging, modern name, weak]:");
+    expect(block).toContain("Softened: Jupiter is in the 1st house.");
+    expect(block).not.toContain("Cancelled");
   });
 });

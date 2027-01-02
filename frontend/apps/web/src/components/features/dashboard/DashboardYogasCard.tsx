@@ -1,108 +1,104 @@
-/**
- * DashboardYogasCard — deterministic Observatory panel explaining the classical
- * yogas formed in the natal D1 chart in plain language, with zero AI dependency.
- */
+/** DashboardYogasCard: the chart's yogas in plain words, worked out without any AI. */
 
-import type { ReactElement } from 'react';
+import { useMemo, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { YogaDashaActivation, YogaData, YogaGrade } from '@almamesh/browser/types';
+import type { YogaData } from '@almamesh/browser/types';
+import type { YogaNature } from '@almamesh/shared-types';
+import {
+  buildYogaList,
+  type YogaBadge,
+  type YogaEntry,
+  type YogaLine,
+  type YogaSection,
+} from '../../../lib/yogaList';
 import { Badge, Card, type BadgeProps } from '../../ui';
-import { formatYogaFormation, formatYogaMeaning } from '../../../lib/yogaGlossary';
-import { hasStrength, yogaStrength } from '../../../lib/yogaStrength';
 
 interface DashboardYogasCardProps {
   readonly yogas: readonly YogaData[];
 }
 
-function gradeVariant(grade: YogaGrade): NonNullable<BadgeProps['variant']> {
-  if (grade === 'strong') return 'brass';
-  if (grade === 'moderate') return 'lapis';
-  return 'default';
+/** The report also prints the timing and the points; here they would only add length. */
+const LEFT_TO_THE_REPORT: ReadonlySet<YogaLine['kind']> = new Set(['timing', 'points']);
+
+/** The colour repeats what the words already say. It never says anything on its own. */
+const NATURE_VARIANT: Readonly<Record<YogaNature, NonNullable<BadgeProps['variant']>>> = {
+  supportive: 'success',
+  mixed: 'default',
+  challenging: 'warning',
+};
+
+function badgeVariant(kind: YogaBadge['kind'], nature?: YogaNature): BadgeProps['variant'] {
+  return kind === 'nature' && nature ? NATURE_VARIANT[nature] : 'default';
 }
 
-function activationVariant(
-  status: YogaDashaActivation['status'],
-): NonNullable<BadgeProps['variant']> {
-  if (status === 'direct') return 'brass';
-  if (status === 'indirect') return 'lapis';
-  return 'default';
-}
-
-function DashboardYogaRow({ yoga }: { readonly yoga: YogaData }): ReactElement {
-  const { t: tr } = useTranslation('report');
-  const meaning = formatYogaMeaning(yoga, tr);
-  const formation = formatYogaFormation(yoga);
-  const gradeLabel = tr(`yogas.grade.${yoga.grade}`);
-  const badgeText = hasStrength(yoga) ? `${yogaStrength(yoga).pct}% · ${gradeLabel}` : gradeLabel;
-
+function YogaRow({ entry }: { readonly entry: YogaEntry }): ReactElement {
   return (
-    <li className="py-3.5 first:pt-0 last:pb-0" data-testid="dashboard-yoga-item">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="font-display text-base text-text-primary">
-          {yoga.display_name || yoga.name}
-        </h4>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Badge variant={gradeVariant(yoga.grade)}>{badgeText}</Badge>
-          {yoga.dasha_activation ? (
-            <Badge variant={activationVariant(yoga.dasha_activation.status)}>
-              {tr(`yogas.activation.status.${yoga.dasha_activation.status}`)}
-            </Badge>
-          ) : null}
-        </div>
-      </div>
-      {meaning ? (
-        <p className="mt-1.5 text-sm leading-relaxed text-text-body" data-testid="dashboard-yoga-meaning">
-          <span className="font-medium text-text-primary">{tr('yogas.meaning_label')}:</span>{' '}
-          {meaning}
-        </p>
-      ) : null}
-      {formation.basis ? (
-        <p className="mt-1 text-xs leading-relaxed text-text-secondary" data-testid="dashboard-yoga-basis">
-          <span className="font-medium text-text-secondary">{tr('yogas.formation_label')}:</span>{' '}
-          {formation.basis}
-          {formation.sources ? (
-            <>
-              {' — '}
-              <cite className="italic text-text-muted-alt">{formation.sources}</cite>
-            </>
-          ) : null}
-        </p>
-      ) : null}
+    <li className="print-no-break py-4 first:pt-0 last:pb-0" data-testid="dashboard-yoga-item">
+      <h5 className="font-display text-base text-text-primary">{entry.name}</h5>
+      <p className="mt-1.5 flex flex-wrap gap-1.5">
+        {entry.badges.map(({ kind, text }) => (
+          <Badge key={kind} variant={badgeVariant(kind, entry.nature)}>
+            {text}
+          </Badge>
+        ))}
+      </p>
+      <dl className="mt-2.5 space-y-2">
+        {entry.lines
+          .filter(({ kind }) => !LEFT_TO_THE_REPORT.has(kind))
+          .map(({ kind, label, text }) => (
+            <div key={kind} className="sm:grid sm:grid-cols-[12rem_1fr] sm:gap-3">
+              <dt className="text-xs font-medium leading-relaxed text-text-secondary">{label}</dt>
+              <dd className="text-sm leading-relaxed text-text-body">{text}</dd>
+            </div>
+          ))}
+      </dl>
     </li>
   );
 }
 
-/** Render the deterministic formed-yogas card inside the Dashboard observatory. */
+function YogaGroupSection({ section }: { readonly section: YogaSection }): ReactElement {
+  return (
+    <section data-testid={`dashboard-yogas-${section.group}`}>
+      <h4 className="font-display text-lg text-text-primary">{section.heading}</h4>
+      <p className="mb-4 mt-1 text-sm leading-relaxed text-text-secondary">{section.intro}</p>
+      <ul role="list" className="divide-y divide-ui-border">
+        {section.entries.map((entry) => (
+          <YogaRow key={entry.id} entry={entry} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function DashboardYogasCard({ yogas }: DashboardYogasCardProps): ReactElement {
   const { t } = useTranslation('dashboard');
-  const { t: tr } = useTranslation('report');
+  const { t: tr, i18n } = useTranslation('report');
+  const { language } = i18n;
+  const sections = useMemo(
+    () => buildYogaList(yogas, tr, language),
+    [yogas, tr, language],
+  );
 
   return (
     <Card
-      title={t('dashboard:chart_visualization.yogas_title')}
-      subtitle={t('dashboard:chart_visualization.yogas_subtitle')}
-      className="print-no-break"
+      title={t('chart_visualization.yogas_title')}
+      subtitle={t('chart_visualization.yogas_subtitle')}
       data-testid="dashboard-yogas-card"
     >
-      {yogas.length === 0 ? (
-        <p className="text-sm text-text-secondary">{t('dashboard:chart_visualization.yogas_empty')}</p>
+      {sections.length === 0 ? (
+        <p className="text-sm text-text-secondary">{t('chart_visualization.yogas_empty')}</p>
       ) : (
-        <>
+        <div className="space-y-8">
           <p
-            className="mb-4 text-xs leading-relaxed text-text-secondary"
+            className="text-sm leading-relaxed text-text-secondary"
             data-testid="dashboard-yogas-primer"
           >
             {tr('yogas.primer')}
           </p>
-          <ul role="list" className="divide-y divide-ui-border">
-            {yogas.map((yoga) => (
-              <DashboardYogaRow
-                key={`${yoga.name}-${yoga.planetary_signature}`}
-                yoga={yoga}
-              />
-            ))}
-          </ul>
-        </>
+          {sections.map((section) => (
+            <YogaGroupSection key={section.group} section={section} />
+          ))}
+        </div>
       )}
     </Card>
   );

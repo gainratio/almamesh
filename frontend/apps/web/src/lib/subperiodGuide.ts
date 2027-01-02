@@ -5,7 +5,7 @@
  * overlapping `[startDate, endDate]`, honoring `layman` ("For You") vs `astrologer`.
  */
 import type { TFunction } from 'i18next';
-import type { TransitCtx } from '@almamesh/shared-types';
+import { yogasOfPlanet, type GroupableYoga, type TransitCtx } from '@almamesh/shared-types';
 import { grahaName, signName } from './predictiveEventCopy';
 import { collectSkyBullets, type SlowHitItem } from './subperiodSky';
 
@@ -21,8 +21,8 @@ export interface SubperiodPlanetFact {
   readonly is_combust?: boolean;
 }
 
-export interface SubperiodYogaFact {
-  readonly display_name: string;
+export interface SubperiodYogaFact extends GroupableYoga {
+  readonly name: string;
   readonly planets_involved: readonly string[];
 }
 
@@ -50,6 +50,8 @@ const KNOWN_LORDS = new Set(['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus
 const NODES = new Set(['rahu', 'ketu']);
 const STEADY_DIGNITIES = new Set(['exalted', 'own', 'own_sign', 'great_friend', 'friend']);
 const CAREFUL_DIGNITIES = new Set(['debilitated', 'enemy', 'bitter_enemy']);
+/** How many of a period lord's yogas to name. A difficult one is always named. */
+const CLEAREST_YOGAS = 2;
 
 function findPlanet(
   planets: Readonly<Record<string, SubperiodPlanetFact>> | null | undefined,
@@ -107,11 +109,20 @@ function laymanFootingKey(planet: SubperiodPlanetFact): 'steady' | 'careful' | '
   return 'balanced';
 }
 
+/** "Raja Yoga, Dainya Parivartana Yoga (asks for care)". The engine lists the clearest first. */
+function yogaNames(t: TFunction, yogas: readonly SubperiodYogaFact[], planet: string): string {
+  const asksForCare = ` (${t('report:yogas.nature.challenging').toLowerCase()})`;
+  return yogasOfPlanet(yogas, planet)
+    .filter(({ nature }, position) => position < CLEAREST_YOGAS || nature === 'challenging')
+    .map(({ name, nature }) => (nature === 'challenging' ? name + asksForCare : name))
+    .join(', ');
+}
+
 function buildAstrologerConditionNotes(
   t: TFunction,
   subKey: string,
   planet: SubperiodPlanetFact | null,
-  matchedYogas: readonly string[],
+  yogas: string,
 ): string[] {
   const notes: string[] = [];
   const rawDignity = planet?.dignity?.toLowerCase() ?? '';
@@ -119,7 +130,7 @@ function buildAstrologerConditionNotes(
   if (rawDignity.length > 0) notes.push(t(`predictive:dignity.${rawDignity === 'own_sign' ? 'own' : rawDignity}`));
   if (planet?.is_retrograde && !NODES.has(subKey)) notes.push(t('predictive:gochara.retrograde'));
   if (planet?.is_combust) notes.push(t('predictive:subperiod.condition.tag_combust'));
-  if (matchedYogas.length > 0) notes.push(t('predictive:subperiod.condition.tag_yogas', { yogas: matchedYogas.join(', ') }));
+  if (yogas) notes.push(t('predictive:subperiod.condition.tag_yogas', { yogas }));
   return notes;
 }
 
@@ -131,11 +142,7 @@ function buildConditionBullet(
   audience: SubperiodAudience,
 ): string | null {
   if (audience === 'astrologer') {
-    const matchedYogas = (yogas ?? [])
-      .filter((y) => y.planets_involved.some((p) => p.toLowerCase() === subKey))
-      .slice(0, 2)
-      .map((y) => y.display_name);
-    const notes = buildAstrologerConditionNotes(t, subKey, planet, matchedYogas);
+    const notes = buildAstrologerConditionNotes(t, subKey, planet, yogaNames(t, yogas ?? [], subKey));
     return notes.length > 0
       ? t('predictive:subperiod.condition.astrologer_line', { sub: grahaName(t, subKey), notes: notes.join(' · ') })
       : null;

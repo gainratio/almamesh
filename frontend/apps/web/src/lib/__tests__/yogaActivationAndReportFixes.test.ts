@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { YogaData } from '@almamesh/browser/types';
+import type { YogaDashaActivation } from '@almamesh/browser/types';
 import i18n from '../../i18n/config';
-import { formatYogaActivation } from '../yogaActivation';
+import { sayActivation } from '../yogaActivation';
 import { buildEvidenceLedger } from '../evidence';
 import { buildEvidenceSection } from '../../components/report-pdf/buildEvidenceSection';
 import { buildTransitsSection } from '../../components/report-pdf/buildComprehensiveSections';
@@ -10,45 +10,58 @@ import { TRANSIT_CTX } from '../../test/predictiveFixtures';
 
 const REAL_YOGA_OBSERVATION = `yoga:${nearCuspChart().yogas[0]!.name}`;
 
-describe('formatYogaActivation — deterministic Yoga × Daśā activation across locales', () => {
-  const rajaYoga: YogaData = {
-    name: 'Raja Yoga',
-    display_name: 'Sun-Venus Raja Yoga',
-    category: 'raja',
-    description: 'Association of kendra and trikona lords',
-    effects: 'Constructive responsibility',
-    grade: 'moderate',
-    strength_factors: [],
-    planets_involved: ['sun', 'venus'],
-    houses_involved: [1],
-    planetary_signature: 'sun+venus',
-    formation_rules: [],
-    dasha_activation: {
-      status: 'direct',
-      direct_lords: [{ level: 'antar', lord: 'venus' }],
-      dispositor_chains: [
-        { level: 'maha', lord: 'saturn', chain: ['saturn', 'venus'] },
-        { level: 'pratyantar', lord: 'ketu', chain: ['ketu', 'mercury', 'saturn', 'venus'] },
-      ],
-      aspect_links: [{ level: 'maha', lord: 'saturn', target: 'venus', house_offset: 10 }],
-      mitigating_factors: [
-        { kind: 'combust', planet: 'venus' },
-        { kind: 'lagna_near_cusp' },
-      ],
-    },
+describe('sayActivation', () => {
+  const TOUCHED_IN_EVERY_WAY: YogaDashaActivation = {
+    status: 'direct',
+    direct_lords: [
+      { level: 'maha', lord: 'jupiter' },
+      { level: 'antar', lord: 'moon' },
+    ],
+    dispositor_chains: [{ level: 'pratyantar', lord: 'ketu', chain: ['ketu', 'mercury', 'venus'] }],
+    aspect_links: [
+      { level: 'maha', lord: 'jupiter', target: 'sun', house_offset: 5 },
+      { level: 'antar', lord: 'moon', target: 'venus', house_offset: 1 },
+    ],
+    mitigating_factors: [
+      { kind: 'combust', planet: 'venus' },
+      { kind: 'dusthana', planet: 'sun', house: 8 },
+      { kind: 'lagna_near_cusp' },
+    ],
   };
 
-  it.each(['en', 'hi', 'es', 'pt'] as const)(
-    'formats direct, dispositor chain, drishti, and mitigating factors cleanly in %s',
-    (lng) => {
-      const tr = i18n.getFixedT(lng, 'report');
-      const tp = i18n.getFixedT(lng, 'predictive');
-      const formatted = formatYogaActivation(rajaYoga, tr, tp);
-      expect(formatted).toBeDefined();
-      expect(formatted).toContain('10');
-      expect(formatted).not.toContain('yogas.activation');
-    },
-  );
+  it.each([
+    [
+      'en',
+      'Runs a current period: Jupiter (Mahā-daśā); the Moon (Antar-daśā). ' +
+        'Linked by the signs they are in: Ketu → Mercury → Venus (Pratyantar-daśā). ' +
+        'Linked by an aspect: Jupiter (Mahā-daśā) looks at the Sun, in the 5th house from it; ' +
+        'the Moon (Antar-daśā) is with Venus. ' +
+        'Also note: Venus is too close to the Sun; the Sun is in the 8th house, a difficult one; ' +
+        'the rising sign is close to its edge.',
+    ],
+    [
+      'es',
+      'Rige un período en curso: Júpiter (Mahā-daśā); la Luna (Antar-daśā). ' +
+        'Unido por los signos en que están: Ketu → Mercurio → Venus (Pratyantar-daśā). ' +
+        'Unido por un aspecto: Júpiter (Mahā-daśā) mira el Sol, en la casa 5 desde ahí; ' +
+        'la Luna (Antar-daśā) está con Venus. ' +
+        'Ten en cuenta también: Venus está demasiado cerca del Sol; el Sol está en la casa 8, ' +
+        'una casa difícil; el signo ascendente está cerca de su borde.',
+    ],
+  ])('says in %s which running periods touch the yoga, and how', (locale, sentence) => {
+    expect(sayActivation(TOUCHED_IN_EVERY_WAY, i18n.getFixedT(locale, 'report'))).toBe(sentence);
+  });
+
+  it('says nothing when no period does: the badge already calls the yoga quiet', () => {
+    const quiet: YogaDashaActivation = {
+      status: 'dormant',
+      direct_lords: [],
+      dispositor_chains: [],
+      aspect_links: [],
+      mitigating_factors: [],
+    };
+    expect(sayActivation(quiet, i18n.getFixedT('en', 'report'))).toBe('');
+  });
 });
 
 describe('buildEvidenceSection — explicit per-row and section-level diagnostics', () => {

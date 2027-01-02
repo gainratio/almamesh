@@ -202,6 +202,67 @@ class YogaStrengthFactor(BaseModel):
     mark: int = 0
 
 
+# One kind = one sentence. ``almamesh.yogas.facts`` has the English; the web app has
+# the same sentences in every language it speaks (``yogas.facts`` in report.json).
+YogaFactKind = Literal[
+    "is_in_house",
+    "share_house",
+    "are_in_houses",
+    "is_at_home",
+    "is_exalted",
+    "is_debilitated",
+    "is_in_friends_sign",
+    "is_in_angle",
+    "share_angle",
+    "are_in_angles",
+    "is_in_angle_from",
+    "share_angle_from",
+    "are_in_angles_from",
+    "are_outside_angles",
+    "every_angle_filled",
+    "is_with",
+    "is_from",
+    "share_from",
+    "are_from",
+    "is_right_after",
+    "are_right_after",
+    "is_right_before",
+    "are_right_before",
+    "nobody_beside",
+    "rules_house",
+    "rules_houses",
+    "ruler_is_in",
+    "ruler_is_home",
+    "rules_sign_of",
+    "strongest_in_sign_of",
+    "swap_signs",
+    "look_at_each_other",
+    "looks_at_house",
+    "look_at_house",
+    "only_helpful_in_house",
+    "only_helpful_from",
+    "only_helpful_both_sides",
+    "only_harsh_both_sides",
+    "one_side_of_nodes",
+    "rising_sign_after_rahu",
+    "fill_houses",
+    "spread_over_signs",
+    "all_in_one_sign",
+    "all_in_movable_signs",
+    "all_in_fixed_signs",
+    "all_in_dual_signs",
+]
+
+
+class YogaFact(BaseModel):
+    """One thing seen in the chart, as data, so the app can say it in any language."""
+
+    kind: YogaFactKind
+    planets: list[PlanetName] = []
+    houses: list[int] = []  # the numbers in the sentence: houses, or signs from ``other``
+    other: PlanetName | None = None
+
+
 class YogaFormationRule(BaseModel):
     """An explicit formation clause that fired, with its classical source.
 
@@ -210,11 +271,32 @@ class YogaFormationRule(BaseModel):
     """
 
     rule: str  # machine id, e.g. "neecha_bhanga.dispositor_in_kendra"
-    description: str  # e.g. "Dispositor Saturn ... in a kendra (4th) from Lagna"
+    description: str  # the facts as one plain English sentence
     source: str  # classical citation
     planets: list[PlanetName] = []
     houses: list[int] = []
+    facts: list[YogaFact] = []  # empty only on older stored payloads
 
+
+# "cancels" = the text says the yoga then does not count; "softens" = it counts for less.
+YogaCancellationEffect = Literal["cancels", "softens"]
+
+
+class YogaCancellation(BaseModel):
+    """Something in this chart that, by the texts, cancels or softens the yoga."""
+
+    rule: str
+    effect: YogaCancellationEffect
+    description: str
+    source: str
+    facts: list[YogaFact] = Field(min_length=1)
+
+
+# What the texts associate a yoga with. "mixed" = good and hard things together;
+# it is also the honest reading of a yoga stored before this field existed.
+YogaNature = Literal["supportive", "challenging", "mixed"]
+# "modern" = a name in popular use that the classical texts do not contain.
+YogaTradition = Literal["classical", "modern"]
 
 YogaDashaLevel = Literal["maha", "antar", "pratyantar"]
 YogaActivationStatus = Literal["direct", "indirect", "dormant"]
@@ -270,9 +352,13 @@ class YogaData(BaseModel):
     empty-Neechabhanga bug) impossible at the schema level — fail loud.
     """
 
+    # Stable id of the yoga in ``almamesh.yogas.catalog``; "" on older stored payloads.
+    key: str = ""
     name: str
     display_name: str
     category: str
+    nature: YogaNature = "mixed"
+    tradition: YogaTradition = "classical"
     description: str
     effects: str
     grade: YogaGrade
@@ -283,7 +369,8 @@ class YogaData(BaseModel):
     # ``max_favorable``/``max_unfavorable`` are the yoga's OWN achievable range
     # (per-planet dignity/house/retrograde-or-combust where applicable), so the %
     # is chart-invariant rather than yoga-size-dependent. ``strength_pct`` is the
-    # linear anchor 100·(net + max_unfavorable)/(max_favorable + max_unfavorable).
+    # linear anchor 100·(net + max_unfavorable)/(max_favorable + max_unfavorable),
+    # read from the other end for a challenging yoga (``almamesh.yogas.factors``).
     # ``strength_tier`` is always "structural": a Layer-2 MODEL output over the
     # uniform ±1 mark lattice, NEVER an empirically-measured fact. ---
     net_marks: int = 0
@@ -295,6 +382,7 @@ class YogaData(BaseModel):
     houses_involved: list[int] = Field(min_length=1)
     planetary_signature: str
     formation_rules: list[YogaFormationRule] = Field(min_length=1)
+    cancellations: list[YogaCancellation] = []
     dasha_activation: YogaDashaActivation | None = None
 
 
@@ -336,6 +424,9 @@ class SiderealContext(BaseModel):
     houses: dict[int, HouseCuspData]
     dashas: VimshottariDashaData
     yogas: list[YogaData]
+    # Which yoga catalogue (``almamesh.yogas.catalog``) produced ``yogas``. 0 = saved
+    # before catalogues had versions; a lower value than today's means "recompute".
+    yoga_catalog_version: int = 0
     # D9 Navamsa divisional chart (additive; D1 fields stay byte-stable).
     navamsa: NavamsaChart | None = None
 
