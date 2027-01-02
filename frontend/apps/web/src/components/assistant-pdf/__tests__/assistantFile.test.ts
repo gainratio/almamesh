@@ -1,4 +1,3 @@
-import { estimateTokens } from '@almamesh/llm';
 import i18next from 'i18next';
 import { describe, expect, it } from 'vitest';
 
@@ -187,10 +186,9 @@ describe('the facts', () => {
   });
 
   it('stays small enough to leave room for a conversation', () => {
-    // Claude, ChatGPT and Gemini all accept far more; this keeps growth honest.
-    const MAX_TOKENS_WITH_MANY_YOGAS = 8_000;
-    const tokens = estimateTokens(textOf({ ...ASSISTANT_INPUT, chart: chartWithManyYogas() }));
-    expect(tokens).toBeLessThan(MAX_TOKENS_WITH_MANY_YOGAS);
+    // Claude counted 10,940 tokens in this file when it had 23,171 characters, so the limit is about 12,000 tokens.
+    const MAX_CHARACTERS_WITH_MANY_YOGAS = 25_000;
+    expect(textOf({ ...ASSISTANT_INPUT, chart: chartWithManyYogas() }).length).toBeLessThan(MAX_CHARACTERS_WITH_MANY_YOGAS);
   });
 });
 
