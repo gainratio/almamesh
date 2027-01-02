@@ -221,6 +221,22 @@ test("rectification in effect: editing only the birth time never claims an updat
   expect(consoleErrors, "browser console errors").toEqual([]);
 });
 
+test("birth date: on the smallest phone, with text twice as large, every box stays on its card", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/onboarding");
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  await page.getByTestId("name-input").fill("Large Text");
+  await page.getByTestId("next-button").click();
+  const pastTheCard = await page.getByTestId("birth-date-input").evaluate((group) =>
+    [...group.querySelectorAll("input, select")].map(
+      (box) => box.getBoundingClientRect().right - group.getBoundingClientRect().right,
+    ),
+  );
+  expect(pastTheCard).toHaveLength(3);
+  // Half a pixel of rounding is no fault. The month's arrow was 86 px past the card.
+  expect(Math.max(...pastTheCard)).toBeLessThan(0.5);
+});
+
 test.describe("a browser in India, set to American English", () => {
   test.use({ locale: "en-US", timezoneId: "Asia/Kolkata" });
 

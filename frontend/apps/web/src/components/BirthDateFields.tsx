@@ -5,10 +5,8 @@ import {
   type DateFields,
   type DatePart,
   type DateProblem,
-  DAY_DIGITS,
-  digitsOf,
   readDateFields,
-  YEAR_DIGITS,
+  withPlainDigits,
 } from '@almamesh/store';
 
 import { useDateWords } from '../hooks/useDateWords';
@@ -25,10 +23,15 @@ interface BirthDateFieldsProps {
 }
 
 /**
- * Each box is as wide as what goes into it. The month takes the rest, and is never too
- * narrow for its longest name: on the smallest screens the year moves to a second line.
+ * Each box is as wide as what goes into it, and the month takes the rest. Where its longest
+ * name does not fit beside the others, they move to the next line. Only a month that is
+ * wider than a whole line gets narrower, so that its arrow stays on the card.
  */
-const WIDTH: Record<DatePart, string> = { day: 'w-[3.25rem]', month: 'min-w-max flex-1', year: 'w-[4.5rem]' };
+const WIDTH: Record<DatePart, string> = {
+  day: 'w-[3.25rem]',
+  month: 'min-w-0 flex-[1_1_max-content]',
+  year: 'w-[4.5rem]',
+};
 
 const BOX =
   'w-full grow bg-background-tertiary border border-ui-border rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-gold/50';
@@ -62,7 +65,7 @@ export function BirthDateFields({ legend, legendClassName, boxClassName, fields,
             autoComplete: `bday-${part}`,
             className: `${BOX} ${boxClassName}`,
             onChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-              onChange({ ...fields, [part]: digitsOf(event.target.value) }),
+              onChange({ ...fields, [part]: withPlainDigits(event.target.value) }),
           };
           return (
             <div key={part} className={`flex flex-col ${WIDTH[part]}`}>
@@ -79,7 +82,7 @@ export function BirthDateFields({ legend, legendClassName, boxClassName, fields,
                   ))}
                 </select>
               ) : (
-                <input {...box} type="text" inputMode="numeric" maxLength={part === 'day' ? DAY_DIGITS : YEAR_DIGITS} />
+                <input {...box} type="text" inputMode="numeric" />
               )}
             </div>
           );

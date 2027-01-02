@@ -138,6 +138,18 @@ describe('ProfileSettings, birth date', () => {
     expect(useChartLibraryStore.getState().charts).toEqual(before);
   });
 
+  it.each(['typed', 'pasted'])('does not save 12 February when "1/2/1990" is %s into the day box', async (how) => {
+    storePerson('Asha Example', '1972-03-10');
+    await openSettings('Asha Example');
+    const user = userEvent.setup();
+    await typeDate(user, '', 'February', '1990');
+    await user.click(field('Day'));
+    await (how === 'typed' ? user.keyboard('1/2/1990') : user.paste('1/2/1990'));
+    await user.click(screen.getByRole('button', { name: 'Save Changes' }));
+    expect(screen.queryByRole('button', { name: 'Confirm & Regenerate' })).toBeNull();
+    expect(screen.getByRole('alert').textContent).toBe('Write the day with one or two digits.');
+  });
+
   it('saves 5/1/1990, typed without zeros, as 5 January and not the day before', async () => {
     storePerson('Asha Example', '1972-03-10');
     await openSettings('Asha Example');
