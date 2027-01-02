@@ -20,7 +20,7 @@ const RestoreFromBackup = lazyWithRetry(async () => {
  * CTA, set over the signature force-field (static fixture, no engine). The text
  * paints immediately; the WebGL scene hydrates lazily behind it.
  *
- * The CTA is adaptive (`useChartCta`): a first-time visitor gets "Generate my
+ * The CTA is adaptive (`useChartCta`): a first-time visitor gets "Make my free
  * chart" → onboarding (prewarming the engine on intent); a returning visitor
  * with a saved chart gets "Open my chart" → straight to the dashboard.
  *

@@ -60,6 +60,8 @@ const ENGINEERING_TERMS = new RegExp(
 interface Facts {
   /** The reset button deletes the charts. It does not keep them. */
   readonly resetDeletesCharts: RegExp;
+  /** The button offered with an older download deletes the version already here. */
+  readonly deletesTheVersionHere: RegExp;
   /** The place search sends what is typed, and Open-Meteo sees the IP address. */
   readonly openMeteoSeesIpAddress: RegExp;
   /** What a first visit downloads, measured up to the first chart (35.8 MB). */
@@ -70,21 +72,25 @@ interface Facts {
 const FACTS: Record<Language, Facts> = {
   en: {
     resetDeletesCharts: /deletes everything .*, including your charts,/,
+    deletesTheVersionHere: /Only delete the version you already have if you trust/,
     openMeteoSeesIpAddress: /goes to Open-Meteo, .* can also see your IP address/,
     downloadSize: 'about 36 MB',
   },
   es: {
     resetDeletesCharts: /borra todo .*, incluidas tus cartas,/,
+    deletesTheVersionHere: /Borra la versión que ya tienes solo si confías/,
     openMeteoSeesIpAddress: /va a Open-Meteo, .* también puede ver tu dirección IP/,
     downloadSize: 'unos 36 MB',
   },
   pt: {
     resetDeletesCharts: /apaga tudo .*, inclusive seus mapas,/,
+    deletesTheVersionHere: /Apague a versão que você já tem somente se confiar/,
     openMeteoSeesIpAddress: /vai para o Open-Meteo, .* também pode ver seu endereço IP/,
     downloadSize: 'cerca de 36 MB',
   },
   hi: {
     resetDeletesCharts: /सब कुछ मिटा देता है, आपकी कुंडलियाँ भी,/,
+    deletesTheVersionHere: /जो वर्ज़न आपके पास है, उसे तभी हटाएँ/,
     openMeteoSeesIpAddress: /Open-Meteo को जाता है, .*आपका IP पता भी दिख सकता है/,
     downloadSize: 'लगभग 36 MB',
   },
@@ -100,6 +106,10 @@ describe.each(Object.keys(CATALOGS) as Language[])('what a first-time visitor re
 
   it('warns that the reset deletes the charts', () => {
     expect(common.error_boundary.reset_hint).toMatch(facts.resetDeletesCharts);
+  });
+
+  it('says which version is deleted when an older one is offered', () => {
+    expect(common.engine_rollback.warning).toMatch(facts.deletesTheVersionHere);
   });
 
   it('says where the typed birthplace goes, and that the service sees the IP address', () => {

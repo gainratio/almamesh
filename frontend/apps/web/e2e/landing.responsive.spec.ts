@@ -18,6 +18,9 @@ const LOCALES = [
   { lang: 'hi', locale: 'hi-IN', cta: 'मेरी कुंडली बनाएँ' },
 ] as const;
 
+/** In CSS pixels. The card shrinks the kundli drawing, and at 320 px its letters once came out at 6.9. */
+const SMALLEST_KUNDLI_LETTER = 9;
+
 for (const { lang, locale, cta } of LOCALES) {
   test.describe(`landing header fits a phone (${lang})`, () => {
     test.use({ locale });
@@ -66,6 +69,16 @@ for (const { lang, locale, cta } of LOCALES) {
           .map((el) => el.getAttribute('aria-label') ?? el.textContent?.trim() ?? '');
       }, width);
       expect(outside).toEqual([]);
+    });
+
+    test('prints the planets on the example kundli large enough to read', async ({ page }) => {
+      const sizes = await page
+        .locator('[data-testid="hero-sample-chart"] text[data-planet]')
+        .evaluateAll((letters) =>
+          letters.map((letter) => Number(letter.getAttribute('font-size')) * (letter as SVGTextElement).getScreenCTM()!.a),
+        );
+      expect(sizes).toHaveLength(9);
+      expect(Math.min(...sizes)).toBeGreaterThanOrEqual(SMALLEST_KUNDLI_LETTER);
     });
   });
 }
