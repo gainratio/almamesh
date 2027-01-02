@@ -81,11 +81,11 @@ function wizardNameInput(): HTMLInputElement {
 }
 
 /** Land on the wizard directly, the way every in-app link into it does. */
-function renderWizard(): ReturnType<typeof render> {
+function renderWizard(address = '/onboarding'): ReturnType<typeof render> {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={['/onboarding']}>
+      <MemoryRouter initialEntries={[address]}>
         <Routes>
           <Route path="/onboarding" element={<OnboardingPage />} />
         </Routes>
@@ -94,11 +94,10 @@ function renderWizard(): ReturnType<typeof render> {
   );
 }
 
-/** A person who already was the active one when the app opened: read from the disk. */
-function seedActivePerson(name: string): void {
-  useProfilesStore.setState({ hydrated: false });
-  useProfilesStore.getState().createProfile(name);
-  useProfilesStore.setState({ hydrated: true });
+function seedActivePerson(name: string): string {
+  const id = useProfilesStore.getState().createProfile(name);
+  useProfilesStore.getState().setActiveProfile(id);
+  return id;
 }
 
 describe('adding a person hands the name to the onboarding wizard', () => {
@@ -171,10 +170,10 @@ describe('adding a person hands the name to the onboarding wizard', () => {
  * pasted URL. Those arrive with an ACTIVE profile the app already named, and
  * the wizard (a different store, `name: ''`) used to ask for it again.
  *
- * The seed is at the wizard's own mount, and fires ONLY when the wizard's name
- * is empty: the onboarding store has no persistence and starts over whenever
- * another person takes over, so a non-empty name is always this person's, or
- * one typed for them, and must never be overwritten.
+ * The seed fires when the wizard opens and when another person takes over, and
+ * ONLY while the wizard's name is empty: the wizard starts over for each person,
+ * so any other name is this person's, or one typed for them, and must never be
+ * overwritten.
  */
 describe('the onboarding wizard seeds its name from the active person', () => {
   beforeEach(() => {
@@ -226,6 +225,17 @@ describe('the onboarding wizard seeds its name from the active person', () => {
     expect(wizardNameInput().value).toBe('Kiran');
   });
 
+  it('has the name a person goes by now, also when they were renamed after a switch', async () => {
+    seedActivePerson('Ravi');
+    const kiran = useProfilesStore.getState().createProfile('Kiran');
+    useProfilesStore.getState().setActiveProfile(kiran);
+    useProfilesStore.getState().renameProfile(kiran, 'Kiran Example');
+    renderWizard();
+
+    await screen.findByTestId('name-input');
+    expect(wizardNameInput().value).toBe('Kiran Example');
+  });
+
   it('leaves the name empty when nobody is active', async () => {
     renderWizard();
 
@@ -266,6 +276,18 @@ describe('the onboarding wizard seeds its name from the active person', () => {
     await screen.findByTestId('birth-date-input');
     expect(screen.queryByTestId('name-input')).toBeNull();
     expect(useOnboardingStore.getState().data.name).toBe('Ravi');
+  });
+
+  it('after that button, a switch to somebody else stands', async () => {
+    const ravi = seedActivePerson('Ravi');
+    const kiran = useProfilesStore.getState().createProfile('Kiran');
+    renderWizard(`/onboarding?person=${ravi}`);
+    await screen.findByTestId('birth-date-input');
+
+    act(() => useProfilesStore.getState().setActiveProfile(kiran));
+
+    expect(wizardNameInput().value).toBe('Kiran');
+    expect(useProfilesStore.getState().activeProfileId).toBe(kiran);
   });
 
   it('adding a NEW person still overrides a stale half-typed name', async () => {
