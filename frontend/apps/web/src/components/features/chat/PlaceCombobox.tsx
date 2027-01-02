@@ -115,7 +115,7 @@ export function PlaceCombobox(props: PlaceComboboxProps) {
               onMouseDown={(event) => event.preventDefault()}
               onMouseEnter={() => setActive(index)}
               onClick={() => onChoose(option)}
-              className={`cursor-pointer truncate border-l-2 px-3 py-2 text-sm ${index === active ? 'border-accent-gold bg-background-tertiary' : 'border-transparent'}`}
+              className={`cursor-pointer border-l-2 px-3 py-2 text-sm ${index === active ? 'border-accent-gold bg-background-tertiary' : 'border-transparent'}`}
             >
               <span data-part="city" className="text-text-primary">{placeCity(option)}</span>
               {option.region && <span data-part="region" className="text-text-muted-alt">, {option.region}</span>}

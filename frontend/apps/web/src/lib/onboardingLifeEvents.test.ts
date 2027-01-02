@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { processorMs } from '../test/processorTime';
 import { deterministicallyStructureNarrative } from './onboardingLifeEvents';
 
 describe('deterministicallyStructureNarrative', () => {
@@ -35,11 +36,9 @@ describe('deterministicallyStructureNarrative', () => {
   it('keeps the maximum onboarding narrative inside a 50ms parsing budget', () => {
     const event = 'I changed careers in 2020. ';
     const narrative = event.repeat(Math.floor(5000 / event.length)).slice(0, 5000);
-    const started = performance.now();
+    let events: ReturnType<typeof deterministicallyStructureNarrative> = [];
 
-    const events = deterministicallyStructureNarrative(narrative);
-
-    expect(performance.now() - started).toBeLessThan(50);
+    expect(processorMs(() => { events = deterministicallyStructureNarrative(narrative); })).toBeLessThan(50);
     expect(events.length).toBeGreaterThan(100);
   });
 });

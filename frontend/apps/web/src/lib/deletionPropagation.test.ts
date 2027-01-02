@@ -1,6 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createDeletionPropagation, type DeletionChannel } from './deletionPropagation';
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe('deletion propagation', () => {
   it('publishes typed notices and delivers remote messages until unsubscribed', () => {
@@ -48,5 +50,19 @@ describe('deletion propagation', () => {
     }
 
     expect(listener).not.toHaveBeenCalled();
+  });
+
+  // Every page loads this module. While Firefox blocks all cookies it refuses
+  // the channel with a SecurityError, which left the whole site blank.
+  it('does without other tabs in a browser that refuses the channel', async () => {
+    vi.resetModules();
+    vi.stubGlobal('BroadcastChannel', function refuse() {
+      throw new DOMException('The operation is insecure.', 'SecurityError');
+    });
+
+    const { publishDeletionNotice, subscribeDeletionNotices } = await import('./deletionPropagation');
+
+    expect(() => publishDeletionNotice({ kind: 'thread', threadId: 'thread-1' })).not.toThrow();
+    expect(subscribeDeletionNotices(vi.fn())).toBeTypeOf('function');
   });
 });

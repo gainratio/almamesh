@@ -5,7 +5,7 @@
  * second. On the 2026-10-02 release tip every report was a new `stage` on the
  * ONE engine context, so every `useChartEngine()` consumer (the whole
  * Onboarding page, birth-date field included) re-rendered per report — that
- * churn is what manufactured the keystroke-loss window in BirthDatePicker.
+ * churn is what lost keystrokes in the birth-date box of the time.
  *
  * Contract pinned here:
  *   - `useChartEngine().stage` is COARSE: it changes when the bootstrap enters

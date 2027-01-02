@@ -12,10 +12,10 @@
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { useState, type ReactElement } from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useLanguageStore, useOnboardingStore, useProfilesStore } from '@almamesh/store';
+import { fieldsOf, useLanguageStore, useOnboardingStore, useProfilesStore } from '@almamesh/store';
 
 import '../../i18n/config';
 
@@ -81,11 +81,11 @@ function wizardNameInput(): HTMLInputElement {
 }
 
 /** Land on the wizard directly, the way every in-app link into it does. */
-function renderWizard(): ReturnType<typeof render> {
+function renderWizard(address = '/onboarding'): ReturnType<typeof render> {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={['/onboarding']}>
+      <MemoryRouter initialEntries={[address]}>
         <Routes>
           <Route path="/onboarding" element={<OnboardingPage />} />
         </Routes>
@@ -142,6 +142,24 @@ describe('adding a person hands the name to the onboarding wizard', () => {
     expect(created).toBeDefined();
     expect(wizardNameInput().value).toBe('Meera');
   });
+
+  it('the birth date typed for somebody else is not handed over', async () => {
+    useOnboardingStore.getState().setName('Asha');
+    useOnboardingStore.getState().setBirthDate(fieldsOf('1972-03-10'));
+    useOnboardingStore.getState().goToStep(2);
+    renderFlow(<ProfileSwitcher />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add a person' }));
+    fireEvent.change(screen.getByLabelText('New person name'), { target: { value: 'Ravi' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+    await screen.findByTestId('name-input');
+    expect(wizardNameInput().value).toBe('Ravi');
+    fireEvent.click(screen.getByTestId('next-button'));
+    for (const field of ['Day', 'Month', 'Year']) {
+      expect((await screen.findByLabelText<HTMLInputElement>(field)).value).toBe('');
+    }
+  });
 });
 
 /**
@@ -152,10 +170,10 @@ describe('adding a person hands the name to the onboarding wizard', () => {
  * pasted URL. Those arrive with an ACTIVE profile the app already named, and
  * the wizard (a different store, `name: ''`) used to ask for it again.
  *
- * The seed is at the wizard's own mount, and fires ONLY when the wizard's name
- * is empty: the onboarding store has no persistence and `reset()` runs only
- * after a chart is generated, so a non-empty name is always one THIS session
- * typed and must never be overwritten.
+ * The seed fires when the wizard opens and when another person takes over, and
+ * ONLY while the wizard's name is empty: the wizard starts over for each person,
+ * so any other name is this person's, or one typed for them, and must never be
+ * overwritten.
  */
 describe('the onboarding wizard seeds its name from the active person', () => {
   beforeEach(() => {
@@ -194,6 +212,28 @@ describe('the onboarding wizard seeds its name from the active person', () => {
 
     expect(wizardNameInput().value).toBe('');
     expect(useOnboardingStore.getState().data.name).toBe('');
+  });
+
+  it('goes on with the name of another person who takes over while it is open', async () => {
+    seedActivePerson('Ravi');
+    const kiran = useProfilesStore.getState().createProfile('Kiran');
+    renderWizard();
+    await screen.findByTestId('name-input');
+
+    act(() => useProfilesStore.getState().setActiveProfile(kiran));
+
+    expect(wizardNameInput().value).toBe('Kiran');
+  });
+
+  it('has the name a person goes by now, also when they were renamed after a switch', async () => {
+    seedActivePerson('Ravi');
+    const kiran = useProfilesStore.getState().createProfile('Kiran');
+    useProfilesStore.getState().setActiveProfile(kiran);
+    useProfilesStore.getState().renameProfile(kiran, 'Kiran Example');
+    renderWizard();
+
+    await screen.findByTestId('name-input');
+    expect(wizardNameInput().value).toBe('Kiran Example');
   });
 
   it('leaves the name empty when nobody is active', async () => {
@@ -236,6 +276,18 @@ describe('the onboarding wizard seeds its name from the active person', () => {
     await screen.findByTestId('birth-date-input');
     expect(screen.queryByTestId('name-input')).toBeNull();
     expect(useOnboardingStore.getState().data.name).toBe('Ravi');
+  });
+
+  it('after that button, a switch to somebody else stands', async () => {
+    const ravi = seedActivePerson('Ravi');
+    const kiran = useProfilesStore.getState().createProfile('Kiran');
+    renderWizard(`/onboarding?person=${ravi}`);
+    await screen.findByTestId('birth-date-input');
+
+    act(() => useProfilesStore.getState().setActiveProfile(kiran));
+
+    expect(wizardNameInput().value).toBe('Kiran');
+    expect(useProfilesStore.getState().activeProfileId).toBe(kiran);
   });
 
   it('adding a NEW person still overrides a stale half-typed name', async () => {

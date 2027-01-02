@@ -526,9 +526,7 @@ describe('AlmaMeshRuntimeProvider — retryable bootstrap', () => {
         </AlmaMeshRuntimeProvider>,
       );
 
-      await waitFor(() => expect(screen.getByTestId('engine').textContent).toBe('engine-ready'), {
-        timeout: 2_000,
-      });
+      await waitFor(() => expect(screen.getByTestId('engine').textContent).toBe('engine-ready'));
       expect(screen.getByTestId('error').textContent).toBe('no-error');
       expect(runtime.bootstrapCalls).toBe(2);
     } finally {
@@ -616,9 +614,7 @@ describe('AlmaMeshRuntimeProvider — retryable bootstrap', () => {
       </AlmaMeshRuntimeProvider>,
     );
 
-    await waitFor(() => expect(screen.getByTestId('engine').textContent).toBe('engine-ready'), {
-      timeout: 2_000,
-    });
+    await waitFor(() => expect(screen.getByTestId('engine').textContent).toBe('engine-ready'));
     expect(screen.getByTestId('error').textContent).toBe('no-error');
     expect(runtime.bootstrapCalls).toBe(2);
   });
@@ -638,9 +634,7 @@ describe('AlmaMeshRuntimeProvider — retryable bootstrap', () => {
       </AlmaMeshRuntimeProvider>,
     );
 
-    await waitFor(() => expect(screen.getByTestId('engine').textContent).toBe('engine-ready'), {
-      timeout: 2_000,
-    });
+    await waitFor(() => expect(screen.getByTestId('engine').textContent).toBe('engine-ready'));
     expect(runtime.bootstrapCalls).toBe(2);
   });
 

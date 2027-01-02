@@ -16,7 +16,8 @@
  */
 
 import type { ReactElement } from 'react';
-import { Document, Page, Text, View } from '@react-pdf/renderer';
+import { Document, Page } from '@react-pdf/renderer';
+import { PageFooter } from './PageFooter';
 import { DevanagariContext, useReportStyles } from './theme';
 import type { ReportPdfData } from './types';
 import { ReportPdfCover } from './sections/ReportPdfCover';
@@ -51,24 +52,6 @@ interface ReportDocumentProps {
   readonly data: ReportPdfData;
   /** Select Noto Sans Devanagari on page root when rendering Hindi/Devanagari copy. */
   readonly devanagari?: boolean;
-}
-
-/** The running footer pinned to the bottom of every content page. */
-function PageFooter({ note }: { note: string }): ReactElement {
-  const s = useReportStyles();
-  return (
-    <>
-      <View fixed style={s.pageFooterRule} />
-      <Text fixed style={s.pageFooterNote}>
-        {note}
-      </Text>
-      <Text
-        fixed
-        style={s.pageFooterCounter}
-        render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`}
-      />
-    </>
-  );
 }
 
 /** The full report document. */

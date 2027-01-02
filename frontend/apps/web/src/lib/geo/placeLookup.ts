@@ -5,7 +5,6 @@
  * Coordinates stay in ResolvedPlace; the tool layer sends only `summary`.
  */
 import {
-  foldPlaceText,
   isCancellation,
   placeRegion,
   searchCityRowsOffline,
@@ -13,6 +12,7 @@ import {
   type IndexedCityMatch,
 } from './cityLookup';
 import { PLACE_SUGGESTION_LIMIT } from './cityMatch';
+import { STANDING } from './suggestionOrder';
 
 export const PLACE_CANDIDATE_LIMIT = 5;
 export { PLACE_SUGGESTION_LIMIT };
@@ -44,18 +44,13 @@ function resolved(index: number, match: CityMatch): ResolvedPlace | undefined {
   return { summary, latitude: match.latitude, longitude: match.longitude, ...(region ? { region } : {}) };
 }
 
-function cityPart(query: string): string {
-  return foldPlaceText(query.split(',')[0] ?? '').trim().replace(/\s+/g, ' ');
-}
-
 /**
  * The only row (its qualifiers already settled it: "springfield illinois"), the
  * single exact-name row, or the most populous one when it dominates the next (Ruling 5).
  */
-function uniqueExact(rows: readonly IndexedCityMatch[], query: string): IndexedCityMatch | undefined {
+function uniqueExact(rows: readonly IndexedCityMatch[]): IndexedCityMatch | undefined {
   if (rows.length === 1) return rows[0];
-  const city = cityPart(query);
-  const exact = rows.filter(({ match }) => foldPlaceText(match.city) === city);
+  const exact = rows.filter(({ standing }) => standing === STANDING.exact);
   const [first, second] = [...exact].sort((a, b) => b.match.population - a.match.population);
   if (!first) return undefined;
   if (!second || first.match.population >= DOMINANT_POPULATION_RATIO * second.match.population) return first;
@@ -133,7 +128,7 @@ function candidatesOf(rows: readonly IndexedCityMatch[]): ResolvedPlace[] {
 /** For the chat tool: one place when the name settles it (exact, or dominant), else the candidates. */
 export async function lookupPlaceOffline(query: string): Promise<PlaceLookup> {
   const rows = await withRetry(() => searchCityRowsOffline(query, PLACE_CANDIDATE_LIMIT));
-  const exact = uniqueExact(rows, query);
+  const exact = uniqueExact(rows);
   const place = exact && resolved(exact.index, exact.match);
   if (place) return { status: 'found', place };
   const candidates = candidatesOf(rows);

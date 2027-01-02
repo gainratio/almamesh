@@ -118,6 +118,16 @@ describe('ReportView', () => {
     expect(JSON.stringify(input)).not.toContain('STALE CURRENT SKY');
   });
 
+  it('offers the file for an AI assistant in the toolbar, with one line saying what to do with it', () => {
+    seed();
+    renderReport('you');
+    const toolbar = within(screen.getByTestId('report-toolbar'));
+    expect(toolbar.getByRole<HTMLButtonElement>('button', { name: 'Download for an AI assistant' }).disabled).toBe(false);
+    expect(
+      toolbar.getByText('Upload this file to ChatGPT, Claude, Gemini, Grok, Muse or Codex and ask about your chart.'),
+    ).toBeTruthy();
+  });
+
   it('renders legacy yogas without percentages when the fixture omits strength_pct', () => {
     seed();
     renderReport('astrologer');

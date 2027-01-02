@@ -54,7 +54,7 @@ const PORT = 4310
 const DIST = 'dist-safari'
 // The synthetic reference native the other real-onboarding gates use
 // (scripts/verify-real-onboarding.mjs). No real birth data.
-const FIXTURE = { name: 'Reference Native', date: '08081988', time: '0644', meridiem: 'a', city: 'Bengaluru' }
+const FIXTURE = { name: 'Reference Native', birthDay: '1988-08-08', time: '0644', meridiem: 'a', city: 'Bengaluru' }
 const SECONDS = 1_000
 
 const options = parseSmokeArgs(process.argv.slice(2))
@@ -163,6 +163,18 @@ async function driveSectionField(driver, testId, digits, trailing = '') {
   await typeSlowly(driver, digits + trailing)
 }
 
+/** Selenium's own `fillBirthDate` (scripts/birthDateFields.mjs is for Playwright). */
+async function fillBirthDate(driver, isoDay) {
+  const [year, month, day] = isoDay.split('-').map((digits) => String(Number(digits)))
+  const field = (part) => driver.wait(
+    until.elementLocated(By.css(`[data-testid="birth-date-input"] [autocomplete="bday-${part}"]`)),
+    15 * SECONDS,
+  )
+  await field('day').sendKeys(day)
+  await field('month').findElement(By.css(`[value="${month}"]`)).click()
+  await field('year').sendKeys(year)
+}
+
 async function waitForEnabledNext(driver) {
   await driver.wait(until.elementLocated(By.css('[data-testid="next-button"]:not([disabled])')), 10 * SECONDS)
 }
@@ -219,7 +231,7 @@ function stages(driver, baseUrl, record) {
       await clickTestId(driver, 'next-button')
     }],
     ['onboarding-birth-date', 30, async () => {
-      await driveSectionField(driver, 'birth-date-input', FIXTURE.date)
+      await fillBirthDate(driver, FIXTURE.birthDay)
       await waitForEnabledNext(driver)
       await clickTestId(driver, 'next-button')
     }],

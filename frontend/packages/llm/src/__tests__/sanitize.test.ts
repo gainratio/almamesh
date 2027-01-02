@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { SiderealChart } from "@almamesh/browser/types";
 
 import golden from "../../../../../backend/tests/fixtures/chart_golden_de421.json";
-import { sanitizeChartForLlm } from "../sanitize";
+import { dashaBoundaryMonth, periodAnalysisInstant, sanitizeChartForLlm } from "../sanitize";
 import { BIRTH_2000_CHART } from "./birth-2000-fixture";
 import {
   DOMAINS_CTX_FIXTURE,
@@ -431,6 +431,77 @@ describe("sanitizeChartForLlm — predictive contexts (transits/strength/vargas/
     const before = JSON.stringify(predictiveChart);
     sanitizeChartForLlm(predictiveChart, { basis: "chart", instant: NOW });
     expect(JSON.stringify(predictiveChart)).toBe(before);
+  });
+});
+
+// The screens print an engine instant as the viewer's own day. The facts print
+// its month, so that month is read from the same calendar.
+describe("sanitizeChartForLlm — the month of a date", () => {
+  afterEach(() => void vi.unstubAllEnvs());
+
+  /** The chart with `date` as the date of every dated fact. */
+  function chartDated(date: string): SiderealChart {
+    const { transit_context: sky, domains_context: areas } = predictiveChart as Required<SiderealChart>;
+    const career = areas!.forecasts.career!;
+    const period = { lord: "jupiter", start_date: "2020-01-01T12:00:00Z", end_date: date, duration_years: 16 };
+    return {
+      ...predictiveChart,
+      dashas: {
+        ...realChart.dashas,
+        current_maha: period,
+        maha_dasha_sequence: [{ ...period, antar_sequence: [] }],
+      },
+      transit_context: {
+        ...sky,
+        sade_sati: { ...sky!.sade_sati, cycle_end: date },
+        slow_hits: [{ ...sky!.slow_hits[0]!, exact: date }],
+        timeline: { ...sky!.timeline, events: [{ ...sky!.timeline.events[0]!, date }] },
+      },
+      domains_context: {
+        ...areas,
+        forecasts: { career: { ...career, upcoming_windows: [{ ...career.upcoming_windows[0]!, date }] } },
+      },
+    } as unknown as SiderealChart;
+  }
+
+  it.each([
+    ["America/Los_Angeles", "2030-04-01T03:00:00Z", "2030-03"],
+    ["Asia/Kolkata", "2030-03-31T20:00:00Z", "2030-04"],
+    ["UTC", "2030-04-01T03:00:00Z", "2030-04"],
+    ["America/Los_Angeles", "2030-04-01", "2030-04"],
+  ])("seen from %s, %s is in %s", (zone, date, month) => {
+    vi.stubEnv("TZ", zone);
+    const { dashas, predictive } = sanitizeChartForLlm(chartDated(date), { basis: "chart", instant: NOW });
+    const transits = predictive!.transits!;
+    expect({
+      period: dashas!.current_maha!.end_month,
+      sadeSati: transits.sade_sati.until_month,
+      slowHit: transits.slow_hits[0]!.month,
+      event: transits.timeline[0]!.month,
+      window: predictive!.domains![0]!.windows[0]!.month,
+    }).toEqual({ period: month, sadeSati: month, slowHit: month, event: month, window: month });
+  });
+
+  it("keeps the birth month out in that calendar too", () => {
+    vi.stubEnv("TZ", "Asia/Kolkata");
+    const birth = "1990-01-31T22:00:00Z"; // 1 February in Kolkata
+    expect(dashaBoundaryMonth("1990-02-10T00:00:00Z", birth)).toBe("birth");
+  });
+
+  it.each([
+    { basis: "chart", instant: new Date("2027-01-01T20:00:00Z") } as const,
+    periodAnalysisInstant("2027-01-01", "2027-01-31"), // UTC midnight: still December in Los Angeles
+  ])("counts the months that remain by that calendar, so the number fits the dates beside it ($basis)", (asOf) => {
+    vi.stubEnv("TZ", "America/Los_Angeles");
+    const { as_of, dashas } = sanitizeChartForLlm(chartDated("2044-10-19T12:00:00Z"), asOf);
+    expect(as_of.date).toBe("2027-01-01");
+    expect(dashas!.current_maha).toMatchObject({ end_month: "2044-10", months_remaining: 213 });
+  });
+
+  it("never counts below zero when a stored period has ended", () => {
+    const instant = new Date("2031-01-01T12:00:00Z");
+    const { dashas } = sanitizeChartForLlm(chartDated("2030-04-15T00:00:00Z"), { basis: "today", instant });
+    expect(dashas!.current_maha!.months_remaining).toBe(0);
   });
 });
 

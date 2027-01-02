@@ -19,16 +19,15 @@ describe('city batch load failure', () => {
     db = await openNodeSqlDatabase({ name: 'geo-retry' });
     await migrateDerivedDb(db);
     __setDerivedDbForTest(db);
-    let reads = 0;
-    const fetchMock = vi.fn(async (url: string) => {
-      reads += 1;
-      if (reads === 1) throw new Error('chunk fetch failed');
+    let batchReads = 0;
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.includes('cities-part-')) batchReads += 1;
+      if (batchReads === 1) throw new Error('chunk fetch failed');
       return new Response(await readFile(resolve(__dirname, '../../../public', url.replace(/^\//, '')), 'utf8'));
-    });
-    vi.stubGlobal('fetch', fetchMock);
+    }));
     await expect(searchCityRowsOffline('Bogota')).rejects.toThrow('chunk fetch failed');
     const rows = await searchCityRowsOffline('Bogota');
     expect(rows[0]?.match.city).toBe('Bogotá');
-    expect(fetchMock).toHaveBeenCalledTimes(26);
+    expect(batchReads).toBe(26);
   });
 });

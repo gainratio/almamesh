@@ -13,6 +13,7 @@ import {
   runPool,
   startGate,
 } from "../dagger/src/gates.ts"
+import { TEST_LIMITS } from "../frontend/vitest.limits.mjs"
 
 const root = resolve(import.meta.dir, "..")
 
@@ -264,12 +265,18 @@ describe("aggregate verdict over the per-gate CI jobs", () => {
 describe("frontend unit tests survive a loaded runner", () => {
   // The frontend gate now shares 4 vCPUs with the browser, pdf and backend gates. On the
   // first concurrent CI run vitest's default 5s test / 10s hook limits fired on two heavy
-  // tests (renderToBytes, reportSectionParity) that pass in ~1s on an idle box.
-  const config = readFileSync(resolve(root, "frontend/apps/web/vitest.config.ts"), "utf8")
+  // tests (renderToBytes, reportSectionParity) that pass in ~1s on an idle box. The packages
+  // kept those defaults, and on a busy laptop their backup and database tests hit them too.
+  const configs = [...new Bun.Glob("frontend/{apps,packages}/*/vitest.config.ts").scanSync({ cwd: root })].sort()
 
   test("vitest limits are 30s so CPU contention is not read as a failing test", () => {
-    expect(config).toContain("testTimeout: 30_000")
-    expect(config).toContain("hookTimeout: 30_000")
+    expect(TEST_LIMITS).toEqual({ testTimeout: 30_000, hookTimeout: 30_000 })
+  })
+
+  test("the vitest config of every workspace uses them", () => {
+    expect(configs).toContain("frontend/packages/store/vitest.config.ts")
+    const without = configs.filter((path) => !readFileSync(resolve(root, path), "utf8").includes("...TEST_LIMITS"))
+    expect(without).toEqual([])
   })
 })
 

@@ -13,6 +13,8 @@
  *     pre-baked from `all-the-cities` (GeoNames,
  *     population > 15k; see scripts/generate-cities.mjs). Only one batch is parsed
  *     at a time, and lookups retain bounded SQL result pages.
+ *   - old and foreign names of those cities ("Bombay", "मुंबई"): otherNames.ts,
+ *     for the online search too, because the geocoder knows few of them.
  *   - timezone: `tz-lookup` maps lat/lon -> IANA zone offline.
  *
  * The engine path (`toBirthInput`) fails closed without a valid IANA timezone,
@@ -23,8 +25,12 @@ import { safeWarn } from '@almamesh/shared-types';
 
 import { geocodeCitiesOnline } from './onlineGeocoder';
 import { withDerivedDb, type SqlDatabase } from '../derivedDb';
-import { cityCandidates, ensureCitiesImported, CITY_SQL_CANDIDATES } from './citySql';
-import { cityDisplayName, cityMatchRank, placeQualifiersMatch, placeTokens, splitPlaceQuery, type CityRow } from './cityMatch';
+import { cityCandidates, cityRowAt, cityRowFromFile, ensureCitiesImported, CITY_SQL_CANDIDATES } from './citySql';
+import {
+  cityDisplayName, cityMatchRank, foldPlaceText, placeLabel, placeQualifiersMatch, placeTokens, splitPlaceQuery, withoutOtherName, type CityRow,
+} from './cityMatch';
+import { citiesByOtherName, otherNames, OTHER_NAMES_TIMEOUT_MS, type FoundCity, type OtherName } from './otherNames';
+import { insertByStanding, standingToday, type Suggestion } from './suggestionOrder';
 export { cityMatchRank, citySearchText, foldPlaceText, placeRegion, type CityRow } from './cityMatch';
 
 /** A city match ready to feed the onboarding store / engine. */
@@ -33,6 +39,8 @@ export interface CityMatch {
   displayName: string;
   /** City name, e.g. "Chennai". */
   city: string;
+  /** The old or foreign name it was found by, e.g. "Madras". Shown next to `city` (placeName). */
+  otherName?: string;
   /** State / province / region (admin1), when the geocoder provides it. */
   state?: string;
   /** Country display name, e.g. "India". */
@@ -85,9 +93,13 @@ export async function searchCitiesOffline(query: string, limit = 8): Promise<Cit
   return (await searchCityRowsOffline(query, limit)).map(({ match }) => match);
 }
 
-export interface IndexedCityMatch {
+function withOtherName(match: CityMatch, otherName: string): CityMatch {
+  return { ...match, otherName, displayName: placeLabel(match.city, match.state, match.country, otherName) };
+}
+
+/** `index` is the city's row in the bundled list. */
+export interface IndexedCityMatch extends Suggestion {
   readonly index: number;
-  readonly match: CityMatch;
 }
 
 /** Where an offline city lookup failed: the database session, the bundled import, or the query. */
@@ -127,25 +139,71 @@ function withCityDb<T>(work: (db: SqlDatabase) => Promise<T>): Promise<T> {
   }));
 }
 
-/** Search SQL in bounded pages; JS retains only one page and the requested matches. */
-export async function searchCityRowsOffline(query: string, limit = 8): Promise<IndexedCityMatch[]> {
-  if (query.trim().length < 2 || limit <= 0) return [];
-  const tokens = placeTokens(query);
-  if (tokens.length === 0) return [];
-  return withCityDb(async (db) => {
-    const results: IndexedCityMatch[] = [];
-    for (let offset = 0; ; offset += CITY_SQL_CANDIDATES) {
-      const candidates = await atStep('geo.city_query', () => cityCandidates(db, query, offset));
-      // SQL uses the original rank/population/index order. Qualifier tolerance is
-      // checked here; paging preserves answers even with >200 rejected candidates.
-      for (const { index, row } of candidates) {
-        if (cityMatchRank(row, tokens) < 0) continue;
-        results.push({ index, match: toMatch(row) });
-        if (results.length >= limit) return results;
-      }
-      if (candidates.length < CITY_SQL_CANDIDATES) return results;
+/** By today's name, in bounded pages: JS retains only one page and the requested matches. */
+async function citiesByTodaysName(db: SqlDatabase, query: string, tokens: readonly string[], limit: number): Promise<IndexedCityMatch[]> {
+  const results: IndexedCityMatch[] = [];
+  for (let offset = 0; ; offset += CITY_SQL_CANDIDATES) {
+    const candidates = await cityCandidates(db, query, offset);
+    // SQL uses the original rank/population/index order. Qualifier tolerance is
+    // checked here; paging preserves answers even with >200 rejected candidates.
+    for (const { index, row } of candidates) {
+      if (cityMatchRank(row, tokens) < 0) continue;
+      const match = toMatch(row);
+      results.push({ index, match, standing: standingToday(match, tokens) });
+      if (results.length >= limit) return results;
     }
-  });
+    if (candidates.length < CITY_SQL_CANDIDATES) return results;
+  }
+}
+
+/** Cities by today's name, and by the names they had before or have in other languages. */
+export async function searchCityRowsOffline(typed: string, limit = 8): Promise<IndexedCityMatch[]> {
+  const query = withoutOtherName(typed);
+  const tokens = placeTokens(query);
+  if (query.trim().length < 2 || limit <= 0 || tokens.length === 0) return [];
+  const names = await otherNames();
+  return withCityDb((db) => atStep('geo.city_query', async () => {
+    let cities: readonly IndexedCityMatch[] = await citiesByTodaysName(db, query, tokens, limit);
+    const found = await citiesByOtherName(names, tokens, (index) => cityRowAt(db, index), { limit, unfinished: true });
+    for (const { index, row, name, standing } of found) {
+      const listed = cities.find((city) => city.index === index);
+      cities = insertByStanding(cities, { index, match: withOtherName(toMatch(row), name), standing }, listed);
+    }
+    return cities.slice(0, limit);
+  }));
+}
+
+/** Our list and the geocoder's can put a city up to this far apart (about 11 km). */
+const SAME_PLACE_DEGREES = 0.1;
+
+/** A suburb can be as near as that, so the geocoder's place must go by one of the city's names too. */
+function isSamePlace(place: CityMatch, { row, knownAs }: FoundCity): boolean {
+  return place.countryCode === row.cc
+    && Math.abs(place.latitude - row.lat) < SAME_PLACE_DEGREES
+    && Math.abs(place.longitude - row.lon) < SAME_PLACE_DEGREES
+    && knownAs.includes(foldPlaceText(place.city));
+}
+
+/** Online, a city's row comes from its file: the database may not be there yet. */
+async function readRowOnline(index: number): Promise<CityRow | undefined> {
+  try {
+    return await cityRowFromFile(index, AbortSignal.timeout(OTHER_NAMES_TIMEOUT_MS));
+  } catch (error) {
+    safeWarn('geo.other_names_failed', error);
+    return undefined;
+  }
+}
+
+/** The geocoder's places, and our cities that go by the typed name. A city in both keeps the geocoder's record. */
+async function addOtherNames(places: readonly CityMatch[], names: readonly OtherName[], query: string, limit: number): Promise<CityMatch[]> {
+  const tokens = placeTokens(query);
+  let cities: readonly Suggestion[] = places.map((match) => ({ match, standing: standingToday(match, tokens) }));
+  for (const city of await citiesByOtherName(names, tokens, readRowOnline, { limit, unfinished: places.length < limit })) {
+    const listed = cities.find(({ match }) => isSamePlace(match, city));
+    const match = withOtherName(listed?.match ?? toMatch(city.row), city.name);
+    cities = insertByStanding(cities, { match, standing: city.standing }, listed);
+  }
+  return cities.slice(0, limit).map(({ match }) => match);
 }
 
 /** "novato california": several words and no comma, so a state may hide in it. */
@@ -161,7 +219,7 @@ function spacedQualifiers(query: string): boolean {
  * any reason, it transparently falls back to the bundled offline list so search
  * keeps working with no network. Queries under 2 chars short-circuit to [].
  *
- * @param query - free text (city, optionally with state/country qualifiers).
+ * @param typed - free text (city, optionally with state/country qualifiers).
  * @param limit - maximum results to return (default 8).
  * @param opts.language - UI language forwarded to the geocoder for localized
  *   place names (en/es/pt).
@@ -169,15 +227,17 @@ function spacedQualifiers(query: string): boolean {
  *   in-flight geocode (prevents a slow older query overwriting newer results).
  */
 export async function searchCities(
-  query: string,
+  typed: string,
   limit = 8,
   opts: { language?: string; signal?: AbortSignal } = {},
 ): Promise<CityMatch[]> {
+  const query = withoutOtherName(typed);
   if (query.trim().length < 2) return [];
 
   // Skip the network when the browser reports it is offline.
   const online = typeof navigator === 'undefined' || navigator.onLine !== false;
   if (online) {
+    const names = otherNames(); // Starts with the first letters, so that the names are there when a whole one is typed.
     try {
       const found = await geocodeCitiesOnline(query, {
         language: opts.language,
@@ -189,7 +249,7 @@ export async function searchCities(
       // A one-word miss stays authoritative (no stale offline resurfacing).
       if (found.length === 0 && spacedQualifiers(query)) return searchCitiesOffline(query, limit);
       const { qualifiers } = splitPlaceQuery(query);
-      return found.filter((match) => placeQualifiersMatch(match, qualifiers));
+      return await addOtherNames(found.filter((match) => placeQualifiersMatch(match, qualifiers)), await names, query, limit);
     } catch (err) {
       // A CALLER abort (a newer keystroke superseded this query) must NOT waste
       // an offline search or resurface stale results — propagate so the caller

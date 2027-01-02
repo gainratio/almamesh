@@ -187,15 +187,14 @@ const timeToDayjs = (timeStr: string): Dayjs | null => {
  * Displays in 12-hour AM/PM format for user convenience
  *
  * The picker holds an internal DRAFT Dayjs value and only propagates
- * complete, valid times ("HH:mm") to the parent — the same draft-buffer
- * pattern as BirthDatePicker, fixing the same controlled-component desync
- * class: the old fully-controlled wiring echoed every emission back as the
- * controlled `value` (re-parsed into a fresh Dayjs identity each render,
- * with incomplete/cleared states propagating '' into the store), forcing
- * MUI to resync its sections mid-edit; the forced re-render swallowed the
- * first Continue click after typing the time. jsdom/happy-dom's synchronous
- * flush hides the race; the Playwright probe against a preview build
- * reproduces it.
+ * complete, valid times ("HH:mm") to the parent. That fixes a
+ * controlled-component desync: the old fully-controlled wiring echoed every
+ * emission back as the controlled `value` (re-parsed into a fresh Dayjs
+ * identity each render, with incomplete/cleared states propagating '' into
+ * the store), forcing MUI to resync its sections mid-edit; the forced
+ * re-render swallowed the first Continue click after typing the time.
+ * jsdom/happy-dom's synchronous flush hides the race; the Playwright probe
+ * against a preview build reproduces it.
  */
 export function TimePicker({ value, onChange, className }: TimePickerProps) {
   // Draft buffer: the field renders from this, never from a mid-edit echo.

@@ -110,10 +110,11 @@ describe('bounded city storage', () => {
     for (const { query, results } of golden) {
       expect((await searchCityRowsOffline(query, 8)).map(({ index }) => index), query).toEqual(results);
     }
-    const calls = fetchMock.mock.calls.map(([url]) => String(url));
-    expect(calls).toHaveLength(25);
-    expect(calls.every((url) => /^\/cities\/cities-part-\d{2}\.json$/.test(url))).toBe(true);
+    const [names, ...batches] = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(names).toBe('/cities/other-names.json');
+    expect(batches).toHaveLength(25);
+    expect(batches.every((url) => /^\/cities\/cities-part-\d{2}\.json$/.test(url))).toBe(true);
     await searchCityRowsOffline('Bogotá');
-    expect(fetchMock).toHaveBeenCalledTimes(25);
+    expect(fetchMock).toHaveBeenCalledTimes(26);
   }, 120_000);
 });

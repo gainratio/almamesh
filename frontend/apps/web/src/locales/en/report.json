@@ -4,6 +4,42 @@
   "pdf_error": "The PDF could not be generated. Please try again — if it keeps failing, reload the page and retry.",
   "narrative_hint": "Generate your interpretation on the dashboard to add the written reading to this report. The chart, kundli, dasha, and yogas below are ready now.",
   "pdf_title": "AlmaMesh Vedic Report — {{name}} ({{date}})",
+  "assistant_file": {
+    "button": "Download for an AI assistant",
+    "hint": "Upload this file to ChatGPT, Claude, Gemini, Grok, Muse or Codex and ask about your chart.",
+    "privacy": "AlmaMesh makes the file on this device and does not send it anywhere. The company behind the assistant will see everything in the file you upload. Even without your name and birth details, anyone who knows astrology can work out when and where you were born from the planets' positions, so share the file only with people and apps you trust.",
+    "include_details": "Add my name, birth date, time and place",
+    "download": "Download the PDF",
+    "preparing": "Making the file…",
+    "wait": "This can take a minute. Stay on this page until the file is saved.",
+    "saved": "Saved as {{file}}. Look in Downloads or Files.",
+    "missing_sky": "Missing from this file: where the planets are today, how strong each one is, the divisional charts other than D9, and the life areas. AlmaMesh could not calculate them this time, so try making the file again.",
+    "stale": "AlmaMesh could not bring the chart up to today, so this file is as of {{date}}. Reload the page and make the file again.",
+    "error": "The file could not be made. Please try again.",
+    "next": "What to do next",
+    "steps": {
+      "attach": "Open ChatGPT, Claude or another AI assistant, start a new chat and attach the PDF. In most apps you do this with a paper clip or a plus sign next to the box where you type.",
+      "ask": "Ask your question in your own words, or copy one of these:"
+    },
+    "title": "Birth chart for an AI assistant",
+    "for_you": "For you",
+    "chart": "This chart: {{rising}} rising, Moon in {{moon}}, as of {{date}}.",
+    "chart_without_time": "This chart: Moon in {{moon}}, as of {{date}}. The birth time is not known, so the rising sign, the houses, the Moon's position and all period dates are uncertain. A period can begin years earlier or later.",
+    "what": "This file holds your birth chart, calculated by AlmaMesh, with instructions for an AI assistant.",
+    "how": "Upload it to the assistant you use, such as ChatGPT, Claude, Gemini, Grok, Muse or Codex, and ask about your chart in any language. Below are a few questions to start with. The rest of the file is written for the assistant.",
+    "contents_private": "Your name, birth date, time and place are left out. But anyone who knows astrology can work out when and where you were born from the planets' positions, so share this file only with people and apps you trust. The company behind the assistant sees everything in it.",
+    "contents_identified": "Your name, birth date, time and place are in this file because you chose to add them, so share it only with people and apps you trust. The company behind the assistant sees everything in it.",
+    "not_listed": "The file does not list aspects (which planets look at each other).",
+    "questions_heading": "Questions to start with",
+    "questions": {
+      "work": "What does my chart say about the kind of work that suits me?",
+      "periods": "Which major period and sub-period am I in now, when does each one end, and what themes do they bring up?",
+      "yogas": "Which yogas (planet combinations) does my chart have, what formed each one, and how strong is it?",
+      "relationships": "What does my chart say about my close relationships?",
+      "year": "Which dated changes come up in the next 12 months, and what could I reflect on at each one?"
+    },
+    "footer": "AlmaMesh · Birth chart for an AI assistant"
+  },
   "pdf": {
     "subtitle": "A sidereal birth-chart reading, computed on your device.",
     "birth_details_eyebrow": "Section I",

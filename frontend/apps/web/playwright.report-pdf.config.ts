@@ -8,7 +8,8 @@ const __dirname = resolve(__filename, '..');
 
 /**
  * Dedicated Playwright config for the Stage-5 REAL report-PDF gate
- * (e2e/report-pdf.e2e.spec.ts).
+ * (e2e/report-pdf.e2e.spec.ts) and for the PDF a person gives to their own AI
+ * assistant (e2e/assistant-pdf.e2e.spec.ts).
  *
  * CRITICAL: unlike every other e2e config here, this one builds the app WITHOUT
  * `VITE_EXIT_GATE_HOOKS` — there is NO window.__almameshGenerate seed hook and NO
@@ -31,7 +32,7 @@ const BASE_URL = process.env.REPORT_PDF_E2E_BASE_URL ?? `http://localhost:${PORT
 
 export default defineConfig({
   testDir: './e2e',
-  testMatch: /report-pdf\.e2e\.spec\.ts/,
+  testMatch: /(?:report|assistant)-pdf\.e2e\.spec\.ts/,
   // The engine boot (Pyodide + OPFS bundle sync) is heavy; one worker at a time
   // keeps OPFS/IndexedDB state from colliding across parallel contexts.
   fullyParallel: false,

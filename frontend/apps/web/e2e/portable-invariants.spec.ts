@@ -58,7 +58,7 @@ import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 const SELF: Native = {
   name: 'Invariant Ada',
-  date: '08081988',
+  birthDay: '1988-08-08',
   time: '0644',
   meridiem: 'a',
   city: 'Bengaluru',
@@ -91,14 +91,14 @@ async function expectDerivedCachesExcluded(bytes: Buffer): Promise<void> {
 const EDITED_BIRTH_TIME = '06:47';
 const KEPT_FRIEND: Native = {
   name: 'Invariant Grace',
-  date: '06201992',
+  birthDay: '1992-06-20',
   time: '0300',
   meridiem: 'p',
   city: 'Mumbai',
 };
 const DELETED_MEMBER: Native = {
   name: 'Invariant Temp',
-  date: '01021995',
+  birthDay: '1995-01-02',
   time: '1015',
   meridiem: 'a',
   city: 'Mumbai',

@@ -1,7 +1,7 @@
 /**
- * Settings → Profile: editing ONLY the birth time.
+ * Settings → Profile: editing ONLY the birth time, or the birth date.
  *
- * Production bug (2026-10-05): the Rectified-time field is prefilled with the
+ * Birth time, production bug (2026-10-05): the Rectified-time field is prefilled with the
  * entered time, so after an edit of the birth time alone the stale prefill
  * still "overrode" it. The chart id did not change, the regeneration no-oped,
  * and the page still said "Chart Updated!".
@@ -18,6 +18,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test as base, webkit, type Page } from "@playwright/test";
+import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 /**
@@ -63,7 +64,7 @@ async function onboard(page: Page): Promise<void> {
   await page.goto("/onboarding");
   await page.getByTestId("name-input").fill("Birth Time Edit");
   await page.getByTestId("next-button").click();
-  await typeSections(page, "birth-date-input", "08081988");
+  await fillBirthDate(page, "1988-08-08");
   await page.getByTestId("next-button").click();
   await page.getByTestId("location-search-input").fill("Bengaluru");
   await page.locator('[role="option"]').first().click({ timeout: 120_000 });
@@ -98,6 +99,13 @@ function saveButton(page: Page) {
 async function openProfileSettings(page: Page): Promise<void> {
   await spaNavigate(page, "/settings/profile");
   await expect(birthTimeInput(page)).toBeVisible({ timeout: 60_000 });
+}
+
+/** What the day, month and year fields hold, in the order they stand. */
+function shownBirthDate(page: Page): Promise<string> {
+  return page
+    .locator('[data-testid="birth-date-input"] :is(input, select)')
+    .evaluateAll((fields) => fields.map((field) => (field as HTMLInputElement).value).join("/"));
 }
 
 async function setTime(page: Page, field: ReturnType<typeof birthTimeInput>, hhmm: string): Promise<void> {
@@ -211,4 +219,44 @@ test("rectification in effect: editing only the birth time never claims an updat
 
   await exportBackup(page);
   expect(consoleErrors, "browser console errors").toEqual([]);
+});
+
+test("birth date: on the smallest phone, with text twice as large, every box stays on its card", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/onboarding");
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  await page.getByTestId("name-input").fill("Large Text");
+  await page.getByTestId("next-button").click();
+  const pastTheCard = await page.getByTestId("birth-date-input").evaluate((group) =>
+    [...group.querySelectorAll("input, select")].map(
+      (box) => box.getBoundingClientRect().right - group.getBoundingClientRect().right,
+    ),
+  );
+  expect(pastTheCard).toHaveLength(3);
+  // Half a pixel of rounding is no fault. The month's arrow was 86 px past the card.
+  expect(Math.max(...pastTheCard)).toBeLessThan(0.5);
+});
+
+test.describe("a browser in India, set to American English", () => {
+  test.use({ locale: "en-US", timezoneId: "Asia/Kolkata" });
+
+  test("birth date: a day that does not exist saves nothing, a real one is stored as typed", async ({ page }) => {
+    const consoleErrors = watchConsole(page);
+    await onboard(page);
+    await openProfileSettings(page);
+
+    await fillBirthDate(page, "1990-04-31");
+    await saveButton(page).click();
+    await expect(page.getByRole("alert")).toHaveText("April 1990 has 30 days.");
+    await page.getByRole("button", { name: "Cancel" }).click();
+    expect(await shownBirthDate(page)).toBe("8/8/1988");
+
+    await fillBirthDate(page, "1990-01-05");
+    await saveAndConfirm(page);
+    await expect(page.getByText(CHART_UPDATED)).toBeVisible();
+    await spaNavigate(page, "/dashboard");
+    await openProfileSettings(page);
+    expect(await shownBirthDate(page), "the stored day").toBe("1/5/1990");
+    expect(consoleErrors, "browser console errors").toEqual([]);
+  });
 });

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -44,7 +45,10 @@ vi.mock('react-dom/client', async (importOriginal) => {
 
 vi.mock('@almamesh/store', () => ({
   getInitialLanguage: () => 'en',
-  useLanguageStore: { getState: () => ({ language: 'en' }) },
+  useLanguageStore: Object.assign(
+    (select: (state: { language: string }) => unknown) => select({ language: 'en' }),
+    { getState: () => ({ language: 'en' }) },
+  ),
   portableStatePersistence: () => boot.persistence,
   subscribePortableStatePersistence: (listener: () => void) => {
     boot.listeners.add(listener);
@@ -89,6 +93,7 @@ vi.mock('./providers/AlmaMeshRuntimeProvider', () => ({
     return <div data-testid="runtime-provider-mounted">{children}</div>;
   },
 }));
+vi.mock('./pages/Landing', () => ({ default: () => <Link to="/onboarding" data-testid="landing-mounted" /> }));
 vi.mock('./App', () => ({
   default: () => {
     boot.app();
@@ -167,6 +172,28 @@ describe('main bootstrap storage/engine ownership', () => {
     expect(screen.getByTestId('app-mounted')).toBeTruthy();
     expect(screen.queryByTestId('storage-blocked-notice')).toBeNull();
     expect(window.location.pathname).toBe('/dashboard');
+  });
+
+  // Nothing on the home page can open storage, so the app always opens further
+  // on, where the visitor met the storage screen.
+  it('leads from the home page to the storage screen, then opens the app at that address', async () => {
+    window.history.replaceState({}, '', '/');
+    await start();
+    const landing = await screen.findByTestId('landing-mounted');
+    expect(screen.queryByTestId('storage-blocked-notice')).toBeNull();
+
+    await act(async () => { fireEvent.click(landing); });
+    await act(async () => { fireEvent.click(screen.getByTestId('storage-check-again-button')); });
+    expect(boot.provider).not.toHaveBeenCalled();
+    expect(boot.app).not.toHaveBeenCalled();
+
+    await act(async () => {
+      boot.hydration!.resolve();
+      boot.ownership!.resolve();
+    });
+    expect(screen.getByTestId('app-mounted')).toBeTruthy();
+    expect(screen.queryByTestId('landing-mounted')).toBeNull();
+    expect(window.location.pathname).toBe('/onboarding');
   });
 
   it('never mounts the engine or App when an initially open database fails hydration', async () => {

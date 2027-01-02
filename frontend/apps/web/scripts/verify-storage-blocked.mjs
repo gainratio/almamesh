@@ -4,7 +4,7 @@
  * Production-preview probe: AlmaMesh must not go blank when the browser
  * blocks site storage.
  *
- * Safari with "Block all cookies" (Settings > Privacy) makes the Web Storage
+ * Safari with "Block all cookies" (Settings > Advanced) makes the Web Storage
  * getters THROW: reading `window.localStorage` raises
  * `SecurityError: The operation is insecure.`, IndexedDB.open() and OPFS
  * getDirectory() refuse too. On 2026-10-01 a module-init read of
@@ -13,15 +13,20 @@
  * WebKit allows storage by default, so the existing WebKit lane never saw it.
  *
  * This script reproduces that browser state with an init script, then
- * requires: no uncaught page error on /welcome or /onboarding, and a visible
- * explanation on /onboarding and /dashboard. A control pass with storage
- * allowed requires the normal onboarding form, no notice, and no page errors.
+ * requires: no uncaught page error anywhere, the public pages rendered as
+ * usual, a word on / for people who saved a chart here before, and a visible
+ * explanation on /onboarding and /dashboard and after starting a chart. "Check
+ * again" must load the page again in the chosen language. A control pass with
+ * storage allowed requires the normal onboarding form, no notice, and no page
+ * errors.
  *
  * `--journey` additionally onboards for real and requires the dashboard chart
  * (persistent profile). Dagger passes it to the Chromium run only: Linux
  * Playwright WebKit has no working OPFS even in a persistent profile
  * (UnknownError, see verify-sqlite-memory.mjs), so the chart can never load
- * there. macOS WebKit passes it.
+ * there. macOS WebKit passes it. The owner of that chart then comes back twice:
+ * while the browser blocks storage, and while SQLite cannot start. Once that is
+ * repaired, one press must open their own chart, never the setup form.
  *
  * A second realm refuses ONLY the Origin Private File System while
  * localStorage and IndexedDB keep working: Safari Private Browsing, older iOS,
@@ -29,7 +34,8 @@
  * 2026-10-11: the app runs on SQLite in memory there and says so (no block
  * screen, never IndexedDB). --journey also requires the dashboard chart.
  *
- * STORAGE_BLOCKED_SCREENSHOT_DIR=<dir> saves both block screens as PNGs.
+ * STORAGE_BLOCKED_SCREENSHOT_DIR=<dir> saves the landing page and both block
+ * screens as PNGs.
  *
  * Usage:
  *   node scripts/verify-storage-blocked.mjs http://127.0.0.1:4200 --browser=webkit
@@ -41,6 +47,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import { chromium, webkit } from '@playwright/test'
+import { fillBirthDate } from './birthDateFields.mjs'
 import { passOnboardingAiStep } from './onboardingAiStep.mjs'
 
 const BASE_URL = process.argv.find((argument) => /^https?:\/\//.test(argument))
@@ -54,8 +61,19 @@ function invariant(condition, message) {
   if (!condition) throw new Error(message)
 }
 
-/** Runs in the page before any app script: Safari's "Block all cookies" realm. */
-function blockSiteStorage() {
+/**
+ * A tab with this name is repaired. The faults below read it only while a page
+ * loads, as Chromium does with a changed setting. A name outlives a reload even
+ * where every kind of storage is refused.
+ */
+const REPAIRED = 'repaired'
+
+/**
+ * Runs in the page before any app script: Safari's "Block all cookies" realm,
+ * and BroadcastChannel, which only Firefox refuses.
+ */
+function blockSiteStorage(repaired) {
+  if (window.name === repaired) return
   const refuse = (message) => new globalThis.DOMException(message, 'SecurityError')
   for (const name of ['localStorage', 'sessionStorage']) {
     Object.defineProperty(window, name, {
@@ -73,6 +91,14 @@ function blockSiteStorage() {
       return Promise.reject(refuse('Context not access storage'))
     }
   }
+  globalThis.BroadcastChannel = function BroadcastChannel() {
+    throw refuse('The operation is insecure.')
+  }
+}
+
+/** Runs before any app script: storage is allowed, but SQLite cannot start. */
+function refuseSqlite(repaired) {
+  if (window.name !== repaired) delete globalThis.Worker
 }
 
 const ONBOARDED_NAME = 'Reference Native'
@@ -94,6 +120,18 @@ const PERMISSION_COPY = /permission to store data on this device/i
 
 /** How long the block screen (or, OPFS refused, the in-memory notice) may take to appear. */
 const BLOCK_SCREEN_BUDGET_MS = 20_000
+
+/** They need no storage, so they must render while it is blocked. */
+const PUBLIC_PATHS = ['/', '/welcome', '/free-kundli', '/privacy']
+
+/** React rendered the page. The prerendered HTML it replaces has no React keys. */
+async function waitForReact(page) {
+  await page.waitForFunction(
+    () => Object.keys(document.querySelector('h1') ?? {}).some((key) => key.startsWith('__react')),
+    undefined,
+    { timeout: BLOCK_SCREEN_BUDGET_MS },
+  )
+}
 
 /** Assert the block screen is the whole story: clear copy, numbered steps, both buttons. */
 async function expectBlockScreen(page, label) {
@@ -123,7 +161,7 @@ async function typeSections(page, testId, digits, trailing) {
 async function onboard(page) {
   await page.getByTestId('name-input').fill(ONBOARDED_NAME)
   await page.getByTestId('next-button').click()
-  await typeSections(page, 'birth-date-input', '08081988')
+  await fillBirthDate(page, '1988-08-08')
   await page.getByTestId('next-button').click()
   await page.getByTestId('location-search-input').fill('Bengaluru')
   await page.locator('[role="option"]').first().click()
@@ -140,8 +178,9 @@ async function onboard(page) {
  */
 const CPU_THROTTLE = Number(process.env.STORAGE_BLOCKED_CPU_THROTTLE ?? '1')
 
-async function visit(context, path) {
+async function visit(context, path, fault) {
   const page = await context.newPage()
+  if (fault) await page.addInitScript(fault, REPAIRED)
   if (CPU_THROTTLE > 1 && BROWSER_NAME === 'chromium') {
     const cdp = await context.newCDPSession(page)
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU_THROTTLE })
@@ -153,6 +192,67 @@ async function visit(context, path) {
   return { page, pageErrors }
 }
 
+/** WebKit on macOS keeps site data outside the profile, so the chart of an earlier run is still there. */
+async function forgetEarlierRun(context) {
+  const page = await context.newPage()
+  await page.goto(new URL('/robots.txt', BASE_URL).href)
+  await page.evaluate(async () => {
+    const root = await navigator.storage.getDirectory()
+    const names = await Array.fromAsync(root.keys())
+    await Promise.all(names.map((name) => root.removeEntry(name, { recursive: true })))
+  })
+  await page.close()
+}
+
+/** "Check again" loads the page again. Nothing can store the chosen language, so the address must carry it. */
+async function checkAgainInHindi(context) {
+  const { page, pageErrors } = await visit(context, '/')
+  await waitForReact(page)
+  await page.getByTestId('landing-language-select').selectOption('hi')
+  await page.getByTestId('hero-cta').click()
+  await page.getByTestId('storage-check-again-button').click()
+  await page.getByTestId('storage-still-blocked').waitFor({ state: 'visible', timeout: BLOCK_SCREEN_BUDGET_MS })
+  const language = await page.evaluate(() => document.documentElement.lang)
+  invariant(language === 'hi', `"Check again" turned the page from Hindi into "${language}"`)
+  return pageErrors
+}
+
+/** The fault is repaired. One press must open the visitor's own chart. */
+async function expectOwnChart(page, button, label) {
+  await page.evaluate((repaired) => { window.name = repaired }, REPAIRED)
+  await button.click()
+  const chart = page.getByTestId('chart-visualization').first()
+  const setupForm = page.getByTestId('name-input')
+  await chart.or(setupForm).waitFor({ state: 'visible', timeout: 60_000 }).catch(() => undefined)
+  invariant(!(await setupForm.isVisible()), `${label}: the owner of a saved chart got the setup form`)
+  invariant(await chart.isVisible(), `${label}: one press did not open the saved chart`)
+  const identity = await page.getByTestId('identity-strip').innerText()
+  invariant(identity.includes(ONBOARDED_NAME), `${label}: this is not the saved chart: ${identity}`)
+}
+
+/** The owner of a saved chart presses "Check again" too early, then allows storage. */
+async function returnWhileBlocked(context) {
+  const { page, pageErrors } = await visit(context, '/', blockSiteStorage)
+  await waitForReact(page)
+  await page.getByTestId('hero-cta').click()
+  const checkAgain = page.getByTestId('storage-check-again-button')
+  await checkAgain.click()
+  await page.getByTestId('storage-still-blocked').waitFor({ state: 'visible', timeout: BLOCK_SCREEN_BUDGET_MS })
+  await expectOwnChart(page, checkAgain, 'storage blocked, then allowed')
+  return pageErrors
+}
+
+/** The owner of a saved chart finds the landing page, which says their data cannot be opened. */
+async function returnWhileUnavailable(context) {
+  const { page, pageErrors } = await visit(context, '/', refuseSqlite)
+  await waitForReact(page)
+  invariant(await page.getByTestId('hero-cta').isVisible(), 'SQLite cannot start: the landing page is gone')
+  const refresh = page.getByTestId('database-unavailable-notice').getByRole('button')
+  invariant(await refresh.isVisible(), 'SQLite cannot start: the landing page does not say so')
+  await expectOwnChart(page, refresh, 'SQLite could not start, then could')
+  return pageErrors
+}
+
 const browserType = BROWSERS[BROWSER_NAME]
 invariant(browserType, `unsupported browser ${BROWSER_NAME}; use chromium or webkit`)
 const browser = await browserType.launch({ headless: true })
@@ -160,10 +260,26 @@ try {
   const blocked = await browser.newContext({ serviceWorkers: 'block' })
   await blocked.addInitScript(blockSiteStorage)
 
-  const welcome = await visit(blocked, '/welcome')
-  await welcome.page.getByRole('heading', { level: 1 }).waitFor({ timeout: 15_000 })
-  await welcome.page.waitForTimeout(2_000)
-  invariant(welcome.pageErrors.length === 0, `blocked storage threw on /welcome: ${welcome.pageErrors.join(' | ')}`)
+  for (const path of PUBLIC_PATHS) {
+    const visited = await visit(blocked, path)
+    const rendered = await waitForReact(visited.page).then(() => true, () => false)
+    invariant(visited.pageErrors.length === 0, `blocked storage threw on ${path}: ${visited.pageErrors.join(' | ')}`)
+    invariant(rendered, `${path} never rendered while storage was blocked`)
+    invariant(!(await visited.page.getByTestId('storage-blocked-notice').isVisible()), `${path} showed the block screen instead of the page`)
+    if (process.env.STORAGE_BLOCKED_SCREENSHOT_DIR && path === '/') {
+      await visited.page.screenshot({
+        path: join(process.env.STORAGE_BLOCKED_SCREENSHOT_DIR, `block-all-landing-${BROWSER_NAME}.png`),
+      })
+    }
+  }
+
+  const landing = await visit(blocked, '/')
+  await waitForReact(landing.page)
+  invariant(await landing.page.getByTestId('hero-storage-blocked').isVisible(), '/ does not say why a chart saved here before is missing')
+  await landing.page.getByTestId('hero-cta').click()
+  await expectBlockScreen(landing.page, 'block-all: starting a chart from /')
+  const blockedErrors = [...landing.pageErrors, ...await checkAgainInHindi(blocked)]
+  invariant(blockedErrors.length === 0, `blocked storage threw when starting a chart: ${blockedErrors.join(' | ')}`)
 
   for (const path of ['/onboarding', '/dashboard']) {
     const visited = await visit(blocked, path)
@@ -231,6 +347,7 @@ try {
     const profile = mkdtempSync(join(tmpdir(), 'almamesh-storage-allowed-'))
     const allowed = await browserType.launchPersistentContext(profile, { headless: true })
     try {
+      await forgetEarlierRun(allowed)
       const control = await visit(allowed, '/onboarding')
       await control.page.getByTestId('name-input').waitFor({ state: 'visible', timeout: 30_000 })
       invariant(
@@ -246,6 +363,8 @@ try {
         await passOnboardingAiStep(control.page, { timeout: 60_000 })
         await control.page.getByTestId('identity-strip').waitFor({ state: 'visible', timeout: 60_000 })
         await control.page.getByTestId('chart-visualization').first().waitFor({ state: 'visible', timeout: 30_000 })
+        control.pageErrors.push(...await returnWhileBlocked(allowed), ...await returnWhileUnavailable(allowed))
+        console.log(`storage-blocked: ${BROWSER_NAME} opens the saved chart again after a block and after a failed start`)
       }
       invariant(control.pageErrors.length === 0, `control run threw: ${control.pageErrors.join(' | ')}`)
     } finally {
@@ -256,7 +375,7 @@ try {
     console.log('storage-blocked: skipped Linux WebKit durable-storage control (nested-Worker OPFS unsupported)')
   }
 
-  console.log(`storage-blocked: ${BROWSER_NAME} renders /welcome, explains /onboarding + /dashboard when blocked, ${canProveDurableStorage ? (RUN_JOURNEY ? 'renders the dashboard chart' : 'renders onboarding') : 'leaves durable-storage proof to a supported engine'}, no page errors`)
+  console.log(`storage-blocked: ${BROWSER_NAME} renders ${PUBLIC_PATHS.join(' ')}, explains /onboarding + /dashboard when blocked, ${canProveDurableStorage ? (RUN_JOURNEY ? 'renders the dashboard chart' : 'renders onboarding') : 'leaves durable-storage proof to a supported engine'}, no page errors`)
 } finally {
   await browser.close()
 }

@@ -10,6 +10,7 @@
 import type { ChatMessage, ChatMessagePart, ChatToolCallStatus } from '@almamesh/shared-types';
 import { describe, expect, it } from 'vitest';
 
+import { processorMs } from '../../test/processorTime';
 import { asksToTravel, claimsMove, isPlaceReply, MAX_INTENT_CHARS, pendingTravelIn, travelGrant } from '../travelIntent';
 import { TRAVEL_NEEDS_PLACE, TRAVEL_TOOL_NAME } from '../travelTool';
 
@@ -346,15 +347,16 @@ describe('asksToTravel: a long message is read only up to its cap', () => {
   });
 
   // Re-grade of PR #366 (2026-10-15): "go to " repeated to 80k characters took 4.7 s (quadratic regex).
+  // The last two still cost the patterns 0.7 s and more when nothing is cut.
   it.each([
     ['go to ', 80_000],
     ['take me to x ', 80_000],
     ['vamos a w ', 80_000],
+    ['time travel ', 80_000],
+    ['llevame a x ', 80_000],
   ])('%j repeated to %i characters is read in well under a second', (unit, length) => {
     const text = unit.repeat(Math.ceil(length / unit.length));
-    const started = performance.now();
-    asksToTravel(text);
-    expect(performance.now() - started).toBeLessThan(250);
+    expect(processorMs(() => asksToTravel(text))).toBeLessThan(250);
   });
 
   it('a request inside the cap is read; one cut by it is not (a miss costs a refused call)', () => {

@@ -2,6 +2,7 @@ import { lazy, type ComponentType } from 'react';
 
 import { isChunkLoadError } from './chunkError';
 import { isDocumentLeaving, LEAVING_WINDOW_MS } from './documentLeaving';
+import { claimReload } from './swSelfHeal';
 
 /**
  * `React.lazy` hardened against a failed code-split `import()` — the symptom of a
@@ -15,27 +16,6 @@ import { isDocumentLeaving, LEAVING_WINDOW_MS } from './documentLeaving';
  * Anything else (a real runtime error in the module) is rethrown to the
  * ErrorBoundary unchanged.
  */
-
-/** One reload per chunk per session — a persistent fault can't loop-reload. */
-function reloadKey(name: string): string {
-  return `almamesh:chunk-reload:${name}`;
-}
-
-function alreadyReloaded(name: string): boolean {
-  try {
-    return sessionStorage.getItem(reloadKey(name)) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function markReloaded(name: string): void {
-  try {
-    sessionStorage.setItem(reloadKey(name), '1');
-  } catch {
-    // Best-effort; a missing flag only risks one extra reload.
-  }
-}
 
 /**
  * The visitor's navigation cancelled this chunk (WebKit cancels the outgoing
@@ -63,8 +43,7 @@ export async function loadWithRetry<T>(
       if (isChunkLoadError(retryError) && isDocumentLeaving()) {
         return holdWhileLeaving(retryError);
       }
-      if (isChunkLoadError(retryError) && !alreadyReloaded(name)) {
-        markReloaded(name);
+      if (isChunkLoadError(retryError) && claimReload(`almamesh:chunk-reload:${name}`)) {
         window.location.reload();
         // Hold Suspense through the reload — never resolve or reject.
         return new Promise<never>(() => {});

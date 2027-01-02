@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  readDateFields,
   requestRegeneration,
   UNKNOWN_TIME_CLOCK,
   type BirthMeta,
@@ -19,11 +20,11 @@ import { LocationSearch, type LocationResult } from "../components/shared/Locati
 import { Logo } from "../components/ui/Logo";
 import { RestoreFromBackup } from "../components/features/backup/RestoreFromBackup";
 import { useOnboardingStatus } from "../hooks/useOnboardingStatus";
-import { BirthDatePicker } from "../components/BirthDatePicker";
+import { BirthDateFields } from "../components/BirthDateFields";
 import { EngineBootProgress } from "../components/EngineBootProgress";
 import { TimePicker } from "../components/TimePicker";
 import { LocalTimeCheck } from "../components/shared/LocalTimeCheck";
-import { formatLocalDate } from "../lib/dates";
+import { formatBirthDateForDisplay } from "../lib/dates";
 import { useOnboardingStore } from "../stores/onboarding";
 import { getUserFriendlyError, getEngineWarmingMessage } from "../lib/errors";
 import { resolveReadyEngine } from "../lib/resolveReadyEngine";
@@ -34,6 +35,7 @@ import { engineErrorCode, ROLLBACK_CODE } from "../lib/engineLifecycle";
 import { RollbackResetGuard } from "../components/RollbackResetGuard";
 import { incompleteDatabases, ResetIncompleteNotice } from "../components/ResetIncompleteNotice";
 import { prepareOnboardingLifeEvents } from "../lib/onboardingLifeEvents";
+import { onboardingPerson } from "../lib/onboardingPerson";
 import {
   isAiUsable,
   resolveConfig,
@@ -187,50 +189,39 @@ export default function OnboardingPage() {
     [],
   );
 
-  // NOTE: The idempotency check (redirect if user has chart) is now handled by
-  // the OnboardingRoute guard in App.tsx. This page can assume the user does NOT have a chart.
-  // Loading state has been removed since the route guard handles it.
-
-  // The wizard already knows WHOSE chart this is — stop asking for the name.
-  //
-  // Every route in leaves an ACTIVE profile behind (the chart-less dashboard's
-  // "Add birth details" link, the header switcher, Settings → People, a pasted
-  // URL), but the wizard reads a DIFFERENT store whose `name` starts empty.
-  // Seeding here is the one seam that covers all of them, including the plain
-  // links that pass through no form at all.
-  //
-  // Seeded ONLY when the wizard's name is empty. The onboarding store is
-  // in-memory with NO persistence and `reset()` runs only after a chart is
-  // generated, so a non-empty name is always one THIS session typed — never
-  // overwrite it. Reading through `getState()` inside a mount-only effect also
-  // means clearing the field later cannot re-fire the seed and fight the edit.
-  //
   // `?person=<id>` (the chartless dashboard's rebuild button) names WHICH
   // existing person to rebuild: make them active so the chart is saved under
   // their id (no duplicate profile), prefill their name, and open at the
   // birth-details step.
   const [searchParams] = useSearchParams();
-  const rebuildPersonId = searchParams.get("person");
   useEffect(() => {
-    const onboarding = useOnboardingStore.getState();
-    const people = useProfilesStore.getState();
-    const rebuild = rebuildPersonId ? people.profiles[rebuildPersonId] : undefined;
-    if (rebuild) {
-      people.setActiveProfile(rebuild.id);
-      onboarding.setName(rebuild.name);
-      onboarding.goToStep(2);
-      return;
-    }
-    if (onboarding.data.name.trim() !== "") {
-      return;
-    }
-    const activeName = people.activeProfileId ? people.profiles[people.activeProfileId]?.name : undefined;
-    if (activeName) {
-      onboarding.setName(activeName);
-    }
-    // Mount-only by design (see above); the param is read once on entry.
+    const person = onboardingPerson(searchParams);
+    if (!person || person.id !== searchParams.get("person")) return;
+    useProfilesStore.getState().setActiveProfile(person.id);
+    setName(person.name);
+    goToStep(2);
+    // Read once, on entry: a later switch to somebody else must stand.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The wizard already knows WHOSE chart this is — stop asking for the name.
+  // They have no chart yet: OnboardingRoute (App.tsx) turned away anyone who has.
+  //
+  // Every route in leaves an ACTIVE profile behind (the chart-less dashboard's
+  // "Add birth details" link, the header switcher, Settings → People, a pasted
+  // URL), but the wizard reads a DIFFERENT store, whose `name` is empty at the
+  // start and again after a switch to another person. Seeding here, on entry and
+  // after each switch, is the one seam that covers all of them, including the
+  // plain links that pass through no form at all.
+  //
+  // Seeded ONLY when the wizard's name is empty: any other name is THIS person's,
+  // or one typed for them — never overwrite it. Clearing the field later does not
+  // change the person, so it cannot re-fire the seed and fight the edit.
+  const activeProfileId = useProfilesStore((s) => s.activeProfileId);
+  useEffect(() => {
+    const active = useProfilesStore.getState().getActiveProfile();
+    if (active && useOnboardingStore.getState().data.name.trim() === "") setName(active.name);
+  }, [activeProfileId, setName]);
 
   // Sync currentStep from store to local step key
   useEffect(() => {
@@ -249,9 +240,6 @@ export default function OnboardingPage() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [currentStepKey]);
 
-  // IDEMPOTENCY CHECK: Now handled by OnboardingRoute guard in App.tsx
-  // The route guard checks onboarding progress and redirects to /dashboard if has_chart=true.
-  //
   // P5 local-first: there is no backend to sync onboarding progress to or resume
   // from. Onboarding state lives only in the in-memory store for this session;
   // the chart is computed on-device at the end of the flow.
@@ -266,6 +254,8 @@ export default function OnboardingPage() {
   // The last step asks for dates that help check a birth time, so someone
   // whose birth time is exact never sees it.
   const steps = data.timeConfidence === "exact" ? allSteps.slice(0, -1) : allSteps;
+
+  const birthDay = readDateFields(data.birthDate).isoDay;
 
   const currentStepIndex = STEP_KEYS.indexOf(currentStepKey);
   const progressPercent = ((currentStepIndex + 1) / steps.length) * 100;
@@ -290,16 +280,6 @@ export default function OnboardingPage() {
   // Handle form value changes
   const handleNameChange = (value: string) => {
     setName(value);
-  };
-
-  const handleBirthDatePickerChange = (date: Date | null) => {
-    // BirthDatePicker buffers in-progress edits internally and only emits
-    // complete, in-range dates — incomplete edits (including cleared
-    // sections) never reach this handler. The null guard is defensive: the
-    // store setter is non-null and canProceed gates Continue on birthDate.
-    if (date) {
-      setBirthDate(date);
-    }
   };
 
   const handleBirthTimeChange = (value: string) => {
@@ -770,12 +750,13 @@ export default function OnboardingPage() {
               <h2 className="text-2xl font-bold text-text-primary mb-2">{t("birth_date.title")}</h2>
               <p className="text-text-secondary">{t("birth_date.subtitle")}</p>
             </div>
-            <div data-testid="birth-date-input">
-              <BirthDatePicker
-                value={data.birthDate}
-                onChange={handleBirthDatePickerChange}
-              />
-            </div>
+            <BirthDateFields
+              legend={t("steps.birth_date")}
+              legendClassName="sr-only"
+              boxClassName="px-3 py-4 text-lg"
+              fields={data.birthDate}
+              onChange={setBirthDate}
+            />
           </div>
         );
 
@@ -787,10 +768,14 @@ export default function OnboardingPage() {
               <p className="text-text-secondary">{t("birth_time.subtitle")}</p>
             </div>
 
-            {/* Location & Timezone Summary */}
+            {/* The date, place and timezone this time belongs to, to check before the chart is made */}
             {data.city && (
-              <div className="bg-background-tertiary border border-ui-border rounded-lg p-4">
-                <div className="flex items-center justify-between">
+              <div data-testid="birth-summary" className="bg-background-tertiary border border-ui-border rounded-lg p-4 space-y-3">
+                <div>
+                  <p className="text-text-muted text-xs uppercase tracking-wide mb-1">{t("steps.birth_date")}</p>
+                  <p className="text-text-primary font-medium">{formatBirthDateForDisplay(birthDay)}</p>
+                </div>
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-text-muted text-xs uppercase tracking-wide mb-1">{t("birth_time.location_label")}</p>
                     <p className="text-text-primary font-medium">
@@ -816,9 +801,9 @@ export default function OnboardingPage() {
 
             {/* Daylight-saving edges: a gap time is refused, a repeated hour
                 needs the user's choice. Next stays disabled until resolved. */}
-            {data.birthDate && data.timezone && (
+            {data.timezone && (
               <LocalTimeCheck
-                date={formatLocalDate(data.birthDate)}
+                date={birthDay}
                 time={data.timeConfidence === "unknown" ? UNKNOWN_TIME_CLOCK : data.birthTime}
                 timeZone={data.timezone}
                 fold={data.dstFold}
@@ -1054,8 +1039,6 @@ export default function OnboardingPage() {
         return null;
     }
   };
-
-  // NOTE: Loading state for idempotency check removed - OnboardingRoute guard handles it.
 
   return (
     // Fill the viewport MINUS the chrome AppLayout already contributes (sticky

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ProviderConfig } from "../config";
 import {
@@ -156,19 +156,22 @@ async function drainInto<E>(gen: AsyncGenerator<E>, events: E[]): Promise<void> 
   for await (const e of gen) events.push(e);
 }
 
-/** Fake timers: advance in small steps until `run` settles (later sections launch on ticks). */
+/** Twice the longest cap a test here sets itself. */
+const MAX_RUN_MS = 10_000;
+
+/** Moves the clock one millisecond at a time until `run` settles. */
 async function settle(run: Promise<void>): Promise<void> {
   let done = false;
-  void run.finally(() => {
-    done = true;
-  });
-  for (let i = 0; i < 200 && !done; i += 1) await vi.advanceTimersByTimeAsync(1);
+  const stop = (): void => { done = true; };
+  void run.then(stop, stop);
+  for (let ms = 0; ms < MAX_RUN_MS && !done; ms += 1) await vi.advanceTimersByTimeAsync(1);
+  expect(done, "no cap ended this run").toBe(true);
   await run;
 }
 
 async function collect<E>(gen: AsyncGenerator<E>): Promise<E[]> {
   const out: E[] = [];
-  for await (const event of gen) out.push(event);
+  await settle(drainInto(gen, out));
   return out;
 }
 
@@ -178,9 +181,10 @@ const completed = (events: readonly AnyEvent[]) =>
   events.filter((e) => e.type === "section_complete").map((e) => ("section" in e ? e.section : ""));
 const progress = () => undefined;
 
-afterEach(() => {
-  vi.useRealTimers();
-});
+// The clock moves only when a test moves it: a 50 ms cap cuts the section that stalls, never one that had to wait
+// for a busy processor.
+beforeEach(() => { vi.useFakeTimers(); });
+afterEach(() => { vi.useRealTimers(); });
 
 describe("report section time caps", () => {
   it("remote: a stalled stream fails that section with an idle timeout; the rest complete", async () => {
@@ -206,7 +210,7 @@ describe("report section time caps", () => {
     const events = await collect(streamReportTimeline({
       chart: REPORT_RAW_CHART, asOf: REPORT_AS_OF, config: OPENROUTER, fetchImpl, sectionTimeoutMs: 50,
     }));
-    expect(Date.now() - started).toBeLessThan(30_000);
+    expect(Date.now() - started).toBeLessThan(60);
     const [error] = errorsOf(events);
     expect(error).toMatchObject({ section: "current_period" });
     expect(error.type === "error" ? error.timeout : undefined).toMatchObject({ kind: "total", limitMs: 50 });
@@ -279,7 +283,7 @@ describe("report section time caps", () => {
     const events = await collect(streamNatalInterpretation({
       chart: REPORT_RAW_CHART, asOf: REPORT_AS_OF, config: OPENROUTER, fetchImpl, sectionTimeoutMs: 50,
     }));
-    expect(Date.now() - started).toBeLessThan(30_000);
+    expect(Date.now() - started).toBeLessThan(60);
     const [error] = errorsOf(events);
     expect(error).toMatchObject({ section: "guidance1" });
     expect(error.type === "error" ? error.timeout : undefined).toMatchObject({ kind: "total", limitMs: 50 });
@@ -289,7 +293,6 @@ describe("report section time caps", () => {
   });
 
   it("defaults: a remote legacy natal section is cut at exactly 300 s", async () => {
-    vi.useFakeTimers();
     const { fetchImpl } = fetchWith({ core: never });
     const events: NatalInterpretationEvent[] = [];
     const run = drainInto(streamNatalInterpretation({ chart: REPORT_RAW_CHART, asOf: REPORT_AS_OF, config: OPENROUTER, fetchImpl }), events);
@@ -302,7 +305,6 @@ describe("report section time caps", () => {
   });
 
   it("defaults: the 300 s cap spans the retry (a 503 at 200 s, then a stall, still fails at 300 s)", async () => {
-    vi.useFakeTimers();
     let attempts = 0;
     const { fetchImpl } = fetchWith({
       core: () => {
@@ -327,18 +329,18 @@ describe("report section time caps", () => {
   it("local: legacy natal sections keep no cap (a weak device may be slow but still working)", async () => {
     const controller = new AbortController();
     const { fetchImpl, signals } = fetchWith({ core: never });
-    const run = collect(streamNatalInterpretation({
+    const settled = vi.fn();
+    void drainInto(streamNatalInterpretation({
       chart: REPORT_RAW_CHART, asOf: REPORT_AS_OF, config: LOCAL, fetchImpl,
       signal: controller.signal, sectionTimeoutMs: 20, sectionIdleTimeoutMs: 20,
-    }));
-    const settled = await Promise.race([run.then(() => "settled", () => "settled"), new Promise((r) => setTimeout(() => r("open"), 150))]);
-    expect(settled).toBe("open");
+    }), []).then(settled, settled);
+    await vi.advanceTimersByTimeAsync(150);
+    expect(settled).not.toHaveBeenCalled();
     expect(signals.get("core")).toBe(controller.signal);
     controller.abort();
   });
 
   it("defaults: a remote section that keeps writing is cut at exactly 300 s (total cap)", async () => {
-    vi.useFakeTimers();
     const { fetchImpl } = fetchWith({ current_period: (init) => endlessStream(60_000, init.signal) });
     const events: ReportTimelineEvent[] = [];
     const run = drainInto(streamReportTimeline({ chart: REPORT_RAW_CHART, asOf: REPORT_AS_OF, config: OPENROUTER, fetchImpl }), events);
@@ -351,7 +353,6 @@ describe("report section time caps", () => {
   });
 
   it("defaults: a remote section with no byte at all idles out at exactly 120 s", async () => {
-    vi.useFakeTimers();
     const { fetchImpl } = fetchWith({ current_period: never });
     const events: ReportTimelineEvent[] = [];
     const run = drainInto(streamReportTimeline({ chart: REPORT_RAW_CHART, asOf: REPORT_AS_OF, config: OPENROUTER, fetchImpl }), events);
@@ -364,7 +365,6 @@ describe("report section time caps", () => {
   });
 
   it("defaults: a local section idles out exactly 120 s after its last token", async () => {
-    vi.useFakeTimers();
     const { fetchImpl } = fetchWith({ current_period: (init) => stalledStream(["{\"maha\":"], init.signal) });
     const events: ReportTimelineEvent[] = [];
     const run = drainInto(streamReportTimeline({ chart: REPORT_RAW_CHART, asOf: REPORT_AS_OF, config: LOCAL, fetchImpl }), events);
@@ -378,7 +378,6 @@ describe("report section time caps", () => {
   });
 
   it("defaults: a local section with no byte at all is cut at exactly 900 s (first-token cap)", async () => {
-    vi.useFakeTimers();
     const { fetchImpl } = fetchWith({ current_period: abortableNever });
     const events: ReportTimelineEvent[] = [];
     const run = drainInto(streamReportTimeline({ chart: REPORT_RAW_CHART, asOf: REPORT_AS_OF, config: LOCAL, fetchImpl }), events);
@@ -473,7 +472,6 @@ describe("report section time caps", () => {
   });
 
   it("a caller abort settles the section at once and leaves no timer behind", async () => {
-    vi.useFakeTimers();
     const controller = new AbortController();
     const { fetchImpl } = fetchWith({ current_period: never, year_ahead: never, life_outlook_1: never, life_outlook_2: never });
     const run = collect(streamReportTimeline({

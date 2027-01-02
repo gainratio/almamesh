@@ -22,6 +22,8 @@ export interface InspectedPdf {
 
 export interface PdfBoundsOptions {
   readonly footerNote: string;
+  /** The first page with a running footer. Default: 2, because a report opens with a cover. */
+  readonly footerFromPage?: number;
 }
 
 function decodeXml(value: string): string {
@@ -122,12 +124,16 @@ function isFooterLine(lineText: string, footerNote: string): boolean {
   return normalized.includes(note) || /^\d+\s*\/\s*\d+$/.test(normalized);
 }
 
+function firstFooterPage({ footerFromPage = 2 }: PdfBoundsOptions): number {
+  return footerFromPage;
+}
+
 function isRunningFooterWord(
   page: PdfPageBox,
   word: PdfWordBox,
   options: PdfBoundsOptions,
 ): boolean {
-  return page.number > 1 && isFooterLine(word.lineText, options.footerNote);
+  return page.number >= firstFooterPage(options) && isFooterLine(word.lineText, options.footerNote);
 }
 
 function outside(value: number, expected: number, tolerance: number): boolean {
@@ -180,6 +186,8 @@ function footerWords(
   };
 }
 
+const topOf = (words: readonly PdfWordBox[]): number => Math.min(...words.map((word) => word.yMin));
+
 function footerContentOverlap(
   page: PdfPageBox,
   footer: readonly PdfWordBox[],
@@ -187,8 +195,7 @@ function footerContentOverlap(
 ): boolean {
   const content = page.words.filter((word) => !isRunningFooterWord(page, word, options));
   const contentBottom = Math.max(...content.map((word) => word.yMax));
-  const footerTop = Math.min(...footer.map((word) => word.yMin));
-  return contentBottom >= footerTop;
+  return contentBottom >= topOf(footer);
 }
 
 export function footerGeometryViolations(
@@ -196,7 +203,7 @@ export function footerGeometryViolations(
   options: PdfBoundsOptions,
 ): readonly string[] {
   const violations: string[] = [];
-  for (const page of pdf.pages.slice(1)) {
+  for (const page of pdf.pages.slice(firstFooterPage(options) - 1)) {
     const { note, counter } = footerWords(page, options);
     if (note.length === 0) violations.push(`page ${page.number}: footer note missing`);
     if (counter.length === 0) violations.push(`page ${page.number}: footer counter missing`);
@@ -206,6 +213,9 @@ export function footerGeometryViolations(
     const counterLeft = Math.min(...counter.map((word) => word.xMin));
     if (noteRight + FOOTER_COLUMN_GAP > counterLeft) {
       violations.push(`page ${page.number}: footer note and counter overlap`);
+    }
+    if (outside(topOf(note), topOf(counter), CONTENT_TOLERANCE)) {
+      violations.push(`page ${page.number}: footer note and counter are not level`);
     }
     if (footerContentOverlap(page, [...note, ...counter], options)) {
       violations.push(`page ${page.number}: content overlaps footer text`);

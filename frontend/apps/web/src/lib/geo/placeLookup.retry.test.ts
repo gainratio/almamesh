@@ -30,17 +30,18 @@ async function emptyDerivedDb(): Promise<void> {
   __setDerivedDbForTest(db);
 }
 
-function servePart(url: string): Promise<Response> {
+function serveCityFile(url: string): Promise<Response> {
   return readFile(resolve(__dirname, '../../../public', url.replace(/^\//, '')), 'utf8').then((text) => new Response(text));
 }
 
-/** Serve the bundled batches, failing the given 1-based reads like WebKit's "Load failed". */
+/** Serve the bundled files, failing the given 1-based batch reads like WebKit's "Load failed". */
 function stubFetch(failingReads: (read: number) => boolean): { reads: () => number } {
   let reads = 0;
   vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    if (!url.includes('cities-part-')) return serveCityFile(url);
     reads += 1;
     if (failingReads(reads)) throw new TypeError('Load failed');
-    return servePart(url);
+    return serveCityFile(url);
   }));
   return { reads: () => reads };
 }
@@ -68,7 +69,8 @@ describe('resolve_place survives one failed cold import', () => {
   it('a cancelled lookup (page teardown) is not retried', async () => {
     await emptyDerivedDb();
     const fetches = { reads: 0 };
-    vi.stubGlobal('fetch', vi.fn(async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (!url.includes('cities-part-')) return serveCityFile(url);
       fetches.reads += 1;
       throw new DOMException('The derived database lookup was cancelled because the page is unloading.', 'AbortError');
     }));

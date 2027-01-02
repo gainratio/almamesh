@@ -17,6 +17,11 @@ function springfield(state: string, population: number): CityMatch {
   };
 }
 
+const MUMBAI: CityMatch = {
+  displayName: 'Mumbai (Bombay), Maharashtra, India', city: 'Mumbai', otherName: 'Bombay', state: 'Maharashtra', country: 'India',
+  countryCode: 'IN', latitude: 19.07283, longitude: 72.88261, timezone: 'Asia/Kolkata', population: 12_691_836,
+};
+
 const STATES = ['Missouri', 'Massachusetts', 'Illinois', 'Oregon', 'Ohio', 'Virginia', 'Pennsylvania', 'Tennessee'];
 const searchCities = vi.fn(async (_query: string, limit = 8) => STATES.map((state, i) => springfield(state, 200_000 - i)).slice(0, limit));
 
@@ -38,5 +43,20 @@ describe('LocationSearch suggestions', () => {
     expect(illinois.textContent).toBe('Springfield, Illinois, United States');
     expect(illinois.querySelector('[data-part="region"]')?.textContent).toBe(', Illinois, United States');
     expect(illinois.textContent).not.toMatch(/\d/);
+  });
+
+  it('shows the name that was typed next to the name of today, and hands both on', async () => {
+    searchCities.mockResolvedValueOnce([MUMBAI]);
+    const onChange = vi.fn();
+    const user = userEvent.setup();
+    render(<LocationSearch value={null} onChange={onChange} />);
+    await user.type(screen.getByRole('combobox'), 'Bombay');
+    const option = await screen.findByRole('option');
+    expect(option.textContent).toBe('Mumbai (Bombay), Maharashtra, India');
+    expect(option.querySelector('[data-part="city"]')?.textContent).toBe('Mumbai (Bombay)');
+    await user.click(option);
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
+      displayName: 'Mumbai (Bombay), Maharashtra, India', city: 'Mumbai', lat: 19.07283, lon: 72.88261, timezone: 'Asia/Kolkata',
+    }));
   });
 });

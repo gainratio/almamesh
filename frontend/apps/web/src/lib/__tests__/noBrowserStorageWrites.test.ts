@@ -21,8 +21,6 @@ const SOURCE_ROOTS = [
 
 /** sessionStorage reload/redirect loop guards across full-page navigations. Nothing else. */
 const SESSION_RELOAD_FLAG_FILES = new Set([
-  'apps/web/src/components/ErrorBoundary.tsx',
-  'apps/web/src/lib/lazyWithRetry.tsx',
   'apps/web/src/lib/swSelfHeal.ts',
   'apps/web/src/lib/drive/oauthRedirect.ts',
   'apps/web/src/lib/drive/driveSession.ts',

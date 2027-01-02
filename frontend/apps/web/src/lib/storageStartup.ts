@@ -23,7 +23,7 @@ const STORE_DEPS: StorageStartupDeps = {
 /**
  * Whether the app can render now. Hydration waits (by design) while the
  * browser refuses storage, so the first render must not wait for it: as soon
- * as storage is reported blocked, startup renders the block screen instead of
+ * as storage is reported blocked, startup renders `BlockedStartup` instead of
  * a blank page. A failed hydration is 'ready' too, so the app can explain it.
  */
 export function startupOutcome(

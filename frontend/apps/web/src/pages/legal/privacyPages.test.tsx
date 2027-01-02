@@ -60,6 +60,13 @@ describe.each(LANGUAGES)('privacy pages in %s', (language) => {
     expect(await textOf(DataDeletion, language)).toContain(data_deletion.deleted_drive);
   });
 
+  it('show every paragraph of the policy, so none can be written and then left off the page', async () => {
+    offerDriveBackup();
+    const { privacy } = i18n.getResourceBundle(language, 'legal');
+    const policy = await textOf(PrivacyPolicy, language);
+    expect(Object.entries<string>(privacy).filter(([, text]) => !policy.includes(text))).toEqual([]);
+  });
+
   it('name everything a chat question takes along', async () => {
     const policy = await textOf(PrivacyPolicy, language);
     for (const phrase of SENT_WITH_A_QUESTION[language]) expect(policy).toContain(phrase);

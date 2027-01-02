@@ -30,7 +30,6 @@ import {
   usePredictiveStore,
   useProfilesStore,
   useRectificationRecordsStore,
-  type EnsurePredictiveInput,
   type LifeEvent,
 } from '@almamesh/store';
 import { safeError } from '@almamesh/shared-types';
@@ -39,19 +38,10 @@ import type { ProcessedBirthData, RectificationRecord } from '@almamesh/shared-t
 import { useStreamingInterpretation } from './useStreamingInterpretation';
 import { awaitInFlightEvidenceAnnotations } from './evidenceAnnotations';
 import { useDailyReferenceInstant } from './useDailyReferenceInstant';
-import {
-  buildEnsurePredictiveInput,
-  predictiveProfileKeyOf,
-  selectPrimaryStoredChart,
-  storedChartAyanamsa,
-} from '../lib/predictive';
-import { storedChartReferenceInstant, viewerTimeZone } from '../lib/analysisInstant';
-import { waitForPredictiveFacts } from '../lib/predictiveWait';
-import { resolveReadyEngine } from '../lib/resolveReadyEngine';
-import {
-  useOptionalChartEngine,
-  type ChartEngineContextValue,
-} from '../providers/chartEngineContext';
+import { selectPrimaryStoredChart, storedChartAyanamsa } from '../lib/predictive';
+import { storedChartReferenceDay, viewerTimeZone } from '../lib/analysisInstant';
+import { ensurePredictiveForExport, predictiveInputFor } from '../lib/predictiveForExport';
+import { useOptionalChartEngine } from '../providers/chartEngineContext';
 import { cuspInfo } from '../lib/lagnaCusp';
 import { rectificationDelta } from '../lib/rectification';
 import { buildOmittedSectionsValue, sectionNumeral } from '../lib/reportSections';
@@ -66,107 +56,9 @@ import { ayanamsaDisplayName } from '../lib/reportData';
 import { formatYogaActivation } from '../lib/yogaActivation';
 import type { ReportAudience } from '../lib/reportSelectors';
 
-/** A short ISO date (YYYY-MM-DD) for the PDF file/title. */
-function isoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
-
 /** Capitalize a sign name for the cusp lookup (matches the on-screen cover). */
 function titleCaseSign(sign: string): string {
   return sign ? sign.charAt(0).toUpperCase() + sign.slice(1) : '';
-}
-
-/**
- * Wait on an already-in-flight `expectedKey` compute, exiting immediately if
- * the store settles, resets to `'idle'`, or gets preempted by another key.
- */
-async function awaitInFlightKey(expectedKey: string, signal: AbortSignal): Promise<void> {
-  const inFlightState = (): 'pending' | 'ready' | 'error' => {
-    const snap = usePredictiveStore.getState();
-    if (snap.requestKey !== expectedKey || snap.status === 'idle') return 'error';
-    if (snap.status === 'ready') return 'ready';
-    if (snap.status === 'error') return 'error';
-    return 'pending';
-  };
-  await waitForPredictiveFacts({
-    state: inFlightState,
-    subscribe: usePredictiveStore.subscribe,
-    signal,
-    onWaiting: () => {},
-  });
-}
-
-function needsBootProofRefresh(
-  snap: ReturnType<typeof usePredictiveStore.getState>,
-): boolean {
-  return (
-    snap.rawContexts !== undefined &&
-    (!snap.rawContexts.domain_strength_receipts || !snap.rawContexts.strength_signer_public_key)
-  );
-}
-
-/**
- * Ensure the deterministic predictive superset (Sections IX–XII) AND its
- * current-boot Ed25519 Avow receipts are computed for this exact chart +
- * reference instant before assembling the PDF, whenever an on-device engine
- * provider is mounted. Preemption-safe and abort-safe.
- */
-async function ensurePredictiveForExport(
-  engineCtx: ChartEngineContextValue | null,
-  predictiveInput: EnsurePredictiveInput | null,
-  signal: AbortSignal,
-): Promise<void> {
-  if (!predictiveInput || !engineCtx || signal.aborted) return;
-  const expectedKey = predictiveRequestKey(predictiveInput);
-  const initial = usePredictiveStore.getState();
-  if (
-    initial.requestKey === expectedKey &&
-    initial.status === 'ready' &&
-    !needsBootProofRefresh(initial)
-  ) {
-    return;
-  }
-
-  if (initial.requestKey === expectedKey && initial.status === 'loading') {
-    await awaitInFlightKey(expectedKey, signal);
-  }
-  if (signal.aborted) return;
-
-  const afterWait = usePredictiveStore.getState();
-  if (
-    afterWait.requestKey === expectedKey &&
-    (afterWait.status === 'error' ||
-      (afterWait.status === 'ready' && !needsBootProofRefresh(afterWait)))
-  ) {
-    return;
-  }
-
-  engineCtx.startBootstrap?.();
-  const engine = await resolveReadyEngine(engineCtx);
-  if (signal.aborted) return;
-
-  const afterBoot = usePredictiveStore.getState();
-  if (
-    afterBoot.requestKey === expectedKey &&
-    afterBoot.status === 'ready' &&
-    !needsBootProofRefresh(afterBoot)
-  ) {
-    return;
-  }
-  if (afterBoot.requestKey === expectedKey && afterBoot.status === 'loading') {
-    await awaitInFlightKey(expectedKey, signal);
-    const afterSecondWait = usePredictiveStore.getState();
-    if (
-      afterSecondWait.requestKey !== expectedKey ||
-      afterSecondWait.status === 'error' ||
-      (afterSecondWait.status === 'ready' && !needsBootProofRefresh(afterSecondWait))
-    ) {
-      return;
-    }
-  }
-  await usePredictiveStore.getState().ensurePredictive(engine, predictiveInput, {
-    requireProof: true,
-  });
 }
 
 export interface UseReportPdfExportResult {
@@ -269,17 +161,11 @@ export function useReportPdfExport(audience: ReportAudience): UseReportPdfExport
     void (async () => {
       try {
         const chartAyanamsa = storedChartAyanamsa(storedChart, ayanamsa);
-        const profileKey = predictiveProfileKeyOf(storedChart, activeProfileId);
-        const referenceInstant = storedChartReferenceInstant(storedChart, todayDay);
-        const predictiveInput = buildEnsurePredictiveInput(
-          profileKey,
-          birth,
-          referenceInstant,
-          {},
-          chartAyanamsa,
-        );
+        const predictiveInput = predictiveInputFor(storedChart, { profileId: activeProfileId, day: todayDay, ayanamsa });
         try {
-          await ensurePredictiveForExport(engineCtx, predictiveInput, controller.signal);
+          await ensurePredictiveForExport(engineCtx, predictiveInput, controller.signal, {
+            requireProof: true,
+          });
         } catch {
           // Degrade honestly: export deterministic natal chapters + omitted-sections manifest.
         }
@@ -541,7 +427,7 @@ export function useReportPdfExport(audience: ReportAudience): UseReportPdfExport
               annotationError: freshProse.evidenceAnnotationError,
             },
           ),
-          fileBaseName: t('pdf_title', { name: personName, date: isoDate(new Date()) }),
+          fileBaseName: t('pdf_title', { name: personName, date: storedChartReferenceDay(storedChart, todayDay).slice(0, 10) }),
           locale: i18n.language,
         });
       } catch (err) {

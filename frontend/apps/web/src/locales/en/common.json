@@ -50,6 +50,7 @@
   "storage_blocked": {
     "title": "Your browser is stopping AlmaMesh from saving anything",
     "body": "AlmaMesh keeps your chart here, so it needs permission to store data on this device. Until you allow it, you can't make a chart or open a backup.",
+    "saved_before": "Saved a chart here before? This browser is blocking storage, so AlmaMesh can't open it.",
     "reassure": "Allowing it only lets AlmaMesh keep your data here, on this device.",
     "steps_title": "How to allow it in {{browser}}",
     "no_settings_link": "A web page can't open your browser's settings, so this part is up to you. It takes about a minute.",
@@ -63,7 +64,7 @@
     "steps": {
       "safari_macos": {
         "open": "In the menu bar, choose Safari → Settings.",
-        "privacy": "Click the Privacy tab.",
+        "advanced": "Click the Advanced tab. (In older versions of Safari, it is the Privacy tab.)",
         "untick": "Untick “Block all cookies”.",
         "back": "Come back to this tab and press Check again.",
         "private": "Use a normal window, not a Private window: AlmaMesh can't save your chart there."
@@ -71,7 +72,7 @@
       "safari_ios": {
         "open": "Open the Settings app.",
         "safari": "Tap Apps, then Safari. (On older iOS, Safari is listed in Settings directly.)",
-        "toggle": "Turn off “Block All Cookies”.",
+        "toggle": "Tap Advanced, then turn off “Block All Cookies”.",
         "back": "Come back to this tab and press Check again.",
         "private": "Use a normal tab, not a Private tab: AlmaMesh can't save your chart there."
       },
@@ -133,7 +134,7 @@
     "reset_app_data": "Reset app data",
     "reset_hint": "Still stuck? This deletes everything AlmaMesh has saved in this browser, including your charts, and starts again.",
     "update_title": "Updating to the latest version",
-    "update_body": "A new version of AlmaMesh is available. Reloading now — your saved charts stay on this device.",
+    "update_body": "A new version of AlmaMesh is available. If this page doesn't reload by itself, press Reload now. Your saved charts stay on this device.",
     "update_reload": "Reload now"
   },
   "update": {
@@ -221,5 +222,16 @@
   },
   "ai_setup": {
     "dialog_title": "Connect AI"
+  },
+  "date_fields": {
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "missing": "Still to fill in: {{parts}}.",
+    "day_digits": "Write the day with one or two digits.",
+    "year_digits": "Write the year with four digits.",
+    "too_early": "The year must be {{first}} or later.",
+    "no_such_day": "{{month}} has {{days}} days.",
+    "future": "This day is in the future."
   }
 }

@@ -1,8 +1,8 @@
 /**
  * Nightly guard: a `[real]` Playwright spec that skips itself is a failure.
  *
- * Regression this guards against: every real-integration spec opens with
- * `test.skip(!process.env.OPENROUTER_API_KEY, ...)`. With the repository secret
+ * Regression this guards against: every real-integration spec skips itself when
+ * it has no key (`paidAiKey()` in e2e/paidAi.ts). With the repository secret
  * unset, Playwright reports those tests as "skipped" and exits 0, so the
  * Nightly E2E workflow stayed green while exercising no live model at all.
  *

@@ -123,7 +123,7 @@ function seedReadyToGenerate(): void {
     currentStep: 5,
     data: {
       name: 'Asha',
-      birthDate: new Date('1990-01-15T00:00:00'),
+      birthDate: { day: '15', month: '1', year: '1990' },
       birthTime: '12:00',
       timeConfidence: 'approximate',
       city: 'Pune',
@@ -266,7 +266,7 @@ describe('Onboarding — the chart is durable before the user leaves', () => {
     expect(document.body.textContent ?? '').not.toMatch(/is saved on this device/i);
 
     // The step moves on by itself after showing its feedback.
-    await waitFor(() => expect(generateChart).toHaveBeenCalledOnce(), { timeout: 4000 });
+    await waitFor(() => expect(generateChart).toHaveBeenCalledOnce());
     compute.resolve(fakeSiderealChart);
     await waitFor(() => expect(persisted.calls).toBeGreaterThan(0));
     persisted.release();
@@ -293,7 +293,7 @@ describe('Onboarding — the chart is durable before the user leaves', () => {
     // Finish the wizard with seeded birth details and generate.
     const { name: _name, ...seed } = {
       name: '',
-      birthDate: new Date('1990-01-15T00:00:00'),
+      birthDate: { day: '15', month: '1', year: '1990' },
       birthTime: '12:00',
       timeConfidence: 'approximate' as const,
       city: 'Pune',

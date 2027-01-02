@@ -26,6 +26,7 @@ import { expect, type Page } from '@playwright/test';
 // context refuses OPFS, so the app ran in memory and every page.goto() below
 // (a full reload) dropped the chart: "Generate your birth chart first".
 import { test } from './webkitProfile';
+import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 function watchConsole(page: Page): string[] {
@@ -52,7 +53,7 @@ async function typeSections(page: Page, testId: string, digits: string, trailing
 }
 
 interface Birth {
-  readonly mmddyyyy: string;
+  readonly day: string;
   readonly city: string;
   readonly country: RegExp;
   readonly hhmm: string;
@@ -65,7 +66,7 @@ async function toTimeStep(page: Page, birth: Birth): Promise<void> {
   await page.goto('/onboarding');
   await page.getByTestId('name-input').fill('Synthetic Native');
   await page.getByTestId('next-button').click();
-  await typeSections(page, 'birth-date-input', birth.mmddyyyy);
+  await fillBirthDate(page, birth.day);
   await page.getByTestId('next-button').click();
   await page.getByTestId('location-search-input').fill(birth.city);
   await page.locator('[role="option"]').filter({ hasText: birth.country }).first().click({ timeout: 30_000 });
@@ -93,7 +94,7 @@ const LA = { city: 'Los Angeles', country: /United States/ } as const;
 
 test('a spring-forward gap time is refused; "unknown" then computes at noon', async ({ page }) => {
   const errors = watchConsole(page);
-  await toTimeStep(page, { ...LA, mmddyyyy: '03102024', hhmm: '0230', meridiem: 'a' });
+  await toTimeStep(page, { ...LA, day: '2024-03-10', hhmm: '0230', meridiem: 'a' });
   await page.getByTestId('confidence-option-exact').click();
   await expect(page.getByTestId('dst-gap-notice')).toContainText('did not exist');
   await expect(page.getByTestId('next-button')).toBeDisabled();
@@ -110,7 +111,7 @@ test('a spring-forward gap time is refused; "unknown" then computes at noon', as
 
 test('a repeated fall-back hour asks which occurrence before continuing', async ({ page }) => {
   const errors = watchConsole(page);
-  await toTimeStep(page, { ...LA, mmddyyyy: '11032024', hhmm: '0130', meridiem: 'a' });
+  await toTimeStep(page, { ...LA, day: '2024-11-03', hhmm: '0130', meridiem: 'a' });
   await page.getByTestId('confidence-option-exact').click();
   const choice = page.getByTestId('dst-fold-choice');
   await expect(choice).toContainText('happened twice');
@@ -124,7 +125,7 @@ test('a repeated fall-back hour asks which occurrence before continuing', async 
 
 test('Apia: the weekday lord follows the civil date, not solar time', async ({ page }) => {
   const errors = watchConsole(page);
-  await toTimeStep(page, { city: 'Apia', country: /Samoa/, mmddyyyy: '01102024', hhmm: '1000', meridiem: 'a' });
+  await toTimeStep(page, { city: 'Apia', country: /Samoa/, day: '2024-01-10', hhmm: '1000', meridiem: 'a' });
   await generateExact(page);
   const { lord, sunrise } = await strengthLines(page);
   expect(lord).toContain('Mercury'); // Wednesday 2024-01-10
@@ -135,7 +136,7 @@ test('Apia: the weekday lord follows the civil date, not solar time', async ({ p
 
 test('Sydney just after midnight belongs to the previous Vedic day', async ({ page }) => {
   const errors = watchConsole(page);
-  await toTimeStep(page, { city: 'Sydney', country: /Australia/, mmddyyyy: '01102024', hhmm: '1230', meridiem: 'a' });
+  await toTimeStep(page, { city: 'Sydney', country: /Australia/, day: '2024-01-10', hhmm: '1230', meridiem: 'a' });
   await generateExact(page);
   const { lord, sunrise } = await strengthLines(page);
   expect(lord).toContain('Mars'); // before sunrise: Tuesday 2024-01-09
@@ -188,7 +189,7 @@ async function stripStoredZone(page: Page): Promise<string> {
 
 test('a stored chart with no birthplace zone: card -> Settings -> re-select -> save -> timing works', async ({ page }) => {
   const errors = watchConsole(page);
-  await toTimeStep(page, { city: 'Delhi', country: /India/, mmddyyyy: '01151990', hhmm: '0530', meridiem: 'p' });
+  await toTimeStep(page, { city: 'Delhi', country: /India/, day: '1990-01-15', hhmm: '0530', meridiem: 'p' });
   await generateExact(page);
   expect(await stripStoredZone(page)).toBe('stripped 1');
   await page.waitForTimeout(1_000); // let the chart library persist the edit

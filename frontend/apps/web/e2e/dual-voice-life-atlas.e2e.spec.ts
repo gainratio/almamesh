@@ -5,8 +5,10 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LAYMAN_JARGON } from '@almamesh/llm/layman-jargon';
+import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 import { LIFE_DOMAINS } from '../src/lib/lifeAtlas';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { E2E_REAL_MODEL } from './realModel';
 
 const execFileAsync = promisify(execFile);
@@ -53,15 +55,6 @@ async function typeSection(page: Page, testId: string, ariaLabel: string, keys: 
   await page.keyboard.type(keys, { delay: 40 });
 }
 
-async function fillDatePicker(page: Page, testId: string): Promise<void> {
-  const container = page.getByTestId(testId).locator('.MuiPickersSectionList-root').first();
-  await container.waitFor({ state: 'visible', timeout: 15_000 });
-  await typeSection(page, testId, 'Year', '1988');
-  await typeSection(page, testId, 'Month', '08');
-  await typeSection(page, testId, 'Day', '08');
-  await page.keyboard.press('Escape');
-}
-
 async function fillTimePicker(page: Page, testId: string): Promise<void> {
   const container = page.getByTestId(testId).locator('.MuiPickersSectionList-root').first();
   await container.waitFor({ state: 'visible', timeout: 15_000 });
@@ -93,7 +86,7 @@ async function driveRealOnboarding(page: Page): Promise<void> {
   await page.getByTestId('name-input').waitFor({ state: 'visible', timeout: 30_000 });
   await page.getByTestId('name-input').fill('Reference Native');
   await advanceStep(page, () => page.getByTestId('birth-date-input'));
-  await fillDatePicker(page, 'birth-date-input');
+  await fillBirthDate(page, '1988-08-08');
   await advanceStep(page, () => page.getByTestId('location-search-input'));
   const locInput = page.getByTestId('location-search-input');
   const cityResult = page.locator('button:has-text("India")').first();
@@ -299,11 +292,11 @@ test('D: the per-domain strength receipt renders a VERIFIED badge in the Domains
 
 // ===========================================================================
 // CHECK B+C — dual-voice toggle (render-time, no re-call) + dual-voice PDFs.
-// Requires a live OpenRouter key.
+// Requires RUN_PAID_AI_TESTS=1 and a live OpenRouter key.
 // ===========================================================================
 test('B+C: dual-voice summary toggle (no re-call) + jargon-correct PDFs', async ({ page }) => {
-  const KEY = process.env.OPENROUTER_API_KEY;
-  test.skip(!KEY, 'OPENROUTER_API_KEY not set');
+  const KEY = paidAiKey();
+  test.skip(!KEY, PAID_AI_SKIP_REASON);
   test.setTimeout(600_000);
   await mkdir(OUT_DIR, { recursive: true });
 

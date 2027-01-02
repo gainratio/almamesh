@@ -1,20 +1,18 @@
 /**
  * TimePicker — typed-commit characterization + draft-buffer contract.
  *
- * CONTEXT: the onboarding birth-TIME field exhibited the same
- * controlled-component desync class fixed on the birth-DATE field
- * (BirthDatePicker.tsx): a fully-controlled MUI X sectioned field being
- * re-fed its own mid-edit emissions as the controlled `value`. Here the
- * echo was even harsher than the date field's — every emission round-trips
- * through an "HH:mm" string and back into a freshly-constructed Dayjs (new
- * identity), and incomplete/cleared states propagate '' upward, which
- * Onboarding commits straight into the store and feeds back as the
- * controlled value. The forced mid-edit section resync re-render swallowed
- * the first Continue click after typing the time (a live driver needed one
- * retry — the known "Next-blur" quirk).
+ * CONTEXT: the onboarding birth-TIME field had a controlled-component desync:
+ * a fully-controlled MUI X sectioned field being re-fed its own mid-edit
+ * emissions as the controlled `value`. Every emission round-trips through an
+ * "HH:mm" string and back into a freshly-constructed Dayjs (new identity),
+ * and incomplete/cleared states propagate '' upward, which Onboarding commits
+ * straight into the store and feeds back as the controlled value. The forced
+ * mid-edit section resync re-render swallowed the first Continue click after
+ * typing the time (a live driver needed one retry — the known "Next-blur"
+ * quirk).
  *
- * FIX (mirrors BirthDatePicker): the picker buffers in-progress edits in an
- * internal draft Dayjs and only propagates complete, valid times ("HH:mm");
+ * FIX: the picker buffers in-progress edits in an internal draft Dayjs and
+ * only propagates complete, valid times ("HH:mm");
  * the parent value is synced into the draft only when it differs from the
  * last value the picker itself emitted.
  *
@@ -133,7 +131,7 @@ describe('TimePicker — draft buffer contract', () => {
     await user.keyboard('{Backspace}{ArrowRight}{Backspace}{ArrowRight}{Backspace}');
 
     // Clearing never reaches the parent — the committed time is retained
-    // upstream (matches the BirthDatePicker product behavior).
+    // upstream.
     expect(emissions).toHaveLength(0);
 
     // Retyping a fresh time commits it — recovery after a clear works.

@@ -4,7 +4,7 @@
  * Anything else goes to the network and gets the host's real 404.
  *
  * Kept in step with the router and public/_redirects by spaRoutes.test.ts,
- * which derives the route list from App.tsx.
+ * which derives the route list from the router source.
  */
 import { LIFE_DOMAINS } from '../lib/lifeAtlas';
 

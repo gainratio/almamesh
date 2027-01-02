@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from '
 import { useTranslation } from 'react-i18next';
 import { safeError } from '@almamesh/shared-types';
 import { placeRegion, searchCities, timezoneForCoordinates, type CityMatch } from '../../lib/geo/cityLookup';
-import { PLACE_SUGGESTION_LIMIT } from '../../lib/geo/cityMatch';
+import { PLACE_SUGGESTION_LIMIT, placeName } from '../../lib/geo/cityMatch';
 import { derivedDbStorage, subscribeDerivedDbStorage } from '../../lib/derivedDb';
 
 export interface LocationResult {
@@ -259,7 +259,7 @@ export function LocationSearch({
                     onKeyDown={handleKeyDown}
                     onFocus={() => results.length > 0 && setIsOpen(true)}
                     placeholder={resolvedPlaceholder}
-                    className="w-full px-4 py-4 pl-12 bg-background-tertiary border border-ui-border rounded-lg text-text-primary text-lg placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-accent-gold/50"
+                    className="w-full px-12 py-4 bg-background-tertiary border border-ui-border rounded-lg text-text-primary text-lg placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-accent-gold/50"
                     autoComplete="off"
                     role="combobox"
                     aria-expanded={isOpen}
@@ -355,8 +355,8 @@ export function LocationSearch({
                                 }`}
                         >
                             {/* The same row as every place box: city plainly, "State, Country" muted. */}
-                            <p className="truncate text-text-primary">
-                                <span data-part="city">{match.city}</span>
+                            <p className="text-text-primary">
+                                <span data-part="city">{placeName(match.city, match.otherName)}</span>
                                 <span data-part="region" className="text-text-muted-alt">, {placeRegion(match.city, match.state, match.country)}</span>
                             </p>
                         </button>
