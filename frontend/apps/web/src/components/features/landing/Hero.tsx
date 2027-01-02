@@ -1,4 +1,4 @@
-import { Suspense, type ReactElement } from 'react';
+import { Suspense, type ReactElement, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cn, buttonVariants } from '../../ui';
@@ -29,8 +29,10 @@ const RestoreFromBackup = lazyWithRetry(async () => {
  * new phone restores their file here instead of creating a chart first. While
  * the browser refuses storage a restore could not be saved, so it is not offered.
  * Someone who saved a chart here before then reads why AlmaMesh can't open it.
+ *
+ * `children` stand right under the example chart.
  */
-export function Hero(): ReactElement {
+export function Hero({ children }: { readonly children?: ReactNode }): ReactElement {
   const { t } = useTranslation('landing');
   const { to, labelKey, intentProps } = useChartCta();
   const persistence = usePortablePersistence();
@@ -120,6 +122,7 @@ export function Hero(): ReactElement {
         </div>
 
         <SampleChartCard />
+        {children}
       </div>
 
       {/* Fade the hero into the next section. */}

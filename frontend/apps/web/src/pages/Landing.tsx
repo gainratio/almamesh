@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   LandingNav,
   Hero,
+  MoreAboutLink,
   WhatSection,
   WhatYouCanDoSection,
   ComparisonSection,
@@ -40,7 +41,7 @@ export default function Landing({ variant }: LandingProps): ReactElement {
     <div className="min-h-screen bg-observatory font-sans text-text-primary antialiased [&:lang(hi)_*]:tracking-normal">
       <LandingNav />
       <main>
-        <Hero />
+        <Hero>{variant === 'home' && <MoreAboutLink />}</Hero>
         {variant === 'welcome' && (
           <>
             <WhatSection />

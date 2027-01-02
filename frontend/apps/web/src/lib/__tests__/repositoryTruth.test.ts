@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { GOOGLE_CLIENT_ID } from '../drive/providerConfig';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../../../../..');
@@ -50,6 +51,9 @@ const ownLibraryViolations = (relativePath: string, manifestText: string): strin
   );
 };
 const readRoot = (path: string): string => readFileSync(resolve(root, path), 'utf8');
+// The page that carries the network table, the reproducibility promise and the code map.
+const HOW_IT_WORKS = 'docs/ARCHITECTURE.md';
+const oneLine = (text: string): string => text.replace(/\s+/g, ' ');
 const readSection = (document: string, heading: string): string => {
   const start = document.indexOf(heading);
   if (start < 0) throw new Error(`Missing section: ${heading}`);
@@ -65,8 +69,8 @@ const sourceFiles = (directory: string): string[] =>
   });
 
 describe('repository truth', () => {
-  it('prints architecture paths that exist exactly as written', () => {
-    const architecture = readSection(readRoot('README.md'), '## Architecture');
+  it('names only folders that exist in the map of the code', () => {
+    const map = readSection(readRoot(HOW_IT_WORKS), '## Technical details');
     const paths = [
       'frontend/apps/web',
       'frontend/packages/browser',
@@ -78,68 +82,98 @@ describe('repository truth', () => {
       'backend/src/almamesh',
     ];
     for (const path of paths) {
-      expect(architecture).toContain(path);
+      expect(map).toContain(path);
       expect(existsSync(resolve(root, path))).toBe(true);
     }
   });
 
   it('describes PDF and network behavior without contradictions', () => {
-    const readme = readRoot('README.md');
-    expect(readme).toMatch(/the report is available without AI/i);
+    const page = oneLine(readRoot(HOW_IT_WORKS));
+    expect(page).toContain('The report is available without AI');
     // "Deterministic" used to be an unqualified adjective, and it was false:
-    // two exports of one chart differed at 37 places. The README now has to say
-    // what it means, so a reader can check it — and so can this test.
-    expect(readme).toMatch(
-      /export\s+the same chart twice and the two files are\s+byte-for-byte identical/,
+    // two exports of one chart differed at 37 places. The page has to say what
+    // it means, so a reader can check it, and so can this test.
+    expect(page).toContain(
+      'Export the same chart twice and the two files are byte-for-byte identical',
     );
-    expect(readme).toContain('| Birthplace search while online | Open-Meteo geocoding |');
-    expect(readme).toContain('an offline city-list fallback is bundled');
-    // Same lesson as the PDF line above, now applied to the CHART. "local and
-    // deterministic" was an unqualified adjective and it was false: the engine
-    // read the wall clock, so one birth record produced a different chart on a
-    // different day. The README must now name the four inputs and say the
-    // engine reads no clock, which is a claim a reader can actually check.
-    expect(readme).toMatch(/chart computation stays on your device/);
-    expect(readme).toContain('The engine reads no clock');
-    expect(readme).toMatch(
-      /pure function of four recorded\s+inputs — birth instant, latitude, longitude, and the \*reference instant\*/,
+    expect(page).toContain('| You search for a birthplace while online | Open-Meteo');
+    expect(page).toContain('Without internet, AlmaMesh uses its own list of cities');
+    // The same lesson for the CHART: the program once read the clock, so one
+    // birth gave a different chart on another day. The page names the four
+    // things a chart depends on, which a reader can check.
+    expect(page).toContain('Working out a chart sends nothing');
+    expect(page).toContain('The chart program never looks at the clock');
+    expect(page).toContain(
+      'A chart depends on four things: the moment of birth, the latitude, the longitude, and the moment the chart was made',
     );
-    expect(readme).not.toContain('It stays disabled until a real interpretation has completed');
-    expect(readme).not.toContain('birth location with zero network');
-    expect(readme).not.toMatch(/exactly two (?:runtime )?(?:egresses|network|outbound)/i);
+  });
+
+  it.each(['README.md', HOW_IT_WORKS])('%s makes none of the old false network claims', (path) => {
+    const page = readRoot(path);
+    expect(page).not.toContain('It stays disabled until a real interpretation has completed');
+    expect(page).not.toContain('birth location with zero network');
+    expect(page).not.toMatch(/exactly two (?:runtime |disclosed )?(?:opt-in )?(?:egresses|network|outbound)/i);
   });
 
   it('puts the interpretation quarantine in SQLite and says what profile delete leaves', () => {
-    // SQLite is the only store for app data (#240). The README used to say the
-    // set-aside rows lived in localStorage; it must now match the shipped code.
-    const readme = readRoot('README.md').replace(/\s+/g, ' ');
-    expect(readme).toContain('in a quarantine table inside that same SQLite file for up to 30 days');
-    expect(readme).toContain(
-      'a row that matches no profile stays until "start fresh", "Reset & reload", clearing site data, or the 30-day expiry',
+    // SQLite is the only store for app data (#240). The docs used to say the
+    // set-aside rows lived in localStorage; they must match the shipped code.
+    const page = oneLine(readRoot(HOW_IT_WORKS));
+    expect(page).toContain('in a quarantine table inside that same SQLite file for up to 30 days');
+    expect(page).toContain(
+      'A row that matches no profile stays until "start fresh", "Reset & reload", clearing site data, or the 30-day expiry',
     );
-    expect(readme).not.toMatch(/set aside in localStorage/);
+    expect(page).not.toMatch(/set aside in localStorage/);
   });
 
-  it('maps every shipped runtime egress surface to the README data-flow table', () => {
-    const network = readSection(readRoot('README.md'), '## Runtime network and data flow');
+  it('lists every request the shipped code makes in one table', () => {
+    const table = oneLine(readSection(readRoot(HOW_IT_WORKS), '## What goes over the internet'));
     const evidence = [
       ['frontend/apps/web/src/lib/geo/onlineGeocoder.ts', 'geocoding-api.open-meteo.com', 'Open-Meteo'],
-      ['frontend/packages/llm/src/client.ts', '/chat/completions', 'configured OpenAI-compatible endpoint'],
-      ['frontend/packages/llm/src/client.ts', '/models', 'model list'],
-      ['frontend/packages/llm/src/client.ts', '/credits', 'credit check'],
+      ['frontend/packages/llm/src/client.ts', '/chat/completions', 'The AI service you choose'],
+      ['frontend/packages/llm/src/client.ts', '/models', 'the list of models'],
+      ['frontend/packages/llm/src/client.ts', '/credits', 'look at your credit'],
       ['frontend/apps/web/src/components/features/feedback/FeedbackWidget.tsx', 'challenges.cloudflare.com', 'Cloudflare Turnstile'],
       ['frontend/apps/web/src/lib/submitFeedback.ts', '/api/feedback', '/api/feedback'],
       ['frontend/apps/web/src/lib/drive/googleDrive.ts', 'www.googleapis.com', 'Google Drive'],
     ] as const;
     for (const [path, implementationNeedle, documentationNeedle] of evidence) {
       expect(readRoot(path), path).toContain(implementationNeedle);
-      expect(network, documentationNeedle).toContain(documentationNeedle);
+      expect(table, documentationNeedle).toContain(documentationNeedle);
     }
-    for (const privateBoundary of [
-      'narrative you submit, as written',
-      'optional message as written',
-      'allowlisted codes only',
-    ]) expect(network).toContain(privateBoundary);
+    for (const limit of [
+      'The story exactly as you wrote it',
+      'your message as written',
+      'the city you live in or ask about',
+      'can still give away your birth date and rough birth time',
+      'fixed codes only',
+    ]) expect(table).toContain(limit);
+  });
+
+  it('says in the README what leaves the device, and links the full table', () => {
+    const section = oneLine(readSection(readRoot('README.md'), '## What leaves your device'));
+    for (const fact of [
+      'Your birth date, birth time and chart stay in your browser unless you turn on the optional AI',
+      'goes to Open-Meteo, a free place search, which also sees your IP address',
+      'the city you live in or ask about',
+      'can still give away your birth date and rough birth time',
+      'we get your message, your thumbs up or down, and the page you were on',
+      '(docs/ARCHITECTURE.md#what-goes-over-the-internet)',
+    ]) expect(section).toContain(fact);
+  });
+
+  it('gives developers commands that exist, with everything they need', () => {
+    const page = readRoot('docs/GETTING_STARTED.md');
+    // `dagger check` runs nothing here and still ends green.
+    expect(page).not.toContain('dagger check');
+    expect(readRoot('dagger/src/index.ts')).toContain('async ci(commitSha: string, repository: string)');
+    expect(page).toContain('dagger call ci --commit-sha="$(git rev-parse HEAD)" --repository=gainratio/almamesh');
+    // Without the wheel and --offline the signed copy holds no chart program.
+    expect(page).toMatch(/uv build --wheel[^`]+`make demo`[^`]+almamesh-bundle bundle [^`]+--offline --skyfield-data \./);
+  });
+
+  it.each([HOW_IT_WORKS, 'docs/README.md'])('%s calls the Drive backup switched off until it has a Google client ID', (path) => {
+    expect(oneLine(readRoot(path)).includes('switched off on almamesh.com')).toBe(GOOGLE_CLIENT_ID === '');
   });
 
   it('routes production warnings and errors through the code-only diagnostic boundary', () => {

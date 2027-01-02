@@ -26,6 +26,7 @@ const boot = vi.hoisted(() => ({
   app: vi.fn(),
   migrate: vi.fn(),
   checkAgain: vi.fn(),
+  keepPlace: vi.fn(),
 }));
 
 function publishPersistence(next: typeof boot.persistence): void {
@@ -79,6 +80,9 @@ vi.mock('./lib/modelSuggestion', () => ({
 vi.mock('./lib/portablePreferences', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./lib/portablePreferences')>()),
   initializePortableState: () => boot.hydration!.promise,
+}));
+vi.mock('./lib/keepReadersPlace', () => ({
+  keepReadersPlace: (page: Element) => { boot.keepPlace(page.textContent); },
 }));
 vi.mock('./lib/swSelfHeal', () => ({ installChunkErrorRecovery: vi.fn() }));
 vi.mock('./components/ErrorBoundary', () => ({
@@ -217,5 +221,49 @@ describe('main bootstrap storage/engine ownership', () => {
     expect(screen.getByTestId('storage-blocked-notice').getAttribute('data-reason')).toBe('database-unavailable');
     expect(boot.provider).not.toHaveBeenCalled();
     expect(boot.app).not.toHaveBeenCalled();
+  });
+});
+
+describe('somebody already reading the finished page when the app starts', () => {
+  const FINISHED_PAGE = 'What you get';
+
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/');
+    document.getElementById('root')!.innerHTML = `<h2>${FINISHED_PAGE}</h2>`;
+  });
+
+  /** The reader's place is read while the finished page is still there, and once for each view drawn over it. */
+  const placeWasKept = (views: number): void => {
+    expect(boot.keepPlace).toHaveBeenCalledTimes(views);
+    expect(boot.keepPlace.mock.calls[0]).toEqual([FINISHED_PAGE]);
+  };
+
+  it('keeps their place when the app opens', async () => {
+    boot.persistence = 'opfs';
+    await start();
+    await act(async () => { boot.hydration!.resolve(); boot.ownership!.resolve(); });
+    expect(screen.getByTestId('app-mounted')).toBeTruthy();
+    placeWasKept(1);
+  });
+
+  it('keeps their place when the browser blocks storage', async () => {
+    await start();
+    expect(await screen.findByTestId('landing-mounted')).toBeTruthy();
+    placeWasKept(1);
+  });
+
+  it('keeps their place when the saved data cannot be opened', async () => {
+    boot.persistence = 'opfs';
+    await start();
+    await act(async () => { boot.hydration!.reject(new Error('read failed')); });
+    expect(await screen.findByTestId('landing-mounted')).toBeTruthy();
+    placeWasKept(1);
+  });
+
+  it('does not take them back to an old place when storage stays shut after the first view', async () => {
+    await start();
+    await screen.findByTestId('landing-mounted');
+    await act(async () => { boot.hydration!.reject(new Error('read failed')); });
+    placeWasKept(1);
   });
 });

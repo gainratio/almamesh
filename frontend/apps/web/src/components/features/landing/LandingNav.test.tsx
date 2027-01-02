@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { useChartLibraryStore, useLanguageStore } from '@almamesh/store';
 
 import '../../../i18n/config';
@@ -32,6 +32,24 @@ describe('LandingNav', () => {
   beforeEach(() => {
     useLanguageStore.setState({ language: 'en' });
     setHasChart(false);
+  });
+
+  // Every public page carries this bar, so this is where they all start at the top.
+  it('opens its page at the top when a link leads there', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<Link to="/welcome">More</Link>} />
+          <Route path="/welcome" element={<LandingNav />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    window.scrollTo(0, 500);
+
+    fireEvent.click(screen.getByText('More'));
+
+    expect(screen.getByTestId('landing-nav-cta')).toBeTruthy();
+    expect(window.scrollY).toBe(0);
   });
 
   describe('open-source GitHub link (goodwill signal)', () => {

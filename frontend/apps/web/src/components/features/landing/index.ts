@@ -8,6 +8,7 @@ export { LandingNav } from './LandingNav';
 export { LandingFooter, GITHUB_URL } from './LandingFooter';
 export { Hero } from './Hero';
 export { HeroForceField } from './HeroForceField';
+export { MoreAboutLink } from './MoreAboutLink';
 export { WhatSection } from './WhatSection';
 export { WhatYouCanDoSection } from './WhatYouCanDoSection';
 export { ComparisonSection } from './ComparisonSection';

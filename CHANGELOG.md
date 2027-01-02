@@ -10,6 +10,10 @@ All notable changes to AlmaMesh are documented here. Format follows
 - **The home page says what AlmaMesh does in plain words**, in English, Spanish,
   Portuguese and Hindi. It shows an example chart with signs, birth star, kundli
   and current periods, and says why a sign can differ from a magazine horoscope.
+- **The home page links to the longer page about AlmaMesh**, right under the
+  example chart. The privacy, terms and testing pages have a link back home.
+- **The README fits on one page**: what AlmaMesh does, how to try it, what leaves
+  your device and what it can't do. Everything else moved to `docs/`.
 - **Setup leads to your chart.** "See my chart" is the main button at the end,
   also for people who do not know their birth time. AI is the second choice, and
   it says what it sends and that it may cost money. People with an exact birth
@@ -83,6 +87,13 @@ All notable changes to AlmaMesh are documented here. Format follows
   the AI service the day you were born, and until 25 November 2026 the time too.
   Now it names only months, and for a period that runs since your birth it gives
   no start.
+- **A page opens where its link points.** A link at the foot of a long page
+  opened the next page far down. Now it opens at the top, or at the part the link
+  names. On a slow phone the app also sent you back to the top when it started.
+  Now you stay where you are.
+- **The security page says which files are signed**: the chart program, its table
+  of planet positions and its astronomy packages. The app itself and the Python
+  that runs the chart program are not. The docs said that every file is checked.
 - **The birth date is asked as day, month and year, and the month is a word.** The old
   box put the month first in every language. Someone in India, Spain or Brazil who
   typed 10/03/1972 for 10 March got a chart for 3 October, and nothing on the page

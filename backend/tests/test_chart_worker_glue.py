@@ -15,8 +15,8 @@ languages diverges; a rule read once cannot).
 
 The two user-facing claims under test:
 
-- README "chart computation remains local and deterministic"
-- docs/ARCHITECTURE "same inputs -> byte-identical chart on CPython and Pyodide"
+- docs/ARCHITECTURE "The chart program never looks at the clock"
+- docs/ARCHITECTURE "The same four inputs give the same chart", in Python and in the browser
 
 Both are true only if the reference instant is one of the recorded inputs.
 Three properties make that so, and each fails on its own:

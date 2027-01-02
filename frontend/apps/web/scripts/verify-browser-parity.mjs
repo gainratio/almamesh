@@ -2,8 +2,8 @@
 /**
  * Byte-parity gate — REAL browser (headless Chromium via Playwright).
  *
- * The README claims the in-browser engine is "byte-parity gated". THIS is the
- * script that makes that true. It boots the shipped app from a served origin,
+ * docs/ARCHITECTURE.md says the browser gives the same chart as Python. THIS is
+ * the script that makes that true. It boots the shipped app from a served origin,
  * drives the REAL Pyodide Web Worker (`packages/browser/src/pyodide/chartWorker.ts`)
  * through the app's own runtime, and asserts every chart it returns is
  * byte-identical to the committed CPython golden. CHECK 7 does the same for
@@ -19,8 +19,7 @@
  * host, different filesystem, different worker semantics, different asset
  * delivery: node reads wheels off disk with `readFileSync`, the browser syncs
  * them out of a signed edge-proc bundle into OPFS and hands the BYTES to a real
- * `Worker`. The claim on the README is about what users run, so the gate runs
- * what users run.
+ * `Worker`. The claim is about what users run, so the gate runs what users run.
  *
  * The reference date is an INPUT, not a constant
  * ----------------------------------------------

@@ -31,7 +31,8 @@
       "mahadasha": "Mahadasha de {{planet}}",
       "antardasha": "Antardasha de {{planet}}",
       "periodCaption": "Un mahadasha es un periodo largo regido por un planeta. Un antardasha es un periodo más corto dentro de él."
-    }
+    },
+    "more": "Más sobre AlmaMesh: lo que obtienes, cómo funciona y por qué lo creé"
   },
   "what": {
     "title": "Lo que obtienes",
@@ -56,7 +57,7 @@
     "items": [
       {
         "title": "Crea tu carta",
-        "body": "Es gratis y funciona en tu propio dispositivo. La primera vez, el navegador descarga el programa que calcula la carta, unos 36 MB. Después, cada carta nueva tarda unos segundos."
+        "body": "Es gratis y funciona en tu propio dispositivo. La primera vez, el navegador descarga AlmaMesh, unos 36 MB. Después, cada carta nueva tarda unos segundos."
       },
       {
         "title": "Añade IA si quieres",

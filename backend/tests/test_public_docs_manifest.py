@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import runpy
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -199,43 +200,47 @@ def test_archive_rejects_a_symlink_outside_the_export(
         helper["public_doc_paths"](archive)
 
 
-def test_archive_readme_contract_detects_an_unlinked_public_doc(
-    archive: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    links = [*readme_contract.ROOT_DOCS, "docs/Guide.md", "docs/legacy/"]
-    write(archive, "README.md", "## More detail\n" + "\n".join(f"[doc]({p})" for p in links))
+@pytest.fixture
+def exported_index(archive: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[[list[str]], None]:
+    """Point the docs-index check at the export, and write an index with the given links."""
     monkeypatch.setattr(readme_contract, "REPO_ROOT", archive)
-    monkeypatch.setattr(readme_contract, "README", archive / "README.md")
     monkeypatch.setenv("PATH", "/nonexistent")
+
+    def write_index(paths: list[str]) -> None:
+        links = [*readme_contract.ROOT_DOCS, *paths]
+        write(archive, readme_contract.DOCS_INDEX, "\n".join(f"[doc](../{p})" for p in links))
+
+    return write_index
+
+
+def test_docs_index_check_detects_an_unlinked_public_doc(
+    exported_index: Callable[[list[str]], None],
+) -> None:
+    exported_index(["docs/Guide.md", "docs/legacy/"])
     with pytest.raises(AssertionError, match="docs/New.md"):
-        readme_contract.test_more_detail_links_every_technical_doc()
+        readme_contract.test_docs_index_lists_every_public_document()
 
 
-def test_archive_readme_contract_ignores_private_notes_without_reading_docs(
-    archive: Path, monkeypatch: pytest.MonkeyPatch
+def test_docs_index_check_ignores_private_notes_without_reading_docs(
+    archive: Path,
+    exported_index: Callable[[list[str]], None],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    links = [*readme_contract.ROOT_DOCS, "docs/Guide.md", "docs/New.md", "docs/legacy/"]
-    write(archive, "README.md", "## More detail\n" + "\n".join(f"[doc]({p})" for p in links))
-    monkeypatch.setattr(readme_contract, "REPO_ROOT", archive)
-    monkeypatch.setattr(readme_contract, "README", archive / "README.md")
-    monkeypatch.setenv("PATH", "/nonexistent")
+    exported_index(["docs/Guide.md", "docs/New.md", "docs/legacy/"])
     original_read_text = Path.read_text
 
     def guarded_read_text(path: Path, *arguments: Any, **keywords: Any) -> str:
-        assert not path.is_relative_to(archive / "docs")
+        index = archive / readme_contract.DOCS_INDEX
+        assert path == index or not path.is_relative_to(archive / "docs")
         return original_read_text(path, *arguments, **keywords)
 
     monkeypatch.setattr(Path, "read_text", guarded_read_text)
-    readme_contract.test_more_detail_links_every_technical_doc()
+    readme_contract.test_docs_index_lists_every_public_document()
 
 
-def test_archive_readme_contract_requires_tracked_ignored_folder_links(
-    archive: Path, monkeypatch: pytest.MonkeyPatch
+def test_docs_index_check_requires_tracked_ignored_folder_links(
+    exported_index: Callable[[list[str]], None],
 ) -> None:
-    links = [*readme_contract.ROOT_DOCS, "docs/Guide.md", "docs/New.md"]
-    write(archive, "README.md", "## More detail\n" + "\n".join(f"[doc]({p})" for p in links))
-    monkeypatch.setattr(readme_contract, "REPO_ROOT", archive)
-    monkeypatch.setattr(readme_contract, "README", archive / "README.md")
-    monkeypatch.setenv("PATH", "/nonexistent")
-    with pytest.raises(AssertionError, match="docs/legacy/"):
-        readme_contract.test_more_detail_links_every_technical_doc()
+    exported_index(["docs/Guide.md", "docs/New.md"])
+    with pytest.raises(AssertionError, match="docs/legacy"):
+        readme_contract.test_docs_index_lists_every_public_document()

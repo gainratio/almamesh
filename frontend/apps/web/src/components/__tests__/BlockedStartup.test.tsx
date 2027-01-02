@@ -75,6 +75,15 @@ describe.each(FAILURES)('BlockedStartup while storage is $persistence', ({ persi
     expect(window.location.pathname).toBe('/onboarding');
   });
 
+  it('opens a legal page at its top when a link at the foot of the home page leads there', async () => {
+    await open('/');
+    window.scrollTo(0, 500);
+    fireEvent.click(screen.getByRole('link', { name: i18n.t('landing:footer.privacy') }));
+    await act(() => vi.dynamicImportSettled());
+    expect(window.location.pathname).toBe('/privacy');
+    expect(window.scrollY).toBe(0);
+  });
+
   it('does not offer to restore a backup that could not be saved', async () => {
     await open('/');
     expect(screen.getByTestId('hero-cta')).toBeTruthy();

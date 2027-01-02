@@ -1,7 +1,8 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 
 /**
- * The landing page must fit a phone with no sideways scroll.
+ * The landing page on a phone: it fits with no sideways scroll, and a link
+ * opens the next page where it says, with Back leading to where you were.
  *
  * Bug that prompted this lane: at 390 px the top bar (wordmark, GitHub link,
  * language select, primary button) measured ~433 px, so the nav CTA was
@@ -79,6 +80,102 @@ for (const { lang, locale, cta } of LOCALES) {
         );
       expect(sizes).toHaveLength(9);
       expect(Math.min(...sizes)).toBeGreaterThanOrEqual(SMALLEST_KUNDLI_LETTER);
+    });
+  });
+}
+
+/** False when the element is off the screen, or under the bar that stays at the top. */
+function isUncovered(element: Locator): Promise<boolean> {
+  return element.evaluate((node) => {
+    const { left, top } = node.getBoundingClientRect();
+    return document.elementFromPoint(left + 1, top + 1) === node;
+  });
+}
+
+const scrollY = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
+
+test.describe('going from page to page', () => {
+  test.use({ locale: 'en-US' });
+
+  test('"More about AlmaMesh" opens "What you get" in full view, and Back returns to the link', async ({ page }) => {
+    await page.goto('/');
+    const more = page.getByRole('link', { name: /^More about AlmaMesh/ });
+    const title = page.getByRole('heading', { name: 'What you get' });
+
+    // Twice: on the first visit a loading screen can hide a wrong position.
+    for (const visit of ['first visit', 'second visit']) {
+      await test.step(visit, async () => {
+        await page.getByTestId('hero-github-badge').focus();
+        await page.keyboard.press('Tab');
+        await expect(more).toBeFocused();
+        const left = await scrollY(page);
+        expect(left).toBeGreaterThan(0);
+
+        await page.keyboard.press('Enter');
+        await expect(title).toBeFocused();
+        expect(await isUncovered(title)).toBe(true);
+
+        await page.goBack();
+        await expect(more).toBeVisible();
+        await expect.poll(() => scrollY(page)).toBe(left);
+      });
+    }
+  });
+
+  test('a link in the footer opens its page at the top, and Back returns to the footer', async ({ page }) => {
+    await page.goto('/welcome');
+    const privacy = page.getByRole('contentinfo').getByRole('link', { name: 'Privacy Policy' });
+    await privacy.scrollIntoViewIfNeeded();
+    const left = await scrollY(page);
+
+    await privacy.click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Privacy Policy' })).toBeVisible();
+    await expect.poll(() => scrollY(page)).toBe(0);
+
+    await page.goBack();
+    await expect(privacy).toBeVisible();
+    await expect.poll(() => scrollY(page)).toBe(left);
+  });
+});
+
+/**
+ * A slow phone: the public pages arrive as finished HTML, always in English, and
+ * the app starts later. Here it starts when the returned function is called.
+ */
+async function holdBackTheApp(page: Page): Promise<() => Promise<void>> {
+  let codeArrives = (): void => undefined;
+  const code = new Promise<void>((resolve) => {
+    codeArrives = resolve;
+  });
+  await page.route('**/assets/*.js', async (route) => {
+    await code;
+    await route.fallback();
+  });
+  return async () => {
+    await page.locator('main').evaluate((main) => main.setAttribute('data-ready-made', ''));
+    codeArrives();
+    await expect(page.locator('main:not([data-ready-made]) h1')).toBeVisible();
+  };
+}
+
+for (const { lang, locale } of LOCALES.filter(({ lang }) => lang === 'en' || lang === 'hi')) {
+  test.describe(`a tap before the app has started (${lang})`, () => {
+    test.use({ locale });
+
+    test('leads to "What you get", and Back to the link', async ({ page }) => {
+      const more = page.locator('main a[href="/welcome#what-title"]');
+
+      let startApp = await holdBackTheApp(page);
+      await page.goto('/', { waitUntil: 'commit' });
+      await more.click();
+      await page.waitForURL('/welcome#what-title', { waitUntil: 'commit' });
+      await startApp();
+      expect(await isUncovered(page.locator('#what-title'))).toBe(true);
+
+      startApp = await holdBackTheApp(page);
+      await page.goBack({ waitUntil: 'commit' });
+      await startApp();
+      await expect(more).toBeInViewport();
     });
   });
 }

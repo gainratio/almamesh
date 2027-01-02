@@ -11,6 +11,7 @@ import { AlmaMeshRuntimeProvider } from './providers/AlmaMeshRuntimeProvider'
 import { useLanguageStore } from '@almamesh/store'
 import { safeWarn } from '@almamesh/shared-types'
 import { installChunkErrorRecovery } from './lib/swSelfHeal'
+import { keepReadersPlace } from './lib/keepReadersPlace'
 import { initializePortableState, preparePortableState } from './lib/portablePreferences'
 import { startupOutcome } from './lib/storageStartup'
 import { BlockedStartup } from './components/BlockedStartup'
@@ -24,9 +25,9 @@ import '@fontsource-variable/spline-sans-mono'
 import './index.css'
 
 // P5 local-first: there is no backend API to configure and no auth tokens to
-// store. The app runs on the in-browser engine + on-device storage; there are
-// runtime egresses are explicit and user-facing; README's network/data-flow
-// table is the canonical inventory.
+// store. The app runs on the in-browser engine + on-device storage. Every
+// request it can make is listed in docs/ARCHITECTURE.md, "What goes over the
+// internet".
 
 let queryClient: QueryClient
 queryClient = new QueryClient({
@@ -88,31 +89,30 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 async function bootstrap(): Promise<void> {
-  const root = ReactDOM.createRoot(document.getElementById('root')!)
+  const page = document.getElementById('root')!
+  const root = ReactDOM.createRoot(page)
+  /** Draws over what is on the page and leaves an early reader where they are. */
+  const draw = (view: React.ReactNode) => {
+    keepReadersPlace(page)
+    root.render(<Shell>{view}</Shell>)
+  }
   const hydration = initializePortableState()
   // SQLite on OPFS is the only store. While the browser refuses it, hydration
   // waits for "Check again"; show the public pages (and the storage message on
   // the chart pages) now, and the app if that opens storage in this page.
-  if ((await startupOutcome(hydration)) === 'blocked') {
-    root.render(
-      <Shell>
-        <BlockedStartup />
-      </Shell>,
-    )
-  }
+  const blocked = (await startupOutcome(hydration)) === 'blocked'
+  if (blocked) draw(<BlockedStartup />)
   if (!(await prepareState(hydration))) {
-    root.render(<Shell><BlockedStartup /></Shell>)
+    if (!blocked) draw(<BlockedStartup />)
     return
   }
-  root.render(
-    <Shell>
-      {/* Core state and profile ownership are ready before any engine work. */}
-      <AlmaMeshRuntimeProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </AlmaMeshRuntimeProvider>
-    </Shell>,
+  draw(
+    // Core state and profile ownership are ready before any engine work.
+    <AlmaMeshRuntimeProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </AlmaMeshRuntimeProvider>,
   )
 }
 
