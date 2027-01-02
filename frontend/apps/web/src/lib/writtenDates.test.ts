@@ -47,7 +47,19 @@ describe('findWrittenDates', () => {
   });
 
   it.each(['12/06/2018', '12.06.2018', '12-06-2018'])('does not guess which month "%s" is', (digits) => {
-    expect(datesIn(digits)).toEqual([['2018', '2018-01-01', 'year']]);
+    expect(datesIn(digits)).toEqual([[digits, '2018-01-01', 'year']]);
+  });
+
+  it.each([
+    ['en', 'May or June 2018'],
+    ['en', 'May/June 2018'],
+    ['en', 'Mar. - Jun. 2018'],
+    ['en', 'March to 5 June 2018'],
+    ['es', 'mayo y junio de 2018'],
+    ['pt', 'maio ou junho de 2018'],
+    ['hi', 'मई या जून 2018'],
+  ] as const)('app in %s: does not guess which of the two months "%s" is', (language, words) => {
+    expect(datesIn(words, language)).toEqual([[words, '2018-01-01', 'year']]);
   });
 
   it('does not claim a day that is not in the calendar', () => {
@@ -60,6 +72,8 @@ describe('findWrittenDates', () => {
     expect(datesIn('I moved out 2018')).toEqual([['2018', '2018-01-01', 'year']]);
     expect(datesIn('Mudei out 2018', 'pt')).toEqual([['out 2018', '2018-10-01', 'month']]);
     expect(datesIn('a walkmar 2018')).toEqual([['2018', '2018-01-01', 'year']]);
+    // "mar" is short for March in Spanish, and also the sea.
+    expect(datesIn('frente al mar en junio de 2018', 'es')).toEqual([['junio de 2018', '2018-06-01', 'month']]);
   });
 
   it('does not take an age for the day of the month', () => {

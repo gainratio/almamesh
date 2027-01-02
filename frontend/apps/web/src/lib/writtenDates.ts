@@ -1,8 +1,8 @@
 /**
  * Dates the way people write them in a sentence: "June 2018", "12 June 2018",
  * "June 12, 2018", "junio de 2018", "जून 2018", "2018-06-12", or only "2018".
- * Nothing is guessed: 12/06/2018 is June in one country and December in
- * another, so only its year is read.
+ * Nothing is guessed. 12/06/2018 is June in one country and December in
+ * another, and "May or June 2018" leaves two months open, so only the year is read.
  */
 import type { EventDatePrecision } from '@almamesh/shared-types';
 import { SUPPORTED_LANGUAGES, type Language } from '@almamesh/store';
@@ -60,18 +60,24 @@ const DAY = String.raw`(\d{1,2})(?:st|nd|rd|th|º|°)?`;
 /** No comma here: in "married at 30, June 2018" the 30 is an age. */
 const DAY_TO_MONTH = `(?:${SPACE}|[/-])+${OF}`;
 const AFTER_MONTH = `(?:${SPACE}|[.॰,/-])+${OF}`;
+/** What joins two months: "May or June", "mayo y junio", "मई-जून". */
+const OR_ANOTHER_MONTH = String.raw`[.॰]?(?:${SPACE}*[/–-]${SPACE}*|${SPACE}+(?:or|and|to|o|y|a|ou|e|या|और|से)${SPACE}+)`;
+/** A day and a month in digits, in either order: "12/06/". */
+const IN_DIGITS = String.raw`(?:(?<!\d)\d{1,2}[./-]\d{1,2}[./-])?`;
 const YEAR = String.raw`(?<!\d)((?:19|20)\d{2})(?:-(0[1-9]|1[0-2])-(\d{2}))?(?!\d)`;
 
 /** A year, with the month and the day when they are written next to it. */
 function datePattern(names: readonly string[]): RegExp {
-  const month = String.raw`(?<![\p{L}\p{M}])(${names.join('|')})${AFTER_MONTH}`;
+  const month = String.raw`(?<![\p{L}\p{M}])(${names.join('|')})`;
   const dayBefore = String.raw`(?:(?<!\d)${DAY}${DAY_TO_MONTH})?`;
-  return new RegExp(`(?:${dayBefore}${month}(?:${DAY}${AFTER_MONTH})?)?${YEAR}`, 'giu');
+  const dayAfter = `(?:${DAY}${AFTER_MONTH})?`;
+  const inWords = `(?:${month}${OR_ANOTHER_MONTH})?${dayBefore}${month}${AFTER_MONTH}${dayAfter}`;
+  return new RegExp(`(?:${inWords}|${IN_DIGITS})${YEAR}`, 'giu');
 }
 
 const twoDigits = (n: number): string => String(n).padStart(2, '0');
 
-/** What is stored for a date, and how exact that is. A day the month does not have is not claimed. */
+/** What is stored for a date, and how exact that is. Month 0 means it is not known. A day the month does not have is not claimed. */
 function storedAs(year: string, month: number, day: number): Pick<WrittenDate, 'date' | 'precision'> {
   if (!month) return { date: `${year}-01-01`, precision: 'year' };
   const lastDay = new Date(Date.UTC(Number(year), month, 0)).getUTCDate();
@@ -86,8 +92,8 @@ function storedAs(year: string, month: number, day: number): Pick<WrittenDate, '
 export function findWrittenDates(text: string, language: Language): readonly WrittenDate[] {
   const months = monthsByName(language);
   return [...text.matchAll(datePattern([...months.keys()]))].map((match) => {
-    const [words, dayBefore, name, dayAfter, year, isoMonth, isoDay] = match;
-    const month = months.get(name?.toLowerCase()) ?? Number(isoMonth);
+    const [words, otherMonth, dayBefore, name, dayAfter, year, isoMonth, isoDay] = match;
+    const month = otherMonth ? 0 : (months.get(name?.toLowerCase()) ?? Number(isoMonth ?? 0));
     return { index: match.index, words, ...storedAs(year, month, Number(dayBefore ?? dayAfter ?? isoDay)) };
   });
 }

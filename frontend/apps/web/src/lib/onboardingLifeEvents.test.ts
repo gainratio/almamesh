@@ -119,8 +119,14 @@ describe('deterministicallyStructureNarrative', () => {
     ]);
   });
 
-  it('keeps only the year of a date in digits, and the words as they were typed', () => {
-    expect(understood('I got married on 12/06/2018.')).toEqual(['marriage | 2018-01-01 year | I got married on 12/06/2018']);
+  it.each(['12/06/2018', '12-06-2018', '12.06.2018'])('keeps only the year of "%s", and the words as they were typed', (digits) => {
+    expect(understood(`I got married on ${digits}.`)).toEqual([`marriage | 2018-01-01 year | I got married on ${digits}`]);
+  });
+
+  it('keeps only the year when the words leave two months open', () => {
+    expect(understood('Between March and June 2018 I changed jobs.')).toEqual([
+      'career_change | 2018-01-01 year | Between March and June 2018 I changed jobs',
+    ]);
   });
 
   it('does not take a court case for a wedding', () => {

@@ -71,7 +71,8 @@ All notable changes to AlmaMesh are documented here. Format follows
 - **Your life story keeps the month you wrote.** Without AI, "I got married in June
   2018" was saved as just 2018 and listed as 2018-01-01. It is now saved as June
   2018, in English, Spanish, Portuguese and Hindi, and "12 June 2018" keeps its day.
-  A date in digits, such as 12/06/2018, can mean two days, so only its year is kept.
+  Words that can mean two dates, such as 12/06/2018 or "May or June 2018", keep only
+  the year.
 - **Lists of life events show only what you said about the date**: "2018", "June
   2018" or "12 June 2018", never a day that was made up.
 - **Historical chat and today's outlook use their own dates.** A historical
