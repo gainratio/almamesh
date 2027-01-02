@@ -50,9 +50,12 @@ const BIRTH_DETAILS = [
   'Birth place: Mumbai',
 ];
 const IDENTIFIERS = [
-  'Mira', '1994', 'March 14', '14 March', '15:20', '3:20', '09:50',
-  'Mumbai', 'Maharashtra', 'Kolkata', '19.076', '72.877',
+  'Mira', '1994', 'March 14', '14 March', '15:20', '3:20', '09:50', '5:30',
+  'Mumbai', 'Maharashtra', 'Kolkata', '19.0', '19.1', '72.8', '72.9',
 ];
+
+/** How long to keep listening after a file is saved, so that something sent a little later is still seen. */
+const LATE_REQUEST_MS = 2_000;
 
 /** The requests made while a file was made, by who answered them. */
 interface Requests {
@@ -62,9 +65,10 @@ interface Requests {
   readonly sent: readonly string[];
 }
 
-interface SavedFile extends Requests {
+interface SavedFile {
   readonly path: string;
   readonly name: string;
+  readonly kept: Requests['kept'];
 }
 
 async function requestsDuring(context: BrowserContext, action: () => Promise<void>): Promise<Requests> {
@@ -91,11 +95,13 @@ async function openDialog(page: Page): Promise<void> {
   await expect(page.getByRole('button', { name: 'Download the PDF' })).toBeInViewport();
 }
 
-/** Press the button in the open dialog and keep the file it saves. */
-async function saveFile(page: Page, saveAs: string): Promise<SavedFile> {
+/** Open the dialog, do something in it and save the file. From the first press on, nothing may be sent. */
+async function saveFile(page: Page, saveAs: string, inDialog: () => Promise<unknown>): Promise<SavedFile> {
   const path = resolve(OUT_DIR, saveAs);
   let name = '';
-  const requests = await requestsDuring(page.context(), async () => {
+  const { kept, sent } = await requestsDuring(page.context(), async () => {
+    await openDialog(page);
+    await inDialog();
     const [download] = await Promise.all([
       page.waitForEvent('download', { timeout: 180_000 }),
       page.getByRole('button', { name: 'Download the PDF' }).click(),
@@ -103,8 +109,10 @@ async function saveFile(page: Page, saveAs: string): Promise<SavedFile> {
     await download.saveAs(path);
     name = download.suggestedFilename();
     await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.waitForTimeout(LATE_REQUEST_MS);
   });
-  return { path, name, ...requests };
+  expect(sent, 'making the file must send nothing').toEqual([]);
+  return { path, name, kept };
 }
 
 /** The file as a program reads it: its text, and the document details outside the text. */
@@ -218,12 +226,11 @@ test('a person can give their chart to an AI assistant without sending it from h
   // On a phone, in the first screen, with no network and no AI set up.
   await context.setOffline(true);
   await page.screenshot({ path: resolve(OUT_DIR, 'assistant-dashboard-phone.png') });
-  await openDialog(page);
-  await page.screenshot({ path: resolve(OUT_DIR, 'assistant-dialog-phone.png') });
-  const file = await saveFile(page, 'assistant-default.pdf');
+  const file = await saveFile(page, 'assistant-default.pdf', () =>
+    page.screenshot({ path: resolve(OUT_DIR, 'assistant-dialog-phone.png') }),
+  );
   await context.setOffline(false);
 
-  expect(file.sent, 'making the file must send nothing').toEqual([]);
   expect(file.kept, 'the recorder must see the app load its own PDF code').not.toEqual([]);
   expect(file.name).toBe(FILE_NAME);
   const { text, details } = await readPdf(file.path);
@@ -247,17 +254,15 @@ test('a person can give their chart to an AI assistant without sending it from h
   await expectToolbarInLine(page);
 
   // The report page makes the very same file, with the network on and still nothing sent.
-  await page.screenshot({ path: resolve(OUT_DIR, 'assistant-report-desktop.png') });
-  await openDialog(page);
-  const again = await saveFile(page, 'assistant-from-report.pdf');
-  expect(again.sent, 'making the file must send nothing').toEqual([]);
+  const again = await saveFile(page, 'assistant-from-report.pdf', () =>
+    page.screenshot({ path: resolve(OUT_DIR, 'assistant-dialog-desktop.png') }),
+  );
   expect((await readFile(again.path)).equals(await readFile(file.path))).toBe(true);
 
   // Ticking the box is the only way the birth details get in.
-  await openDialog(page);
-  await page.getByRole('checkbox', { name: 'Add my name, birth date, time and place' }).check();
-  await page.screenshot({ path: resolve(OUT_DIR, 'assistant-dialog-desktop.png') });
-  const identified = await saveFile(page, 'assistant-with-birth-details.pdf');
+  const identified = await saveFile(page, 'assistant-with-birth-details.pdf', () =>
+    page.getByRole('checkbox', { name: 'Add my name, birth date, time and place' }).check(),
+  );
   const shared = await readPdf(identified.path);
   for (const detail of BIRTH_DETAILS) expect(shared.text).toContain(detail);
   expect(identified.name, 'the file name never names the person').toBe(FILE_NAME);
