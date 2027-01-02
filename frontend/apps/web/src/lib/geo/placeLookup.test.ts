@@ -1,11 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { listPlacesOffline, lookupPlaceOffline, PLACE_CANDIDATE_LIMIT, PLACE_SUGGESTION_LIMIT } from './placeLookup';
+import { withDerivedDb } from '../derivedDb';
 import { installCityTestDatabase } from './__tests__/cityTestDb';
 
 installCityTestDatabase();
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 describe('lookupPlaceOffline', () => {
   it('finds Bogotá with or without the accent, in any case, with its zone', async () => {
@@ -91,11 +95,21 @@ describe('lookupPlaceOffline', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('answers in under 100 ms once the list is loaded', async () => {
+  // What keeps a lookup quick, counted instead of timed: a stopwatch also measures how busy the machine is.
+  it('once the list is loaded, a lookup loads nothing again and reads only the cities its index names', async () => {
     await lookupPlaceOffline('Bogotá');
-    const t0 = performance.now();
+    const db = await withDerivedDb(async (open) => open);
+    const load = vi.spyOn(db, 'executeMany');
+    const query = vi.spyOn(db, 'query');
+
     await lookupPlaceOffline('São Paulo');
-    expect(performance.now() - t0).toBeLessThan(100);
+
+    expect(load).not.toHaveBeenCalled();
+    const searches = query.mock.calls.filter(([sql]) => sql.includes('FROM cities'));
+    expect(searches).toHaveLength(2); // 320 of the 24,293 cities contain "sao"; a search reads 200
+    const [[sql, values]] = searches;
+    const plan = await db.query<{ detail: string }>(`EXPLAIN QUERY PLAN ${sql}`, values);
+    expect(plan.map(({ detail }) => detail)).toContainEqual(expect.stringMatching(/^SEARCH cities USING INTEGER PRIMARY KEY/));
   });
 });
 

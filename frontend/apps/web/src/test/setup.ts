@@ -2,12 +2,21 @@
  * Vitest setup file for React testing
  */
 import '@testing-library/react';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterAll, afterEach, vi } from 'vitest';
 import { describeLiveTimers, installLiveTimerTracking, teardownHazards } from './liveTimers';
 
 // Before any module under test loads: some libraries arm timers at import time.
 installLiveTimerTracking();
+
+/**
+ * How long `findBy…` and `waitFor` look for something before they call it missing. Testing Library's own
+ * default is one second, and on a busy machine that second can pass before the page gets one turn to draw:
+ * loading the chat library alone has held this thread for two. A wait ends as soon as its condition holds,
+ * so this only sets how late a real failure is reported, well inside a test's 30 s (vitest.limits.mjs).
+ */
+const WAIT_LIMIT_MS = 10_000;
+configure({ asyncUtilTimeout: WAIT_LIMIT_MS });
 
 function isUsableStorage(value: unknown): value is Storage {
   if (value === null || typeof value !== 'object') {
