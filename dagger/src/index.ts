@@ -520,7 +520,9 @@ exec ${inline.join(" ")}`,
           "dagger.json",
           "dagger/scripts/**",
           "dagger/src/**",
-          "frontend/apps/web/vitest.config.ts",
+          // The unit-test limits contract reads the limits and every config that must use them.
+          "frontend/vitest.limits.mjs",
+          "frontend/*/*/vitest.config.ts",
           // The toolchain contract reads the locked Playwright version.
           "frontend/bun.lock",
           // The astronomy ingress contract also checks these files exist.
