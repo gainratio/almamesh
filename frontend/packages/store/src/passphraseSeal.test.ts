@@ -18,8 +18,8 @@ import {
   sealInThread,
 } from './passphraseSeal';
 
-// Real age scrypt at the production work factor (128 MiB). ~0.5 s on a laptop, but the
-// shared CI runner has taken over 5 s, Vitest's default limit.
+// Real age scrypt at the production work factor (128 MiB): ~0.5 s to seal or open one file
+// on a laptop. Three of them have taken 43 s on a crowded one, over the usual 30 s limit.
 const REAL_SCRYPT_MS = 60_000;
 
 const FIXTURES = new URL('./__fixtures__/legacy-backups/', import.meta.url);
