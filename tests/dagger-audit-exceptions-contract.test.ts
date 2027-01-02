@@ -34,12 +34,9 @@ describe("bun audit exception list", () => {
     expect(MAX_AUDIT_EXCEPTION_DAYS).toBe(90)
   })
 
-  test("the committed list ignores only the reviewed build-time advisories with no upstream patch", () => {
+  test("the committed list ignores nothing: GitHub withdrew both advisories it used to carry", () => {
     const exceptions = parseAuditExceptions(readFileSync(REAL_FILE, "utf8"), TODAY)
-    expect(auditIgnoreArgs(exceptions)).toEqual([
-      "--ignore=GHSA-vfj7-8cjw-p6xm",
-      "--ignore=GHSA-gcqx-w48m-w2h4",
-    ])
+    expect(auditIgnoreArgs(exceptions)).toEqual([])
   })
 
   test("the committed list is still in date today (goes red on expiry)", () => {

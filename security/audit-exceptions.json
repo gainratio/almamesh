@@ -1,27 +1,4 @@
 {
   "$comment": "Advisories `bun audit` is told to ignore. Each entry is scoped to ONE GitHub advisory id (bun matches GHSA or numeric ids, not CVE ids: https://bun.com/docs/pm/cli/audit#filtering-options), needs a reason, an owner and an expiry at most 90 days after it was added. dagger/src/auditExceptions.ts refuses the whole list if any entry breaks those rules or has expired, so the weekly Security Audit goes red on the expiry date instead of silently ignoring forever. Renew only after re-checking the advisory.",
-  "exceptions": [
-    {
-      "id": "GHSA-vfj7-8cjw-p6xm",
-      "cve": "CVE-2026-93687",
-      "package": "braces",
-      "vulnerableRange": "<=3.0.3 (no patched release)",
-      "path": "workspace:@almamesh/web > tailwindcss@3.4.19 (devDependency) > fast-glob / micromatch / chokidar > braces",
-      "reason": "Build-time only. Tailwind 3 expands the repo's own `content` globs with braces while building CSS; no user input reaches braces and nothing from it ships to the browser. The fix is Tailwind 4 (PR #225), which is on hold because it raises the browser floor to Safari 16.4 / Chrome 111 and the owner chose to keep supporting older iPhones (iOS 15) for now.",
-      "owner": "hseshadr",
-      "added": "2026-10-03",
-      "expires": "2027-01-01"
-    },
-    {
-      "id": "GHSA-gcqx-w48m-w2h4",
-      "cve": "CVE-2026-93753",
-      "package": "deepmerge",
-      "vulnerableRange": ">=4.2.0 <=4.3.1 (no patched release)",
-      "path": "workspace:@almamesh/web > vite-plugin-pwa@2.0.0 (devDependency) > workbox-build@7.4.1 > @rollup/plugin-node-resolve@16.0.3 > deepmerge",
-      "reason": "Build-time only, with no patched upstream release (4.3.1 is the latest npm release and first_patched_version is null). Workbox's internal Rollup resolver merges static build options when bundling the service worker during `vite build`; no untrusted input reaches deepmerge and nothing from it ships to the browser.",
-      "owner": "hseshadr",
-      "added": "2026-11-10",
-      "expires": "2027-02-08"
-    }
-  ]
+  "exceptions": []
 }

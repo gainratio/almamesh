@@ -254,7 +254,10 @@ test('[contract/stubbed] an 18-month period is one engine run with Mars, nodes a
   // Today's Life Atlas reading, recorded before the 24-month compute can touch its slot.
   const atlasAsOf = await waitForLifeAtlasAsOf(page);
   const atlasBefore = (await atlasAsOf.textContent()) ?? '';
-  expect(atlasBefore).not.toContain('2027');
+  expect(atlasBefore).toContain(today);
+  // Count only what the question adds: on 1 January 2027 today's own reading starts on the period's first day too.
+  const computesBefore = await predictiveComputes(page);
+  const keysBefore = await predictiveRequestKeys(page);
   await page.getByTestId('floating-chat-button').click({ timeout: 120_000 });
   await page.getByTestId('chat-input').fill(LONG_QUESTION);
   await page.getByTestId('chat-send-button').click();
@@ -266,11 +269,11 @@ test('[contract/stubbed] an 18-month period is one engine run with Mars, nodes a
   test.info().annotations.push({ type: '18-month answer wall time (ms)', description: String(Date.now() - started) });
 
   // One engine run answers the whole period, and it asked for 24 months.
-  const periodComputes = (await predictiveComputes(page)).filter((c) => c.referenceInstant.startsWith('2027-01-01'));
-  expect(periodComputes).toEqual([{ referenceInstant: '2027-01-01T00:00:00Z', windowMonths: 24 }]);
+  const computesAfter = await predictiveComputes(page);
+  expect(computesAfter.slice(computesBefore.length)).toEqual([{ referenceInstant: '2027-01-01T00:00:00Z', windowMonths: 24 }]);
   // Step A: the period compute never takes the Life Atlas slot.
-  const keys = await predictiveRequestKeys(page);
-  expect(keys.filter((key) => key.includes('2027-01-01')), 'the Life Atlas slot must keep its requestKey').toEqual([]);
+  const keysAfter = await predictiveRequestKeys(page);
+  expect(keysAfter.slice(keysBefore.length), 'the Life Atlas slot must keep its requestKey').toEqual([]);
   // The Life Atlas still describes today after the 24-month compute.
   await expect(atlasAsOf).toHaveText(atlasBefore);
 
