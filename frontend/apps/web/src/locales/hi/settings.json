@@ -95,7 +95,7 @@
     "processing_description": "ऑन-डिवाइस गणना हो रही है — इसमें बस एक क्षण लगेगा।",
     "current_place_label": "आप अभी कहाँ रहते हैं?",
     "current_place_placeholder": "शहर खोजें",
-    "current_place_hint": "वैकल्पिक। इसी डिवाइस पर रहता है।",
+    "current_place_hint": "वैकल्पिक। इसी डिवाइस पर सहेजा जाता है। अगर आप AI चैट इस्तेमाल करते हैं, तो AI सेवा को यह शहर और इसका समय क्षेत्र भेजा जाता है।",
     "current_place_clear": "हटाएँ",
     "current_place_saved": "सहेजा गया",
     "current_place_failed": "सहेजा नहीं जा सका। फिर से प्रयास करें।"
