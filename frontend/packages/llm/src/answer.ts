@@ -8,6 +8,7 @@
 // `oneOf`, so `kind` picks which nullable keys must be filled and the
 // refinement enforces it; the parsed value is then exactly a `ChatAnswer`
 // (plus null keys of the other kind).
+import { LEFT_OUT } from "./prompt";
 import { REFLECTION_WITHHELD, reflectionIssues, type ReflectionIssueKind } from "./reflection";
 import { z, type AnswerSpec } from "./toolLoop";
 
@@ -16,7 +17,8 @@ export type Graha = (typeof GRAHAS)[number];
 
 export interface GroundingReading {
   readonly period: { readonly start: string; readonly end: string; readonly label: string };
-  readonly place: { readonly label: string };
+  /** `staysHere`: the model was not given this name, so no message to it may name it. */
+  readonly place: { readonly label: string; readonly staysHere?: boolean };
   readonly maha: readonly string[];
   readonly antar: readonly string[];
   /** The pratyantar lords running in the period ([] when the reading gives none). */
@@ -303,19 +305,17 @@ function checkWindows(windows: readonly WindowLine[], readings: readonly Groundi
 }
 
 /**
- * Only a place that is given is checked: null or blank is the reading's own place. When no
- * reading this turn has a place (a today thread reads at the viewer's zone only), a named place
- * can only be a guess, so it is refused.
+ * Only a place that is given is checked: null or blank is the reading's own place. When the model
+ * was given no place this turn (a today thread, or one that stays on the device), a named place can
+ * only be a guess, so it is refused. A place the person typed may be named even then.
  */
 function checkPlace(place: string | null, readings: readonly GroundingReading[], issue: Issue): void {
   if (!place?.trim()) return;
-  const labels = unique(readings.map((reading) => reading.place.label.trim()).filter(Boolean));
-  if (labels.length === 0) {
-    issue("This reading has no place; set place to null.", ["place"]);
-    return;
-  }
-  const named = labels.some((label) => plain(place).includes(plain(label.split(",")[0]?.trim() ?? label)));
-  if (!named) issue(`name the place as the reading does: ${labels.join(" or ")}`, ["place"]);
+  const places = readings.map((reading) => reading.place).filter(({ label }) => label.trim());
+  if (places.some(({ label }) => plain(place).includes(plain(label.split(",")[0]!.trim())))) return;
+  const told = unique(places.flatMap(({ label, staysHere }) => (staysHere ? [] : [label.trim()])));
+  if (told.length === 0) issue("This reading has no place; set place to null.", ["place"]);
+  else issue(`name the place as the reading does: ${told.join(" or ")}${places.some((entry) => entry.staysHere) ? "; or set place to null" : ""}`, ["place"]);
 }
 
 const OBSTACLE_FIX = "the reading has an obstacles theme: give one theme an obstacle that says what blocks and why";
@@ -436,6 +436,13 @@ function checkReflection(value: Wire, issue: Issue): void {
   }
 }
 
+/** The person would read a gap: no answer text carries the mark of a name the model was not given. */
+function checkLeftOut(value: Wire, issue: Issue): void {
+  for (const [text, path] of answerTexts(value)) {
+    if (text.includes(LEFT_OUT)) issue(`Leave out "${LEFT_OUT}": it stands for a name you were not given. Write the sentence without it.`, path);
+  }
+}
+
 function checkGeneral(value: Wire, grounding: AnswerGrounding, issue: Issue): void {
   if (grounding.readings.length > 0 && !grounding.hasCompoundReads) {
     issue('You read a period this turn: answer with kind "period" and its facts.', ["kind"]);
@@ -474,6 +481,7 @@ export function answerSchema(grounding: () => AnswerGrounding, language: Languag
     if (value.kind === "general") checkGeneral(value, g, issue);
     else checkPeriod(value, g.readings, language, issue);
     checkReflection(value, issue);
+    checkLeftOut(value, issue);
   });
   // The refinement guarantees the kind's keys are filled, so the parsed wire value is a ChatAnswer.
   return schema as unknown as z.ZodType<ChatAnswer>;

@@ -1,9 +1,9 @@
 // Chat tool layer redesign (2026-10-14, Task 5): what the app already knows rides in the prompt —
-// today's date and zone, the thread's trip, the natal facts in every mode — and two short tool
+// today's date, the thread's trip, the natal facts in every mode — and two short tool
 // lines replace the tool-routing blocks. The old tool names must not survive anywhere in a prompt.
 import { describe, expect, it } from "vitest";
 
-import { ANTI_SCAM_RELATIONSHIP_FENCE, TOOLS_LINE, buildChatMessages, formatNow, type ThreadFacts } from "../prompt";
+import { ANTI_SCAM_RELATIONSHIP_FENCE, LEFT_OUT, TOOLS_LINE, buildChatMessages, formatNow, type ThreadFacts } from "../prompt";
 import type { PinnedPrompt } from "../period-pin";
 import type { SanitizedChart } from "../sanitize";
 
@@ -13,7 +13,7 @@ const CHART = {
 } as unknown as SanitizedChart;
 
 const MAY_2019_VADODARA: PinnedPrompt = { start: "2019-05-01", end: "2019-05-31", relative: "past", granularity: "month" };
-const NOW = "Wednesday 14 October 2026, America/Los_Angeles";
+const NOW = "Wednesday 14 October 2026";
 const TRIP_THREAD: ThreadFacts = { now: NOW, trip: { label: "May 2019", place: "Vadodara, India", timezone: "Asia/Kolkata" } };
 const TODAY_THREAD: ThreadFacts = { now: NOW };
 
@@ -28,7 +28,7 @@ const today = () =>
   buildChatMessages(CHART, "How is work?", "layman", [], [], undefined, "en", undefined, undefined, undefined, undefined, TODAY_THREAD);
 
 describe("a trip prompt carries today, the trip and the natal facts", () => {
-  it("states today's date and zone", () => {
+  it("states today's date", () => {
     expect(trip()[0]?.content).toContain(`NOW: today is ${NOW}.`);
   });
 
@@ -73,15 +73,16 @@ describe("a today prompt", () => {
   });
 });
 
-// Task 11 (2026-10-14): Settings' "Where do you live now?" rides in a today thread by label and zone.
+// Contract reversed (2027-01-01): Settings' "Where do you live now?" used to ride here by label and
+// zone. It stays on the device: the prompt says only that the app knows it.
 describe("a today prompt where the user lives now", () => {
-  const HOME_THREAD: ThreadFacts = { now: NOW, home: { place: "Novato, California, United States", timezone: "America/Los_Angeles" } };
+  const HOME_THREAD: ThreadFacts = { now: NOW, atHome: true };
   const system = () =>
     buildChatMessages(CHART, "How is work?", "layman", [], [], undefined, "en", undefined, undefined, undefined, undefined, HOME_THREAD)[0]?.content ?? "";
 
-  it("says where the user lives now, by label and zone, in one THIS THREAD line", () => {
+  it("says that the readings are for the city where the user lives now, and that its name stays on the device", () => {
     const lines = system().split("\n").filter((line) => line.startsWith("THIS THREAD:"));
-    expect(lines).toEqual(["THIS THREAD: today, where the user lives now: Novato, California, United States (America/Los_Angeles)."]);
+    expect(lines).toEqual(["THIS THREAD: today, in the city where the user lives now. The app knows the city and keeps its name on this device: never ask for it, never guess it."]);
   });
 
   it("names no trip and no pinned period", () => {
@@ -90,9 +91,9 @@ describe("a today prompt where the user lives now", () => {
   });
 
   it("a trip thread never says where the user lives now, even when it is known", () => {
-    const both: ThreadFacts = { ...TRIP_THREAD, home: { place: "Novato, California, United States", timezone: "America/Los_Angeles" } };
+    const both: ThreadFacts = { ...TRIP_THREAD, atHome: true };
     const tripSystem = buildChatMessages(CHART, "How was work?", "layman", [], [], undefined, "en", undefined, undefined, undefined, MAY_2019_VADODARA, both)[0]?.content ?? "";
-    expect(tripSystem).not.toContain("Novato");
+    expect(tripSystem).not.toContain("where the user lives now");
     expect(tripSystem).toContain("THIS THREAD: a trip to May 2019, when the user lived in Vadodara, India (Asia/Kolkata).");
   });
 });
@@ -115,8 +116,15 @@ describe("a prompt without thread facts (single-pass callers with no tools)", ()
   });
 });
 
+describe("a gap the app left in an earlier text", () => {
+  it("is explained: it stands for a name kept on the device", () => {
+    for (const messages of [trip(), today()]) expect(messages[0]?.content).toContain(`"${LEFT_OUT}" stands for a place the app keeps on this device: never write it and never guess it.`);
+  });
+});
+
 describe("formatNow", () => {
-  it("names the viewer's weekday, day, month and year, then the zone", () => {
+  // Contract reversed (2027-01-01): the zone used to follow the date. It tells where the user is.
+  it("names the viewer's weekday, day, month and year, and no zone", () => {
     expect(formatNow(new Date("2026-10-14T18:00:00Z"), "America/Los_Angeles")).toBe(NOW);
   });
 

@@ -1,12 +1,13 @@
 /**
- * "Where do you live now?" — the one place a person sets once in Settings, so a
- * question about today can name the city ("Novato, California") instead of
- * only the zone. Optional and never derived: an unset place means the app
- * behaves as before (zone only), and nothing ever copies the birthplace here.
+ * "Where do you live now?" — the one place a person sets once in Settings, so an
+ * answer about today is read there and names the city ("Novato, California") on
+ * the person's screen. Optional and never derived: an unset place means the
+ * device's zone only, and nothing ever copies the birthplace here.
  *
  * It lives on the person's `Profile` in the canonical SQLite profiles row, so it
- * stays on the device and travels only in the user's own export. It has the
- * same shape and the same checks as a time-travel trip place.
+ * stays on the device and travels only in the user's own export. The AI is never
+ * told it (apps/web homePrivacy.ts). It has the same shape and the same checks as
+ * a time-travel trip place.
  */
 import type { ChatThreadAsOf } from '@almamesh/shared-types';
 

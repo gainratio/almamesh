@@ -110,11 +110,13 @@ describe('runChatTurn: a trip turn reads first', () => {
     expect(toolNames(bodies[1])).toEqual(['read_period']);
   });
 
+  // Contract reversed 2027-01-01: NOW also named the viewer's time zone, which tells where they live.
   it('states today and the trip in the system prompt', async () => {
     const { fetchImpl, bodies } = endpoint([{ name: 'read_period', args: readPeriodArgs('2019-05') }, (body) => stubCallFor(body, {})]);
     await drain(runChatTurn(input(fetchImpl, { asOf: MAY_2019 })));
     const system = String((bodies[0]?.messages as { content: string }[])[0]?.content);
-    expect(system).toContain('NOW: today is Wednesday 14 October 2026, America/Los_Angeles.');
+    expect(system).toContain('NOW: today is Wednesday 14 October 2026.');
+    expect(system).not.toContain('America/Los_Angeles');
     expect(system).toContain('THIS THREAD: a trip to May 2019, when the user lived in Vadodara, India (Asia/Kolkata).');
   });
 
@@ -433,12 +435,15 @@ describe('runChatTurn: a today turn where the user lives now', () => {
   /** An answer citing the reading, but naming `place`. */
   const answerNaming = (place: string) => (body: Record<string, unknown>) => ({ name: 'answer', args: { ...periodAnswerFrom(readingsOf(body)), place } });
 
-  it('the reading is at the current place (label and zone), the prompt says so, and the answer names the city', async () => {
+  // Contract reversed 2027-01-01: the prompt and the reading named the city and its zone to the model.
+  it('the reading is at the current place, the model is not told which city that is, and the answer names it for the person', async () => {
     const rows: ChatToolCall[] = [];
     const { fetchImpl, bodies } = endpoint([{ name: 'read_period', args: THIS_MONTH }, (body) => stubCallFor(body, {})]);
     const snapshots = await drain(runChatTurn(todayInput(fetchImpl, { currentPlace: NOVATO, onToolCall: (row) => rows.push(row) })));
     expect(rows[0]?.result).toMatchObject({ place: { label: 'Novato, California, United States', timezone: 'America/Los_Angeles' }, cite: { place: 'Novato, California, United States' } });
-    expect(systemOf(bodies[0])).toContain('THIS THREAD: today, where the user lives now: Novato, California, United States (America/Los_Angeles).');
+    expect(systemOf(bodies[0])).toContain('THIS THREAD: today, in the city where the user lives now.');
+    expect(bodies).toHaveLength(2);
+    for (const body of bodies) expect(JSON.stringify(body.messages)).not.toMatch(/Novato|California|Los_Angeles/);
     expect(snapshots.at(-1)).toContain('in Novato, California, United States');
   });
 

@@ -331,6 +331,30 @@ describe("answerSchema: grounding refinements say the fix", () => {
     expect(messages(withAnswer({ place: "singapore" }), grounded(SEPTEMBER, may))).toEqual([]);
   });
 
+  describe("a place whose name stays on the device", () => {
+    const AT_HOME: Reading = { ...SEPTEMBER, place: { label: "Curitiba, Brazil", staysHere: true } };
+    const IN_MAY: Reading = { ...SEPTEMBER, period: { start: "2019-05-01", end: "2019-05-31", label: "May 2019" } };
+
+    it("is not named to the model when its answer names another one", () => {
+      expect(messages(withAnswer({ place: "Lisbon" }), grounded(AT_HOME))).toEqual(["This reading has no place; set place to null."]);
+      expect(messages(withAnswer({ place: "Lisbon" }), grounded(AT_HOME, IN_MAY))).toEqual(["name the place as the reading does: Vadodara, India; or set place to null"]);
+    });
+
+    it("passes when the answer names it anyway: the person typed it", () => {
+      expect(messages(withAnswer({ place: "Curitiba" }), grounded(AT_HOME))).toEqual([]);
+    });
+
+    it("still stands in the heading the person reads", () => {
+      const spec = chatAnswerSpec(grounded(AT_HOME), { voice: "layman", language: "en" });
+      expect(spec.render(wire({ ...ANSWER, place: null }) as ChatAnswer, true)).toContain("September 2019 in Curitiba, Brazil");
+    });
+  });
+
+  it("a text with the mark of a left-out name is sent back: the person would read a gap", () => {
+    expect(messages(withAnswer({ opening: "Steady work in […] this month." }))).toEqual(['Leave out "[…]": it stands for a name you were not given. Write the sentence without it.']);
+    expect(messages({ kind: "general", markdown: "You live in […].", period: null, place: null, opening: null, dashas: null, moon: null, themes: null, windows: null, advice: null }, () => ({ readings: [] }))).toHaveLength(1);
+  });
+
   it("the wire schema tells the model that null means the reading's place", () => {
     const schema = z.toJSONSchema(answerSchema(grounded()), { target: "draft-7", unrepresentable: "any" }) as { properties: { place: { description?: string } } };
     expect(schema.properties.place.description).toBe("the place as the reading names it, or null for the reading's own place");

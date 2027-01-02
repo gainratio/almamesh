@@ -6,7 +6,9 @@ import {
   type ChatSummaryPlan,
   type LlmEnv,
 } from '@almamesh/llm';
+import { getCurrentPlace, useChatStore, useProfilesStore } from '@almamesh/store';
 import type { ChatSummarizeFn, ChatSummaryGenerationResult } from '../hooks/useChatThread';
+import { savedHomes, textsForAi, toldPlace } from './homePrivacy';
 
 function readChatSummaryLlmEnv(): LlmEnv {
   const env = import.meta.env as unknown as Record<string, string | undefined>;
@@ -40,6 +42,24 @@ function configFingerprint(config: ReturnType<typeof resolvedChatConfig>): strin
   ]);
 }
 
+/** The plan as the AI may read it: nothing in it says where the person lives now (homePrivacy.ts). */
+function planForAi(plan: ChatSummaryPlan): ChatSummaryPlan {
+  const home = getCurrentPlace(useProfilesStore.getState().profiles[plan.profile_id]);
+  const homes = home ? [home.label] : [];
+  const trip = toldPlace(useChatStore.getState().threads[plan.thread_id]?.as_of?.place, homes);
+  const { answer, recalled } = textsForAi([...homes, ...savedHomes(plan.profile_id)], trip?.label);
+  const previous = plan.previous_summary;
+  return {
+    ...plan,
+    messages_to_summarize: plan.messages_to_summarize.map((message) => (message.role === 'assistant' ? { ...message, content: answer(message.content) } : message)),
+    ...(previous ? { previous_summary: {
+      ...previous,
+      items: previous.items.map((item) => ({ ...item, text: recalled(item.text) })),
+      open_questions: previous.open_questions.map(recalled),
+    } } : {}),
+  };
+}
+
 /** Bind one immutable provider snapshot before a summary job is detached. */
 export function prepareProviderChatSummary(): ChatSummarizeFn {
   const config = resolvedChatConfig();
@@ -53,7 +73,7 @@ export function prepareProviderChatSummary(): ChatSummarizeFn {
     }
     return {
       draft: await generateChatSummaryDraft({
-        plan,
+        plan: planForAi(plan),
         config,
         ...(signal === undefined ? {} : { signal }),
       }),

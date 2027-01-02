@@ -876,6 +876,16 @@ describe("rule 11: tool timeouts", () => {
   }, 10_000);
 });
 
+describe("rule 12: the model can be given less of a result than the app keeps", () => {
+  it("every request carries forModel's version; the event keeps the whole result", async () => {
+    const { fetchImpl, requests } = fakeEndpoint([read("c1"), read("c2"), answer("a1")]);
+    const o = options(fetchImpl, { forModel: (result) => ({ ...(result as object), start: null }) });
+    await collect(runToolTurn(o));
+    expect(requests.slice(1).map((request) => toolMessage(request, "c1"))).toEqual(Array(2).fill('{"period":"Venus","start":null}'));
+    expect(o.toolCalls[0]?.result).toEqual({ period: "Venus", start: "2019-09" });
+  });
+});
+
 describe("tool calls written as text (deepseek DSML)", () => {
   const DSML =
     '<｜DSML｜tool_calls> <｜DSML｜invoke name="get_timing"><｜DSML｜parameter name="start">2019-09</｜DSML｜parameter></｜DSML｜invoke></｜DSML｜tool_calls>';

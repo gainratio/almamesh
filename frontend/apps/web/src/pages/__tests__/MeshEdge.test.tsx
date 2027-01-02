@@ -376,8 +376,9 @@ describe('MeshEdgePage', () => {
     expect(sent).toContain('ENGINE RELATIONSHIP CONTEXT');
     expect(sent).not.toContain(ANCHOR.name);
     expect(sent).not.toContain(SPOUSE.name);
-    // Today is the viewer's day and zone, never the anchor's birth zone (Asia/Kolkata in this fixture).
-    expect(sent).toMatch(/NOW: today is \w+ \d{1,2} \w+ \d{4}, America\/Los_Angeles\./);
+    // Contract reversed 2027-01-01: NOW is the viewer's day, without the time zone that tells where they live.
+    expect(sent).toMatch(/NOW: today is \w+ \d{1,2} \w+ \d{4}\./);
+    expect(sent).not.toMatch(/America\/Los_Angeles|Asia\/Kolkata/);
     await waitFor(() =>
       expect(screen.getByTestId('chat-panel').textContent).toContain(
         'relationship timing is grounded',
@@ -490,8 +491,9 @@ describe('MeshEdgePage', () => {
     await waitFor(() => expect(screen.getByTestId('chat-panel').textContent).toContain('Both charts lean on Venus now.'));
     expect(llmMocks.runToolTurn).toHaveBeenCalledTimes(1);
   });
-  // Task 11 (2026-10-14): the anchor's "Where do you live now?" is this today thread's place, by label and zone.
-  it('relationship chat says where the anchor lives now (label and zone, never coordinates)', async () => {
+  // Task 11 (2026-10-14): the anchor's "Where do you live now?" is this today thread's place. Contract
+  // reversed 2027-01-01: its label and zone went to the model; now only that a city is saved.
+  it('relationship chat says that the app knows where the anchor lives now, never the city', async () => {
     writeLlmSettings(openRouterPreset('sk-or-v1-0000-synthetic-test-key', 'test-org/test-model'));
     __setMemoryForTest({
       indexMessage: vi.fn().mockResolvedValue(undefined),
@@ -518,7 +520,7 @@ describe('MeshEdgePage', () => {
 
     await waitFor(() => expect(llmMocks.runToolTurn).toHaveBeenCalledTimes(1));
     const sent = JSON.stringify(llmMocks.runToolTurn.mock.calls[0][0].messages);
-    expect(sent).toContain('THIS THREAD: today, where the user lives now: Novato, California, United States (America/Los_Angeles).');
-    expect(sent).not.toMatch(/38\.10|122\.56/);
+    expect(sent).toContain('THIS THREAD: today, in the city where the user lives now.');
+    expect(sent).not.toMatch(/Novato|California|Los_Angeles|38\.10|122\.56/);
   });
 });

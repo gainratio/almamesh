@@ -1,7 +1,8 @@
 /**
  * A city typed in chat is looked up on this device (the bundled list), and its
  * coordinates go to the engine only: every request body of a real chat turn
- * carries the place's label and zone, never a coordinate or a birth field.
+ * carries the place's label and zone, never a coordinate or a birth field. Of the
+ * city the person lives in now (Settings) it carries nothing at all.
  */
 import type { SiderealChart } from '@almamesh/browser/types';
 import { hydrateLlmSettings, type ProviderConfig } from '@almamesh/llm';
@@ -68,14 +69,16 @@ describe('a chat-typed city never leaves the device, and the birth place never d
   });
 });
 
-// Task 11 (2026-10-14): Settings' "Where do you live now?" is a today thread's place.
-describe('where the user lives now never leaves the device by its coordinates', () => {
+// Task 11 (2026-10-14): Settings' "Where do you live now?" is a today thread's place. Contract
+// reversed 2027-01-01: its label and zone went to the model, although the app said that the city
+// stays on this device. homeCityStaysHere.test.tsx checks every other way it could go out.
+describe('where the user lives now never leaves the device', () => {
   const NOVATO = { label: 'Novato, California, United States', timezone: 'America/Los_Angeles', latitude: 38.1074, longitude: -122.5697 };
-  const NOVATO_COORDINATES = [/38\.10/, /122\.56/, /"latitude"/, /"longitude"/];
+  const ANYTHING_OF_NOVATO = [/novato|california|united states/i, /Los_Angeles/, /38\.10/, /122\.56/];
   beforeEach(() => hydrateLlmSettings(JSON.stringify({ chatContextTokens: 1_000_000 })));
   afterEach(() => hydrateLlmSettings(null));
 
-  it('a today thread reads a day at home (null place and "home"): label and zone to the model, coordinates to the engine only', async () => {
+  it('a today thread reads a day at home (null place and "home"): the model learns only that a city is saved, the engine gets the coordinates', async () => {
     const computeMoonWindow = vi.fn(async (_input: { placeStartUtc: string; event?: { latitude: number; longitude: number } }) => ({ at_place: { at_start: MARK, at_end: MARK }, event: { lagna_sign: 'leo', moon: MARK } }));
     const rows: ChatToolCall[] = [];
     const { fetchImpl, bodies } = stubEndpoint([
@@ -94,10 +97,11 @@ describe('where the user lives now never leaves the device by its coordinates', 
     for await (const snapshot of turn) answer = snapshot;
     expect(rows.map((row) => [row.toolName, row.status])).toEqual([['read_period', 'complete'], ['read_period', 'complete']]);
     for (const row of rows) expect(row.result).toMatchObject({ place: { label: NOVATO.label, timezone: 'America/Los_Angeles' }, place_moon: expect.any(Object) });
-    expect(bodies[0]).toBeDefined();
-    expect(String((bodies[0]?.messages as { content: string }[])[0]?.content)).toContain(`where the user lives now: ${NOVATO.label} (America/Los_Angeles)`);
+    expect(String((bodies[0]?.messages as { content: string }[])[0]?.content)).toContain('THIS THREAD: today, in the city where the user lives now.');
     for (const body of bodies) {
-      for (const pattern of [...NOVATO_COORDINATES, ...COORDINATE_LIKE]) expect(JSON.stringify(body)).not.toMatch(pattern);
+      for (const pattern of COORDINATE_LIKE) expect(JSON.stringify(body)).not.toMatch(pattern);
+      // Only the messages: the tools' descriptions are the same for everybody, and "Novato, CA" is an example in them.
+      for (const pattern of ANYTHING_OF_NOVATO) expect(JSON.stringify(body.messages)).not.toMatch(pattern);
     }
     expect(answer).toContain('Novato');
     // The Moon is read at home's local midnights (Pacific), and the coordinates went to the engine, on the device.

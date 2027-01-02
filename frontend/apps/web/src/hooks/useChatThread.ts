@@ -74,7 +74,7 @@ export interface ChatStreamInput {
   readonly signal: AbortSignal;
 }
 
-/** A tool call as a persisted part: the same args and sanitized result the model got. */
+/** A tool call as a persisted part: its args and the tool's sanitized result. */
 function toolCallPart(record: ChatToolCall): ChatMessagePart {
   const { toolCallId, toolName, args, status, result } = record;
   return { type: 'tool-call', toolCallId, toolName, args, status, ...(result === undefined ? {} : { result }) };

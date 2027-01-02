@@ -135,12 +135,14 @@ function resultStatus(call: ChatToolCallPart): unknown {
   return typeof result === 'object' && result !== null ? (result as { readonly status?: unknown }).status : undefined;
 }
 
+/** The answer moved its chat to a trip, or back to today. */
+export const movedTheChat = (message: ChatMessage): boolean => travelCalls(message).some((call) => resultStatus(call) === 'queued');
+
 export function pendingTravelIn(messages: readonly ChatMessage[]): PendingTravel | undefined {
   const answer = messages.at(-1);
   if (answer?.role !== 'assistant' || answer.error) return undefined;
-  const calls = travelCalls(answer);
-  const last = calls.at(-1);
-  if (last?.status !== 'complete' || resultStatus(last) !== 'needs_place' || calls.some((call) => resultStatus(call) === 'queued')) return undefined;
+  const last = travelCalls(answer).at(-1);
+  if (last?.status !== 'complete' || resultStatus(last) !== 'needs_place' || movedTheChat(answer)) return undefined;
   const { to } = last.args;
   return typeof to === 'string' ? { kind: 'pending_travel', to } : undefined;
 }

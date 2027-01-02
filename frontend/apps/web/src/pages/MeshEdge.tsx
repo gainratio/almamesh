@@ -423,7 +423,7 @@ function MeshEdgeContent({
         retrievedContext: ask.retrievedContext,
         ...(entry.edge ? { meshEdge: sanitizeMeshEdgeForLlm(entry.edge) } : {}),
         ...(ask.asOf ? { asOf: ask.asOf } : {}),
-        // Where the anchor lives now (Settings): this today thread's place, by label and zone.
+        // Where the anchor lives now (Settings): this today thread's place, never told to the AI.
         ...(currentPlace ? { currentPlace } : {}),
         signal: ask.signal,
         labels: chatStatusLabels(t),

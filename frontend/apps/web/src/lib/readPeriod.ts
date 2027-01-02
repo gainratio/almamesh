@@ -9,6 +9,7 @@
  * frames the reading (label and zone); only a single day's Moon is read at
  * the place itself. Coordinates stay on this side: every result carries a
  * label and an IANA zone, never a latitude, a longitude or a birth field.
+ * The model reads it without the city the person lives in now (homePrivacy.ts).
  */
 import type { DayPanchangMark, MoonEnds, MoonMark, MoonWindow } from '@almamesh/browser';
 import type { PeriodReadingContext, SiderealChart, StrengthContext } from '@almamesh/browser/types';

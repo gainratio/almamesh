@@ -4,8 +4,8 @@
  * the active turn's mutable `homePlace` reference so subsequent `read_period`
  * calls in the same turn immediately use the saved city.
  *
- * Privacy contract: ONLY `{ label, timezone }` ever reaches the LLM; latitude
- * and longitude remain strictly on-device.
+ * The result names the city for the saved chat. The model is told only that it
+ * was saved (homePrivacy.ts); the coordinates go to the profile and nowhere else.
  */
 import { defineTool, z, type ToolDef } from '@almamesh/llm/toolLoop';
 import { useProfilesStore, type CurrentPlace } from '@almamesh/store';
@@ -58,7 +58,7 @@ const DESCRIPTION = [
   'Save the city where the user currently lives or is right now on this device.',
   'Call this whenever the user tells you their current city (e.g. "I am in Novato, CA", "I live in London", or answering where they are).',
   'Persists across all threads and reloads, and immediately updates read_period for this turn.',
-  'Returns only { label, timezone }; coordinates never leave this device.',
+  'Returns status "saved". The app keeps the city on this device, so place comes back as null.',
 ].join(' ');
 
 function persistProfileCurrentPlace(profileId: string | undefined, place: DevicePlace): void {

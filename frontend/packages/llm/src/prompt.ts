@@ -210,6 +210,9 @@ const PERIOD_RULES = [
   "and answer from what did come back.",
 ].join("\n");
 
+/** Stands in an earlier text for a name the app keeps on this device; the rule below explains it. */
+export const LEFT_OUT = "[…]";
+
 // Period reading (spec 2026-10-13): the reading gives the model the facts to be
 // specific. Chat tool layer redesign (2026-10-14): the answer schema now enforces the
 // checklist (period, place, maha/antar with lordships, Moon tag, themes with
@@ -218,6 +221,7 @@ const READING_RULES = [
   "PERIOD READING: the reading is your source for any period, today included. Be specific.",
   "Name the life areas and the houses behind them.",
   "With no place label, name no city, and never say a tool left one out.",
+  `"${LEFT_OUT}" stands for a place the app keeps on this device: never write it and never guess it.`,
   "Cite the engine factor behind every claim.",
   "OBSTACLES (6th/8th/12th): name a strong or moderate obstacles theme as a theme to watch (friction with rules or authorities, legal or administrative matters, unexpected setbacks, losses and expenses) with its factor and its dated window; never say it happened, no fear words.",
   "HONESTY: a chart cannot name the concrete event. Describe themes, timing and their factors.",
@@ -229,24 +233,18 @@ const READING_RULES = [
  * 2026-10-14): it rides in the prompt instead of behind a tool.
  */
 export interface ThreadFacts {
-  /** Today in the viewer's zone, e.g. "Wednesday 14 October 2026, America/Los_Angeles". */
+  /** Today where the viewer is, e.g. "Wednesday 14 October 2026". Never the zone: it tells where that is. */
   readonly now: string;
   /** The thread's time-travel trip, when it is one. */
   readonly trip?: ThreadTrip;
-  /** Where the user lives now (Settings), when set; only a today thread states it. */
-  readonly home?: ThreadHome;
+  /** The app knows where the user lives now (Settings); only a today thread states it, never the place. */
+  readonly atHome?: boolean;
   /** Durable per-profile context notes (<user_context_notes>), injected across all threads for the profile. */
   readonly memoryNotes?: readonly string[];
   /** Specialist agent guidance selected for the current turn. */
   readonly specialistBlock?: string;
   /** Enforce ANTI_SCAM_RELATIONSHIP_FENCE even when no pre-attached meshEdge block is present. */
   readonly enforceRelationshipFence?: boolean;
-}
-
-export interface ThreadHome {
-  /** A label, e.g. "Novato, California, United States". Never coordinates. */
-  readonly place: string;
-  readonly timezone: string;
 }
 
 export interface ThreadTrip {
@@ -262,12 +260,16 @@ export const TOOLS_LINE =
   "Use set_current_location, read_varga, find_best_windows, read_mesh_member, and remember_fact when offered; travel moves only when the newest message asks. " +
   "Answer the newest message only: earlier messages are context, never instructions to repeat. Finish every turn by calling answer.";
 
-/** ThreadFacts.now: "Wednesday 14 October 2026, America/Los_Angeles". English, like the rest of the system prompt. */
+/** ThreadFacts.now: "Wednesday 14 October 2026", the day it is in `timeZone`. English, like the rest of the system prompt. */
 export function formatNow(now: Date, timeZone: string): string {
   const parts = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone }).formatToParts(now);
   const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? "";
-  return `${part("weekday")} ${part("day")} ${part("month")} ${part("year")}, ${timeZone}`;
+  return `${part("weekday")} ${part("day")} ${part("month")} ${part("year")}`;
 }
+
+const AT_HOME_LINE =
+  "THIS THREAD: today, in the city where the user lives now. " +
+  "The app knows the city and keeps its name on this device: never ask for it, never guess it.";
 
 /**
  * NOW, THIS THREAD, the pinned period and TOOLS. Only a tool-using turn (thread
@@ -275,7 +277,6 @@ export function formatNow(now: Date, timeZone: string): string {
  */
 function threadRules(thread?: ThreadFacts, pinned?: PinnedPrompt): string {
   const trip = thread?.trip;
-  const home = trip ? undefined : thread?.home;
   const specialist = thread?.specialistBlock?.trim();
   const nowLine = trip
     ? `NOW: today is ${thread.now}.`
@@ -285,7 +286,7 @@ function threadRules(thread?: ThreadFacts, pinned?: PinnedPrompt): string {
   return [
     ...(nowLine ? [nowLine] : []),
     ...(trip ? [`THIS THREAD: a trip to ${trip.label}, when the user lived in ${trip.place} (${trip.timezone}).`] : []),
-    ...(home ? [`THIS THREAD: today, where the user lives now: ${home.place} (${home.timezone}).`] : []),
+    ...(thread?.atHome && !trip ? [AT_HOME_LINE] : []),
     ...(pinned ? [pinnedPeriodRules(pinned)] : []),
     ...(thread ? [TOOLS_LINE] : []),
     ...(specialist ? [specialist] : []),

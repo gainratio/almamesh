@@ -59,7 +59,8 @@ export type ChatToolCallStatus = 'complete' | 'error' | 'skipped';
 
 /**
  * One tool call the assistant made while answering, shown to the user. `result`
- * is the same sanitized JSON value the model received, never a raw engine value.
+ * is the tool's sanitized JSON value, never a raw engine value. The model received
+ * it without the city the person lives in now (apps/web homePrivacy.ts).
  */
 export interface ChatToolCallPart {
   readonly type: 'tool-call';
@@ -69,7 +70,7 @@ export interface ChatToolCallPart {
   readonly toolName: string;
   /** A plain JSON object. */
   readonly args: Readonly<Record<string, unknown>>;
-  /** A JSON value: the sanitized result the model got. */
+  /** A JSON value: the tool's sanitized result. */
   readonly result?: unknown;
   readonly status: ChatToolCallStatus;
 }

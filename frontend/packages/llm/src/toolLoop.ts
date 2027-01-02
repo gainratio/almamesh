@@ -170,6 +170,8 @@ export interface RunToolTurnOptions<A> {
   readonly signal?: AbortSignal;
   readonly fetchImpl?: typeof fetch;
   readonly limits?: ToolLoopLimits;
+  /** What the model may read of a tool's result (default: all of it). `onToolCall` keeps the whole result. */
+  forModel?(result: unknown): unknown;
   /** Stall window: this long with no streamed part (reasoning included) aborts (default REASONING_TIMEOUT_MS). */
   readonly reasoningTimeoutMs?: number;
   onStatus?(e: AgentStatusEvent): void;
@@ -535,6 +537,7 @@ interface ToolRuntime {
   readonly now: Date;
   readonly signal: AbortSignal;
   readonly reads: ReadProgress;
+  readonly forModel: ((result: unknown) => unknown) | undefined;
 }
 
 /** The SDK's providerOptions shape (not exported by name from `ai`). */
@@ -618,12 +621,14 @@ async function executeCounted(def: ToolDef<unknown>, input: unknown, runtime: To
 }
 
 function sdkTool(def: ToolDef<unknown>, runtime: ToolRuntime): Tool {
+  const { forModel } = runtime;
   return tool({
     description: def.description,
     inputSchema: lenientSchema(def.input),
     ...(runtime.strict && def.strict !== false ? { strict: true } : {}),
     // The SDK's own abortSignal for execute IS the turn signal; use it directly.
     execute: (input: unknown) => executeCounted(def, input, runtime),
+    ...(forModel ? { toModelOutput: ({ output }: { output: unknown }) => ({ type: "json" as const, value: forModel(output) as JSONValue }) } : {}),
   });
 }
 
@@ -634,6 +639,7 @@ function toolSet<A>(o: RunToolTurnOptions<A>, signal: AbortSignal, reads: ReadPr
     now: o.now,
     signal,
     reads,
+    forModel: o.forModel?.bind(o),
   };
   const tools: ToolSet = {};
   for (const def of o.tools) tools[def.name] = sdkTool(def, runtime);

@@ -46,6 +46,7 @@ import { viewerTimeZone } from './analysisInstant';
 import { createFindBestWindowsTool, FIND_BEST_WINDOWS_TOOL_NAME } from './bestWindowsTool';
 import { chatContextFor } from './chatContextBudget';
 import { ensureCurrentPlanetaryContext, planetaryReferenceInstantForZone, readHydratedCurrentPeriodChart } from './currentPlanetaryContext';
+import { isHome, resultForAi, savedHomes, textsForAi, toldPlace } from './homePrivacy';
 import { createSetCurrentLocationTool } from './locationTool';
 import { createRememberFactTool } from './memoryTool';
 import { createReadMeshMemberTool, READ_MESH_MEMBER_TOOL_NAME } from './meshChatTool';
@@ -129,8 +130,9 @@ export interface ChatTurnInput {
   readonly asOf?: ChatThreadAsOf;
   /**
    * Where the person lives now (Settings, `getCurrentPlace`): a today thread's place and
-   * read_period's "home". Its label and zone reach the model; its coordinates only the
-   * on-device Moon loader. Absent: a today thread reads at the viewer's zone, with no place.
+   * read_period's "home". It is used on this device only (homePrivacy.ts): the tools read there,
+   * the answer names it for the person, and the model learns only that a city is saved.
+   * Absent: a today thread reads at the viewer's zone, with no place.
    */
   readonly currentPlace?: CurrentPlace;
   readonly signal: AbortSignal;
@@ -352,19 +354,37 @@ interface Framed {
 const PLACE_PROMPT_RE =
   /\b(?:where\s+(?:do\s+you\s+live|are\s+you)|current\s+(?:city|location)|what\s+city\s+are\s+you\s+in|nearest\s+larger\s+city|dónde\s+vives|onde\s+você\s+mora)\b/iu;
 
-function buildTurnExtras(plan: TurnAgentPlan, profile: Profile | undefined, largeWindow: boolean): Partial<ThreadFacts> {
-  const memoryNotes = largeWindow ? getProfileMemoryFacts(profile).map((f) => `[${f.category}] ${f.text}`) : [];
+/** What the model may read of a turn: nothing in it says where the person lives now (homePrivacy.ts). */
+interface ToldTurn {
+  readonly input: ChatTurnInput;
+  readonly pin: ChatThreadAsOf | undefined;
+  readonly memoryNotes: readonly string[];
+}
+
+function toldTurn(input: ChatTurnInput, pin: ChatThreadAsOf | undefined, homes: readonly string[], loc: TurnLocationRef, profile: Profile | undefined): ToldTurn {
+  const place = toldPlace(pin?.place, homes);
+  const texts = textsForAi([...homes, ...savedHomes(loc.profileId)], place?.label);
   return {
-    ...(memoryNotes.length > 0 ? { memoryNotes } : {}),
+    input: {
+      ...input,
+      history: input.history.map((turn) => (turn.role === 'assistant' ? { ...turn, content: texts.answer(turn.content) } : turn)),
+      retrievedContext: input.retrievedContext.map(texts.recalled),
+    },
+    pin: pin && { ...pin, place },
+    memoryNotes: getProfileMemoryFacts(profile).map((fact) => `[${fact.category}] ${texts.recalled(fact.text)}`),
+  };
+}
+
+function buildTurnExtras(plan: TurnAgentPlan, memoryNotes: readonly string[], largeWindow: boolean): Partial<ThreadFacts> {
+  return {
+    ...(largeWindow && memoryNotes.length > 0 ? { memoryNotes } : {}),
     ...(largeWindow && plan.specialistBlock ? { specialistBlock: plan.specialistBlock } : {}),
     ...(plan.enforceRelationshipFence ? { enforceRelationshipFence: true } : {}),
   };
 }
 
 function planTurnFor(
-  input: ChatTurnInput,
-  pin: ChatThreadAsOf | undefined,
-  profile: Profile | undefined,
+  { input, pin, memoryNotes }: ToldTurn,
   profileId: string | undefined,
   largeWindow: boolean,
 ): { readonly plan: TurnAgentPlan; readonly extras: Partial<ThreadFacts> } {
@@ -376,25 +396,18 @@ function planTurnFor(
     hasMeshMembers: listMembersOf(store.profiles).length > 0, isRectified,
     lastAssistantAskedPlace: !input.pendingTravel && PLACE_PROMPT_RE.test(lastAssistant),
   });
-  return { plan, extras: buildTurnExtras(plan, profile, largeWindow) };
+  return { plan, extras: buildTurnExtras(plan, memoryNotes, largeWindow) };
 }
 
 /** The prompt's frame: a trip reads its natal chart at its own period; a today thread as of the chart. */
-function frameOf(
-  input: ChatTurnInput,
-  pin: ChatThreadAsOf | undefined,
-  now: Date,
-  profile: Profile | undefined,
-  profileId: string | undefined,
-  largeWindow: boolean,
-): Framed {
+function frameOf(told: ToldTurn, now: Date, profileId: string | undefined, largeWindow: boolean): Framed {
+  const { input, pin } = told;
   const zone = (input.seams?.viewerZone ?? viewerTimeZone)();
   const facts = input.promptChart ?? input.chart;
   const today = formatNow(now, zone);
-  const { plan, extras } = planTurnFor(input, pin, profile, profileId, largeWindow);
+  const { plan, extras } = planTurnFor(told, profileId, largeWindow);
   if (!pin) {
-    const home = input.currentPlace ? { home: { place: input.currentPlace.label, timezone: input.currentPlace.timezone } } : {};
-    return { chart: facts, asOf: input.chartAsOf, thread: { now: today, ...home, ...extras }, plan };
+    return { chart: facts, asOf: input.chartAsOf, thread: { now: today, atHome: input.currentPlace !== undefined, ...extras }, plan };
   }
   const period = { start: pin.start, end: pin.end };
   const trip = pin.place ? { trip: { label: formatPinLabel(pin, input.language), place: pin.place.label, timezone: pin.place.timezone } } : {};
@@ -483,19 +496,23 @@ export async function* runChatTurn(input: ChatTurnInput): AsyncGenerator<string>
   const { contextTokens, promptBudget, telemetry } = await chatContextFor(input.config, input.signal, input.seams?.fetchImpl);
   const { profileId, profile } = resolveProfileTarget(input.profileKey);
   let turnHomePlace: DevicePlace | undefined = input.currentPlace;
+  /** Every home of this turn: a city that the person names in it joins. */
+  const homes = input.currentPlace ? [input.currentPlace.label] : [];
   const loc: TurnLocationRef = {
     profileId,
     getHomePlace: () => turnHomePlace,
     setHomePlace: (place) => {
       turnHomePlace = place;
+      homes.push(place.label);
       persistResolvedPlace(profileId, place);
     },
   };
   // An old trip with no place reads the birth place (tripContext.ts).
   const pin = input.asOf ? tripPin(input.asOf, input.birth) : undefined;
-  const frame = frameOf(input, pin, now, profile, profileId, promptBudget.includeRawPredictive);
+  const told = toldTurn(input, pin, homes, loc, profile);
+  const frame = frameOf(told, now, profileId, promptBudget.includeRawPredictive);
   const messages = buildChatMessages(
-    sanitizeChartForLlm(frame.chart, frame.asOf), input.question, input.mode, input.history, input.retrievedContext,
+    sanitizeChartForLlm(frame.chart, frame.asOf), input.question, input.mode, told.input.history, told.input.retrievedContext,
     input.interpretationText, input.language, input.meshEdge, input.rectification, promptBudget, frame.pinned, frame.thread,
   );
   const readings: GroundingReading[] = [];
@@ -508,7 +525,10 @@ export async function* runChatTurn(input: ChatTurnInput): AsyncGenerator<string>
   });
   const onToolCall = (event: ToolCallEvent) => {
     telemetry.onToolCall(event);
-    if (event.toolName === READ_PERIOD_TOOL_NAME && event.status === 'complete' && isReadPeriodReading(event.result)) readings.push(readPeriodGrounding(event.result, input.language));
+    if (event.toolName === READ_PERIOD_TOOL_NAME && event.status === 'complete' && isReadPeriodReading(event.result)) {
+      const reading = readPeriodGrounding(event.result, input.language);
+      readings.push({ ...reading, place: { ...reading.place, staysHere: isHome(reading.place.label, homes) } });
+    }
     if (event.status === 'complete' && COMPOUND_READ_TOOLS.has(event.toolName)) hasCompoundReads = true;
     if (event.status === 'retried' || event.toolName === ANSWER_TOOL_NAME) return;
     const args = (event.args ?? {}) as Readonly<Record<string, unknown>>;
@@ -529,6 +549,7 @@ export async function* runChatTurn(input: ChatTurnInput): AsyncGenerator<string>
     tools: turnTools({ ...input, ...(onTravel ? { onTravel } : {}) }, pin, status.starts, loc, recommended),
     answer: withoutFalseMoveClaim(chatAnswerSpec(answerGrounding, { voice: input.mode, language: input.language }), () => moved),
     limits: turnLimits,
+    forModel: (result) => resultForAi(result, homes),
     readFirst: pin !== undefined,
     now,
     signal: input.signal,

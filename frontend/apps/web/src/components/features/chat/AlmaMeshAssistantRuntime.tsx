@@ -45,7 +45,7 @@ export function convertChatMessage(
 
 type RuntimePart = Exclude<ThreadMessageLike['content'], string>[number];
 
-/** A persisted part as assistant-ui sees it: the same args and result the model got. */
+/** A persisted part as assistant-ui sees it: the call's args and the tool's sanitized result. */
 function toRuntimePart(part: ChatMessagePart): RuntimePart {
   if (part.type === 'text') return { type: 'text', text: part.text };
   return {

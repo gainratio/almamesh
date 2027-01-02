@@ -25,7 +25,8 @@ import { birthPlaceOf } from './tripPlacePrefill';
  * know where the trip is), including a trip at the birth place, which the sheet
  * prefills. An old trip with no place reads the birth place the same way. What
  * never reaches a request: coordinates, the birth date or time, and any marker
- * saying a place is the birth place (only the local card says so).
+ * saying a place is the birth place (only the local card says so). A trip to the
+ * city the person lives in now sends no place at all (homePrivacy.ts).
  */
 export const UNKNOWN_PLACE_LABEL = 'unknown place';
 

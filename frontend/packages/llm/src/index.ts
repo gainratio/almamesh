@@ -141,12 +141,13 @@ export {
   buildInterpretationMessages,
   buildChatMessages,
   formatNow,
+  LEFT_OUT,
   serializeInterpretationForChat,
   INTERP_TOKEN_BUDGET,
   CLOUD_CHAT_BUDGET,
   TOOLS_LINE,
 } from "./prompt";
-export type { ViewMode, ChatRectificationContext, ChatPromptBudget, ThreadFacts, ThreadHome, ThreadTrip } from "./prompt";
+export type { ViewMode, ChatRectificationContext, ChatPromptBudget, ThreadFacts, ThreadTrip } from "./prompt";
 
 export {
   ALL_SPECIALISTS,

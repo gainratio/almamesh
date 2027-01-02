@@ -75,6 +75,12 @@ const STATE_ABBREVIATIONS: Readonly<Record<string, Readonly<Record<string, strin
   },
 };
 
+/** "California" -> "ca": the postal abbreviation of a state by its name alone. */
+export function stateAbbreviation(state: string): string | undefined {
+  const name = foldPlaceText(state);
+  return Object.values(STATE_ABBREVIATIONS).map((states) => states[name]).find(Boolean);
+}
+
 /** Where a place is: what a qualifier ("CA", "California", "USA") is checked against. */
 export interface PlaceWhere {
   readonly state?: string;

@@ -144,6 +144,16 @@ describe("under budget pressure older results go compact", () => {
     expect(parsed(toolMessage(requests[2], "r1"))).toEqual({ compacted: true, period: { label: "period 2019-01" }, maha: ["venus"] });
   });
 
+  it("the compact form is made from what the model may read (forModel), never from the whole result", async () => {
+    const compactRead = readTool({ chars: 5_000, compact: (result) => ({ period: (result as { period: unknown }).period }) });
+    const { requests } = await run([read("r1", "2019-01"), read("r2", "2019-02"), answer("a1")], {
+      messages: [{ role: "system", content: system }, { role: "user", content: QUESTION }],
+      tools: [compactRead],
+      forModel: (result) => ({ ...(result as object), period: { label: null } }),
+    });
+    expect(parsed(toolMessage(requests[2], "r1"))).toEqual({ compacted: true, period: { label: null } });
+  });
+
   it("six large results in one round still fit: all but the newest go compact", async () => {
     const lookup = defineTool<Record<string, never>>({
       name: "lookup",
