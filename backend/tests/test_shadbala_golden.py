@@ -1,8 +1,8 @@
 """Golden-fixture determinism gate for the Phase-3 strength engine.
 
 Pins the full ``StrengthContext`` (Ashtakavarga + Shadbala) for a small set of
-charts incl. the founder. A drift here means either a real engine change (update
-the fixture deliberately) or a regression. Regenerate with
+charts. A drift here means either a real engine change (update the fixture
+deliberately) or a regression. Regenerate with
 ``tests/fixtures/regen_strength_golden.py``.
 """
 
@@ -62,7 +62,7 @@ def test_should_match_golden_strength_for_every_case(golden: dict[str, object]) 
 
 
 def test_should_have_at_least_three_golden_cases(golden: dict[str, object]) -> None:
-    # Then the fixture covers the founder + two more charts
+    # Then the fixture covers three charts or more
     assert len(golden["cases"]) >= 3  # type: ignore[arg-type]
 
 

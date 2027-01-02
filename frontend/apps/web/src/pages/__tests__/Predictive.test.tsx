@@ -19,7 +19,7 @@ import {
   TRANSIT_CTX,
   VARGA_CTX_FULL,
 } from '../../test/predictiveFixtures';
-import { FOUNDER_DASHAS } from '../../test/dashaFixtures';
+import { SAMPLE_DASHAS } from '../../test/dashaFixtures';
 import { predictiveReferenceInstant } from '../../lib/predictive';
 import { viewerTimeZone } from '../../lib/analysisInstant';
 
@@ -40,7 +40,7 @@ function storedChart(): StoredChart {
       },
     },
     // The natal payload the Periods tab reads — present without any compute.
-    sidereal_chart: { dashas: FOUNDER_DASHAS } as SiderealChart,
+    sidereal_chart: { dashas: SAMPLE_DASHAS } as SiderealChart,
   } as StoredChart;
 }
 

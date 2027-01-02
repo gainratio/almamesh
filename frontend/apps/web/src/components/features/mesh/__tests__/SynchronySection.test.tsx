@@ -16,7 +16,7 @@ import { SynchronySection } from '../SynchronySection';
 import type { VimshottariDasha } from '@almamesh/browser/types';
 import { PeriodsPanel } from '../../predictive/PeriodsPanel';
 import { MESH_EDGE_SPOUSE } from '../../../../test/meshFixtures';
-import { FOUNDER_DASHAS_NO_DEPTH } from '../../../../test/dashaFixtures';
+import { SAMPLE_DASHAS_NO_DEPTH } from '../../../../test/dashaFixtures';
 
 /** The fixture's interior cut: an antar start instant, 20:52 on Jan 07 in Los Angeles. */
 const CUT = '2027-01-08T04:52:00Z';
@@ -60,7 +60,7 @@ describe('SynchronySection in a timezone west of UTC (America/Los_Angeles)', () 
 
   it('puts an antar boundary on the same day as the Periods panel', () => {
     const dashas = {
-      ...FOUNDER_DASHAS_NO_DEPTH,
+      ...SAMPLE_DASHAS_NO_DEPTH,
       maha_dasha_sequence: [
         { lord: 'venus', start_date: CUT, end_date: '2047-01-08T04:52:00Z', duration_years: 20 },
       ],

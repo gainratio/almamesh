@@ -13,7 +13,7 @@ import { useLanguageStore } from '@almamesh/store';
 import '../../../../i18n/config';
 import { ReportDasha } from '../ReportDasha';
 import { PeriodsPanel } from '../../predictive/PeriodsPanel';
-import { FOUNDER_DASHAS, FOUNDER_DASHAS_NO_DEPTH } from '../../../../test/dashaFixtures';
+import { SAMPLE_DASHAS, SAMPLE_DASHAS_NO_DEPTH } from '../../../../test/dashaFixtures';
 
 describe('ReportDasha', () => {
   beforeEach(() => {
@@ -21,7 +21,7 @@ describe('ReportDasha', () => {
   });
 
   it('keeps the classic section: current legs, convention note, 9-row mahā table', () => {
-    render(<ReportDasha dashas={FOUNDER_DASHAS} />);
+    render(<ReportDasha dashas={SAMPLE_DASHAS} />);
     expect(screen.getByTestId('report-dasha-current')).toBeTruthy();
     expect(screen.getByTestId('report-dasha-convention').textContent).toContain('Gregorian year');
     const mahaTable = screen.getByTestId('report-dasha-maha-table');
@@ -34,7 +34,7 @@ describe('ReportDasha', () => {
   });
 
   it('prints the antar-daśās of EVERY mahā — one 9-row table per mahā, in order', () => {
-    render(<ReportDasha dashas={FOUNDER_DASHAS} />);
+    render(<ReportDasha dashas={SAMPLE_DASHAS} />);
     const tables = screen.getAllByTestId('report-dasha-antars');
     expect(tables).toHaveLength(9); // all nine mahās expand
     for (const table of tables) {
@@ -46,7 +46,7 @@ describe('ReportDasha', () => {
   });
 
   it('highlights the running antar ONLY inside the running mahā', () => {
-    render(<ReportDasha dashas={FOUNDER_DASHAS} />);
+    render(<ReportDasha dashas={SAMPLE_DASHAS} />);
     const tables = screen.getAllByTestId('report-dasha-antars');
     const runningRows = tables.flatMap((table) =>
       within(table)
@@ -58,7 +58,7 @@ describe('ReportDasha', () => {
   });
 
   it('adds the pratyantar-daśās of the RUNNING antar (9 rows, running PD highlighted)', () => {
-    render(<ReportDasha dashas={FOUNDER_DASHAS} />);
+    render(<ReportDasha dashas={SAMPLE_DASHAS} />);
     expect(screen.getByText('Pratyantar-daśās of the Venus Antar-daśā')).toBeTruthy();
     const table = screen.getByTestId('report-dasha-pratyantars');
     const rows = within(table).getAllByRole('row');
@@ -71,7 +71,7 @@ describe('ReportDasha', () => {
   });
 
   it('renders the classic section unchanged (no sub-tables, no crash) on older payloads', () => {
-    render(<ReportDasha dashas={FOUNDER_DASHAS_NO_DEPTH} />);
+    render(<ReportDasha dashas={SAMPLE_DASHAS_NO_DEPTH} />);
     expect(screen.getByTestId('report-dasha-maha-table')).toBeTruthy();
     expect(screen.queryByTestId('report-dasha-antars')).toBeNull();
     expect(screen.queryByTestId('report-dasha-pratyantars')).toBeNull();
@@ -86,7 +86,7 @@ describe('ReportDasha', () => {
   // parts and formats at local noon, so the day is stable in ANY host zone.
   // -------------------------------------------------------------------------
   it('renders dasha boundary dates as written — never rolled back a day west of GMT', () => {
-    render(<ReportDasha dashas={FOUNDER_DASHAS} />);
+    render(<ReportDasha dashas={SAMPLE_DASHAS} />);
     // The running Saturn mahā starts 2017-01-09 (see test/dashaFixtures.ts);
     // en locale renders MM/DD/YYYY via the tz-safe local-noon formatter.
     const current = screen.getByTestId('report-dasha-current');
@@ -113,7 +113,7 @@ describe('ReportDasha', () => {
 
     // 00:30 UTC on Jan 13 is the evening of Jan 12 in Los Angeles.
     const dashas = {
-      ...FOUNDER_DASHAS_NO_DEPTH,
+      ...SAMPLE_DASHAS_NO_DEPTH,
       maha_dasha_sequence: [
         {
           lord: 'mercury',
@@ -125,7 +125,7 @@ describe('ReportDasha', () => {
       current_maha: null,
       current_antar: null,
       current_pratyantar: null,
-    } as typeof FOUNDER_DASHAS_NO_DEPTH;
+    } as typeof SAMPLE_DASHAS_NO_DEPTH;
 
     it('prints an ISO instant boundary on the same day the Periods panel shows', () => {
       render(<PeriodsPanel dashas={dashas} />);

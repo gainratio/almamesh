@@ -108,9 +108,9 @@ describe("present-day periods need no routing rule", () => {
   });
 });
 
-// 2026-10-14 (obstacles domain): Harish's 2019 was a new job and legal trouble. The engine now
-// reads the 6th/8th/12th as an obstacles theme; the model may name it by its classical meaning,
-// as a theme to watch with its factor and confidence, never as an event and never with fear.
+// 2026-10-14 (obstacles domain): the engine now reads the 6th/8th/12th as an obstacles theme;
+// the model may name it by its classical meaning, as a theme to watch with its factor and
+// confidence, never as an event and never with fear.
 describe("the obstacles theme", () => {
   const PINNED = { start: "2019-05-01", end: "2019-05-31", relative: "past", granularity: "month", label: "May 2019", place: { label: "Singapore", timezone: "Asia/Singapore" } } as const;
   const trip = (mode: "layman" | "expert") =>
