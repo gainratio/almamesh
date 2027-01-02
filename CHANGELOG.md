@@ -71,8 +71,8 @@ All notable changes to AlmaMesh are documented here. Format follows
 ### Fixed
 - **Spanish and Portuguese words print correctly in PDFs.** "año" came out as
   "ano", and "à" as "a".
-- **Hindi lines in PDFs no longer lose their last letter** when a word in them
-  ends in "ों", as in "महीनों".
+- **Fewer Hindi lines in PDFs lose their last letter.** Words that end in "ों",
+  such as "महीनों", no longer cause it. Some other words still do.
 - The footer text in PDFs no longer touches the line above it.
 - **Historical chat and today's outlook use their own dates.** A historical
   thread no longer substitutes current dasha markers for the selected period,
