@@ -125,7 +125,7 @@ function seedReadyToGenerate(): void {
       name: 'Asha',
       birthDate: { day: '15', month: '1', year: '1990' },
       birthTime: '12:00',
-      timeConfidence: 'exact',
+      timeConfidence: 'approximate',
       city: 'Pune',
       state: '',
       country: 'India',
@@ -184,7 +184,7 @@ describe('Onboarding — the chart is durable before the user leaves', () => {
     // chart-less dashboard, so nothing may navigate or clear the draft yet.
     expect(navigateSpy).not.toHaveBeenCalled();
     expect(useOnboardingStore.getState().data.name).toBe('Asha');
-    expect(screen.getByText(/computing your chart/i)).toBeTruthy();
+    expect(screen.getByText(/your chart is being calculated/i)).toBeTruthy();
 
     compute.resolve(fakeSiderealChart);
     await waitFor(() => expect(persisted.calls).toBeGreaterThan(0));
@@ -295,7 +295,7 @@ describe('Onboarding — the chart is durable before the user leaves', () => {
       name: '',
       birthDate: { day: '15', month: '1', year: '1990' },
       birthTime: '12:00',
-      timeConfidence: 'exact' as const,
+      timeConfidence: 'approximate' as const,
       city: 'Pune',
       state: '',
       country: 'India',

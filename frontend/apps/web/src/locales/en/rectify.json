@@ -20,7 +20,7 @@
   },
   "entry": {
     "title": "Your Life Events",
-    "subtitle": "Optional, and there's no minimum — add as many or as few as you like. Each dated event helps the engine pin down your birth time, and a more specific date helps more.",
+    "subtitle": "Add as many or as few as you like. Every event with a date helps, and an exact date helps more than a year.",
     "add": "Add Event",
     "date_label": "Date",
     "category_label": "Category",
@@ -112,13 +112,14 @@
     "start": "Start the analysis"
   },
   "wizard": {
-    "title": "Refine Your Birth Time"
+    "title": "Check your birth time"
   },
   "intro": {
-    "heading": "Narrow your rising sign",
-    "body": "If your birth time is uncertain, life events can help narrow the window. The engine will test whether your recorded time — or a nearby candidate — better fits the pattern of events you enter.",
-    "honesty": "This is a hypothesis engine, not a verdict machine. A recorded birth certificate always wins. What you get is a ranked shortlist and an honest confidence label.",
-    "start": "Add life events"
+    "heading": "Not sure of your birth time?",
+    "noon_note": "We used 12 noon, because you don't know your birth time. Your rising sign and houses may be wrong until you do.",
+    "body": "Add a few dates you remember, like a wedding or a move. AlmaMesh checks which birth times fit them best.",
+    "honesty": "You get a short list of times that fit, not proof. If you have a birth certificate, trust that instead.",
+    "start": "Add dates I remember"
   },
   "fit": {
     "heading": "Analysing your events…",
@@ -161,7 +162,7 @@
   },
   "chat": {
     "opening": "Hi! I'll ask you about one life event at a time — a marriage, a move, a career change. Start with any event you remember well, and tell me roughly when it happened.",
-    "gated_note": "AI chat needs an AI model — connect one in AI settings. You can still add events manually below.",
+    "gated_note": "To chat with an AI here, first connect one in AI settings. You can still add events yourself below.",
     "input_placeholder": "Share an event…",
     "input_label": "Your message",
     "send": "Send",

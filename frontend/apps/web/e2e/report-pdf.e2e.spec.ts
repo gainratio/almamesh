@@ -696,8 +696,10 @@ async function driveRealOnboarding(page: Page, consoleErrors: readonly string[])
   await cityResult.click();
   await advanceStep(page, () => page.getByTestId('birth-time-input'));
 
-  // Step 4 — birth time (MUI TimePicker -> 06:44 AM).
+  // Step 4 — birth time (MUI TimePicker -> 06:44 AM), not quite exact: only
+  // then does onboarding ask for life events.
   await fillTimePicker(page, 'birth-time-input');
+  await page.getByTestId('confidence-option-approximate').click();
   await advanceStep(page, () => page.getByTestId('life-events-input'));
 
   // Step 5 — turn a real free-form narrative into two typed rows with the
@@ -720,7 +722,7 @@ async function driveRealOnboarding(page: Page, consoleErrors: readonly string[])
       document.body.innerText.includes('CHART_GEN_001'),
     { timeout: 180_000 },
   );
-  // A fresh chart with no AI stops at the onboarding AI step; take "Not now".
+  // A fresh chart with no AI stops at the onboarding AI step; take "See my chart".
   if (new URL(page.url()).pathname === '/onboarding/ai') {
     await passOnboardingAiStep(page, { timeout: 30_000 });
   }

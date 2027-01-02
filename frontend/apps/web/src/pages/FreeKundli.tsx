@@ -1,8 +1,28 @@
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { LandingFooter, LandingNav } from '../components/features/landing';
-import { FaqJsonLd } from '../components/seo/FaqJsonLd';
+import { FaqJsonLd, type FaqItem } from '../components/seo/FaqJsonLd';
 import { RelatedTools } from '../components/seo/RelatedTools';
+import { WhyInTheBrowser } from '../components/seo/WhyInTheBrowser';
+
+/** Shown on the page and handed to search engines, from one list so the two cannot disagree. */
+const FAQ: readonly FaqItem[] = [
+  {
+    question: 'Is the kundli calculator free?',
+    answer:
+      'Yes. AlmaMesh is free and open source, with no account and no payment. The chart is computed in your browser.',
+  },
+  {
+    question: 'Do you store my birth details?',
+    answer:
+      'No. They are saved in your own browser. Your birth date, birth time and chart stay on your device unless you turn on the optional AI. The place name you type goes to Open-Meteo, a free place-search service, together with the language of the page.',
+  },
+  {
+    question: 'Can I use it offline?',
+    answer:
+      'Yes, after the first load. Offline, the app looks up your birthplace in its own list of cities. Online, the place search uses Open-Meteo, and the AI, if you turn it on, uses the service you choose.',
+  },
+];
 
 /** Crawlable intent page; the app itself remains client-side. */
 export default function FreeKundli(): ReactElement {
@@ -15,7 +35,7 @@ export default function FreeKundli(): ReactElement {
         <p className="mt-5 text-lg text-text-secondary">
           Generate a 100% free Vedic kundli (Janam Kundali / Janma Kundli) from your birth date, time, and place.
           AlmaMesh computes the authentic sidereal chart — Lagna, Chandra Rashi, Grahas, 27 Nakshatras, Vimshottari Dasha, and Navamsa (D9) — directly on
-          your own device. Free forever: no login, no phone number, no upload, no server.
+          your own device. Free forever, with no login and no phone number.
         </p>
         <p className="mt-4 flex flex-wrap gap-4 text-sm">
           <a href="/hi/free-kundli/" lang="hi" className="text-accent-gold-bright underline">हिन्दी में पढ़ें (मुफ़्त जन्म कुंडली)</a>
@@ -40,12 +60,7 @@ export default function FreeKundli(): ReactElement {
           <li><strong>Divisional (Varga) charts:</strong> Rashi (D1), Navamsa (D9), Dashamsha (D10), and standard Parashari varga charts.</li>
           <li><strong>Plain-language Jyotish reading:</strong> strengths, yogas, and tensions explained clearly, without fatalism or paid-remedy upsells.</li>
         </ul>
-        <h2 className="mt-10 text-2xl font-semibold">Why compute it in the browser?</h2>
-        <p className="mt-4 text-text-secondary">
-          Birth details are sensitive. AlmaMesh does not send them to a server, does not require
-          an account, and keeps working offline after the first load. The engine is open source,
-          so the calculation can be inspected rather than trusted on faith.
-        </p>
+        <WhyInTheBrowser />
         <Link
           className="mt-10 inline-flex rounded-full bg-accent-gold px-6 py-3 font-semibold text-background-primary transition-colors hover:bg-accent-gold-bright"
           to="/onboarding"
@@ -58,31 +73,16 @@ export default function FreeKundli(): ReactElement {
         <section className="mt-10">
           <h2 className="text-2xl font-semibold">Frequently asked questions</h2>
           <dl className="mt-4 space-y-4 text-text-secondary">
-            <div><dt className="font-medium text-text-primary">Is the kundli calculator free?</dt><dd>Yes. AlmaMesh is free and open source, with no account and no payment. The chart is computed in your browser.</dd></div>
-            <div><dt className="font-medium text-text-primary">Do you store my birth details?</dt><dd>No. Birth date, time, and place are used locally to compute the chart. They are not uploaded to a server.</dd></div>
-            <div><dt className="font-medium text-text-primary">Can I use it offline?</dt><dd>Yes. After the first load, the app and engine can work offline. The optional AI interpretation is the only network feature.</dd></div>
+            {FAQ.map(({ question, answer }) => (
+              <div key={question}>
+                <dt className="font-medium text-text-primary">{question}</dt>
+                <dd>{answer}</dd>
+              </div>
+            ))}
           </dl>
         </section>
 
-        <FaqJsonLd
-          items={[
-            {
-              question: 'Is the kundli calculator free?',
-              answer:
-                'Yes. AlmaMesh is free and open source, with no account and no payment. The chart is computed in your browser.',
-            },
-            {
-              question: 'Do you store my birth details?',
-              answer:
-                'No. Birth date, time, and place are used locally to compute the chart. They are not uploaded to a server.',
-            },
-            {
-              question: 'Can I use it offline?',
-              answer:
-                'Yes. After the first load, the app and engine can work offline. The optional AI interpretation is the only network feature.',
-            },
-          ]}
-        />
+        <FaqJsonLd items={FAQ} />
         <RelatedTools />
       </main>
       <LandingFooter />

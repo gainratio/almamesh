@@ -327,33 +327,7 @@ export function LocationSearch({
             {value && (
                 <div className="mt-3 p-3 bg-accent-gold/10 border border-accent-gold/30 rounded-lg">
                     <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-text-primary font-medium">{value.displayName}</p>
-                            {value.lat !== 0 && value.lon !== 0 && (
-                                <p className="text-text-muted text-sm mt-1">
-                                    <span className="inline-flex items-center gap-1">
-                                        <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                                            />
-                                            <path
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                                strokeWidth={2}
-                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                                            />
-                                        </svg>
-                                        {formatCoords(value.lat, value.lon)}
-                                        {value.timezone && (
-                                            <span className="ml-2">· {value.timezone}</span>
-                                        )}
-                                    </span>
-                                </p>
-                            )}
-                        </div>
+                        <p className="text-text-primary font-medium">{value.displayName}</p>
                         <svg className="h-5 w-5 text-accent-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
@@ -387,11 +361,6 @@ export function LocationSearch({
                             </p>
                         </button>
                     ))}
-                    <div className="px-4 py-2 bg-background-tertiary border-t border-ui-border">
-                        <p className="text-text-muted text-xs text-center">
-                            {t('location.offline_hint')}
-                        </p>
-                    </div>
                 </div>
             )}
 
@@ -404,6 +373,8 @@ export function LocationSearch({
                     <p className="text-text-muted text-center text-sm">{t('location.no_results')}</p>
                 </div>
             )}
+
+            <p className="mt-2 text-xs text-text-muted">{t('location.offline_hint')}</p>
 
             {derivedStorage === 'memory' && (
                 <p role="status" className="mt-2 text-xs text-text-muted" data-testid="city-lookup-memory-notice">

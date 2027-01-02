@@ -2,9 +2,9 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
 /**
- * The engine you can trust — Skyfield + DE421, sub-arcsecond external validation,
- * deterministic byte-identical compute, and the load-bearing honesty line: the
- * engine is the source of truth, the AI narrates and never invents.
+ * How the calculations are checked — the one place on the page for engineering
+ * proof: where the planet positions come from, what they are compared with, and
+ * how the readings did against chance.
  */
 export function TrustSection(): ReactElement {
   const { t } = useTranslation('landing');
@@ -17,7 +17,7 @@ export function TrustSection(): ReactElement {
     >
       <div className="mx-auto w-full max-w-5xl px-5 md:px-8">
         <div className="mb-12 max-w-2xl">
-          <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">07 — The engine</p>
+          <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">08</p>
           <h2
             id="trust-title"
             className="font-display text-3xl font-light leading-tight text-text-primary sm:text-4xl"

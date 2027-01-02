@@ -85,7 +85,20 @@
   },
   "chart": {
     "north_aria": "उत्तर भारतीय जन्म कुंडली",
-    "south_aria": "दक्षिण भारतीय राशि कुंडली"
+    "south_aria": "दक्षिण भारतीय राशि कुंडली",
+    "letters": {
+      "lagna": "ल",
+      "sun": "सू",
+      "moon": "चं",
+      "mars": "मं",
+      "mercury": "बु",
+      "jupiter": "गु",
+      "venus": "शु",
+      "saturn": "श",
+      "rahu": "रा",
+      "ketu": "के",
+      "retrograde": "व"
+    }
   },
   "varga": {
     "d9_title": "D9 · नवांश",

@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { expect, type Browser, type CDPSession, type Page } from '@playwright/test';
 
 import { waitForLifeAtlasAsOf } from './lifeAtlas.helpers';
+import { enterBirthDate, skipLifeEventsIfAsked } from './live/liveJourney';
 import type { TimeTravelMemoryPhase } from './memoryBudget';
-import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 const MiB = 1024 * 1024;
@@ -75,7 +75,7 @@ export async function onboardForTimeTravelMemory(page: Page): Promise<void> {
   await page.goto('/onboarding');
   await page.getByTestId('name-input').fill('Time Travel Memory');
   await page.getByTestId('next-button').click();
-  await fillBirthDate(page, '1988-08-08');
+  await enterBirthDate(page);
   await page.getByTestId('next-button').click();
   await page.getByTestId('location-search-input').fill('Bengaluru');
   await page.getByRole('option').first().click({ timeout: 120_000 });
@@ -83,7 +83,7 @@ export async function onboardForTimeTravelMemory(page: Page): Promise<void> {
   await typeSections(page, 'birth-time-input', '0644', 'a');
   await page.getByTestId('confidence-option-exact').click();
   await page.getByTestId('next-button').click();
-  await page.getByTestId('skip-life-events-button').click();
+  await skipLifeEventsIfAsked(page);
   await waitForMemoryDashboard(page);
   await page.getByTestId('chart-visualization').first().waitFor({ state: 'attached', timeout: 300_000 });
   await expect(page.getByTestId('dashboard-time-travel-button')).toBeEnabled();

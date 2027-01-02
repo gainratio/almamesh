@@ -74,11 +74,11 @@ describe('LandingNav', () => {
   });
 
   describe('adaptive CTA', () => {
-    it('routes a first-time visitor to /onboarding with the generate label', () => {
+    it('routes a first-time visitor to /onboarding with the first-chart label', () => {
       renderNav();
       const cta = screen.getByTestId('landing-nav-cta');
       expect(cta.getAttribute('href')).toBe('/onboarding');
-      expect(cta.textContent).toContain('Generate my chart');
+      expect(cta.textContent).toBe('Make my chart');
     });
 
     it('routes a returning visitor straight to /dashboard with the returning label', () => {

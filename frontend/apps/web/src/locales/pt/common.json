@@ -4,7 +4,8 @@
   },
   "app_name": "AlmaMesh",
   "accessibility": {
-    "reduced_motion": "Movimento reduzido"
+    "reduced_motion": "Movimento reduzido",
+    "planet_view": "Imagem 3D dos planetas deste mapa. Períodos planetários (dashas), do mais longo ao mais curto: {{periods}}."
   },
   "profiles": {
     "add_person": "Adicionar pessoa",
@@ -33,8 +34,10 @@
     "close": "Fechar",
     "back": "Voltar",
     "continue": "Continuar",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "see_chart": "Ver meu mapa"
   },
+  "sign_note": "Seus signos aqui podem não bater com o horóscopo de uma revista. A astrologia da Índia mede o céu a partir das estrelas, então muitos signos saem um antes: Peixes vira Aquário, por exemplo.",
   "nav": {
     "dashboard": "Painel",
     "astrologer_view": "Vista do astrólogo",
@@ -48,8 +51,8 @@
   },
   "loading": "Carregando",
   "storage_blocked": {
-    "title": "O AlmaMesh não funciona até este navegador permitir que ele salve dados",
-    "body": "O AlmaMesh precisa de permissão para armazenar dados neste dispositivo para que o SQLite possa salvar seu mapa. Até você permitir, o AlmaMesh (incluindo Importar e Exportar) não funciona.",
+    "title": "Seu navegador não deixa o AlmaMesh salvar nada",
+    "body": "O AlmaMesh guarda seu mapa neste dispositivo, por isso precisa de permissão para salvar dados aqui. Até você permitir, não dá para fazer um mapa nem abrir um backup.",
     "reassure": "Permitir isso só deixa o AlmaMesh guardar seus dados aqui, neste dispositivo.",
     "steps_title": "Como permitir no {{browser}}",
     "no_settings_link": "Uma página da web não consegue abrir as configurações do seu navegador, então esta parte é com você. Leva cerca de um minuto.",
@@ -105,23 +108,23 @@
     "allow": "Permitir armazenamento",
     "check_again": "Verificar de novo",
     "checking": "Verificando…",
-    "still_blocked": "Ainda bloqueado. O navegador continua recusando armazenamento para este site. Siga os passos acima e toque em Verificar de novo."
+    "still_blocked": "Seu navegador continua bloqueando. Siga os passos acima e toque em Verificar de novo."
   },
   "engine_other_tab": {
     "title": "O AlmaMesh está aberto em outra aba",
-    "body": "Só uma aba do AlmaMesh pode usar o motor de mapas por vez. Feche a outra aba do AlmaMesh e toque em Tentar novamente.",
+    "body": "O AlmaMesh só consegue fazer mapas em uma aba por vez. Feche a outra aba do AlmaMesh e toque em Tentar novamente.",
     "retry": "Tentar novamente"
   },
   "storage_unavailable": {
-    "title": "O AlmaMesh não consegue acessar seu banco de dados no dispositivo",
-    "body": "O AlmaMesh não conseguiu abrir ou ler o banco de dados local necessário para carregar e salvar seus dados.",
-    "fix": "Recarregue esta página para tentar novamente. Se o problema continuar, verifique se você está usando um navegador atualizado em uma janela normal (não privada)."
+    "title": "O AlmaMesh não consegue abrir seus dados salvos",
+    "body": "O AlmaMesh salva tudo neste dispositivo, e agora não conseguiu abrir esses dados.",
+    "fix": "Recarregue esta página para tentar novamente. Se não resolver, use um navegador atualizado em uma janela normal, não em uma janela anônima."
   },
   "storage_in_memory": {
     "title": "Este navegador não está salvando seus dados.",
-    "body": "Aqui ele recusa o armazenamento no dispositivo (por exemplo, numa janela privada), então o AlmaMesh roda na memória: tudo o que você adicionar desaparece ao fechar ou recarregar esta aba.",
+    "body": "Isso costuma acontecer em uma janela privada. Você pode fazer um mapa, mas tudo o que adicionar desaparece ao fechar ou recarregar esta aba.",
     "export": "Exporte um backup para guardá-lo.",
-    "engine": "O motor de mapas também não fica guardado, então recomeçar exige conexão com a internet."
+    "engine": "O programa que calcula o mapa também não fica salvo, então você precisa de internet toda vez que começar."
   },
   "error_boundary": {
     "title": "Algo deu errado",
@@ -131,7 +134,7 @@
     "details": "Detalhes do erro (apenas desenvolvimento)",
     "warning_aria": "aviso",
     "reset_app_data": "Redefinir dados do app",
-    "reset_hint": "Ainda travado após uma atualização? Isto limpa os dados em cache e recarrega uma cópia nova. Seus mapas salvos podem ser apagados.",
+    "reset_hint": "Ainda travado? Isto apaga tudo o que o AlmaMesh salvou neste navegador, inclusive seus mapas, e começa do zero.",
     "update_title": "Atualizando para a versão mais recente",
     "update_body": "Uma nova versão do AlmaMesh está disponível. Recarregando agora — seus mapas salvos permanecem neste dispositivo.",
     "update_reload": "Recarregar agora"
@@ -158,7 +161,7 @@
   "location": {
     "search_placeholder": "Procure uma cidade...",
     "no_results": "Nenhuma cidade encontrada",
-    "offline_hint": "O nome da cidade e metadados normais da solicitação HTTPS são enviados · também funciona offline",
+    "offline_hint": "Com internet, o que você digita aqui vai para o Open-Meteo, um serviço gratuito de busca de lugares, que também pode ver seu endereço IP. Sem internet, o AlmaMesh usa a própria lista de cidades.",
     "memory_notice": "Este navegador não permite que o AlmaMesh guarde a lista de cidades offline neste dispositivo, então ela fica na memória apenas durante esta visita.",
     "search_aria": "Procurar uma cidade",
     "clear_aria": "Limpar busca de localização",
@@ -202,8 +205,8 @@
     "hindi": "हिन्दी"
   },
   "engine_rollback": {
-    "warning": "Este servidor ofereceu uma versão do motor mais antiga do que a que você já tem. Isso pode significar que alguém está adulterando-a. Apague somente se você confia neste site e na sua rede.",
-    "confirm_prompt": "Ao apagar, este dispositivo perde a proteção contra a versão antiga. Apagar mesmo assim?",
+    "warning": "Este site ofereceu uma versão do programa mais antiga do que a que você já tem. Isso pode significar que alguém está adulterando o programa. Apague a versão que você já tem somente se confiar neste site e na sua rede.",
+    "confirm_prompt": "Se você apagar, este dispositivo não poderá mais recusar a versão antiga. Apagar mesmo assim?",
     "confirm": "Sim, apagar",
     "cancel": "Cancelar"
   },

@@ -10,32 +10,27 @@ describe('WhatYouCanDoSection', () => {
     useLanguageStore.setState({ language: 'en' });
   });
 
-  it('renders the section title', () => {
+  it('gives an unsure birth time its own card, and says it can be checked', () => {
     render(<WhatYouCanDoSection />);
-    expect(screen.getByRole('heading', { name: 'What you can do' })).toBeTruthy();
+    const card = screen.getByTestId('features-rectify').textContent;
+    expect(card).toMatch(/not sure of your birth time/i);
+    expect(card).toMatch(/birth times fit/i);
+    expect(card).toMatch(/rectification/i);
   });
 
-  it('renders the rectification as a prominent featured card', () => {
+  it('lists four things you can do', () => {
     render(<WhatYouCanDoSection />);
-    const card = screen.getByTestId('features-rectify');
-    expect(card.textContent).toContain('The honesty point');
-    expect(card.textContent).toContain('Rectify your birth time');
-    expect(card.textContent).toContain('an honest chart needs an honest time');
+    expect(screen.getByRole('list').querySelectorAll('li')).toHaveLength(4);
   });
 
-  it('renders the four capability items from i18n', () => {
+  it('says the AI explains the chart and does not calculate it', () => {
     render(<WhatYouCanDoSection />);
-    expect(screen.getByText('Cast your chart')).toBeTruthy();
-    expect(screen.getByText('Bring your own AI')).toBeTruthy();
-    expect(screen.getByText('Chat with your chart')).toBeTruthy();
-    expect(screen.getByText('See your timing')).toBeTruthy();
-    // The four capabilities are a list of one <li> per item.
-    const items = screen.getByRole('list').querySelectorAll('li');
-    expect(items.length).toBe(4);
+    expect(screen.getByText(/The AI explains the chart .* does not calculate/i)).toBeTruthy();
   });
 
-  it('keeps the "narrates, never invents" honesty framing', () => {
+  it('says AI is off at first, and that the AI service may charge', () => {
     render(<WhatYouCanDoSection />);
-    expect(screen.getByText(/narrates the engine's output, never invents it/)).toBeTruthy();
+    const body = screen.getByText(/AI is off until you turn it on/i).textContent;
+    expect(body).toMatch(/AI service may charge/i);
   });
 });

@@ -79,9 +79,6 @@ async function driveOnboardingToGenerate(page) {
   await page.getByTestId('confidence-option-exact').click()
   await page.waitForSelector('[data-testid="next-button"]:not([disabled])', { timeout: 10_000 })
   await page.getByTestId('next-button').click()
-
-  await page.waitForSelector('[data-testid="skip-life-events-button"]', { timeout: 15_000 })
-  await page.getByTestId('skip-life-events-button').click()
 }
 
 async function main() {

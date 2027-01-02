@@ -50,7 +50,7 @@ export function HeroForceField(): ReactElement {
     <div
       aria-hidden="true"
       data-testid="hero-forcefield"
-      className="pointer-events-none absolute inset-0 flex items-center justify-center [mask-image:radial-gradient(circle_at_50%_42%,#000_0%,#000_45%,transparent_78%)]"
+      className="pointer-events-none absolute inset-0 flex items-center justify-center md:items-start [mask-image:radial-gradient(circle_at_50%_42%,#000_0%,#000_45%,transparent_78%)]"
     >
       {/* No WebGL (or only a software rasterizer): keep the landing page and
           drop only the backdrop. */}
