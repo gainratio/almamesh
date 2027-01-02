@@ -59,7 +59,7 @@ export interface EvidenceAnnotationParams {
   readonly observations: readonly EvidenceObservationPrompt[];
   /** Every citable factor id in this chart — the ONLY ids the model may cite. */
   readonly factorIds: readonly string[];
-  /** Optional canonical YYYY-MM-DD boundary dates per factor/observation id. */
+  /** The first and last day of each period, by factor id. Checks the reply on the device; never sent. */
   readonly factorBoundaryDays?: Readonly<Record<string, readonly string[]>>;
   readonly config: ProviderConfig;
   readonly language?: string;
@@ -125,9 +125,8 @@ const NO_PARAPHRASE_BLOCK = [
   "  attention on something they have already read. Begin where the numbers stop:",
   "  what this pattern highlights in everyday life, what habits or trade-offs it",
   "  asks for, and one practical way to work with it.",
-  "  Never repeat or reformat period start/end dates already printed above; if a",
-  "  boundary date is ever named, it must match that observation's YYYY-MM-DD date",
-  "  verbatim (never shifted by a day or converted to another timezone).",
+  "  The reader also sees the exact first and last day of each period. Never name a",
+  "  calendar day, and never repeat a period's dates.",
   '  WRONG (a restatement): "Venus is debilitated in Virgo and combust the Sun."',
   '  RIGHT (crystal-clear everyday meaning): "Close relationships ask for patience',
   "  and plain speaking here. Offer warmth early instead of waiting until every",
@@ -341,7 +340,6 @@ function isObjectWithStringId(entry: unknown): entry is IdentifiableReading {
 interface DateMismatchIssue {
   readonly observationId: string;
   readonly wrongDays: readonly string[];
-  readonly allowedDays: readonly string[];
 }
 
 function parentDashaIds(id: string): readonly string[] {
@@ -354,29 +352,6 @@ function parentDashaIds(id: string): readonly string[] {
     return maha ? [`dasha:maha:${maha}`] : [];
   }
   return [];
-}
-
-function buildAllowedDaysByObservation(
-  observations: readonly EvidenceObservationPrompt[],
-  factorBoundaryDays?: Readonly<Record<string, readonly string[]>>,
-): {
-  readonly observationIds: ReadonlySet<string>;
-  readonly daysById: ReadonlyMap<string, ReadonlySet<string>>;
-} {
-  const daysById = new Map<string, Set<string>>();
-  for (const [id, days] of Object.entries(factorBoundaryDays ?? {})) {
-    daysById.set(id, new Set(days));
-  }
-  const observationIds = new Set<string>();
-  for (const obs of observations) {
-    observationIds.add(obs.id);
-    const bucket = daysById.get(obs.id) ?? new Set<string>();
-    for (const day of extractExplicitCalendarDays(`${obs.statement} ${obs.evidence}`)) {
-      bucket.add(day);
-    }
-    daysById.set(obs.id, bucket);
-  }
-  return { observationIds, daysById };
 }
 
 function rowDateMismatch(
@@ -397,9 +372,7 @@ function rowDateMismatch(
     for (const day of daysById.get(refId) ?? []) allowed.add(day);
   }
   const wrongDays = explicitDays.filter((day) => !allowed.has(day));
-  return wrongDays.length > 0
-    ? { observationId: entry.observation_id, wrongDays, allowedDays: [...allowed] }
-    : null;
+  return wrongDays.length > 0 ? { observationId: entry.observation_id, wrongDays } : null;
 }
 
 function annotationDateMismatches(
@@ -416,15 +389,10 @@ function annotationDateMismatches(
 }
 
 function dateMismatchCorrection(mismatches: readonly DateMismatchIssue[]): string {
-  const details = mismatches
-    .map(
-      (m) =>
-        `${m.observationId} stated ${m.wrongDays.join(", ")} (canonical boundaries: ${m.allowedDays.join(", ") || "none"})`,
-    )
-    .join("; ");
+  const details = mismatches.map((m) => `${m.observationId} stated ${m.wrongDays.join(", ")}`).join("; ");
   return (
-    `Your last reply stated calendar date(s) that disagree with the computed observation boundaries (${details}). ` +
-    "Remove repeated calendar dates or use ONLY the exact YYYY-MM-DD boundary dates printed in each observation's evidence line."
+    `Your last reply stated calendar date(s) that disagree with the computed ones (${details}). ` +
+    "Remove every calendar date: the reader already sees the exact ones."
   );
 }
 
@@ -606,9 +574,9 @@ export async function requestEvidenceAnnotations(
     first = parsePayload(raw);
   }
 
-  const { observationIds, daysById } = buildAllowedDaysByObservation(
-    params.observations,
-    params.factorBoundaryDays,
+  const observationIds = new Set(params.observations.map((observation) => observation.id));
+  const daysById = new Map(
+    Object.entries(params.factorBoundaryDays ?? {}).map(([id, days]) => [id, new Set(days)]),
   );
   const issues = annotationReflectionIssues(first);
   const dateMismatches = annotationDateMismatches(first, observationIds, daysById);

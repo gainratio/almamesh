@@ -345,12 +345,12 @@ function wholeDaysBetween(from: Date, to: Date): number {
 }
 
 /**
- * `duration_years`, except on a row that starts at birth: there it is the exact
- * birth balance, which with the row's end month gives away the birth month. It
- * is withheld, not rounded: a rounded balance still narrows the month.
+ * `duration_years`, except on a row that starts in the birth month: with the row's
+ * end month it gives that month away. It is withheld, not rounded: a rounded length
+ * still narrows the month.
  */
 function lengthOf(period: DashaPeriod, birthStart: string | undefined): { readonly duration_years?: number } {
-  return period.start_date === birthStart ? {} : { duration_years: period.duration_years };
+  return dashaBoundaryMonth(period.start_date, birthStart) === BIRTH_BOUNDARY ? {} : { duration_years: period.duration_years };
 }
 
 /** A dated sequence row reduced to month precision (the LLM-bound granularity). */
@@ -469,7 +469,8 @@ function monthNumber(date: string): number {
   return year * MONTHS_PER_YEAR + month;
 }
 
-const BIRTH_BOUNDARY = "birth";
+/** What the AI reads instead of the birth month. */
+export const BIRTH_BOUNDARY = "birth";
 
 /**
  * A dasha boundary at month precision, or "birth" when it falls in the birth

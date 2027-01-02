@@ -77,6 +77,12 @@ All notable changes to AlmaMesh are documented here. Format follows
   network code yet.
 
 ### Fixed
+- **Your birth date no longer goes out with the notes in your report.** From
+  2 August 2026 on, if you used AI and were still in the planet period you were
+  born in (it can last until you are about 20), the request for those notes told
+  the AI service the day you were born, and until 25 November 2026 the time too.
+  Now it names only months, and for a period that runs since your birth it gives
+  no start.
 - **The birth date is asked as day, month and year, and the month is a word.** The old
   box put the month first in every language. Someone in India, Spain or Brazil who
   typed 10/03/1972 for 10 March got a chart for 3 October, and nothing on the page

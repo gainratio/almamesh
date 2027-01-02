@@ -21,6 +21,8 @@
  */
 
 import {
+  BIRTH_BOUNDARY,
+  dashaBoundaryMonth,
   requestEvidenceAnnotations,
   sanitizeChartForLlm,
   type AnalysisInstant,
@@ -35,7 +37,6 @@ import { aiErrorRegistry } from '../lib/errors';
 import {
   buildDashaBoundaryDays,
   buildObservations,
-  formatDashaBoundaryDay,
   type ChartFactor,
   type Observation,
 } from '../lib/evidence';
@@ -58,7 +59,7 @@ export interface EvidenceAnnotationRequest {
   readonly language: string;
   /** The reading's abort signal, so cancelling the reading cancels this too. */
   readonly signal: AbortSignal;
-  /** Optional explicit IANA timezone (defaults via `formatDashaBoundaryDay` to `viewerTimeZone()`). */
+  /** The zone of the days that the reply is checked against; the viewer's own by default. */
   readonly timeZone?: string;
 }
 
@@ -106,8 +107,20 @@ function statementOf(factor: ChartFactor): string {
   }
 }
 
-/** The computed values behind a factor — the numbers, verbatim from the engine. */
-function evidenceOf(factor: ChartFactor, timeZone?: string): string {
+type DashaFactor = Extract<ChartFactor, { kind: 'dasha' }>;
+
+/**
+ * A period by its months. One that began at birth has no start and no length: the length
+ * is what was left of the period then, so with the end it gives the birth month away.
+ */
+function periodOf(factor: DashaFactor, birthStart: string | undefined): string {
+  const start = dashaBoundaryMonth(factor.startIso, birthStart);
+  const end = dashaBoundaryMonth(factor.endIso, birthStart);
+  return start === BIRTH_BOUNDARY ? `since birth, until ${end}` : `${start} to ${end}, ${num(factor.durationYears)} years`;
+}
+
+/** The computed values behind a factor, from the engine. Dates go by month, and never the birth month. */
+function evidenceOf(factor: ChartFactor, birthStart: string | undefined): string {
   switch (factor.kind) {
     case 'lagna':
       return `${num(factor.signDegrees)}deg ${factor.sign}${cuspEvidence(factor.cuspDistanceDeg, factor.adjacentSign)}`;
@@ -124,7 +137,7 @@ function evidenceOf(factor: ChartFactor, timeZone?: string): string {
     case 'rulership':
       return `houses ruled ${factor.housesRuled.join(', ')}, yogakaraka=${factor.yogakaraka}`;
     case 'dasha':
-      return `${formatDashaBoundaryDay(factor.startIso, timeZone)} to ${formatDashaBoundaryDay(factor.endIso, timeZone)}, ${num(factor.durationYears)} years, convention=${factor.convention}`;
+      return `${periodOf(factor, birthStart)}, convention=${factor.convention}`;
     case 'yoga':
       return `grade=${factor.grade}, category=${factor.category}, houses ${listOr(factor.housesInvolved)}, planets ${listOr(factor.planetsInvolved)}${activationEvidence(factor.dashaActivation)}`;
     case 'yogaStrength':
@@ -169,14 +182,14 @@ function activationEvidence(activation: YogaDashaActivation | null | undefined):
 }
 
 /** One observation as prompt input: its own numbers, then its support's. */
-function promptFor(observation: Observation, timeZone?: string): EvidenceObservationPrompt {
+function promptFor(observation: Observation, birthStart: string | undefined): EvidenceObservationPrompt {
   const support = observation.supporting
     .slice(1)
-    .map((factor) => `${factor.id} (${statementOf(factor)}: ${evidenceOf(factor, timeZone)})`);
+    .map((factor) => `${factor.id} (${statementOf(factor)}: ${evidenceOf(factor, birthStart)})`);
   return {
     id: observation.id,
     statement: statementOf(observation.primary),
-    evidence: [evidenceOf(observation.primary, timeZone), ...support].join(' | '),
+    evidence: [evidenceOf(observation.primary, birthStart), ...support].join(' | '),
   };
 }
 
@@ -197,8 +210,9 @@ export function buildObservationPrompts(
   for (const [id, days] of boundaryMap.entries()) {
     factorBoundaryDays[id] = [...days];
   }
+  const birthStart = chart.dashas?.maha_dasha_sequence[0]?.start_date;
   return {
-    observations: ledger.observations.map((obs) => promptFor(obs, timeZone)),
+    observations: ledger.observations.map((obs) => promptFor(obs, birthStart)),
     factorIds: [...ledger.factorIds],
     factorBoundaryDays,
   };

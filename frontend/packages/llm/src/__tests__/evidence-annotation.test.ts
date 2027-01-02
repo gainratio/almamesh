@@ -159,13 +159,13 @@ describe("requestEvidenceAnnotations", () => {
     ]);
   });
 
-  it("retries once and heals a dasha annotation whose stated date disagrees with canonical YYYY-MM-DD boundaries", async () => {
+  it("asks once for a note with a wrong day again, and does not tell the AI the right one", async () => {
     const dashaObs: readonly EvidenceObservationPrompt[] = [
       ...OBSERVATIONS,
       {
         id: "dasha:pratyantar:saturn/venus/ketu",
         statement: "pratyantar dasha of ketu (running)",
-        evidence: "2026-11-24 to 2027-01-30, 0.18 years, convention=julian_365_25",
+        evidence: "2026-11 to 2027-01, 0.18 years, convention=julian_365_25",
       },
     ];
     const first = JSON.stringify({
@@ -186,14 +186,13 @@ describe("requestEvidenceAnnotations", () => {
       readings: [
         {
           observation_id: "dasha:pratyantar:saturn/venus/ketu",
-          interpretation:
-            "The Ketu pratyantar dasha (November 24, 2026 to January 30, 2027) narrows attention to selective work.",
+          interpretation: "The Ketu pratyantar dasha narrows attention to selective work.",
         },
       ],
       general_guidance: [],
     });
     const fetchImpl = vi
-      .fn<() => Promise<Response>>()
+      .fn<typeof fetch>()
       .mockResolvedValueOnce(jsonResponse(first))
       .mockResolvedValueOnce(jsonResponse(retried));
 
@@ -201,11 +200,15 @@ describe("requestEvidenceAnnotations", () => {
       chart: CHART,
       observations: dashaObs,
       factorIds: [...FACTOR_IDS, "dasha:pratyantar:saturn/venus/ketu"],
+      factorBoundaryDays: { "dasha:pratyantar:saturn/venus/ketu": ["2026-11-24", "2027-01-30"] },
       config: LOCAL_CONFIG,
-      fetchImpl: fetchImpl as unknown as typeof fetch,
+      fetchImpl,
     });
 
     expect(fetchImpl).toHaveBeenCalledTimes(2);
+    const correction = (JSON.parse(String(fetchImpl.mock.calls[1]?.[1]?.body)) as { messages: { content: string }[] }).messages.at(-1)?.content;
+    expect(correction).toContain("dasha:pratyantar:saturn/venus/ketu stated 2027-01-31");
+    expect(correction).not.toMatch(/2026-11-24|2027-01-30/);
     expect(payload).toEqual({
       readings: [
         {
@@ -214,8 +217,7 @@ describe("requestEvidenceAnnotations", () => {
         },
         {
           observation_id: "dasha:pratyantar:saturn/venus/ketu",
-          interpretation:
-            "The Ketu pratyantar dasha (November 24, 2026 to January 30, 2027) narrows attention to selective work.",
+          interpretation: "The Ketu pratyantar dasha narrows attention to selective work.",
         },
       ],
       general_guidance: [],
