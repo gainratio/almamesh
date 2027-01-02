@@ -114,6 +114,16 @@ All notable changes to AlmaMesh are documented here. Format follows
   Pyodide failed to load is now a typed `PyodidePackageLoadError` naming it,
   not a later `No module named 'micropip'`. The exit gate now holds the service
   worker until the engine is ready, so every run tests this worst case.
+- **The public pages open even when your browser blocks storage.** A visitor who
+  blocks cookies used to get only a screen about browser settings, or a blank page
+  in Firefox, and never saw what AlmaMesh is. The landing page, the calculator
+  pages and the legal pages now open as usual. That screen appears when the visitor
+  starts a chart. After you allow storage, one press of "Check again" is enough: it
+  loads the page again when the browser needs that.
+- **The setup form never takes the place of a saved chart.** Someone who already had
+  a chart could still open the form, for example from a calculator page. Finishing
+  it put a new chart in the place of theirs without asking. They now get their own
+  chart instead.
 
 ### Changed
 - **Deploys wait on the lanes that represent real users.** almamesh.com now

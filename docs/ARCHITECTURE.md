@@ -168,11 +168,20 @@ data in SQLite on OPFS. When a browser refuses OPFS but allows site storage
 (Safari Private Browsing, older iOS, some WebViews), the same SQLite database
 runs in memory for that tab, the engine's bundle cache does too, and a notice
 says plainly that nothing is kept after the tab closes or reloads, with a link
-to export a backup. It never falls back to IndexedDB or localStorage. When the
-browser blocks site storage entirely (Safari "Block all cookies") or the OPFS
-probe never answers, AlmaMesh shows a storage block screen with the steps for
-that browser, an "Allow storage" button (`navigator.storage.persist()`), and
-"Check again", which re-probes OPFS and continues into the app without a reload.
+to export a backup. It never falls back to IndexedDB or localStorage.
+
+When the browser blocks site storage entirely (Safari "Block all cookies") or the
+OPFS probe never answers, the public pages still open: the landing page, the
+calculator pages and the legal pages work without storage. Any page that needs a
+chart shows a storage block screen instead, with the steps for that browser, an
+"Allow storage" button (`navigator.storage.persist()`), and "Check again". That
+probes OPFS once more. If OPFS still refuses, it loads the page again, because
+Chromium applies a changed setting only to a newly loaded page.
+
+When storage is allowed but the saved database cannot be opened, the public pages
+open too, and the landing page says so and offers "Refresh Page". In both cases
+the landing page cannot know who has a chart and greets everyone as new. So
+`/onboarding` opens the saved chart of anyone who has one, never the setup form.
 
 The key portability path is deliberately browser-independent: Chrome exports
 one encrypted `.almamesh` file, the user transfers it to an iPhone, and iOS

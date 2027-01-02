@@ -7,9 +7,9 @@
  * it and 404s when you reload it or open a shared link. /onboarding/ai and
  * /life/obstacles shipped that way.
  *
- * The route list here is DERIVED from the router source (App.tsx, parsed with
- * the TypeScript compiler), never hand-copied, so a new <Route> without a
- * rewrite fails this file. The same goes for the service worker's offline
+ * The route list here is DERIVED from the router source (App.tsx and
+ * publicRoutes.tsx, parsed with the TypeScript compiler), never hand-copied, so
+ * a new <Route> without a rewrite fails this file. The same goes for the service worker's offline
  * fallback allowlist.
  */
 import { readFileSync } from 'node:fs';
@@ -23,7 +23,7 @@ import { PUBLIC_ROUTE_PATHS } from './routeHead';
 import { SPA_FALLBACK_ALLOWLIST } from './spaRoutes';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const appSource = readFileSync(path.resolve(here, '../App.tsx'), 'utf-8');
+const ROUTER_FILES = ['App.tsx', 'publicRoutes.tsx'];
 const redirects = readFileSync(path.resolve(here, '../../public/_redirects'), 'utf-8');
 
 function routePathAttr(node: ts.JsxOpeningLikeElement): string | null {
@@ -41,9 +41,10 @@ function joinRoute(parent: string, child: string): string {
   return `${parent.replace(/\/$/, '')}/${child}`;
 }
 
-/** Every `<Route path>` in App.tsx, nested paths resolved against their parent. */
-function routerPaths(source: string): string[] {
-  const file = ts.createSourceFile('App.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+/** Every `<Route path>` in one router file, nested paths resolved against their parent. */
+function routerPaths(fileName: string): string[] {
+  const source = readFileSync(path.resolve(here, '..', fileName), 'utf-8');
+  const file = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const found: string[] = [];
   const visit = (node: ts.Node, parent: string): void => {
     if (ts.isJsxSelfClosingElement(node)) {
@@ -86,7 +87,7 @@ function rewriteSources(text: string): RegExp[] {
     });
 }
 
-const clientRoutes = routerPaths(appSource).filter((route) => route !== '*' && !route.endsWith('/*'));
+const clientRoutes = ROUTER_FILES.flatMap(routerPaths).filter((route) => route !== '*' && !route.endsWith('/*'));
 const shellUrls = clientRoutes.filter((route) => !PUBLIC_ROUTE_PATHS.includes(route)).flatMap(samplesFor);
 const rules = rewriteSources(redirects);
 

@@ -11,6 +11,7 @@ import {
   reloadForUpdate,
   installChunkErrorRecovery,
 } from '../swSelfHeal';
+import { refusedStorage } from '../../test/refusedStorage';
 
 const HEAL_KEY = 'almamesh:sw-precache-heal';
 const RESTORE_RELOAD_KEY = 'almamesh:restore-reload';
@@ -352,6 +353,42 @@ describe('recoverSeveredServiceWorkerChannel', () => {
     const { reload } = stubEnv({ cacheNames: [], cachesThrows: true });
     stubShellFetch('rejects');
     await expect(recoverSeveredServiceWorkerChannel()).resolves.toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+  });
+});
+
+// With storage blocked nothing remembers the first reload, so a fault that
+// stays would reload the page for ever. The visible card has a button instead.
+describe('automatic recovery does not reload when the browser refuses storage', () => {
+  it('the stranded-worker heal neither unregisters nor reloads', async () => {
+    const { unregister, reload } = stubEnv({ cacheNames: [...IMMUTABLE, ...RUNTIME] });
+    vi.stubGlobal('sessionStorage', refusedStorage);
+    await healStrandedServiceWorker();
+    expect(unregister).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('the severed-channel recovery does not reload', async () => {
+    const { reload } = stubEnv({
+      cacheNames: [...IMMUTABLE, ...RUNTIME, PRECACHE],
+      precacheEntries: ['https://almamesh.com/?__WB_REVISION__=abc'],
+    });
+    vi.stubGlobal('sessionStorage', refusedStorage);
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Load failed')));
+    await expect(recoverSeveredServiceWorkerChannel()).resolves.toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('a chunk that failed to load is left to the error screen', async () => {
+    const { reload } = stubEnv({ cacheNames: [...IMMUTABLE, PRECACHE] });
+    vi.stubGlobal('sessionStorage', refusedStorage);
+    const target = new EventTarget();
+    installChunkErrorRecovery(target as unknown as Window);
+    const evt = new Event('vite:preloadError', { cancelable: true });
+    (evt as unknown as { payload: unknown }).payload = new Error('Failed to fetch dynamically imported module');
+    target.dispatchEvent(evt);
+    await flush();
+    expect(evt.defaultPrevented).toBe(false);
     expect(reload).not.toHaveBeenCalled();
   });
 });
