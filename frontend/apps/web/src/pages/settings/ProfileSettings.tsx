@@ -21,6 +21,7 @@ import {
   useRectificationRecordsStore,
 } from '@almamesh/store';
 import { TIME_CONFIDENCE, type TimeConfidence } from '@almamesh/constants';
+import { BirthDatePicker } from '../../components/BirthDatePicker';
 import { LocationSearch } from '../../components/shared/LocationSearch';
 import { LocalTimeCheck } from '../../components/shared/LocalTimeCheck';
 import { type BirthDetails, birthDetailsFromBirthData } from './birthDetailsFromBirthData';
@@ -39,6 +40,7 @@ import { useChartEngine } from '../../providers/AlmaMeshRuntimeProvider';
 import { resolveReadyEngine } from '../../lib/resolveReadyEngine';
 import { useLagnaPreview } from '../../hooks/useLagnaPreview';
 import { readLocalPrimaryChart } from '../../lib/localChartRead';
+import { formatLocalDate, parseLocalDate } from '../../lib/dates';
 import { formatDegree } from '../../lib/reportData';
 import { rectificationDeltaFromClocks } from '../../lib/rectification';
 import { cuspInfo } from '../../lib/lagnaCusp';
@@ -554,11 +556,9 @@ export default function ProfileSettings() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="block text-sm font-medium text-text-primary mb-2">{t('settings:profile.birth_date_label')}</label>
-            <input
-              type="date"
-              value={currentDetails.birth_date}
-              onChange={(e) => handleFieldChange('birth_date', e.target.value)}
-              className="w-full px-4 py-2.5 bg-background-tertiary border border-ui-border rounded-lg text-text-primary focus:ring-2 focus:ring-accent-gold/50 outline-none"
+            <BirthDatePicker
+              value={currentDetails.birth_date ? parseLocalDate(currentDetails.birth_date) : null}
+              onChange={(date) => date && handleFieldChange('birth_date', formatLocalDate(date))}
             />
           </div>
           <div>

@@ -26,10 +26,11 @@
  * clear propagates null. The real-browser race remains covered by the
  * Playwright probe against a preview build (scratchpad probe-date.mjs).
  */
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { useEffect, useState } from 'react';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useLanguageStore, type Language } from '@almamesh/store';
 
 import { BirthDatePicker } from '../BirthDatePicker';
 
@@ -279,5 +280,67 @@ describe('BirthDatePicker — draft buffer contract', () => {
     expect(final.getFullYear()).toBe(1990);
     expect(final.getMonth()).toBe(0);
     expect(final.getDate()).toBe(15);
+  });
+});
+
+/** Typing 10/03/1972 for 10 March in India, Spain or Brazil used to give 3 October. */
+describe('BirthDatePicker — reads the date the way this person writes it', () => {
+  afterEach(() => {
+    useLanguageStore.setState({ language: 'en' });
+    vi.restoreAllMocks();
+  });
+
+  async function typeDate(language: Language, browser: string, typed: string): Promise<Date | null> {
+    useLanguageStore.setState({ language });
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue(browser);
+    let committed: Date | null = null;
+    render(<Harness onCommit={(d) => (committed = d)} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('group'));
+    await user.keyboard(typed);
+    return committed;
+  }
+
+  const inWords = (): string => screen.getByTestId('birth-date-in-words').textContent ?? '';
+
+  it.each([
+    ['hi', 'en-US', '10/03/1972', /^10 मार्च,? 1972$/],
+    ['es', 'en-US', '10/03/1972', /^10 de marzo de 1972$/],
+    ['pt', 'en-US', '10/03/1972', /^10 de março de 1972$/],
+    ['en', 'en-IN', '10/03/1972', /^10 March 1972$/],
+    ['en', 'hi-IN', '10/03/1972', /^10 March 1972$/],
+    ['en', 'en-US', '03/10/1972', /^March 10, 1972$/],
+  ] as const)('app in %s, browser in %s: %s is 10 March 1972', async (language, browser, typed, words) => {
+    expect(await typeDate(language, browser, typed)).toEqual(new Date(1972, 2, 10));
+    expect(hiddenValue()).toBe(typed);
+    expect(inWords()).toMatch(words);
+  });
+
+  it('5 November typed day first in Hindi is not taken for 11 May', async () => {
+    expect(await typeDate('hi', 'en-US', '05111990')).toEqual(new Date(1990, 10, 5));
+  });
+
+  it('says nothing in words until the date is complete and could be a birth date', async () => {
+    await typeDate('en', 'en-IN', '1003');
+    expect(inWords()).toBe('');
+    await userEvent.setup().keyboard('2999');
+    expect(hiddenValue()).toBe('10/03/2999');
+    expect(inWords()).toBe('');
+  });
+
+  it('names the months in the app language inside the calendar too', async () => {
+    useLanguageStore.setState({ language: 'pt' });
+    render(<BirthDatePicker value={new Date(1972, 2, 10)} onChange={() => undefined} />);
+    await userEvent.setup().click(screen.getByRole('button'));
+    expect(screen.getByRole('dialog').textContent).toContain('março 1972');
+  });
+
+  it('turns the date round when the app language changes while the box is open', async () => {
+    await typeDate('en', 'en-US', '03101972');
+    act(() => {
+      useLanguageStore.setState({ language: 'es' });
+    });
+    expect(hiddenValue()).toBe('10/03/1972');
+    expect(inWords()).toBe('10 de marzo de 1972');
   });
 });
