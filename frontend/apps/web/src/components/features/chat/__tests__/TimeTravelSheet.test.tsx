@@ -50,6 +50,8 @@ const go = () => screen.getByTestId('time-travel-go') as HTMLButtonElement;
 const whereValue = () => (screen.getByTestId('time-travel-where-input') as HTMLInputElement).value;
 
 describe('TimeTravelSheet', () => {
+  afterEach(() => i18n.changeLanguage('en'));
+
   it('shows the intro it is given, else the chat copy', () => {
     const view = renderSheet({ intro: 'Custom words.' });
     expect(screen.getByTestId('time-travel-sheet').textContent).toContain('Custom words.');
@@ -174,7 +176,6 @@ describe('TimeTravelSheet', () => {
     expect(screen.getByText(words)).toBeTruthy();
     fireEvent.change(day, { target: { value: '' } });
     expect(screen.queryByText(words)).toBeNull();
-    await i18n.changeLanguage('en');
   });
 
   // Contract reversed 2026-10-13: the birth place is never a silent default, on Day either.
