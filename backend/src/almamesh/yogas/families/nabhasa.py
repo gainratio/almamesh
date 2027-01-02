@@ -142,7 +142,7 @@ _AKRITI: tuple[tuple[YogaKind, tuple[_Houses, ...]], ...] = (
             "nauka",
             "Nauka Yoga",
             "mixed",
-            "Earning from water, wealth, and fame, but being mean with money",
+            "Wealth, fame, and a living made from water, but being mean with money",
         ),
         (_run(1, 7),),
     ),

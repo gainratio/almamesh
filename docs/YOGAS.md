@@ -165,7 +165,7 @@ These look at all seven planets together, without Rahu and Ketu. "Fill houses 1 
 | Ishu Yoga | `ishu` | mixed | Rough trades, such as making weapons or guarding prisoners | The planets fill houses 4 to 7 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
 | Shakti Yoga | `shakti` | challenging | Little money or success, but skill in a fight | The planets fill houses 7 to 10 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
 | Danda Yoga | `danda` | challenging | Little money, being far from family, and serving others | The planets fill houses 10 to 1 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
-| Nauka Yoga | `nauka` | mixed | Earning from water, wealth, and fame, but being mean with money | The planets fill houses 1 to 7 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
+| Nauka Yoga | `nauka` | mixed | Wealth, fame, and a living made from water, but being mean with money | The planets fill houses 1 to 7 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
 | Koota Yoga | `koota` | challenging | Little money, cunning, and life in rough places | The planets fill houses 4 to 10 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
 | Nabhasa Chhatra Yoga | `nabhasa_chhatra` | supportive | Kindness to one's own people, with the happiest years first and last | The planets fill houses 7 to 1 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
 | Nabhasa Chapa Yoga | `nabhasa_chapa` | mixed | Secrets, wandering, and bad luck, but happy middle years | The planets fill houses 10 to 4 | BPHS 35.9-15 (Akriti group); Brihat Jataka 12.4-9 |
