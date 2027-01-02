@@ -56,15 +56,16 @@ function sadeSatiLine(s: SanitizedSadeSati): string {
   return `- Sade Sati: ACTIVE — phase ${s.current_phase} (natal Moon sign ${s.natal_moon_sign}${until})`;
 }
 
+/** The houses are the maha lord's, so they stand straight after it and before the antar lord. */
 function fusionLine(f: SanitizedFusion): string {
-  const antar = f.antar_lord ? `, antar lord ${f.antar_lord}` : "";
+  const antar = f.antar_lord ? `; antar lord ${f.antar_lord}` : "";
   const reinforcing = f.reinforcing.length > 0 ? `; reinforcing: ${f.reinforcing.join(", ")}` : "";
   const afflicting = f.afflicting.length > 0 ? `; afflicting: ${f.afflicting.join(", ")}` : "";
   return (
-    `- Dasha-transit fusion: maha lord ${f.maha_lord}${antar} transits house ` +
+    `- Dasha-transit fusion: maha lord ${f.maha_lord} transits house ` +
     `${f.maha_lord_transit_house_from_moon} from Moon / house ` +
     `${f.maha_lord_transit_house_from_lagna} from Lagna` +
-    `${reinforcing}${afflicting}; net severity ${f.severity}`
+    `${antar}${reinforcing}${afflicting}; net severity ${f.severity}`
   );
 }
 
@@ -150,10 +151,15 @@ function eventId(month: string, descriptor: string): string {
   return `${month} ${descriptor}`;
 }
 
-/** A window that the transit list (`listed`) already tells is named by its month and planet only. */
+/** Month and planet. A period change says so, because the same planet may also move in that month. */
+function shortDate({ month, kind, trigger }: DomainWindow): string {
+  return [month, kind === "dasha_change" ? "period change to" : null, trigger].filter(Boolean).join(" ");
+}
+
+/** A window that the transit list (`listed`) already tells is named by its `shortDate` only. */
 function domainWindowLines({ domain, windows }: SanitizedDomainForecast, listed: ReadonlySet<string>): string[] {
   const isListed = (window: DomainWindow): boolean => listed.has(eventId(window.month, windowEvent(domain, window)));
-  const dates = windows.filter(isListed).map(({ month, trigger }) => (trigger ? `${month} ${trigger}` : month));
+  const dates = windows.filter(isListed).map(shortDate);
   return [
     ...(dates.length > 0 ? [`  dated changes, listed above: ${dates.join("; ")}`] : []),
     ...windows.filter((window) => !isListed(window)).map((window) => domainWindowLine(domain, window)),

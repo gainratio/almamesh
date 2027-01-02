@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buildChartFactsBlock, hasUpcomingRoadAheadWindows } from "../facts";
 import { buildPredictiveFactsBlock, predictiveFacts } from "../predictive-facts";
 import type { SanitizedChart, SanitizedPredictive } from "../sanitize";
+import { REPORT_CHART } from "./report-fixture";
 
 // A hand-built SanitizedChart fixture carrying ONLY the astrological fields the
 // sanitizer emits, plus a smuggled identifier so we can prove the facts block
@@ -391,6 +392,15 @@ describe("predictiveFacts", () => {
     expect(predictiveFacts({})).toBe("");
   });
 
+  it("puts a planet's houses straight after that planet when a line names two", () => {
+    const facts = predictiveFacts(REPORT_CHART.predictive);
+    expect(facts).toContain("- rahu: Aquarius — house 9 from Lagna, house 7 from Moon");
+    expect(facts).toContain("- mercury: Gemini — house 1 from Lagna, house 11 from Moon");
+    expect(facts).toContain(
+      "- Dasha-transit fusion: maha lord rahu transits house 7 from Moon / house 9 from Lagna; antar lord mercury;",
+    );
+  });
+
   it("prints figures with two decimals at most, as the screens do", () => {
     const facts = predictiveFacts({
       strength: { sav_total: 337, shadbala: [{ ...SATURN!, total_rupas: 8.61135483580618, required_rupas: 6.5 }] },
@@ -441,6 +451,16 @@ describe("predictiveFacts", () => {
       expect(facts.match(/^ {2}dated changes, listed above: 2030-03 saturn; 2031-08 jupiter$/gm)).toHaveLength(2);
       expect(facts.match(/saturn ingress aries/g)).toHaveLength(1);
       expect(facts.match(/jupiter ingress leo/g)).toHaveLength(1);
+    });
+
+    it("say which one is a change of period, when the same planet also moves that month", () => {
+      const event = { ...INGRESS!, kind: "dasha_change", graha: null, descriptor: "dasha.antar.moon_to_saturn" };
+      const change = { ...window, source: "dasha", kind: "dasha_change", descriptor: `career.dasha.${event.descriptor}` };
+      const facts = predictiveFacts({
+        transits: { ...transits, timeline: [...timeline, event] },
+        domains: [{ ...areas[0]!, windows: [window, change] }],
+      });
+      expect(facts).toContain("  dated changes, listed above: 2030-03 saturn; 2030-03 period change to saturn");
     });
 
     it("are told in full when that list does not have the event", () => {

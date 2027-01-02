@@ -52,7 +52,7 @@ export const IDENTIFIER_FIELDS: readonly string[] = [
 // through verbatim via `yogas`.
 
 const DAYS_PER_YEAR = 365;
-const DAYS_PER_MONTH = 30;
+const MONTHS_PER_YEAR = 12;
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
 /** One dated sequence row at the LLM-bound month precision ("YYYY-MM"). */
@@ -403,19 +403,17 @@ function relativizeMahaPeriod(
   return { ...base, status: "past" };
 }
 
-/** Relativize the current period to months_remaining (mirrors Python). */
+/** Relativize the current period to months_remaining, counted from the as-of date the prompt prints. */
 function relativizeCurrentPeriod(
   period: NonNullable<VimshottariDasha["current_maha"]>,
-  now: Date,
+  asOfDate: string,
   dated: boolean,
   birthStart: string | undefined,
 ): SanitizedCurrentPeriod {
-  const end = new Date(period.end_date);
-  const remaining = Math.max(0, Math.floor(wholeDaysBetween(now, end) / DAYS_PER_MONTH));
   return {
     lord: period.lord,
     ...lengthOf(period, birthStart),
-    months_remaining: remaining,
+    months_remaining: Math.max(0, monthNumber(monthOf(period.end_date)) - monthNumber(asOfDate)),
     // Month-precision window — ONLY when the chart carries the dasha tree, so
     // older-bundle sanitization stays unchanged.
     ...(dated
@@ -429,23 +427,23 @@ function relativizeCurrentPeriod(
 
 function relativizeCurrentOrNull(
   period: VimshottariDasha["current_maha"],
-  now: Date,
+  asOfDate: string,
   dated: boolean,
   birthStart: string | undefined,
 ): SanitizedCurrentPeriod | null {
-  return period ? relativizeCurrentPeriod(period, now, dated, birthStart) : null;
+  return period ? relativizeCurrentPeriod(period, asOfDate, dated, birthStart) : null;
 }
 
-function sanitizeDashas(dashas: VimshottariDasha, now: Date): SanitizedDashas {
+function sanitizeDashas(dashas: VimshottariDasha, now: Date, asOfDate: string): SanitizedDashas {
   // The new-engine signal: maha rows carry their dated antar tree.
   const dated = dashas.maha_dasha_sequence.some((p) => p.antar_sequence !== undefined);
   // The first maha starts at the birth instant: that boundary never crosses as a month.
   const birthStart = dashas.maha_dasha_sequence[0]?.start_date;
   return {
     maha_dasha_sequence: dashas.maha_dasha_sequence.map((p) => relativizeMahaPeriod(p, now, birthStart)),
-    current_maha: relativizeCurrentOrNull(dashas.current_maha, now, dated, birthStart),
-    current_antar: relativizeCurrentOrNull(dashas.current_antar, now, dated, birthStart),
-    current_pratyantar: relativizeCurrentOrNull(dashas.current_pratyantar, now, dated, birthStart),
+    current_maha: relativizeCurrentOrNull(dashas.current_maha, asOfDate, dated, birthStart),
+    current_antar: relativizeCurrentOrNull(dashas.current_antar, asOfDate, dated, birthStart),
+    current_pratyantar: relativizeCurrentOrNull(dashas.current_pratyantar, asOfDate, dated, birthStart),
     // The CURRENT antar's dated pratyantardashas, reduced to month precision.
     // Engine-null (no current antar) and absent (older bundle) both fold to an
     // absent key.
@@ -456,9 +454,19 @@ function sanitizeDashas(dashas: VimshottariDasha, now: Date): SanitizedDashas {
   };
 }
 
-/** Reduce an ISO-8601 date to month precision ("YYYY-MM"). */
-function monthOf(iso: string): string {
-  return iso.slice(0, 7);
+/**
+ * The month of an engine date ("YYYY-MM"), in the calendar the screens print it in:
+ * an instant falls on the viewer's own day, a date-only value is that day as written.
+ */
+export function monthOf(iso: string): string {
+  const day = ISO_DAY.test(iso) ? iso : localIsoDate(new Date(iso));
+  return day.slice(0, "YYYY-MM".length);
+}
+
+/** A date's month as a running number, so that two months can be subtracted. */
+function monthNumber(date: string): number {
+  const [year = 0, month = 0] = date.split("-").map(Number);
+  return year * MONTHS_PER_YEAR + month;
 }
 
 const BIRTH_BOUNDARY = "birth";
@@ -618,12 +626,13 @@ export function sanitizeChartForLlm(
   asOf: AnalysisInstant,
 ): SanitizedChart {
   const now = asOf.instant;
+  const as_of = sanitizedAsOf(asOf);
   // Allowlist rebuild: we copy ONLY the astrological fields below, so any
   // identifier field a caller layered on (IDENTIFIER_FIELDS, or anything else)
   // is dropped by construction rather than by a fragile denylist.
   const predictive = sanitizePredictive(chart);
   const base: SanitizedChart = {
-    as_of: sanitizedAsOf(asOf),
+    as_of,
     ayanamsa_value: chart.ayanamsa_value,
     lagna: chart.lagna,
     planets: chart.planets,
@@ -638,5 +647,5 @@ export function sanitizeChartForLlm(
   if (!chart.dashas) {
     return base;
   }
-  return { ...base, dashas: sanitizeDashas(chart.dashas, now) };
+  return { ...base, dashas: sanitizeDashas(chart.dashas, now, as_of.date) };
 }
