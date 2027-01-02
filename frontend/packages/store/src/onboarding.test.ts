@@ -175,9 +175,9 @@ describe('setup belongs to the person it was typed for', () => {
     setup.setBirthDate(typed.birthDate);
   });
 
-  it('and starts over, under their name, when another person takes over', () => {
+  it('and starts over when another person takes over', () => {
     people.createProfile('Somebody Else');
-    expect(useOnboardingStore.getState().data).toMatchObject({ name: 'Somebody Else', birthDate: fieldsOf('') });
+    expect(useOnboardingStore.getState().data).toMatchObject({ name: '', birthDate: fieldsOf('') });
   });
 
   it('but not while the chart is made, which is when the first person is created', () => {

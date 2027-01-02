@@ -189,39 +189,39 @@ export default function OnboardingPage() {
     [],
   );
 
-  // The wizard already knows WHOSE chart this is — stop asking for the name.
-  // They have no chart yet: OnboardingRoute (App.tsx) turned away anyone who has.
-  //
-  // The wizard reads a DIFFERENT store, whose `name` starts empty. That store
-  // takes the name of a person who BECOMES active. This seed covers the one who
-  // already is, whichever link leads here (the chart-less dashboard's "Add birth
-  // details", a pasted URL).
-  //
-  // Seeded ONLY when the wizard's name is empty. The onboarding store is
-  // in-memory with NO persistence and starts over whenever another person takes
-  // over, so a non-empty name is always THIS person's or one typed for them —
-  // never overwrite it. Reading through `getState()` inside a mount-only effect
-  // also means clearing the field later cannot re-fire the seed and fight the edit.
-  //
   // `?person=<id>` (the chartless dashboard's rebuild button) names WHICH
   // existing person to rebuild: make them active so the chart is saved under
   // their id (no duplicate profile), prefill their name, and open at the
   // birth-details step.
   const [searchParams] = useSearchParams();
   useEffect(() => {
-    const onboarding = useOnboardingStore.getState();
     const person = onboardingPerson(searchParams);
-    if (!person) return;
-    if (person.id === searchParams.get("person")) {
-      useProfilesStore.getState().setActiveProfile(person.id);
-      onboarding.setName(person.name);
-      onboarding.goToStep(2);
-    } else if (onboarding.data.name.trim() === "") {
-      onboarding.setName(person.name);
-    }
-    // Mount-only by design (see above); the param is read once on entry.
+    if (!person || person.id !== searchParams.get("person")) return;
+    useProfilesStore.getState().setActiveProfile(person.id);
+    setName(person.name);
+    goToStep(2);
+    // Read once, on entry: a later switch to somebody else must stand.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The wizard already knows WHOSE chart this is — stop asking for the name.
+  // They have no chart yet: OnboardingRoute (App.tsx) turned away anyone who has.
+  //
+  // Every route in leaves an ACTIVE profile behind (the chart-less dashboard's
+  // "Add birth details" link, the header switcher, Settings → People, a pasted
+  // URL), but the wizard reads a DIFFERENT store, whose `name` is empty at the
+  // start and again after a switch to another person. Seeding here, on entry and
+  // after each switch, is the one seam that covers all of them, including the
+  // plain links that pass through no form at all.
+  //
+  // Seeded ONLY when the wizard's name is empty: any other name is THIS person's,
+  // or one typed for them — never overwrite it. Clearing the field later does not
+  // change the person, so it cannot re-fire the seed and fight the edit.
+  const activeProfileId = useProfilesStore((s) => s.activeProfileId);
+  useEffect(() => {
+    const active = useProfilesStore.getState().getActiveProfile();
+    if (active && useOnboardingStore.getState().data.name.trim() === "") setName(active.name);
+  }, [activeProfileId, setName]);
 
   // Sync currentStep from store to local step key
   useEffect(() => {
