@@ -33,6 +33,10 @@ const CITED = [
 const BOOKS =
   /Brihat Parashara Hora Shastra|Phaladeepika|Brihat Jataka|Jataka Parijata|B\. V\. Raman, Three Hundred Important Combinations/g;
 
+/** "chapter", "verse" and so on. */
+const placeWords = (locale: string): readonly string[] =>
+  Object.values(i18n.getResource(locale, 'report', 'yogas.place'));
+
 const citing = (source: string): YogaData => ({
   ...DIFFICULT,
   formation_rules: [{ ...DIFFICULT.formation_rules[0], source }],
@@ -137,9 +141,9 @@ describe('buildYogaList', () => {
 
   it.each(['es', 'pt', 'hi'])('leaves only the names of the books as they are, in %s', (locale) => {
     const said = CITED.map((source) => textOf(entryOf(citing(source), locale), 'source')).join('; ');
-    const words = said.replace(BOOKS, '').match(/[\p{L}\p{M}]+/gu);
-    const places = i18n.getResource(locale, 'report', 'yogas.place') as Record<string, string>;
-    expect(new Set(words)).toEqual(new Set([...Object.values(places), 'I']));
+    const words = new Set(said.replace(BOOKS, '').match(/[\p{L}\p{M}]+/gu));
+    expect(words).toEqual(new Set([...placeWords(locale), 'I']));
+    expect(placeWords('en').filter((word) => words.has(word))).toEqual([]);
   });
 
   it('marks a name that is not in the old books', () => {

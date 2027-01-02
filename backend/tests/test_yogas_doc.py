@@ -124,12 +124,11 @@ def test_each_listed_yoga_has_the_engine_name_nature_and_meaning() -> None:
         assert (nature, meaning) == (kind.nature, kind.effects), kind.key
 
 
-def test_each_listed_yoga_gives_every_source_the_engine_prints() -> None:
+def test_each_listed_yoga_gives_the_sources_the_engine_prints() -> None:
     rows = _yoga_rows()
     for key, examples in every_yoga_seen().items():
         printed = {rule.source for yoga in examples for rule in yoga.formation_rules}
-        for source in printed:
-            assert source in rows[key][-1], f"{key}: {source}"
+        assert rows[key][-1] == "; ".join(sorted(printed)), key
 
 
 WEAKENED = "What cancels or softens a challenging yoga"
