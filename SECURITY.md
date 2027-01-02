@@ -33,8 +33,9 @@ nobody should be able to swap it for another.
 - The chart program, its table of planet positions and the astronomy packages it uses are signed with
   an ed25519 key. Before the program starts, the browser checks the signature and compares each of
   these files with its SHA-256 hash.
-- If one of them is wrong, the program does not start. There is no "continue anyway". The app shows
-  what happened and offers "Reset & reload".
+- If one of them is wrong, the program does not start. There is no "continue anyway". The app says that
+  your chart did not finish, and you can try again. "Reset & reload" deletes everything AlmaMesh has
+  saved in this browser, your charts too.
 - Each release carries a signed number that only goes up. So nobody can give your browser an older
   release again, not even one that we signed. If that happens, the app says so and warns you before
   you reset.
@@ -43,13 +44,14 @@ nobody should be able to swap it for another.
   in a log, that is a security problem. Please report it as above.
 
 **Where your data can go.** The site tells your browser which addresses the app may talk to, and the
-browser blocks requests, pictures and forms to any other address. It can't stop a page from opening
-another website, in a new window or in its own place. AlmaMesh does that only when you click a link.
+browser blocks requests, pictures and forms to any other address. It can't stop two things: a page that
+opens another website, in a new window or in its own place, and direct connections to another computer
+(WebRTC). AlmaMesh does the first only when you click a link, and the second never.
 [This table](docs/ARCHITECTURE.md#what-goes-over-the-internet) lists every request.
 
 **The optional AI.** It is off until you turn it on, and then it talks only to the service you
 choose. AlmaMesh leaves out your name and the birth date and time you typed. If you choose "local
-only" and the address is not on your own computer or network, nothing is sent.
+only" and the address is not on your own computer, nothing is sent.
 
 **Backups.** A backup file is locked with your password. We can't open it, and we can't recover the
 password.
@@ -84,10 +86,24 @@ what we can fix.
 
 ## Check a release yourself
 
-- Run [the accuracy tests and the browser comparison](docs/ARCHITECTURE.md#how-we-check-the-calculations).
-- [Sign a copy yourself](docs/GETTING_STARTED.md#sign-the-chart-program-yourself) and run the app
-  with it. `make demo` does this with a throwaway key.
-- To check what almamesh.com serves, use `https://almamesh.com/public.key`. Your own key never
-  matches it.
+**The chart program that almamesh.com serves.** These commands download it (17 MB) and check its
+signature and every file in it, the way your browser does. You need
+[uv](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/gainratio/almamesh.git && cd almamesh/backend
+curl -O https://almamesh.com/public.key
+uv run edgeproc sync --http --base-url https://almamesh.com/bundle --key public.key --cache-dir check
+```
+
+If everything is right, you see the version and the number of pieces. If the key or a piece is wrong,
+the command stops with `bundle.integrity_failed`.
+
+**The calculations.** Run
+[the accuracy tests and the browser comparison](docs/ARCHITECTURE.md#how-we-check-the-calculations).
+
+**Your own copy.** [Sign one yourself](docs/GETTING_STARTED.md#sign-the-chart-program-yourself) and run
+the app with it. `make demo` does this with a throwaway key. Your own key never matches the one of
+almamesh.com.
 
 Thank you for helping to keep AlmaMesh and the people who use it safe.

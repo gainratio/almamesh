@@ -123,10 +123,10 @@ describe('Landing', () => {
 
   describe('the way from the home page to the long page', () => {
     it.each([
-      ['en', 'More about AlmaMesh: how it works, how it is checked, and why it exists'],
-      ['es', 'Más sobre AlmaMesh: cómo funciona, cómo se comprueba y por qué existe'],
-      ['pt', 'Mais sobre o AlmaMesh: como funciona, como é conferido e por que existe'],
-      ['hi', 'AlmaMesh के बारे में और जानें: यह कैसे काम करता है, इसकी जाँच कैसे होती है और इसे क्यों बनाया गया'],
+      ['en', 'More about AlmaMesh: what you get, how it works, and why I built it'],
+      ['es', 'Más sobre AlmaMesh: lo que obtienes, cómo funciona y por qué lo creé'],
+      ['pt', 'Mais sobre o AlmaMesh: o que você recebe, como funciona e por que eu o criei'],
+      ['hi', 'AlmaMesh के बारे में और जानें: आपको क्या मिलता है, यह कैसे काम करता है और मैंने इसे क्यों बनाया'],
     ])('is a link under the example chart in %s', async (language, words) => {
       await i18n.changeLanguage(language);
       renderLanding('home');

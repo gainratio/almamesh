@@ -3,7 +3,7 @@
 This page takes you from a fresh copy of the code to a running app, a full check that passes, and a
 first change. If you only want to see the app run, the [quickstart](QUICKSTART.md) is shorter.
 
-The short version: install uv and Bun, clone the repository, run `uv sync --extra dev` in `backend/`
+The short version: install uv, Bun and Node 22, clone the repository, run `uv sync --extra dev` in `backend/`
 and `bun install` in `frontend/`, then run `make gate`. CI runs the same check.
 
 Times on this page are from an Apple Silicon Mac.
@@ -13,12 +13,12 @@ Times on this page are from an Apple Silicon Mac.
 | Tool | Version | How to get it |
 |------|---------|---------------|
 | [uv](https://docs.astral.sh/uv/) | any recent one (CI uses 0.12.1) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
-| Python | 3.13 | uv downloads it for you |
+| Python | 3.13 or newer | uv downloads it if you don't have it |
 | [Bun](https://bun.sh/) | 1.3.5, set in `frontend/.bun-version` | `curl -fsSL https://bun.sh/install \| bash -s bun-v1.3.5` |
-| Node | 22 | runs the web tests, the linter and the scripts in `frontend/apps/web/scripts/` |
+| [Node](https://nodejs.org/) | 22 | builds the app, and runs the web tests, the linter and the scripts in `frontend/apps/web/scripts/` |
 | poppler | any | only for the PDF tests: `brew install poppler` or `sudo apt-get install -y poppler-utils` |
 | Playwright browsers | set by the lockfile | only for the browser tests: `cd frontend/apps/web && bunx playwright install chromium webkit` |
-| [Dagger](https://dagger.io/) | 0.21.8, set in `dagger.json` | only to run everything CI runs (`dagger check`). Needs Docker |
+| [Dagger](https://dagger.io/) | 0.21.8, set in `dagger.json` | only to run [everything CI runs](#3-the-full-check) yourself. Needs Docker |
 
 You don't need a token, a private package or a second repository. Everything comes from public
 sources, in the versions the lockfiles name.
@@ -26,14 +26,13 @@ sources, in the versions the lockfiles name.
 Things that go wrong:
 
 - **Run `uv sync --extra dev` in `backend/` first.** `make gate` does not install the developer
-  tools. Without them, `uv run` picks up whatever `mypy` and `poe` you have elsewhere, and the check
-  fails with `Library stubs not installed for "yaml"`.
+  tools. Without them it stops with `ruff: command not found`, or, if you have some of them
+  elsewhere, with `Library stubs not installed for "yaml"`.
 - **Run `bun install` in `frontend/` first.** The check doesn't do that either.
 - **One backend test file on its own fails on coverage.** `pytest` always asks for 90% coverage, and
   one file can't reach it. Add `--no-cov`.
-- **The chart program does not run under `vite dev`.** It needs a production build. Use
-  `bun run build && bun run preview`, or `make demo`. `vite dev` is fine for changing the look of a
-  page.
+- **`vite dev` has no offline mode or network rules.** It makes charts and is fine for changing a page.
+  To see what people get, use a production build: `bun run build && bun run preview`, or `make demo`.
 - **Port 4173 is taken.** Vite picks the next free port and says so. Read the `Local:` line.
 - **"Found another Vite preview process for this project".** One copy of the code can only serve one
   preview at a time. Stop the first one with Ctrl+C.
@@ -50,10 +49,10 @@ git clone https://github.com/gainratio/almamesh.git && cd almamesh
 make demo
 ```
 
-`make demo` takes about 2 minutes the first time. It downloads the Python runtime and the table of
-planet positions, signs a test copy of the chart program, and builds the app. It works when you see
+`make demo` takes about 2 minutes the first time. It downloads the Python runtime and a small language
+model, signs a test copy of the chart program, and builds the app. It works when you see
 `➜  Local:   http://localhost:4173/` and your browser opens the AlmaMesh home page. Click **Make my
-free chart**, enter a birth date, a time and a city, and a chart appears. Stop the server with
+free chart**, enter a name, a birth date, a city and a time, and a chart appears. Stop the server with
 Ctrl+C.
 
 `make demo-fresh` does the same, but signs a new test copy first. To do the steps one by one:
@@ -85,11 +84,18 @@ format check, `mypy`, `xenon` (which refuses code that is too complicated) and `
 the unit tests and the production build. CI runs the same commands.
 
 CI also opens the app in Chromium and WebKit, goes through setup, works offline, compares the
-browser's charts with Python's, deletes data, and reads the PDF. To run all of that on your own
-computer, use `dagger check`. It needs Docker, and the first run is slow.
+browser's charts with Python's, deletes data, and reads the PDF. GitHub does all of that for every pull
+request. To do it on your own computer you need Docker and Dagger:
 
-In a linked `git worktree`, run this before `dagger check`. Dagger can't ask Git which docs are
-public there, so the command writes the list down:
+```bash
+dagger call ci --commit-sha="$(git rev-parse HEAD)" --repository=gainratio/almamesh
+```
+
+The commit has to be on GitHub already, in this repository or in an open pull request. Use a fresh
+clone: the check refuses a folder with the test keys that `make demo` makes. The first run is slow.
+
+In a linked `git worktree`, run this first. Dagger can't ask Git which docs are public there, so the
+command writes the list down:
 
 ```bash
 python3 scripts/public_docs_manifest.py --repo-root . --output .almamesh-public-docs.json
@@ -134,8 +140,9 @@ Add a line of text to the Settings screen:
          Tests  3 failed | 1 passed (4)
    ```
 3. Add the key to `es/`, `pt/` and `hi/settings.json` and run the test again. It passes.
-4. Use the text in a component with `t('demoNewKey')`. Run `make gate`, then `make demo`, and look at
-   the screen you changed.
+4. Show the text. In `frontend/apps/web/src/pages/settings/PreferencesSettings.tsx`, add
+   `<p>{t('demoNewKey')}</p>` under the line with `t('preferences.description')`.
+5. Run `make gate`, then `make demo`. Your text is under Settings, Preferences.
 
 For a change to the chart program, write a failing test in `backend/tests/` first, and run only that
 file:
@@ -191,15 +198,19 @@ The browser only runs a chart program that is signed with a key it knows.
 
 ```bash
 cd backend
-uv run almamesh-bundle keygen ./keys
-uv run almamesh-bundle bundle ./origin ./keys/private.key --version v1
+uv build --wheel                       # packs the Python program
+uv run almamesh-bundle keygen ./keys   # after `make demo`, skip this line: you have a key
+uv run almamesh-bundle bundle ./origin ./keys/private.key --version v1 \
+  --sequence "$(date +%s)" --offline --skyfield-data .
 ```
 
-`./origin` is then a folder any web server can serve. `public.key` belongs next to it.
+`./origin` is then a folder of about 17 MB that any web server can serve. `public.key` belongs next to
+it. The sequence has to grow with every new copy, because a browser refuses one with a lower number
+than the last it got.
 
 Your test key never matches `https://almamesh.com/public.key`. The real key is in the CI secrets and
 was never in the repository. `private.key` files are ignored by Git. To check what almamesh.com
-serves, use the key from almamesh.com.
+serves, [use the key from almamesh.com](../SECURITY.md#check-a-release-yourself).
 
 ## Version numbers
 

@@ -32,7 +32,7 @@
       "antardasha": "Antardasha de {{planet}}",
       "periodCaption": "Um mahadasha é um período longo regido por um planeta. Um antardasha é um período menor dentro dele."
     },
-    "more": "Mais sobre o AlmaMesh: como funciona, como é conferido e por que existe"
+    "more": "Mais sobre o AlmaMesh: o que você recebe, como funciona e por que eu o criei"
   },
   "what": {
     "title": "O que você recebe",
@@ -57,7 +57,7 @@
     "items": [
       {
         "title": "Faça seu mapa",
-        "body": "É grátis e funciona no seu próprio aparelho. Na primeira vez, o navegador baixa o programa que calcula o mapa, com cerca de 36 MB. Depois disso, cada mapa novo leva segundos."
+        "body": "É grátis e funciona no seu próprio aparelho. Na primeira vez, o navegador baixa o AlmaMesh, cerca de 36 MB. Depois disso, cada mapa novo leva segundos."
       },
       {
         "title": "Use IA se quiser",

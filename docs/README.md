@@ -23,7 +23,8 @@ see your chart, open [almamesh.com](https://almamesh.com). You need none of this
   pada (quarter of a nakshatra) of every planet.
 - You can type the birthplace by an old name, or in Hindi, Spanish or Portuguese. Bombay and मुंबई both
   find Mumbai.
-- The 16 divisional charts, D1 to D60. The navamsa (D9) is drawn as a kundli. The others are tables.
+- The 16 divisional charts, D1 to D60, each drawn as a kundli.
+- A 3D picture of your planets, with your dashas around it.
 - Yogas (named planet combinations), and ashtakavarga, a traditional measure of a planet's strength.
 - Lahiri is the ayanamsa (the starting point of the star zodiac) unless you choose True Chitra, KP,
   Raman or Fagan-Bradley under Settings, Preferences. Each house is one whole sign. Rahu and Ketu use
@@ -31,7 +32,8 @@ see your chart, open [almamesh.com](https://almamesh.com). You need none of this
 
 **Timing**
 
-- Your dasha (planetary period): mahadasha, antardasha and pratyantardasha, with their dates.
+- Your dasha (planetary period): every mahadasha and antardasha with its dates, and the
+  pratyantardashas inside the antardasha that is running now.
 - Gochar, where the planets are now against your birth chart, and Sade Sati, Saturn's years around
   your Moon sign.
 - A chart for each solar year (varshaphala).
@@ -85,8 +87,9 @@ see your chart, open [almamesh.com](https://almamesh.com). You need none of this
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): where your chart is worked out, what is sent, how we check the
   numbers, and how the parts fit together.
-- [architecture/](architecture/index.html): the same as an interactive map. Open the file in a
-  browser. It is made from [runtime.architecture.json](architecture/runtime.architecture.json).
+- [architecture/](architecture/index.html): the same as an interactive map. Download this file, then
+  open it in your browser. It is made from
+  [runtime.architecture.json](architecture/runtime.architecture.json).
 - [tech-stack.md](tech-stack.md): the libraries and tools, and why each one.
 - [edgeproc-browser.md](edgeproc-browser.md): the library that downloads and checks the chart
   program, and how it is upgraded.

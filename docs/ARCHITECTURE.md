@@ -28,8 +28,8 @@ flowchart LR
     class E purple
 ```
 
-There is also an [interactive map](architecture/index.html) of all the parts. Open the file in a
-browser.
+There is also an [interactive map](architecture/index.html) of all the parts. Download this file, then
+open it in your browser.
 
 ## What goes over the internet
 
@@ -39,11 +39,12 @@ Working out a chart sends nothing. This table lists every request the app makes.
 |---|---|---|---|
 | You open the site, or it updates | `almamesh.com` | Ordinary requests for the app's own files, the chart program and the small model that searches your chats | Names, birth details, charts, life events |
 | You search for a birthplace while online | Open-Meteo, a free place search | The place name you type and the language of the page. Like any website, it also sees your IP address. Without internet, AlmaMesh uses its own list of cities. Old and foreign names, such as Bombay or मुंबई, are looked up on your device | Name, birth date, birth time, chart |
-| You ask the AI for a reading, or chat with it | The AI service you choose: OpenRouter, or a model on your own computer | The planet positions, and the dates of your periods to the month. Chat also sends the conversation so far, your saved reading, notes the app kept, earlier messages it looks up, today's date, your time zone, the name and time zone of the city you live in or ask about, and a short note if your birth time was corrected | Your name, the birth date and time you typed, coordinates. The planet positions and dates can still give away your birth date and rough birth time |
+| You ask the AI for a reading, or chat with it | The AI service you choose: OpenRouter, or a model on your own computer | The planet positions, and the dates your periods begin and end, some of them to the day. Chat also sends the conversation so far, your saved reading, notes the app kept, earlier messages it looks up, today's date, your time zone, the name and time zone of the city you live in or ask about, and a short note if your birth time was corrected | Your name, the birth date and time you typed, coordinates. The planet positions and dates can still give away your birth date and rough birth time |
 | You ask the AI about two people | The same AI service | How the two charts compare, with roles such as "partner" instead of names | Names, birth dates and times |
 | You ask the AI to sort your life story into dates | The same AI service | The story exactly as you wrote it, after the app has told you so | Birth details, chart |
+| You tell the AI about events in your life, to narrow down a birth time | The same AI service | Every message exactly as you wrote it, and the date and kind of each event you entered | Birth details, chart |
 | You save your AI settings, or look at your credit or the list of models | OpenRouter, or the model on your own computer | Your API key and a one-line test message. The list of models needs no key | Charts, birth details, chats, life events |
-| You open the feedback box | Cloudflare Turnstile, which checks that you are not a robot | What a browser normally sends, and a check token | Charts, birth details |
+| You open the feedback box, if the robot check is set up | Cloudflare Turnstile, which checks that you are not a robot | What a browser normally sends, and a check token | Charts, birth details |
 | You send feedback | `almamesh.com/api/feedback` | Thumbs up or down, your message as written, the page you were on, the app version and the check token. We add the time. We store no name and no IP address | Charts and birth details, unless you write them in the message |
 | You back up to Google Drive. **This is built, but switched off on almamesh.com** | Your own Google Drive | The backup file, locked with your password, and a file name with the time, your browser, your system and a random device code | Readable data, your password, names, birth details |
 
@@ -57,13 +58,14 @@ planets when and where you were born.
 the site itself, OpenRouter, Open-Meteo, Cloudflare's robot check, two Google addresses for the Drive
 backup, and your own computer. The browser blocks requests, pictures and forms to any other address.
 (The rules are in [`frontend/apps/web/public/_headers`](../frontend/apps/web/public/_headers), under
-`Content-Security-Policy`.) They have one gap: they can't stop a page from opening another website, in
-a new window or in its own place. AlmaMesh does that only when you click a link. The rules also mean
-that you can't use an AI model on another computer in your network.
+`Content-Security-Policy`.) They have two gaps. They can't stop a page from opening another website, in
+a new window or in its own place. AlmaMesh does that only when you click a link. And they can't stop
+direct connections to another computer (WebRTC), which AlmaMesh never uses. The rules also mean that
+you can't use an AI model on another computer in your network.
 
-If you set the AI to "local only" and the address is not on your own computer or network, AlmaMesh
-refuses to send anything. Error messages carry fixed codes only. They never contain your questions,
-your life story, a city, a chart or a name.
+If you set the AI to "local only" and the address is not on your own computer, nothing is sent. The
+browser log carries fixed codes only. It never contains your questions, your life story, a city, a
+chart or a name.
 
 ## How we check the calculations
 
@@ -71,8 +73,13 @@ your life story, a city, a chart or a name.
 and the rising sign with [astropy](https://www.astropy.org/), a separate astronomy library. The
 largest difference for a planet is 0.046 arcseconds (a degree is 3,600 arcseconds). The rising sign
 differs by up to 26 arcseconds. Both programs read the same NASA table of planet positions (DE421),
-so this checks our arithmetic and not the table. One position of the Sun is also compared with
-NASA's own service, JPL Horizons.
+so this checks our arithmetic and not the table. One position of the Sun was also compared once, by
+hand, with NASA's own service, JPL Horizons.
+
+Births before 1972 are less exact, because the program applies clock rules that only began in 1972.
+It is as if the clock were wrong by 13 seconds for a birth in 1950, and by 45 seconds for one in 1900.
+That moves the Moon by less than 0.01 degrees. It moves the rising sign by about 0.06 degrees in 1950
+and 0.2 degrees in 1900.
 
 The tests fail when a planet is off by more than 18 arcseconds, the rising sign by more than 180, or
 a present-day planet position by more than 1. They also fail when any nakshatra or pada is
@@ -204,7 +211,7 @@ The same database holds the manifests, the pointer to the active version, and th
 number seen so far, so that an older bundle can't replace a newer one. Older IndexedDB copies are
 moved over once, and nothing is written to IndexedDB after that. Reads and downloads take turns under
 Web Locks, so cleaning up can't pull a file away from a running chart. If the storage quota runs out,
-the app goes on using the last complete version it checked. By default the app refuses to run from a
+the app can't open until there is space. What you saved stays. By default the app refuses to run from a
 temporary cache (`cacheFallback: 'none'`). The exception is a browser that refuses OPFS but allows
 site storage: see [Your saved data](#your-saved-data).
 
@@ -231,9 +238,8 @@ for up to 30 days. It is never in a backup or a restore. Deleting a profile remo
 rows of that profile. A row that matches no profile stays until "start fresh", "Reset & reload",
 clearing site data, or the 30-day expiry. The app shows a notice when it starts. Rows are filed as
 `<profile>/<sha256>` in the `quarantine` namespace. The `almamesh-interpretations.quarantine` key an
-older version kept in localStorage is copied in one batch, checked, and only then removed. It stays
-where it is while SQLite is in memory only. If stored data can't be loaded, the start-up step ends as
-`failed` and the page still opens.
+older version kept in localStorage is copied in one batch, checked, and only then removed. If stored
+data can't be loaded, the start-up step ends as `failed` and the page still opens.
 
 **Backup.** Settings exports one `.almamesh` file with the time in its name. It is a standard age v1
 file (scrypt, work factor 17, 128 MiB) that locks the exact SQLite database with your password of at

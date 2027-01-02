@@ -83,8 +83,8 @@ All notable changes to AlmaMesh are documented here. Format follows
 ### Fixed
 - **A page opens where its link points.** A link at the foot of a long page
   opened the next page far down. Now it opens at the top, or at the part the link
-  names, and Back returns to where you were. On a slow phone the app also sent
-  you back to the top when it started. Now you stay where you are.
+  names. On a slow phone the app also sent you back to the top when it started.
+  Now you stay where you are.
 - **The security page says which files are signed**: the chart program, its table
   of planet positions and its astronomy packages. The app itself and the Python
   that runs the chart program are not. The docs said that every file is checked.

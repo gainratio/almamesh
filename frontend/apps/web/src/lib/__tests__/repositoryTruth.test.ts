@@ -154,12 +154,22 @@ describe('repository truth', () => {
     const section = oneLine(readSection(readRoot('README.md'), '## What leaves your device'));
     for (const fact of [
       'Your birth date, birth time and chart stay in your browser unless you turn on the optional AI',
-      'goes to Open-Meteo, a free place-search service. It also sees your IP address',
+      'goes to Open-Meteo, a free place search, which also sees your IP address',
       'the city you live in or ask about',
       'can still give away your birth date and rough birth time',
       'we get your message, your thumbs up or down, and the page you were on',
       '(docs/ARCHITECTURE.md#what-goes-over-the-internet)',
     ]) expect(section).toContain(fact);
+  });
+
+  it('gives developers commands that exist, with everything they need', () => {
+    const page = readRoot('docs/GETTING_STARTED.md');
+    // `dagger check` runs nothing here and still ends green.
+    expect(page).not.toContain('dagger check');
+    expect(readRoot('dagger/src/index.ts')).toContain('async ci(commitSha: string, repository: string)');
+    expect(page).toContain('dagger call ci --commit-sha="$(git rev-parse HEAD)" --repository=gainratio/almamesh');
+    // Without the wheel and --offline the signed copy holds no chart program.
+    expect(page).toMatch(/uv build --wheel[^`]+`make demo`[^`]+almamesh-bundle bundle [^`]+--offline --skyfield-data \./);
   });
 
   it.each([HOW_IT_WORKS, 'docs/README.md'])('%s calls the Drive backup switched off until it has a Google client ID', (path) => {
