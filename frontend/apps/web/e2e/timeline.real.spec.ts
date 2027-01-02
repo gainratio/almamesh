@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { bootEngine, seedChart, LLM_SETTINGS_KEY } from './interpretation.helpers';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { E2E_REAL_MODEL } from './realModel';
 import { completionUsage, type CompletionUsage } from './openrouterUsage';
 import { sectionUsageRow, type SectionUsageRow } from './sectionUsage';
@@ -26,15 +27,15 @@ import { sectionUsageRow, type SectionUsageRow } from './sectionUsage';
  * and reasoning (from OpenRouter's `usage` on every section response) are
  * written to test-results/timeline-real-timing-<model>.json.
  *
- * Run:  OPENROUTER_API_KEY=... bunx playwright test --config=playwright.timeline.real.config.ts
+ * Run:  RUN_PAID_AI_TESTS=1 OPENROUTER_API_KEY=... bunx playwright test --config=playwright.timeline.real.config.ts
  */
 
 const MODEL = process.env.TIMELINE_REAL_MODEL ?? E2E_REAL_MODEL;
 const LIVE = '[data-testid^="timeline-live-"]';
 
 test('[real] current timeline generates The road ahead against live OpenRouter', async ({ page }) => {
-  const KEY = process.env.OPENROUTER_API_KEY;
-  test.skip(!KEY, 'OPENROUTER_API_KEY not set');
+  const KEY = paidAiKey();
+  test.skip(!KEY, PAID_AI_SKIP_REASON);
   test.setTimeout(2_400_000);
 
   const config = JSON.stringify({

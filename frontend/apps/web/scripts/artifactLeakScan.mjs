@@ -47,7 +47,9 @@ export const MIN_SECRET_LENGTH = 8
  * Names whose values are public and show up in honest evidence: the shell's
  * paths and locale, and the GitHub/runner run metadata and directories (a
  * trace records source paths under GITHUB_WORKSPACE; WebKit logs name TMPDIR;
- * a Dependabot PR's merge commit is authored by the actor login + ID).
+ * a Dependabot PR's merge commit is authored by the actor login + ID), and
+ * what every browser-journey trace holds: the uv image's tool folder and the
+ * made-up Google client ID of the test build.
  * A name not listed here is treated as a secret.
  */
 export const PUBLIC_ENV_NAMES = [
@@ -57,6 +59,7 @@ export const PUBLIC_ENV_NAMES = [
   'GITHUB_WORKSPACE', 'GITHUB_REPOSITORY', 'GITHUB_REPOSITORY_OWNER', 'GITHUB_REF', 'GITHUB_REF_NAME', 'GITHUB_HEAD_REF',
   'GITHUB_BASE_REF', 'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_WORKFLOW_SHA', 'GITHUB_ACTION', 'GITHUB_EVENT_NAME', 'GITHUB_WORKFLOW', 'GITHUB_JOB', 'GITHUB_SERVER_URL', 'GITHUB_API_URL',
   'GITHUB_GRAPHQL_URL', 'GITHUB_ACTOR', 'GITHUB_ACTOR_ID', 'GITHUB_TRIGGERING_ACTOR', 'RUNNER_WORKSPACE', 'RUNNER_TEMP', 'RUNNER_TOOL_CACHE', 'AGENT_TOOLSDIRECTORY', 'ImageOS', 'ImageVersion',
+  'UV_TOOL_BIN_DIR', 'VITE_GOOGLE_CLIENT_ID_OVERRIDE',
 ]
 
 const PUBLIC = new Set(PUBLIC_ENV_NAMES)

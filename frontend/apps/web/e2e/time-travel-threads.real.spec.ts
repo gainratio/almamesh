@@ -5,6 +5,7 @@ import { expect } from '@playwright/test';
 import { LLM_SETTINGS_KEY, bootEngine, seedChart } from './interpretation.helpers';
 import { waitForLifeAtlasAsOf } from './lifeAtlas.helpers';
 import { completionUsage } from './openrouterUsage';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { gotoSettled } from './portableInvariants.helpers';
 import { E2E_REAL_MODEL } from './realModel';
 import { captureReloadConsole } from './reloadConsole';
@@ -17,7 +18,7 @@ import { test } from './webkitProfile';
  * names Singapore and the dasha (DELHI_BIRTH in May 2019: Rahu–Rahu). The
  * cheapest suitable model (e2e/realModel.ts) is configured for both the
  * reading and the chat, so the run never uses the product default. Self-skips
- * without OPENROUTER_API_KEY. Chromium only.
+ * without RUN_PAID_AI_TESTS=1 and OPENROUTER_API_KEY. Chromium only.
  */
 /**
  * The model: the cheapest shared e2e model by default. TRIP_REAL_MODEL runs the
@@ -28,8 +29,8 @@ const MODEL = process.env.TRIP_REAL_MODEL ?? E2E_REAL_MODEL;
 const QUESTION = 'In one or two sentences: where was I living on this trip, and which dasha was I in?';
 
 test('[real] a trip to May 2019 in Singapore grounds itself through its tools and names the place and the dasha', async ({ page }, testInfo) => {
-  const key = process.env.OPENROUTER_API_KEY;
-  test.skip(!key, 'OPENROUTER_API_KEY not set');
+  const key = paidAiKey();
+  test.skip(!key, PAID_AI_SKIP_REASON);
   test.skip(testInfo.project.name !== 'chromium', 'One live run, on Chromium only.');
   test.setTimeout(600_000);
   const consoleErrors = captureReloadConsole(page, testInfo).errors;

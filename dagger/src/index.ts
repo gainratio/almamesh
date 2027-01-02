@@ -547,6 +547,8 @@ exec ${inline.join(" ")}`,
           // The AI panel egress contract reads its config and spec.
           "frontend/apps/web/playwright.ai-setup-panel.egress.config.ts",
           "frontend/apps/web/e2e/ai-setup-panel.egress.spec.ts",
+          // The nightly contract checks it turns the paid AI tests on.
+          "frontend/apps/web/e2e/paidAi.ts",
           // The browser Lego pin contract ties BROWSER_LEGO_SPEC to these.
           "frontend/packages/browser/package.json",
           "frontend/packages/memory/package.json",
@@ -1037,7 +1039,9 @@ exec ${inline.join(" ")}`,
   nightly(openrouterApiKey?: Secret): Container {
     const runner = this.browserBase(["chromium"])
       .withoutMount("/root/.cache/uv").withoutMount("/root/.bun/install/cache").withoutMount("/root/.skyfield-data")
-    const base = (openrouterApiKey ? runner.withSecretVariable("OPENROUTER_API_KEY", openrouterApiKey) : runner)
+    const base = (openrouterApiKey
+      ? runner.withSecretVariable("OPENROUTER_API_KEY", openrouterApiKey).withEnvVariable("RUN_PAID_AI_TESTS", "1")
+      : runner)
       .withExec(["node", "scripts/build-sw-update-fixtures.mjs"])
       .withExec(["bun", "run", "test:e2e:sw-update"])
       .withExec(["bun", "run", "test:e2e:ai"])

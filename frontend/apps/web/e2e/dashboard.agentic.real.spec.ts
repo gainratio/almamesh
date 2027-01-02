@@ -1,5 +1,6 @@
 import { test, expect, type Page, type Request } from '@playwright/test';
 import { bootEngine, seedChart, DELHI_SEED, LLM_SETTINGS_KEY } from './interpretation.helpers';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { E2E_REAL_MODEL, PRODUCT_CHAT_DEFAULT_MODEL } from './realModel';
 import { parseCompletedToolResult } from './agenticToolResult.helpers';
 import { gotoSettled } from './portableInvariants.helpers';
@@ -25,7 +26,7 @@ import { gotoSettled } from './portableInvariants.helpers';
  * process.env (never bundled).
  *
  * Run:  bun run test:e2e:dashboard:agentic:real   (from apps/web)
- *       (set OPENROUTER_API_KEY=... or the test self-skips.)
+ *       (set RUN_PAID_AI_TESTS=1 and OPENROUTER_API_KEY=... or the test self-skips.)
  */
 
 /**
@@ -239,8 +240,8 @@ function dayPattern(isoDay: string): RegExp {
 test('[real] dashboard: timer + life phase + exact-day agentic chat', async ({
   page,
 }) => {
-  const KEY = process.env.OPENROUTER_API_KEY;
-  test.skip(!KEY, 'OPENROUTER_API_KEY not set');
+  const KEY = paidAiKey();
+  test.skip(!KEY, PAID_AI_SKIP_REASON);
   // Cold engine boot + a live tool-loop round-trip; give it generous headroom.
   test.setTimeout(600_000);
 
@@ -429,8 +430,8 @@ test('[real] dashboard: timer + life phase + exact-day agentic chat', async ({
 const TURN_WAIT_MS = 330_000;
 
 test('[real] dashboard: September 2017 tool movement, grounded outlook today, and tool return', async ({ page }) => {
-  const key = process.env.OPENROUTER_API_KEY;
-  test.skip(!key, 'OPENROUTER_API_KEY not set');
+  const key = paidAiKey();
+  test.skip(!key, PAID_AI_SKIP_REASON);
   test.setTimeout(600_000);
   const errors: string[] = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
