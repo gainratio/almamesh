@@ -1,7 +1,8 @@
 /**
  * EventRow — one editable life-event row in the rectification wizard.
  *
- * Renders three fields (date, category, optional note) and a delete control.
+ * Renders four fields (date, category, how exact the date is, optional note) and
+ * a delete control, and says in words what is known of the date.
  * All labels are localized from the `rectify` namespace; category option text
  * uses `rectify:categories.<category>` keys — never raw enum values.
  *
@@ -13,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import type { LifeEvent } from '@almamesh/store';
 import type { EventDatePrecision, LifeEventCategory } from '@almamesh/shared-types';
 import { LIFE_EVENT_CATEGORIES } from '@almamesh/shared-types';
+import { formatEventDate } from '../../../lib/dates';
 
 export interface EventRowProps {
   readonly event: LifeEvent;
@@ -45,18 +47,29 @@ export function EventRow({
     >
       {/* Date */}
       <div className="flex flex-col gap-1">
-        <label
-          htmlFor={`date-${event.id}`}
-          className="text-xs font-medium uppercase tracking-wider text-text-tertiary"
-        >
-          {t('entry.date_label')}
-        </label>
+        {/* The browser's date box always shows a full day, so the words say how much of it counts. */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
+          <label
+            htmlFor={`date-${event.id}`}
+            className="font-medium uppercase tracking-wider text-text-tertiary"
+          >
+            {t('entry.date_label')}
+          </label>
+          <span
+            id={`date-in-words-${event.id}`}
+            data-testid="event-date-in-words"
+            className="text-text-primary"
+          >
+            {event.date && formatEventDate(event.date, event.precision)}
+          </span>
+        </div>
         <input
           id={`date-${event.id}`}
           type="date"
           value={event.date}
           onChange={(e) => onDateChange(e.target.value)}
           aria-label={t('entry.date_label')}
+          aria-describedby={`date-in-words-${event.id}`}
           className="rounded border border-border-subtle bg-surface-primary px-2 py-1 text-sm text-text-primary focus:outline-none focus:ring-1 focus:ring-accent-primary"
         />
       </div>

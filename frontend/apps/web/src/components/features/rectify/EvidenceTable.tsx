@@ -54,7 +54,7 @@ export function EvidenceTable({ events }: EvidenceTableProps): ReactElement | nu
                   {isAgainst ? t('results.evidence_against') : t('results.evidence_supports')}
                 </span>
               </td>
-              <td className="py-1.5 pr-3 align-top font-mono text-text-tertiary tabular-nums whitespace-nowrap">
+              <td className="py-1.5 pr-3 align-top text-text-tertiary">
                 {formatEventDate(ev.date, ev.precision)}
               </td>
               <td className="py-1.5 pr-3 align-top text-text-secondary">

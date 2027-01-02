@@ -6,6 +6,7 @@
  *  - fires the appropriate callback on each field change
  *  - precision select defaults to 'exact' when event.precision is undefined
  *  - changing the precision select fires onPrecisionChange with the cast value
+ *  - says next to the date box what is known of the date ("2018", "June 2018")
  */
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
@@ -153,6 +154,24 @@ describe('EventRow', () => {
       />,
     );
     expect((screen.getByLabelText(/precision/i) as HTMLSelectElement).value).toBe('month');
+  });
+
+  it.each([
+    ['exact', 'June 15, 2020'],
+    ['month', 'June 2020'],
+    ['year', '2020'],
+  ] as const)('says in words what a date with precision "%s" stands for', (precision, words) => {
+    render(
+      <EventRow
+        event={{ ...baseEvent, precision }}
+        onDateChange={noop}
+        onCategoryChange={noop}
+        onNoteChange={noop}
+        onDelete={noop}
+        onPrecisionChange={noop}
+      />,
+    );
+    expect(screen.getByTestId('event-date-in-words').textContent).toBe(words);
   });
 
   it('row root uses CSS grid layout (not flex-wrap)', () => {
