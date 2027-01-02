@@ -194,17 +194,16 @@ export default function OnboardingPage() {
 
   // The wizard already knows WHOSE chart this is — stop asking for the name.
   //
-  // Every route in leaves an ACTIVE profile behind (the chart-less dashboard's
-  // "Add birth details" link, the header switcher, Settings → People, a pasted
-  // URL), but the wizard reads a DIFFERENT store whose `name` starts empty.
-  // Seeding here is the one seam that covers all of them, including the plain
-  // links that pass through no form at all.
+  // The wizard reads a DIFFERENT store, whose `name` starts empty. That store
+  // takes the name of a person who BECOMES active. This seed covers the one who
+  // already is, whichever link leads here (the chart-less dashboard's "Add birth
+  // details", a pasted URL).
   //
   // Seeded ONLY when the wizard's name is empty. The onboarding store is
-  // in-memory with NO persistence and `reset()` runs only after a chart is
-  // generated, so a non-empty name is always one THIS session typed — never
-  // overwrite it. Reading through `getState()` inside a mount-only effect also
-  // means clearing the field later cannot re-fire the seed and fight the edit.
+  // in-memory with NO persistence and starts over whenever another person takes
+  // over, so a non-empty name is always THIS person's or one typed for them —
+  // never overwrite it. Reading through `getState()` inside a mount-only effect
+  // also means clearing the field later cannot re-fire the seed and fight the edit.
   //
   // `?person=<id>` (the chartless dashboard's rebuild button) names WHICH
   // existing person to rebuild: make them active so the chart is saved under
