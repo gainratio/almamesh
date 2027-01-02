@@ -10,7 +10,7 @@ import { useStorageRecheck } from './storage/useStorageRecheck';
  *
  * - site storage refused (Safari "Block all cookies" makes every storage API
  *   throw) or an OPFS probe that never answers: show the block screen with
- *   this browser's steps and an in-place "Check again";
+ *   this browser's steps and "Check again";
  * - no on-device database can start at all: say so instead of hydrating forever;
  * - 'pending', 'opfs' and 'memory': render the page (it shows its own loading state).
  */

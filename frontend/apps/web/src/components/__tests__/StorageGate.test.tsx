@@ -2,10 +2,9 @@
  * StorageGate: AlmaMesh runs only on persistent on-device SQLite (OPFS). When
  * the browser refuses that storage, the app does not run in RAM: it shows a
  * screen that says so plainly and walks the user through allowing it, for the
- * browser they are actually using, with a "Check again" that continues into
- * the app without a reload.
+ * browser they are actually using, with a "Check again" that leads into the app.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { PortableStatePersistence } from '@almamesh/store';
 
@@ -65,6 +64,12 @@ function pretendBrowser(browser: Browser): void {
   vi.spyOn(navigator, 'maxTouchPoints', 'get').mockReturnValue(browser === 'safari-ios' ? 5 : 0);
 }
 
+function stubReload(): Mock<() => void> {
+  const reload = vi.fn<() => void>();
+  vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload });
+  return reload;
+}
+
 function renderGate() {
   return render(
     <StorageGate>
@@ -88,6 +93,7 @@ afterEach(() => {
   store.checkAgain.mockReset();
   permission.request.mockClear();
   vi.restoreAllMocks();
+  window.history.replaceState(null, '');
 });
 
 describe('StorageGate passes through when storage is fine or still starting', () => {
@@ -178,10 +184,9 @@ describe('StorageGate shows only the steps for the browser in use', () => {
   });
 });
 
-describe('StorageGate lets the user fix it in place', () => {
+describe('StorageGate lets the user fix it', () => {
   it('Check again continues into the app without a reload once storage opens', async () => {
-    const reload = vi.fn();
-    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload });
+    const reload = stubReload();
     store.persistence = 'blocked';
     store.nextOnCheck = 'opfs';
     renderGate();
@@ -210,15 +215,40 @@ describe('StorageGate lets the user fix it in place', () => {
     expect(screen.getByText('dashboard chart')).toBeTruthy();
   });
 
-  it('says "Still blocked" when the browser still refuses', async () => {
+  // Chromium keeps its answer until the page is loaded again, also after the
+  // visitor has allowed storage. Only a reload can tell "still blocked" apart
+  // from "allowed by now".
+  it.each(['storage-check-again-button', 'storage-allow-button'])(
+    'reloads once when storage is still refused, then says "Still blocked" (%s)',
+    async (button) => {
+      const reload = stubReload();
+      store.persistence = 'blocked';
+      const beforeReload = renderGate();
+      expect(screen.queryByTestId('storage-still-blocked')).toBeNull();
+      await act(async () => {
+        fireEvent.click(screen.getByTestId(button));
+      });
+      expect(reload).toHaveBeenCalledOnce();
+
+      beforeReload.unmount();
+      renderGate();
+      const result = screen.getByTestId('storage-still-blocked');
+      expect(result.textContent).toContain('Still blocked');
+      expect(document.activeElement).toBe(result);
+      expect(reload).toHaveBeenCalledOnce();
+    },
+  );
+
+  it('does not reload when storage opens but the saved data does not: that card has its own button', async () => {
+    const reload = stubReload();
     store.persistence = 'blocked';
-    store.nextOnCheck = 'blocked';
+    store.nextOnCheck = 'unavailable';
     renderGate();
     await act(async () => {
       fireEvent.click(screen.getByTestId('storage-check-again-button'));
     });
-    expect(screen.getByTestId('storage-still-blocked').textContent).toContain('Still blocked');
-    expect(screen.queryByText('dashboard chart')).toBeNull();
+    expect(screen.getByTestId('storage-blocked-notice').getAttribute('data-reason')).toBe('database-unavailable');
+    expect(reload).not.toHaveBeenCalled();
   });
 
   // A recheck that finds storage allowed while SQLite is still opening resolves
@@ -237,7 +267,8 @@ describe('StorageGate lets the user fix it in place', () => {
     expect(screen.queryByTestId('storage-still-blocked')).toBeNull();
   });
 
-  it('shows a busy state while checking', async () => {
+  it('shows a busy state while checking, until the page is loaded again', async () => {
+    stubReload();
     store.persistence = 'blocked';
     let finish: (value: PortableStatePersistence) => void = () => undefined;
     store.checkAgain.mockImplementation(
@@ -252,7 +283,7 @@ describe('StorageGate lets the user fix it in place', () => {
     expect(button.getAttribute('aria-busy')).toBe('true');
     expect(button.textContent).toContain('Checking');
     await act(async () => finish('blocked'));
-    expect(button.disabled).toBe(false);
+    expect(button.disabled).toBe(true);
   });
 
   it('Allow storage asks the browser to persist storage, then checks again', async () => {
@@ -290,8 +321,7 @@ describe('StorageGate when SQLite cannot run at all', () => {
   });
 
   it('offers a reload after a failed database read without clearing stored data', () => {
-    const reload = vi.fn();
-    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload });
+    const reload = stubReload();
     store.persistence = 'unavailable';
     renderGate();
 

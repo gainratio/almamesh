@@ -92,7 +92,7 @@ async function bootstrap(): Promise<void> {
   const hydration = initializePortableState()
   // SQLite on OPFS is the only store. While the browser refuses it, hydration
   // waits for "Check again"; show the public pages (and the storage message on
-  // the chart pages) now, and the app once storage is allowed (no reload).
+  // the chart pages) now, and the app if that opens storage in this page.
   if ((await startupOutcome(hydration)) === 'blocked') {
     root.render(
       <Shell>
