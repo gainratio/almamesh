@@ -67,6 +67,15 @@ describe('SetAsideRecords (Settings → Backup & Restore)', () => {
     expect(panel.textContent).toContain('not included in backups');
   });
 
+  it('lists two events of the same year one under the other', async () => {
+    const complaint = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    render(<SetAsideRecords api={api([{ ...EVENTS, preview: ['2018', '2018'] }])} />);
+
+    expect(await screen.findAllByText('2018')).toHaveLength(2);
+    expect(complaint).not.toHaveBeenCalled();
+    complaint.mockRestore();
+  });
+
   it('restores a record onto the chosen person and says so', async () => {
     const fake = api([EVENTS]);
     render(<SetAsideRecords api={fake} />);

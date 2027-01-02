@@ -12,7 +12,7 @@
  * when the user restores or deletes them, or chooses Start fresh. They are not
  * part of a backup file, so the screen says so.
  */
-import type { RectificationRecord } from '@almamesh/shared-types';
+import type { EventDatePrecision, RectificationRecord } from '@almamesh/shared-types';
 
 import {
   readCanonicalDatasetValue,
@@ -120,8 +120,11 @@ function heldRecord(held: HeldRow): RectificationRecord | null {
   return migrated.recordsByProfile[held.personId] ?? null;
 }
 
-function eventLine(event: LifeEvent): string {
-  return event.summary ?? event.note ?? event.description ?? event.date;
+/** How much of a stored day the person gave: "2018" or "2018-06", and not the first day that stands for it. */
+const KNOWN_LENGTH: Partial<Record<EventDatePrecision, number>> = { year: 4, month: 7 };
+
+function eventLine({ summary, note, description, date, precision = 'exact' }: LifeEvent): string {
+  return summary ?? note ?? description ?? date.slice(0, KNOWN_LENGTH[precision]);
 }
 
 function toListed(key: string, held: HeldRow): HeldSetAsideRecord {

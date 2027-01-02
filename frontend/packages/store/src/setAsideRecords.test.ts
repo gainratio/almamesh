@@ -86,6 +86,19 @@ describe('set-aside records screen API', () => {
     ]);
   });
 
+  it('lists an event without words by the part of its date the person gave', async () => {
+    const wordless = { category: 'marriage', createdAt: '2026-01-01T00:00:00.000Z' };
+    await hold('almamesh-life-events', [
+      { ...wordless, id: 'e1', date: '2018-01-01', precision: 'year' },
+      { ...wordless, id: 'e2', date: '2018-06-01', precision: 'month' },
+      { ...wordless, id: 'e3', date: '2018-06-12', precision: 'exact' },
+    ]);
+
+    const [events] = await listSetAsideRecords({ repository });
+
+    expect(events!.preview).toEqual(['2018', '2018-06', '2018-06-12']);
+  });
+
   it('restores life events onto a chosen person, keeps that person\'s own events, then releases the hold', async () => {
     addPerson('p1', 'Maria');
     useLifeEventsStore.setState({

@@ -65,8 +65,8 @@ function SetAsideRow({ record, busy, onRestore, onDelete }: RowProps) {
       </p>
       {record.preview.length > 0 && (
         <ul className="text-xs text-text-secondary list-disc pl-5">
-          {record.preview.slice(0, 3).map((line) => (
-            <li key={line}>{line}</li>
+          {record.preview.slice(0, 3).map((line, place) => (
+            <li key={`${place} ${line}`}>{line}</li>
           ))}
         </ul>
       )}
