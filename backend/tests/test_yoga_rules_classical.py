@@ -339,7 +339,7 @@ class TestNeechaBhanga:
         in_the_7th = yogas_for(ARIES, {**weak_mars, MOON: LIBRA})
         (bhanga,) = by_name(in_the_7th, "Neecha Bhanga Raja Yoga")
         assert bhanga.formation_rules[1].description == (
-            "The Moon rules the sign Mars is in and "
+            "The Moon rules the sign Mars is in, and "
             "the Moon is in an angle of the chart (the 7th house)."
         )
 
