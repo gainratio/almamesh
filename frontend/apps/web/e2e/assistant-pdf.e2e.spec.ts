@@ -33,11 +33,14 @@ import {
 const run = promisify(execFile);
 const OUT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../.report-out');
 const PHONE = { width: 390, height: 844 };
+/** An old phone, with the browser's own bars taken off. */
+const SMALL_PHONE = { width: 360, height: 560 };
 const DESKTOP = { width: 1280, height: 720 };
 
 /** The chart is calculated as of this moment, so its periods and the file name are the same on every run. */
 const NOW = new Date('2026-07-11T12:00:00Z');
-const FILE_NAME = 'almamesh-chart-for-ai-2026-07-11.pdf';
+const FILE_NAME = 'almamesh-for-ai-cancer-rising-pisces-moon-2026-07-11.pdf';
+const FILE_NAME_WITH_BIRTH_DETAILS = 'almamesh-for-ai-cancer-rising-pisces-moon-2026-07-11-with-birth-details.pdf';
 const FOOTER = { footerNote: 'AlmaMesh · Birth chart for an AI assistant', footerFromPage: 1 };
 
 /** A made-up person with a made-up birth, and every way the two could show up in a file. */
@@ -54,10 +57,10 @@ const IDENTIFIERS = [
   'Mumbai', 'Maharashtra', 'Kolkata', '19.0', '19.1', '72.8', '72.9',
 ];
 
-/** How long to keep listening after a file is saved, so that something sent a little later is still seen. */
-const LATE_REQUEST_MS = 2_000;
+/** How long to keep listening after the last file is saved, so that something sent a while later is still seen. */
+const LISTEN_AFTER_LAST_FILE_MS = 60_000;
 
-/** The requests made while a file was made, by who answered them. */
+/** What the page asked for, by who answered. */
 interface Requests {
   /** Answered by the app's service worker, from files already on this device. */
   readonly kept: readonly string[];
@@ -68,57 +71,55 @@ interface Requests {
 interface SavedFile {
   readonly path: string;
   readonly name: string;
-  readonly kept: Requests['kept'];
 }
 
-async function requestsDuring(context: BrowserContext, action: () => Promise<void>): Promise<Requests> {
+/** Listens from now on. The function it returns tells what the page has asked for so far. */
+function recordRequests(context: BrowserContext): () => Promise<Requests> {
   const requests: Request[] = [];
-  const record = (request: Request): void => void requests.push(request);
-  context.on('request', record);
-  await action();
-  context.off('request', record);
-  const kept: string[] = [];
-  const sent: string[] = [];
-  for (const request of requests.filter((candidate) => /^https?:/.test(candidate.url()))) {
-    const response = await request.response();
-    (response?.fromServiceWorker() ? kept : sent).push(`${request.method()} ${request.url()}`);
-  }
-  return { kept, sent };
+  context.on('request', (request) => requests.push(request));
+  return async () => {
+    const kept: string[] = [];
+    const sent: string[] = [];
+    for (const request of requests.filter((candidate) => /^https?:/.test(candidate.url()))) {
+      const response = await request.response();
+      (response?.fromServiceWorker() ? kept : sent).push(`${request.method()} ${request.url()}`);
+    }
+    return { kept, sent };
+  };
 }
 
 const exportButton = (page: Page): Locator => page.getByRole('button', { name: 'Download for an AI assistant' });
+const downloadButton = (page: Page): Locator => page.getByRole('button', { name: 'Download the PDF' });
 
-async function openDialog(page: Page): Promise<void> {
+/** Open the dialog, do something in it, save the file, read where it went and close the dialog. */
+async function saveFile(page: Page, saveAs: string, inDialog: () => Promise<unknown>): Promise<SavedFile> {
   await expect(exportButton(page)).toBeInViewport();
   await exportButton(page).click();
-  await expect(page.getByRole('dialog')).toHaveCSS('opacity', '1');
-  await expect(page.getByRole('button', { name: 'Download the PDF' })).toBeInViewport();
-}
-
-/** Open the dialog, do something in it and save the file. From the first press on, nothing may be sent. */
-async function saveFile(page: Page, saveAs: string, inDialog: () => Promise<unknown>): Promise<SavedFile> {
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toHaveCSS('opacity', '1');
+  await expect(downloadButton(page)).toBeInViewport();
+  await inDialog();
+  const [download] = await Promise.all([
+    page.waitForEvent('download', { timeout: 180_000 }),
+    downloadButton(page).click(),
+  ]);
+  const name = download.suggestedFilename();
   const path = resolve(OUT_DIR, saveAs);
-  let name = '';
-  const { kept, sent } = await requestsDuring(page.context(), async () => {
-    await openDialog(page);
-    await inDialog();
-    const [download] = await Promise.all([
-      page.waitForEvent('download', { timeout: 180_000 }),
-      page.getByRole('button', { name: 'Download the PDF' }).click(),
-    ]);
-    await download.saveAs(path);
-    name = download.suggestedFilename();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-    await page.waitForTimeout(LATE_REQUEST_MS);
-  });
-  expect(sent, 'making the file must send nothing').toEqual([]);
-  return { path, name, kept };
+  await download.saveAs(path);
+  await expect(page.getByTestId('assistant-file-status')).toHaveText(`Saved as ${name}. Look in Downloads or Files.`);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  return { path, name };
 }
 
-/** The file as a program reads it: its text, and the document details outside the text. */
+/** The file as a program reads it: its text without the page footers, and the document details outside the text. */
 async function readPdf(path: string): Promise<{ readonly text: string; readonly details: string }> {
   const [text, details] = await Promise.all([run('pdftotext', [path, '-']), run('pdfinfo', [path])]);
-  return { text: normalizePdfText(text.stdout), details: details.stdout.replace(/^File size:.*$/m, '') };
+  const footer = new RegExp(`${FOOTER.footerNote} \\d+ / \\d+ ?`, 'gi');
+  return {
+    text: normalizePdfText(text.stdout).replace(footer, ''),
+    details: details.stdout.replace(/^File size:.*$/m, ''),
+  };
 }
 
 async function rowsOf(rows: Locator): Promise<readonly (readonly string[])[]> {
@@ -136,26 +137,68 @@ function decimalDegrees(onScreen: string): number {
 /** "Dec 30, 2029" -> "2029-12", the precision the file uses. */
 const month = (onScreen: string): string => new Date(`${onScreen} UTC`).toISOString().slice(0, 'YYYY-MM'.length);
 
+/** The report page's words for how a planet moves and stands, and the file's. */
+const STATE_IN_FILE: Readonly<Record<string, string>> = { 'Retro (R)': ', retrograde', Combust: ', combust', '—': '' };
+
 async function expectSamePlanets(page: Page, text: string): Promise<void> {
   const planets = await rowsOf(page.getByTestId('report-planet-table').locator('tbody tr'));
   expect(planets).toHaveLength(9);
-  for (const [planet = '', sign, degree = '', house, star = ''] of planets) {
+  for (const [planet = '', sign, degree = '', house, star = '', , state = ''] of planets) {
     const [nakshatra, pada] = star.split(' · ');
     const inFile = new RegExp(
-      `- ${planet.toLowerCase()}: ${sign} ([\\d.]+)° \\(${house}(?:st|nd|rd|th) house\\)[^-]*nakshatra ${nakshatra} pada ${pada} `,
+      `- ${planet.toLowerCase()}: ${sign} ([\\d.]+)° \\(${house}(?:st|nd|rd|th) house\\)((?:, \\w+)*) — nakshatra ${nakshatra} pada ${pada} `,
     ).exec(text);
     expect(inFile, `${planet} is in the file as it is on screen`).not.toBeNull();
     expect(Number(inFile?.[1])).toBeCloseTo(decimalDegrees(degree), 1);
+    const states = inFile?.[2]?.match(/, (?:retrograde|combust)/g) ?? [];
+    expect(states.join('')).toBe(state.split(', ').map((word) => STATE_IN_FILE[word]).join(''));
   }
 }
 
+interface Period {
+  readonly lord: string;
+  readonly span: string;
+  readonly isRunning: boolean;
+}
+
+/** The rows of a table of periods. The page marks the running one with " ·". */
+async function periodsIn(table: Locator): Promise<readonly Period[]> {
+  const rows = await rowsOf(table.locator('tbody tr'));
+  return rows.map(([lord = '', start = '', end = '']) => ({
+    lord: lord.replace(' ·', '').toLowerCase(),
+    span: `${month(start)} -> ${month(end)}`,
+    isRunning: lord.endsWith(' ·'),
+  }));
+}
+
 async function expectSamePeriods(page: Page, text: string): Promise<void> {
-  for (const [table, label] of [['report-dasha-maha-table', 'Mahadasha'], ['report-dasha-antars', 'Antardasha']] as const) {
-    const [running] = await rowsOf(page.getByTestId(table).locator('tr[aria-current="true"]'));
-    const [lord = '', start = '', end = ''] = running ?? [];
-    expect(text).toContain(`- ${label}: ${lord.replace(' ·', '').toLowerCase()} ${month(start)} -> ${month(end)}`);
+  const majors = await periodsIn(page.getByTestId('report-dasha-maha-table'));
+  const running = majors.findIndex(({ isRunning }) => isRunning);
+  expect(majors).toHaveLength(9);
+  majors.forEach(({ lord, span }, index) => {
+    const dates = index < running ? 'past' : `${span}, ${index === running ? 'current' : 'future'}`;
+    expect(text).toContain(`- ${lord}: ${dates}.`);
+  });
+  const subPeriods = page.getByTestId('report-dasha-antars').filter({ has: page.locator('tr[aria-current="true"]') });
+  for (const table of [subPeriods, page.getByTestId('report-dasha-pratyantars')]) {
+    const parts = await periodsIn(table);
+    expect(parts).toHaveLength(9);
+    const list = parts.map(({ lord, span, isRunning }) => `${lord} ${span}${isRunning ? ' (current)' : ''}`);
+    expect(text).toContain(`period: ${list.join('; ')}`);
   }
 }
+
+async function expectSameSky(page: Page, text: string): Promise<void> {
+  const planets = await rowsOf(page.getByTestId('report-gochara-table').locator('tbody tr'));
+  expect(planets).toHaveLength(9);
+  for (const [planet, sign, , fromMoon, fromLagna, motion] of planets) {
+    const line = `- ${planet}: ${sign} — house ${fromLagna} from Lagna, house ${fromMoon} from Moon`;
+    expect(text.toLowerCase()).toContain(`${line}${motion === 'Retrograde' ? ', retrograde' : ''} - `.toLowerCase());
+  }
+}
+
+/** The report page's name of a yoga ends in the reason, in brackets. The file gives the reason on its own. */
+const shortName = (onScreen: string): string => normalizePdfText(onScreen).replace(/ \(.*$/, '');
 
 async function expectSameYogas(page: Page, text: string): Promise<void> {
   const yogas = await page.locator('.report-yoga-item').evaluateAll((items) =>
@@ -165,7 +208,7 @@ async function expectSameYogas(page: Page, text: string): Promise<void> {
     })),
   );
   expect(yogas.length).toBeGreaterThan(0);
-  for (const { name, grade } of yogas) expect(text).toContain(`- ${normalizePdfText(name)} [${grade}`);
+  for (const { name, grade } of yogas) expect(text).toContain(`- ${shortName(name)} [${grade}`);
   expect(text.match(/\[(?:strong|moderate|weak)\b/g)).toHaveLength(yogas.length);
 }
 
@@ -213,7 +256,7 @@ async function expectToolbarInLine(page: Page): Promise<void> {
 }
 
 test('a person can give their chart to an AI assistant without sending it from here', async ({ page, context, baseURL }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(540_000);
   await mkdir(OUT_DIR, { recursive: true });
   const problems = watchBrowser(context, baseURL ?? '');
   await fakeThirdParties(context);
@@ -226,12 +269,15 @@ test('a person can give their chart to an AI assistant without sending it from h
   // On a phone, in the first screen, with no network and no AI set up.
   await context.setOffline(true);
   await page.screenshot({ path: resolve(OUT_DIR, 'assistant-dashboard-phone.png') });
-  const file = await saveFile(page, 'assistant-default.pdf', () =>
-    page.screenshot({ path: resolve(OUT_DIR, 'assistant-dialog-phone.png') }),
-  );
+  const requests = recordRequests(context);
+  const file = await saveFile(page, 'assistant-default.pdf', async () => {
+    await page.screenshot({ path: resolve(OUT_DIR, 'assistant-dialog-phone.png') });
+    await page.setViewportSize(SMALL_PHONE);
+    await expect(downloadButton(page)).toBeInViewport({ ratio: 1 });
+  });
   await context.setOffline(false);
 
-  expect(file.kept, 'the recorder must see the app load its own PDF code').not.toEqual([]);
+  expect((await requests()).kept, 'the recorder must see the app load its own PDF code').not.toEqual([]);
   expect(file.name).toBe(FILE_NAME);
   const { text, details } = await readPdf(file.path);
   for (const identifier of IDENTIFIERS) {
@@ -250,10 +296,11 @@ test('a person can give their chart to an AI assistant without sending it from h
   await expect(page.getByTestId('report-document')).toBeVisible();
   await expectSamePlanets(page, text);
   await expectSamePeriods(page, text);
+  await expectSameSky(page, text);
   await expectSameYogas(page, text);
   await expectToolbarInLine(page);
 
-  // The report page makes the very same file, with the network on and still nothing sent.
+  // The report page makes the very same file, with the network on.
   const again = await saveFile(page, 'assistant-from-report.pdf', () =>
     page.screenshot({ path: resolve(OUT_DIR, 'assistant-dialog-desktop.png') }),
   );
@@ -265,7 +312,9 @@ test('a person can give their chart to an AI assistant without sending it from h
   );
   const shared = await readPdf(identified.path);
   for (const detail of BIRTH_DETAILS) expect(shared.text).toContain(detail);
-  expect(identified.name, 'the file name never names the person').toBe(FILE_NAME);
+  expect(identified.name, 'the file name never names the person').toBe(FILE_NAME_WITH_BIRTH_DETAILS);
 
+  await page.waitForTimeout(LISTEN_AFTER_LAST_FILE_MS);
+  expect((await requests()).sent, 'from the first press on, nothing may be sent').toEqual([]);
   expectCleanBrowser(problems, 'assistant PDF');
 });
