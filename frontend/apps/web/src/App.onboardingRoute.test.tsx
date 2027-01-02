@@ -1,8 +1,8 @@
 /**
- * The setup form makes a person's first chart, and its last step saves over any
- * chart that person has. So nobody who has a chart may land on it, whichever
- * way they come: the button on the home page or on a calculator page, an old
- * link, or Back.
+ * The setup form makes a person's first chart. For someone who has one it would
+ * put a new chart in its place without asking. So nobody who has a chart may
+ * land on it, whichever way they come: the button on the home page or on a
+ * calculator page, an old link, or Back.
  */
 import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';

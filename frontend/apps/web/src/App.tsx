@@ -71,9 +71,9 @@ function RootRoute() {
 }
 
 /**
- * The setup form makes a person's first chart, and its last step saves over any
- * chart that person has. So someone who has one goes to it instead. Decided
- * once, on the way in: the form saves a chart too, then opens its own next step.
+ * The setup form makes a person's first chart. For someone who has one it would
+ * put a new chart in its place without asking, so they go to theirs instead.
+ * Decided once, on the way in: the form saves a chart too, then moves on itself.
  */
 function OnboardingRoute(): ReactElement {
   const [link] = useSearchParams()
