@@ -120,6 +120,24 @@ describe('NorthIndianChartSVG', () => {
     expect(screen.getByText('La')).toBeTruthy();
   });
 
+  // The 2nd and 12th houses touch the top edge, and two planets there pushed the
+  // sign number out of the picture.
+  it.each([260, 360])('keeps the sign number above the planets inside a %i px drawing', (size) => {
+    render(<NorthIndianChartSVG geometry={geometry} size={size} />);
+    const at = (text: string | RegExp): number => Number(screen.getByText(text).getAttribute('y'));
+    const sign = screen.getByText('4');
+    expect(at('4')).toBeGreaterThanOrEqual(Number(sign.getAttribute('font-size')));
+    expect(at(/^Su /)).toBeGreaterThan(at('4'));
+    expect(at(/^Mo /)).toBeGreaterThan(at(/^Su /));
+  });
+
+  it('prints the letters it is given', () => {
+    const letters = { lagna: 'ल', sun: 'सू', retrograde: 'व' };
+    render(<NorthIndianChartSVG geometry={geometry} letters={letters} />);
+    expect(screen.getByText('ल')).toBeTruthy();
+    expect(screen.getByText('सू (व) 10°')).toBeTruthy();
+  });
+
   it('fires onSelectPlanet with the planet key when a planet is clicked', () => {
     const onSelect = vi.fn();
     render(<NorthIndianChartSVG geometry={geometry} onSelectPlanet={onSelect} />);
