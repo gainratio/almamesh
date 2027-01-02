@@ -221,5 +221,15 @@
   },
   "ai_setup": {
     "dialog_title": "Conectar IA"
+  },
+  "date_fields": {
+    "day": "Dia",
+    "month": "Mês",
+    "year": "Ano",
+    "missing": "Falta preencher: {{parts}}.",
+    "year_digits": "Escreva o ano com quatro dígitos.",
+    "too_early": "O ano deve ser {{first}} ou posterior.",
+    "no_such_day": "O mês de {{month}} tem {{days}} dias.",
+    "future": "Este dia ainda não chegou."
   }
 }

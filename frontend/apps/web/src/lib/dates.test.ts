@@ -42,18 +42,25 @@ describe('activeLocale', () => {
 });
 
 describe('birthDateLocale', () => {
-  // en-US is the one locale here that writes the month first.
   it.each([
-    ['es', 'en-US', 'es-ES'],
-    ['pt', 'en-US', 'pt-BR'],
-    ['hi', 'en-US', 'hi-IN'],
-    ['en', 'en-US', 'en-US'],
-    ['en', 'en-IN', 'en-GB'],
-    ['en', 'en-GB', 'en-GB'],
-    ['en', 'hi-IN', 'en-GB'],
-  ] as const)('an app in %s in a browser set to %s writes dates as %s', (language, browser, locale) => {
-    expect(birthDateLocale(language, browser)).toBe(locale);
+    ['es', 'es-ES'],
+    ['pt', 'pt-BR'],
+    ['hi', 'hi-IN'],
+  ] as const)('an app in %s puts the day first, even in an American browser', (language, locale) => {
+    expect(birthDateLocale(language, 'en-US')).toBe(locale);
   });
+
+  it.each(['en-US', 'en', 'es-US', 'en-CA', 'fr-CA', 'en-PH', 'fil'])(
+    'English in a browser set to %s puts the month first',
+    (browser) => expect(birthDateLocale('en', browser)).toBe('en-US'),
+  );
+
+  it.each([
+    ...['en-IN', 'hi-IN', 'kn', 'kn-IN', 'ml-IN', 'pa-IN', 'ta-IN'],
+    ...['en-NP', 'en-LK', 'en-BD', 'en-GB', 'en-AU', 'en-ZA', 'fr-FR', 'es-MX', 'pt-BR'],
+  ])('English in a browser set to %s puts the day first', (browser) =>
+    expect(birthDateLocale('en', browser)).toBe('en-GB'),
+  );
 
   it('copes with a browser language Intl refuses to read', () => {
     // Headless Chromium on Linux really reports this.

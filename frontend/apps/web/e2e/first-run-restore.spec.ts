@@ -35,7 +35,7 @@ import {
 
 const PERSON: Native = {
   name: 'Restore Ada',
-  date: '08081988',
+  birthDay: '1988-08-08',
   time: '0644',
   meridiem: 'a',
   city: 'Bengaluru',
@@ -185,7 +185,7 @@ test('a brand-new browser restores a backup from the landing page and opens the 
 
 const OTHER_PERSON: Native = {
   name: 'Local Bheem',
-  date: '04121992',
+  birthDay: '1992-04-12',
   time: '0915',
   meridiem: 'a',
   city: 'Bengaluru',

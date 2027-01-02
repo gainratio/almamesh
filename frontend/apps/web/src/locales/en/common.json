@@ -218,5 +218,15 @@
   },
   "ai_setup": {
     "dialog_title": "Connect AI"
+  },
+  "date_fields": {
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "missing": "Still to fill in: {{parts}}.",
+    "year_digits": "Write the year with four digits.",
+    "too_early": "The year must be {{first}} or later.",
+    "no_such_day": "{{month}} has {{days}} days.",
+    "future": "This day is in the future."
   }
 }

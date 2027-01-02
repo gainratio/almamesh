@@ -42,6 +42,7 @@ export {
 } from './profileMemory';
 export * from './adapters/chart';
 export * from './adapters/localBirthTime';
+export * from './dateFields';
 export * from './adapters/chartGeometry';
 // The one sanctioned clock read on the chart path (see the module docstring).
 export * from './chartReferenceInstant';

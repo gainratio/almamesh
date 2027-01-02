@@ -28,6 +28,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { expect, test as base, webkit, type Page } from '@playwright/test';
+import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 const RETRY_LINE = '[almamesh] engine.boot_retry error=RuntimeError';
@@ -79,7 +80,7 @@ async function typeSections(page: Page, testId: string, digits: string, trailing
 async function submitReferenceBirth(page: Page): Promise<void> {
   await page.getByTestId('name-input').fill('Reference Native');
   await page.getByTestId('next-button').click();
-  await typeSections(page, 'birth-date-input', '08081988');
+  await fillBirthDate(page, '1988-08-08');
   await page.getByTestId('next-button').click();
   await page.getByTestId('location-search-input').fill('Bengaluru');
   await page.locator('[role="option"]').first().click();

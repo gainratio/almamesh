@@ -4,6 +4,7 @@ import { expect, type Browser, type CDPSession, type Page } from '@playwright/te
 
 import { waitForLifeAtlasAsOf } from './lifeAtlas.helpers';
 import type { TimeTravelMemoryPhase } from './memoryBudget';
+import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 const MiB = 1024 * 1024;
@@ -74,7 +75,7 @@ export async function onboardForTimeTravelMemory(page: Page): Promise<void> {
   await page.goto('/onboarding');
   await page.getByTestId('name-input').fill('Time Travel Memory');
   await page.getByTestId('next-button').click();
-  await typeSections(page, 'birth-date-input', '08081988');
+  await fillBirthDate(page, '1988-08-08');
   await page.getByTestId('next-button').click();
   await page.getByTestId('location-search-input').fill('Bengaluru');
   await page.getByRole('option').first().click({ timeout: 120_000 });

@@ -86,7 +86,6 @@
     "regeneration_required_description": "Alterar a data, a hora ou o local de nascimento recalcula o seu mapa no dispositivo.",
     "save_changes": "Salvar alterações",
     "name_required": "O nome é obrigatório",
-    "birth_date_required": "A data de nascimento é obrigatória",
     "birth_time_required": "A hora de nascimento é obrigatória",
     "birth_location_required": "O local de nascimento é obrigatório",
     "update_failed": "Falha ao atualizar os dados de nascimento",

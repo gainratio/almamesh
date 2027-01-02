@@ -7,6 +7,8 @@
 
 import { create, StateCreator } from 'zustand';
 import type { DstFold } from './adapters/localBirthTime';
+import type { DateFields } from './dateFields';
+import { useProfilesStore } from './profiles';
 
 export type RegenerationScope = 'none' | 'interpretation' | 'chart+interpretation';
 
@@ -28,12 +30,13 @@ export interface PendingLocationValue {
 
 /**
  * The full set of birth-info fields a pending edit can target, each typed to
- * the value it actually carries. Text fields are `string`; `birth_location`
- * carries a structured location (or `null` when cleared).
+ * the value it actually carries. Text fields are `string`; `birth_date` is the
+ * three date fields as typed; `birth_location` carries a structured location
+ * (or `null` when cleared).
  */
 export interface PendingChanges {
   name: string;
-  birth_date: string;
+  birth_date: DateFields;
   birth_time: string;
   birth_location: PendingLocationValue | null;
   rectified_time: string;
@@ -124,3 +127,8 @@ export const settingsStoreCreator: StateCreator<SettingsStore> = (set, get) => (
  * Settings are fetched from API endpoint.
  */
 export const useSettingsStore = create<SettingsStore>()(settingsStoreCreator);
+
+/** An unsaved edit belongs to the person it was typed for, so it goes when the person changes. */
+useProfilesStore.subscribe((now, before) => {
+  if (now.activeProfileId !== before.activeProfileId) useSettingsStore.getState().clearPendingChanges();
+});

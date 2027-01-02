@@ -9,13 +9,13 @@
  * VITE_EXIT_GATE_HOOKS=1 and inject the chart, bypassing onboarding → engine
  * bootstrap → Generate → dashboard entirely. A green hooked gate has shipped a
  * permanently-stuck real first-run before (scar 2026-06-19). This script drives
- * the actual UI: it types the name, drives the MUI X v8 DatePicker /
- * TimePicker section spinbuttons (focus-first-section-then-type — the accessible
- * DOM has NO fillable <input>, which is what stalled the earlier attempt),
- * runs the online-primary city typeahead (offline fallback), picks birth-time confidence, skips life
- * events, clicks Generate, and then WAITS for the real ~38 MB engine bootstrap
- * + on-device compute before asserting a chart renders on /dashboard with a
- * clean console.
+ * the actual UI: it types the name, fills in the day, month and year, runs the
+ * online-primary city typeahead (offline fallback), drives the MUI X TimePicker
+ * section spinbuttons (focus-first-section-then-type — the accessible DOM has NO
+ * fillable <input>, which is what stalled the earlier attempt), picks birth-time
+ * confidence, skips life events, clicks Generate, and then WAITS for the real
+ * ~38 MB engine bootstrap + on-device compute before asserting a chart renders
+ * on /dashboard with a clean console.
  *
  * Build + run (module Workers need a production build; `vite dev` won't boot the
  * engine):
@@ -30,6 +30,7 @@
 
 import { mkdirSync } from 'node:fs'
 import { chromium } from '@playwright/test'
+import { fillBirthDate } from './birthDateFields.mjs'
 import { passOnboardingAiStep } from './onboardingAiStep.mjs'
 
 const BASE_URL = process.argv[2] ?? 'http://localhost:4173'
@@ -41,7 +42,7 @@ mkdirSync(PROOF_DIR, { recursive: true })
 // content is irrelevant here; we assert only that the journey produces one.
 const REF = {
   name: 'Reference Native',
-  date: '08081988', // MM DD YYYY, typed into the date field's spinbuttons
+  birthDay: '1988-08-08',
   time: '0644', // hh mm, then meridiem 'a'
   meridiem: 'a', // AM
   city: 'Bengaluru',
@@ -74,10 +75,9 @@ async function shot(page, name) {
 }
 
 /**
- * Drive a MUI X v8 accessible picker field (DatePicker / TimePicker). The
- * visible field is NOT an <input> — it is a row of contenteditable
- * role="spinbutton" section spans. Focus the first section, then type the
- * digits; MUI auto-advances section→section. `trailing` (e.g. 'a' for the
+ * Drive the MUI X time field. The visible field is NOT an <input> — it is a
+ * row of contenteditable role="spinbutton" section spans. Focus the first
+ * section, then type the digits; MUI auto-advances section→section. `trailing` (e.g. 'a' for the
  * AM/PM meridiem section) is typed last.
  */
 async function driveSectionField(page, testid, digits, trailing) {
@@ -104,13 +104,12 @@ async function main() {
   await page.getByTestId('name-input').fill(REF.name)
   await page.getByTestId('next-button').click()
 
-  // ---- Step 3: birth date (MUI X v8 DatePicker sections) ----
-  await page.waitForSelector('[data-testid="birth-date-input"]', { timeout: 15_000 })
-  await driveSectionField(page, 'birth-date-input', REF.date)
-  // The Continue button only enables once a COMPLETE, in-range date commits to
-  // the store (isStepValid) — so an enabled button proves the field was driven.
+  // ---- Step 3: birth date ----
+  await fillBirthDate(page, REF.birthDay)
+  // The Continue button is on only while the three fields hold a real day
+  // (isStepValid), so an enabled button proves the fields were filled in.
   await page.waitForSelector('[data-testid="next-button"]:not([disabled])', { timeout: 10_000 })
-  record('2 — birth date committed via section spinbuttons (Continue enabled)', true, REF.date)
+  record('2 — birth date filled in (Continue enabled)', true, REF.birthDay)
   await shot(page, '02-date.png')
   await page.getByTestId('next-button').click()
 
@@ -128,7 +127,7 @@ async function main() {
   await shot(page, '03-location.png')
   await page.getByTestId('next-button').click()
 
-  // ---- Step 5: birth time (MUI X v8 TimePicker sections) + confidence ----
+  // ---- Step 5: birth time (MUI X TimePicker sections) + confidence ----
   await page.waitForSelector('[data-testid="birth-time-input"]', { timeout: 15_000 })
   await driveSectionField(page, 'birth-time-input', REF.time, REF.meridiem)
   // 'exact' confidence → the flow routes to /dashboard (not /rectify).

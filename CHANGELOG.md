@@ -56,13 +56,16 @@ All notable changes to AlmaMesh are documented here. Format follows
   network code yet.
 
 ### Fixed
-- **A birth date is read the way you write it.** The birth date box put the month
-  first in every language. Someone in India, Spain or Brazil who typed 10/03/1972
-  for 10 March got a chart for 3 October, and nothing on the page said so. In
-  Hindi, Spanish and Portuguese the day now comes first. In English it follows the
-  language your browser is set to: month first for the United States, day first for
-  India or Britain. The date is also written out under the box ("10 March 1972")
-  and on the report, in the app's language. Settings uses the same box.
+- **The birth date is asked as day, month and year, and the month is a word.** The old
+  box put the month first in every language. Someone in India, Spain or Brazil who
+  typed 10/03/1972 for 10 March got a chart for 3 October, and nothing on the page
+  said so. If you cleared the date or typed half of it, the last one stayed in use.
+  Now there are three plain fields, you pick the month by name, and only a whole,
+  real date counts. The birth-time step shows the date in words before the chart is
+  made, and the report says it the same way. Settings has the same fields. It saves
+  nothing while the date is not right, and says in one sentence what is missing. What
+  you typed for one person is no longer in the form of the next one, in Settings or in
+  setup.
 - **"Year only" and "Month only" mean that year and that month.** The birth-time
   check compares your birth time with dated events from your life. For an event
   "in 2018" it looked from July 2017 to July 2018, so a wedding in November 2018

@@ -83,7 +83,6 @@
     "regeneration_required_description": "Changing birth date, time, or location recomputes your chart on-device.",
     "save_changes": "Save Changes",
     "name_required": "Name is required",
-    "birth_date_required": "Birth date is required",
     "birth_time_required": "Birth time is required",
     "birth_location_required": "Birth location is required",
     "update_failed": "Failed to update birth details",
