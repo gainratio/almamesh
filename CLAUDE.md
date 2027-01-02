@@ -308,7 +308,9 @@ endpoint), (2) **birthplace search** — the typed city string is sent to the
 Open-Meteo geocoding API (keyless, CORS) to resolve coordinates + IANA timezone,
 online-primary with an offline fallback to the bundled `cities.min.json` list
 (`lib/geo/onlineGeocoder.ts` + `searchCities` in `lib/geo/cityLookup.ts`; only
-the city name leaves the device — never the birth date/time, name, or chart),
+the city name leaves the device — never the birth date/time, name, or chart; old and
+foreign names such as "Bombay" or "मुंबई" are matched on the device against the app's own
+`public/cities/other-names.json` (`lib/geo/otherNames.ts`), and our city comes first),
 and (3) **cloud drive backup** — only when the user presses a drive button and
 consents, the age-sealed backup file and its neutral filename go to the user's
 own drive provider (Google Drive at launch; `https://www.googleapis.com` and
