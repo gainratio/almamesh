@@ -1,15 +1,9 @@
 /**
- * Date utilities for consistent local date handling
+ * How dates and times are shown.
  *
- * IMPORTANT: Use formatLocalDate() instead of toISOString().split('T')[0]
- * toISOString() converts to UTC which can shift dates by a day depending on timezone
- *
- * DISPLAY formatting (formatCalendarDate, formatBirthTimeForDisplay,
- * formatDisplayDate, formatDisplayTime) is LOCALE-AWARE — it follows the user's
- * chosen UI language via `@almamesh/store`'s language store (en→en-US, es→es-ES,
- * pt→pt-BR). The BIRTH DATE also follows the country for English readers, see
- * `birthDateLocale`. MACHINE formats (formatLocalDate / parseLocalDate, the
- * YYYY-MM-DD form-value round-trip) are intentionally NOT localized.
+ * Everything here follows the user's chosen UI language, read from `@almamesh/store`'s
+ * language store (en→en-US, es→es-ES, pt→pt-BR, hi→hi-IN). The BIRTH DATE also follows
+ * the country for English readers, see `birthDateLocale`.
  */
 
 import { type Language, useLanguageStore } from '@almamesh/store';
@@ -38,23 +32,20 @@ export function activeLocale(): string {
 /** The month as a word, so 10 March can never be read as 3 October. */
 const DATE_IN_WORDS: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' };
 
-/** Whether a locale writes "10 March" rather than "March 10". */
-function writesDayFirst(locale: string): boolean {
-  // Headless Chromium on Linux reports "en-US@posix", and Intl throws on the suffix.
-  const [tag] = locale.split('@');
-  const order = new Intl.DateTimeFormat(tag, DATE_IN_WORDS).formatToParts().map(({ type }) => type);
-  return order.indexOf('day') < order.indexOf('month');
-}
+/** The regions that write the month first. Every other one puts the day first. */
+const MONTH_FIRST_REGIONS: ReadonlySet<string | undefined> = new Set(['US', 'CA', 'PH']);
 
 /**
- * The locale a birth date is typed and shown in. Spanish, Portuguese and Hindi put
- * the day first. English depends on the country, so it follows the browser's own
- * language: month first for the United States, day first for India, Britain or a
- * browser set to Hindi.
+ * The locale a birth date is typed and shown in. Spanish, Portuguese and Hindi put the
+ * day first. English depends on the region of the browser's own language, not on how that
+ * language writes a long date: Malayalam puts the year first there, and India still reads
+ * 5/11 as 5 November.
  */
 export function birthDateLocale(language: Language, browserLanguage: string): string {
   if (language !== 'en') return localeForLanguage(language);
-  return writesDayFirst(browserLanguage) ? 'en-GB' : 'en-US';
+  // Headless Chromium on Linux reports "en-US@posix", and Intl throws on the suffix.
+  const [tag] = browserLanguage.split('@');
+  return MONTH_FIRST_REGIONS.has(new Intl.Locale(tag).maximize().region) ? 'en-US' : 'en-GB';
 }
 
 /**
@@ -111,34 +102,6 @@ export function formatDisplayTime(date: Date, opts?: Intl.DateTimeFormatOptions)
     : { ...base, timeZone: resolvedViewerTimeZone() };
   const safe = isRealDate(date) ? date : new Date();
   return new Intl.DateTimeFormat(activeLocale(), options).format(safe);
-}
-
-/**
- * Format a Date as YYYY-MM-DD in LOCAL timezone (not UTC)
- *
- * @example
- * // User in Pacific timezone (UTC-8)
- * const date = new Date('2024-08-16T00:00:00'); // Aug 16 midnight local
- * date.toISOString().split('T')[0] // '2024-08-15' - WRONG! (converted to UTC)
- * formatLocalDate(date) // '2024-08-16' - CORRECT! (uses local timezone)
- */
-export function formatLocalDate(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-/**
- * Parse a YYYY-MM-DD string as a local date (not UTC)
- *
- * Note: new Date('YYYY-MM-DD') parses as UTC midnight, which can appear
- * as the previous day in local timezone. This function creates the date
- * at local midnight.
- */
-export function parseLocalDate(dateString: string): Date {
-  const [year, month, day] = dateString.split('-').map(Number);
-  return new Date(year, month - 1, day);
 }
 
 /**

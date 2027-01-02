@@ -10,6 +10,8 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
+  fieldsOf,
+  readDateFields,
   requestRegeneration,
   resolveLocalTime,
   type DstFold,
@@ -21,7 +23,7 @@ import {
   useRectificationRecordsStore,
 } from '@almamesh/store';
 import { TIME_CONFIDENCE, type TimeConfidence } from '@almamesh/constants';
-import { BirthDatePicker } from '../../components/BirthDatePicker';
+import { BirthDateFields } from '../../components/BirthDateFields';
 import { LocationSearch } from '../../components/shared/LocationSearch';
 import { LocalTimeCheck } from '../../components/shared/LocalTimeCheck';
 import { type BirthDetails, birthDetailsFromBirthData } from './birthDetailsFromBirthData';
@@ -38,9 +40,9 @@ import { Button } from '../../components/ui';
 import { useSettingsStore } from '../../stores/settings';
 import { useChartEngine } from '../../providers/AlmaMeshRuntimeProvider';
 import { resolveReadyEngine } from '../../lib/resolveReadyEngine';
+import { useDateWords } from '../../hooks/useDateWords';
 import { useLagnaPreview } from '../../hooks/useLagnaPreview';
 import { readLocalPrimaryChart } from '../../lib/localChartRead';
-import { formatLocalDate, parseLocalDate } from '../../lib/dates';
 import { formatDegree } from '../../lib/reportData';
 import { rectificationDeltaFromClocks } from '../../lib/rectification';
 import { cuspInfo } from '../../lib/lagnaCusp';
@@ -128,6 +130,7 @@ function shiftClockMinutes(clock: string, deltaMinutes: number): string {
 export default function ProfileSettings() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation(['settings', 'common']);
+  const { problemIn } = useDateWords();
   const { engine, error: engineError, startBootstrap, whenReady, reboot, lastProgressAt } = useChartEngine();
   const activeProfileId = useProfilesStore((s) => s.activeProfileId);
 
@@ -206,14 +209,16 @@ export default function ProfileSettings() {
   const handleFieldChange = <K extends PendingChangeField>(field: K, value: PendingChanges[K]) => {
     setSaveNotice(null);
     setConfidenceSave(null);
+    setError(null);
     setPendingChange(field, value);
     // A DST-occurrence choice belongs to one clock; moving the clock drops it.
     if (CLOCK_FIELDS.has(field)) setPendingChange('dst_fold', '');
   };
 
+  const typedDate = pendingChanges.birth_date ?? fieldsOf(initialDetails?.birth_date ?? '');
   const currentDetails: BirthDetails = {
     name: (pendingChanges.name !== undefined ? pendingChanges.name : initialDetails?.name) || '',
-    birth_date: (pendingChanges.birth_date !== undefined ? pendingChanges.birth_date : initialDetails?.birth_date) || '',
+    birth_date: readDateFields(typedDate).isoDay,
     birth_time: (pendingChanges.birth_time !== undefined ? pendingChanges.birth_time : initialDetails?.birth_time) || '',
     location:
       (pendingChanges.birth_location !== undefined ? pendingChanges.birth_location : initialDetails?.location) ?? null,
@@ -292,6 +297,7 @@ export default function ProfileSettings() {
   const previewStates = [lagnaPreview.status, enteredLagnaPreview.status] as const;
   const rectificationPreviewPending =
     rectificationActive &&
+    previewInput !== null &&
     previewStates.some((status) => status === 'idle' || status === 'loading');
   const rectificationPreviewFailure = rectificationActive
     ? previewStates.includes('error')
@@ -395,7 +401,7 @@ export default function ProfileSettings() {
       return;
     }
     if (!currentDetails.birth_date) {
-      setError(t('settings:profile.birth_date_required'));
+      setError(problemIn(typedDate));
       return;
     }
     if (!currentDetails.birth_time) {
@@ -552,24 +558,23 @@ export default function ProfileSettings() {
           />
         </div>
 
-        {/* Birth Date & Time Row */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label className="block text-sm font-medium text-text-primary mb-2">{t('settings:profile.birth_date_label')}</label>
-            <BirthDatePicker
-              value={currentDetails.birth_date ? parseLocalDate(currentDetails.birth_date) : null}
-              onChange={(date) => date && handleFieldChange('birth_date', formatLocalDate(date))}
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-text-primary mb-2">{t('settings:profile.birth_time_label')}</label>
-            <input
-              type="time"
-              value={currentDetails.birth_time}
-              onChange={(e) => handleFieldChange('birth_time', e.target.value)}
-              className="w-full px-4 py-2.5 bg-background-tertiary border border-ui-border rounded-lg text-text-primary focus:ring-2 focus:ring-accent-gold/50 outline-none"
-            />
-          </div>
+        <BirthDateFields
+          legend={t('settings:profile.birth_date_label')}
+          legendClassName="block text-sm font-medium text-text-primary mb-2"
+          boxClassName="px-3 py-2.5"
+          fields={typedDate}
+          onChange={(fields) => handleFieldChange('birth_date', fields)}
+        />
+
+        {/* Birth Time */}
+        <div>
+          <label className="block text-sm font-medium text-text-primary mb-2">{t('settings:profile.birth_time_label')}</label>
+          <input
+            type="time"
+            value={currentDetails.birth_time}
+            onChange={(e) => handleFieldChange('birth_time', e.target.value)}
+            className="w-full px-4 py-2.5 bg-background-tertiary border border-ui-border rounded-lg text-text-primary focus:ring-2 focus:ring-accent-gold/50 outline-none"
+          />
         </div>
 
         {currentDetails.location?.timezone && (

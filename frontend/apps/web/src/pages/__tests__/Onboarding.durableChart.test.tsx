@@ -123,7 +123,7 @@ function seedReadyToGenerate(): void {
     currentStep: 5,
     data: {
       name: 'Asha',
-      birthDate: new Date('1990-01-15T00:00:00'),
+      birthDate: { day: '15', month: '1', year: '1990' },
       birthTime: '12:00',
       timeConfidence: 'exact',
       city: 'Pune',
@@ -293,7 +293,7 @@ describe('Onboarding — the chart is durable before the user leaves', () => {
     // Finish the wizard with seeded birth details and generate.
     const { name: _name, ...seed } = {
       name: '',
-      birthDate: new Date('1990-01-15T00:00:00'),
+      birthDate: { day: '15', month: '1', year: '1990' },
       birthTime: '12:00',
       timeConfidence: 'exact' as const,
       city: 'Pune',

@@ -218,5 +218,15 @@
   },
   "ai_setup": {
     "dialog_title": "AI जोड़ें"
+  },
+  "date_fields": {
+    "day": "दिन",
+    "month": "महीना",
+    "year": "वर्ष",
+    "missing": "अभी भरना बाकी है: {{parts}}।",
+    "year_digits": "वर्ष चार अंकों में लिखें।",
+    "too_early": "वर्ष {{first}} या उसके बाद का होना चाहिए।",
+    "no_such_day": "{{month}} में {{days}} दिन होते हैं।",
+    "future": "यह दिन अभी आया नहीं है।"
   }
 }

@@ -77,7 +77,7 @@ function seedAt(step: number, partial: Partial<ReturnType<typeof useOnboardingSt
     currentStep: step,
     data: {
       name: 'Asha',
-      birthDate: new Date('1990-01-15T00:00:00'),
+      birthDate: { day: '15', month: '1', year: '1990' },
       birthTime: '12:00',
       timeConfidence: 'exact',
       city: 'Pune',

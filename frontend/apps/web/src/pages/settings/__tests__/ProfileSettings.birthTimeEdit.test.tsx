@@ -241,7 +241,8 @@ describe('ProfileSettings — birth-time-only edit', () => {
     });
     renderPage();
     await timeInputs();
-    fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: 'approximate' } });
+    const confidence = screen.getAllByRole('combobox').find((list) => list.querySelector('[value="approximate"]'))!;
+    fireEvent.change(confidence, { target: { value: 'approximate' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
 
     await screen.findByTestId('confidence-saved-notice');
