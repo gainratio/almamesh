@@ -84,6 +84,18 @@ async function pageText(lang: Lang, slug: string): Promise<string> {
   return source.replace(/\s+/g, ' ');
 }
 
+/** The page itself, without the menu and the footer that every page has. */
+const mainPart = (text: string): string => text.slice(text.indexOf('<main'), text.indexOf('</main>'));
+
+interface FaqData {
+  readonly '@type': string;
+  readonly mainEntity: readonly { readonly name: string; readonly acceptedAnswer: { readonly text: string } }[];
+}
+
+/** The questions a page hands to search engines. */
+const faqData = (html: string): FaqData =>
+  JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]) as FaqData;
+
 const addressOf = (lang: Lang, slug: string): string => (lang === 'en' ? `/${slug}` : `/${lang}/${slug}/`);
 
 const PAGES = LANGS.flatMap((lang) => SLUGS.map((slug) => [lang, slug] as const));
@@ -105,9 +117,9 @@ describe('calculator pages say truthfully what leaves the device', () => {
     expect(explains, 'says where birth details go, but not that the place name goes to Open-Meteo').toBe(true);
   });
 
-  it.each(PAGES)('%s/%s links to the privacy policy', async (lang, slug) => {
+  it.each(PAGES)('%s/%s links to the privacy policy in its text', async (lang, slug) => {
     const address = lang === 'en' ? '/privacy' : `/privacy?lang=${lang}`;
-    expect(await pageText(lang, slug)).toContain(`href="${address}"`);
+    expect(mainPart(await pageText(lang, slug))).toContain(`href="${address}"`);
   });
 });
 
@@ -179,6 +191,14 @@ describe('each calculator page leads to the same page in the other languages', (
   });
 });
 
+describe('each calculator page hands its questions to search engines', () => {
+  it.each(PAGES)('%s/%s', async (lang, slug) => {
+    const { '@type': type, mainEntity } = faqData(await pageText(lang, slug));
+    expect(type).toBe('FAQPage');
+    expect(mainEntity).not.toHaveLength(0);
+  });
+});
+
 // A static page holds its title and description three times each and its
 // questions twice: once to read, once as data for search engines.
 describe('the static pages say the same thing everywhere they say it', () => {
@@ -199,10 +219,7 @@ describe('the static pages say the same thing everywhere they say it', () => {
 
   it.each(STATIC_PAGES)('%s/%s shows the questions it hands to search engines', (lang, slug) => {
     const html = staticPage(lang, slug);
-    const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]) as {
-      mainEntity: { name: string; acceptedAnswer: { text: string } }[];
-    };
     const shown = [...html.matchAll(/<h3>([^<]+)<\/h3>\s*<p>([^<]+)<\/p>/g)].map(([, question, answer]) => [question, answer]);
-    expect(shown).toEqual(data.mainEntity.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text]));
+    expect(shown).toEqual(faqData(html).mainEntity.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text]));
   });
 });
