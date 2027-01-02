@@ -180,9 +180,7 @@ describe('Dashboard — AI narration degrades gracefully', () => {
     const { container } = renderDashboard();
     await requestReading();
 
-    const panel = await screen.findByTestId('interpretation-unavailable', undefined, {
-      timeout: 5000,
-    });
+    const panel = await screen.findByTestId('interpretation-unavailable');
 
     // The old loud framing is gone: no "could not be generated" headline, no
     // red error text, no red-tinted surface.
@@ -200,9 +198,7 @@ describe('Dashboard — AI narration degrades gracefully', () => {
     renderDashboard();
     await requestReading();
 
-    const panel = await screen.findByTestId('interpretation-unavailable', undefined, {
-      timeout: 5000,
-    });
+    const panel = await screen.findByTestId('interpretation-unavailable');
     const text = panel.textContent ?? '';
     expect(text).toContain('Your chart is complete');
     expect(text).toMatch(/ascendant/i);
@@ -216,9 +212,7 @@ describe('Dashboard — AI narration degrades gracefully', () => {
     renderDashboard();
     await requestReading();
 
-    const panel = await screen.findByTestId('interpretation-unavailable', undefined, {
-      timeout: 5000,
-    });
+    const panel = await screen.findByTestId('interpretation-unavailable');
     // Retry + the AI-settings door still exist…
     expect(within(panel).getByTestId('interpretation-unavailable-retry')).toBeTruthy();
     expect(
@@ -237,8 +231,7 @@ describe('Dashboard — AI narration degrades gracefully', () => {
     const credits = renderDashboard();
     await requestReading();
     const creditsText =
-      (await screen.findByTestId('interpretation-unavailable', undefined, { timeout: 5000 }))
-        .textContent ?? '';
+      (await screen.findByTestId('interpretation-unavailable')).textContent ?? '';
     expect(creditsText).toMatch(/out of credits/i);
     expect(creditsText).toMatch(/cheaper model/i);
     expect(creditsText).not.toMatch(/isn't responding/i);
@@ -251,8 +244,7 @@ describe('Dashboard — AI narration degrades gracefully', () => {
     const down = renderDashboard();
     await requestReading();
     const downText =
-      (await screen.findByTestId('interpretation-unavailable', undefined, { timeout: 5000 }))
-        .textContent ?? '';
+      (await screen.findByTestId('interpretation-unavailable')).textContent ?? '';
     expect(downText).toMatch(/isn't responding right now/i);
     expect(downText).toMatch(/try again shortly/i);
     expect(downText).not.toMatch(/out of credits/i);
@@ -262,7 +254,7 @@ describe('Dashboard — AI narration degrades gracefully', () => {
     hydrateLlmSettings(null);
     useInterpretationStore.setState({ byChart: {} });
     renderDashboard();
-    const setup = await screen.findByTestId('interpretation-cta', undefined, { timeout: 5000 });
+    const setup = await screen.findByTestId('interpretation-cta');
     const setupText = setup.textContent ?? '';
     expect(setupText).toMatch(/no ai provider is connected/i);
     expect(setupText).toContain('Your chart is complete');
@@ -285,10 +277,7 @@ describe('Dashboard — AI narration degrades gracefully', () => {
     renderDashboard();
     await requestReading();
 
-    await waitFor(
-      () => expect(screen.getByTestId('interpretation-error')).toBeTruthy(),
-      { timeout: 5000 },
-    );
+    await waitFor(() => expect(screen.getByTestId('interpretation-error')).toBeTruthy());
     expect(screen.queryByTestId('interpretation-unavailable')).toBeNull();
   });
 });

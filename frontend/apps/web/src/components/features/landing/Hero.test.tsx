@@ -68,15 +68,13 @@ describe('Hero', () => {
     // A person moving to a new phone must be able to restore BEFORE making a chart.
     it('offers "Restore from a backup" next to the CTA', async () => {
       renderHero();
-      expect(
-        await screen.findByRole('button', { name: 'Restore from a backup' }, { timeout: 5_000 }),
-      ).toBeTruthy();
+      expect(await screen.findByRole('button', { name: 'Restore from a backup' })).toBeTruthy();
     });
 
     // At 390x664 the two-line hint pushed the restore button below the fold.
     it('keeps the restore entry to one short line under the CTA', async () => {
       renderHero();
-      await screen.findByRole('button', { name: 'Restore from a backup' }, { timeout: 5_000 });
+      await screen.findByRole('button', { name: 'Restore from a backup' });
       expect(screen.getByText('Moving to a new phone?')).toBeTruthy();
       expect(screen.queryByText(/instead of starting over/)).toBeNull();
     });

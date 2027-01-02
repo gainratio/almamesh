@@ -126,7 +126,7 @@ describe('CurrentPlaceRow ("Where do you live now?")', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     render(<CurrentPlaceRow />);
     fireEvent.change(input(), { target: { value: 'novato, ca' } });
-    fireEvent.click(await screen.findByTestId('current-place-option-0', {}, { timeout: 5_000 }));
+    fireEvent.click(await screen.findByTestId('current-place-option-0'));
     await waitFor(() => expect(stored()?.label).toBe('Novato, California, United States'));
     expect(stored()?.timezone).toBe('America/Los_Angeles');
     expect(fetchSpy).not.toHaveBeenCalled();
