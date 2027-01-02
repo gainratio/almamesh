@@ -1,6 +1,9 @@
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
+/** The home page links here. */
+export const WHAT_TITLE_ID = 'what-title';
+
 /**
  * WHAT you get — the parts of the chart as a grid of cards: planets, nakshatra,
  * dashas, divisional charts, transits and planet strength.
@@ -10,12 +13,13 @@ export function WhatSection(): ReactElement {
   const items = t('what.items', { returnObjects: true }) as string[];
 
   return (
-    <section className="relative mx-auto w-full max-w-6xl px-5 py-24 md:px-8" aria-labelledby="what-title">
+    <section className="relative mx-auto w-full max-w-6xl px-5 py-24 md:px-8" aria-labelledby={WHAT_TITLE_ID}>
       <div className="mb-14 max-w-2xl">
         <p className="mb-3 text-xs uppercase tracking-[0.24em] text-accent-gold">01</p>
         <h2
-          id="what-title"
-          className="font-display text-3xl font-light leading-tight text-text-primary sm:text-4xl"
+          id={WHAT_TITLE_ID}
+          tabIndex={-1}
+          className="scroll-mt-28 outline-none font-display text-3xl font-light leading-tight text-text-primary sm:text-4xl"
         >
           {t('what.title')}
         </h2>

@@ -8,6 +8,8 @@
 export {
   sanitizeChartForLlm,
   IDENTIFIER_FIELDS,
+  BIRTH_BOUNDARY,
+  dashaBoundaryMonth,
   chartAnalysisInstant,
   todayAnalysisInstant,
   periodAnalysisInstant,

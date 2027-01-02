@@ -1,7 +1,7 @@
 [project]
 name = "almamesh"
 version = "0.1.0"
-description = "Your Vedic (traditional Indian) astrology chart, free and computed in your own browser — no account, no data harvesting."
+description = "A free web app that makes your Vedic birth chart (kundli), the kind used in Indian astrology. No sign-up."
 license = "MIT"
 requires-python = ">=3.13"
 dependencies = [

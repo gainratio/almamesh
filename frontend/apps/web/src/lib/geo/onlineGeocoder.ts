@@ -2,9 +2,9 @@
  * Online city geocoding via Open-Meteo's free, keyless, CORS-enabled Geocoding
  * API (https://open-meteo.com/en/docs/geocoding-api).
  *
- * This is a DELIBERATE, owner-approved network egress recorded in the README's
- * network/data-flow inventory. The typed city string and ordinary HTTPS request
- * metadata leave the device — never the birth date/time or the computed chart.
+ * This is a DELIBERATE, owner-approved network egress, listed in
+ * docs/ARCHITECTURE.md under "What goes over the internet". The typed city
+ * string and ordinary HTTPS request metadata leave the device — never the birth date/time or the computed chart.
  * The offline `cities.min.json` list remains as
  * a fallback (see `searchCities` in cityLookup.ts) so search still works offline.
  *

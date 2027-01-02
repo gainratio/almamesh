@@ -121,7 +121,7 @@
       "sublabel": "Cloudflare Pages bundle",
       "pos": [530, 80],
       "size": [145, 66],
-      "sources": [{ "path": "docs/ARCHITECTURE.md", "line": 34, "end_line": 46, "label": "Publish and delivery" }]
+      "sources": [{ "path": "docs/ARCHITECTURE.md", "line": 181, "end_line": 187, "label": "Publish and delivery" }]
     },
     {
       "id": "app_data",
@@ -213,7 +213,7 @@
     {
       "dot": "rose",
       "title": "Trust before execution",
-      "items": ["Ed25519 and SHA-256 checks fail closed", "Only authenticated bundle bytes reach the chart worker"]
+      "items": ["Ed25519 and SHA-256 checks fail closed", "Pyodide's own files come from the same site and are not signed"]
     },
     {
       "dot": "amber",

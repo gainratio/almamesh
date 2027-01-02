@@ -28,7 +28,8 @@
       "mahadasha": "{{planet}} mahadasha",
       "antardasha": "{{planet}} antardasha",
       "periodCaption": "A mahadasha is a long period ruled by one planet. An antardasha is a shorter period inside it."
-    }
+    },
+    "more": "More about AlmaMesh: what you get, how it works, and why I built it"
   },
   "what": {
     "title": "What you get",
@@ -53,7 +54,7 @@
     "items": [
       {
         "title": "Make your chart",
-        "body": "It is free and runs on your own device. The first time, your browser downloads the chart program, about 36 MB. After that, a new chart takes seconds."
+        "body": "It is free and runs on your own device. The first time, your browser downloads AlmaMesh, about 36 MB. After that, a new chart takes seconds."
       },
       {
         "title": "Add AI if you want it",

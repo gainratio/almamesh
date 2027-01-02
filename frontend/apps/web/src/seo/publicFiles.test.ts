@@ -253,8 +253,8 @@ describe('Cloudflare Pages security headers', () => {
   // a fetch to ANY origin (cleartext included) — present, but measuring nothing.
   // These assertions pin the CLOSED allowlist so a future edit cannot quietly
   // reopen it. Adding a destination is a deliberate act: extend `allowed` here,
-  // extend the rationale block in public/_headers, and extend the README egress
-  // table (repositoryTruth.test.ts holds that end).
+  // extend the rationale block in public/_headers, and extend the table in
+  // docs/ARCHITECTURE.md (repositoryTruth.test.ts holds that end).
   it('confines connect-src to a closed allowlist of declared destinations', () => {
     const connectSrc = csp.match(/connect-src ([^;]+)/)?.[1].trim();
     expect(connectSrc, 'the catch-all CSP must declare connect-src').toBeDefined();

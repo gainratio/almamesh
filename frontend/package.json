@@ -2,7 +2,7 @@
   "name": "@almamesh/frontend",
   "private": true,
   "version": "0.0.1",
-  "description": "Your Vedic (traditional Indian) astrology chart, free and computed in your own browser — no account, no data harvesting.",
+  "description": "A free web app that makes your Vedic birth chart (kundli), the kind used in Indian astrology. No sign-up.",
   "workspaces": [
     "packages/*",
     "apps/web"

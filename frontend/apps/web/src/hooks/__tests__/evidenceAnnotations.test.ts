@@ -44,6 +44,7 @@ const CHART = {
       duration_years: 19,
     },
     maha_dasha_sequence: [
+      { lord: 'jupiter', start_date: '2011-05-20', end_date: '2020-01-01', duration_years: 8.62 },
       { lord: 'saturn', start_date: '2020-01-01', end_date: '2039-01-01', duration_years: 19 },
     ],
   },
@@ -98,17 +99,27 @@ describe('buildObservationPrompts', () => {
   it('derives statement and evidence from the computed values, mechanically', () => {
     const { observations } = buildObservationPrompts(CHART);
     const dignity = observations.find((o) => o.id === 'dignity:venus');
-    const dasha = observations.find((o) => o.id === 'dasha:maha:saturn');
 
     expect(dignity?.statement).toBe('venus debilitated in Virgo');
     // The measured degrees are in the evidence, and so is the supporting position.
     expect(dignity?.evidence).toContain('8.50');
     expect(dignity?.evidence).toContain('position:venus');
     expect(dignity?.evidence).toContain('Hasta');
+  });
 
-    expect(dasha?.statement).toContain('saturn');
-    expect(dasha?.evidence).toContain('2020-01-01');
-    expect(dasha?.evidence).toContain('2039-01-01');
+  it('names the months of a period, never the days', () => {
+    const dasha = buildObservationPrompts(CHART).observations.find((o) => o.id === 'dasha:maha:saturn');
+
+    expect(dasha?.statement).toBe('maha dasha of saturn (running)');
+    expect(dasha?.evidence).toBe('2020-01 to 2039-01, 19.00 years, convention=vimshottari');
+  });
+
+  it('a period that runs since birth has no start and no length: both would tell the month of birth', () => {
+    const [, saturn] = CHART.dashas.maha_dasha_sequence;
+    const chart = { ...CHART, dashas: { ...CHART.dashas, maha_dasha_sequence: [saturn!] } };
+    const dasha = buildObservationPrompts(chart).observations.find((o) => o.id === 'dasha:maha:saturn');
+
+    expect(dasha?.evidence).toBe('since birth, until 2039-01, convention=vimshottari');
   });
 
   it('produces a non-empty statement and evidence for every observation', () => {

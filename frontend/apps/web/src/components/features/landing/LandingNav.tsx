@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguageStore, type Language } from '@almamesh/store';
 import { Select, buttonVariants, cn } from '../../ui';
 import { useChartCta } from '../../../hooks/useChartCta';
+import { useStartWhereLinkPoints } from '../../../hooks/useStartWhereLinkPoints';
 import { GITHUB_URL, GithubMark } from './LandingFooter';
 
 /**
@@ -22,6 +23,8 @@ export function LandingNav(): ReactElement {
   const { to, labelKey, intentProps } = useChartCta();
   const language = useLanguageStore((s) => s.language);
   const setLanguage = useLanguageStore((s) => s.setLanguage);
+  // Here because every page outside the app shell has this bar.
+  useStartWhereLinkPoints();
 
   return (
     <header className="sticky top-0 z-50 border-b border-ui-border/60 bg-background-primary/70 backdrop-blur-md">

@@ -59,24 +59,19 @@ function chartWithUtcBoundaryRollover(): SiderealChart {
 }
 
 describe('canonical dasha boundary formatting and narrative date consistency', () => {
-  it('formats UTC dasha boundaries in the target timezone identically across prompt and ledger', () => {
+  it('checks the notes against the days of the target timezone, and tells the AI only the months', () => {
     const chart = chartWithUtcBoundaryRollover();
     expect(formatDashaBoundaryDay('2027-01-31T04:18:00Z', 'America/Los_Angeles')).toBe(
       '2027-01-30',
     );
     expect(formatDashaBoundaryDay('2027-01-31T04:18:00Z', 'UTC')).toBe('2027-01-31');
 
-    const prompts = buildObservationPrompts(chart, 'America/Los_Angeles');
-    const antarPrompt = prompts.observations.find(
-      (obs) => obs.id === 'dasha:antar:saturn/venus',
-    );
-    const pratyantarPrompt = prompts.observations.find(
-      (obs) => obs.id === 'dasha:pratyantar:saturn/venus/ketu',
-    );
-    expect(antarPrompt?.evidence).toContain('2023-12-01 to 2027-01-30');
-    expect(antarPrompt?.evidence).not.toContain('2027-01-31');
-    expect(pratyantarPrompt?.evidence).toContain('2026-11-24 to 2027-01-30');
-    expect(pratyantarPrompt?.evidence).not.toContain('2027-01-31');
+    const { observations, factorBoundaryDays } = buildObservationPrompts(chart, 'America/Los_Angeles');
+    const evidence = (id: string) => observations.find((obs) => obs.id === id)?.evidence;
+    expect(factorBoundaryDays['dasha:antar:saturn/venus']).toEqual(expect.arrayContaining(['2023-12-01', '2027-01-30']));
+    expect(factorBoundaryDays['dasha:antar:saturn/venus']).not.toContain('2027-01-31');
+    expect(evidence('dasha:antar:saturn/venus')).toContain('2023-12 to 2027-01, 3.17 years');
+    expect(evidence('dasha:pratyantar:saturn/venus/ketu')).toContain('2026-11 to 2027-01, 0.18 years');
   });
 
   it('rejects narrative dasha annotations whose stated date contradicts the computed record', () => {

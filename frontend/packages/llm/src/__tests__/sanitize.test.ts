@@ -711,4 +711,18 @@ describe("today's egress is not a birth-month oracle", () => {
     expect(JSON.stringify(out.dashas)).not.toContain("2000-10");
     expect(out.dashas?.maha_dasha_sequence[0]?.antar_sequence?.[1]?.start_month).toBe("birth");
   });
+
+  it("withholds the length of a second maha that starts in the birth month: its end minus its length is that month", () => {
+    const lastDayOfJupiter = { lord: "jupiter", start_date: "2016-01-06T01:56:00Z", end_date: "2016-01-06T04:31:00Z", duration_years: 0.0003 };
+    const saturn = { lord: "saturn", start_date: "2016-01-06T04:31:00Z", end_date: "2035-01-05T22:31:00Z", duration_years: 19 };
+    const chart = {
+      ...BIRTH_2000_CHART,
+      dashas: { maha_dasha_sequence: [lastDayOfJupiter, saturn], current_maha: saturn, current_antar: null, current_pratyantar: null },
+    } as unknown as SiderealChart;
+
+    const { dashas } = sanitizeChartForLlm(chart, { basis: "today", instant: new Date("2025-01-02T12:00:00Z") });
+
+    expect(dashas?.maha_dasha_sequence[1]).not.toHaveProperty("duration_years");
+    expect(dashas?.current_maha).not.toHaveProperty("duration_years");
+  });
 });
