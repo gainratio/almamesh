@@ -13,6 +13,7 @@ import { REPORT_PROMPT_SET, REPORT_SECTIONS } from "../report-targets";
 import type { SanitizedChart, SanitizedPredictive } from "../sanitize";
 import { ALL_SECTIONS, buildSectionMessages } from "../structured-interpretation";
 import { ANSWER_TOOL_DESCRIPTION, BUDGET_INSTRUCTION } from "../toolLoop";
+import { YOGA_RULE } from "../yoga-facts";
 import { REPORT_CHART } from "./report-fixture";
 
 const NOW = "Wednesday 14 October 2026, America/Los_Angeles";
@@ -23,15 +24,16 @@ const MAY_2019 = { start: "2019-05-01", end: "2019-05-31", relative: "past", gra
 const chat = (thread: ThreadFacts, pinned?: typeof MAY_2019) =>
   buildChatMessages(REPORT_CHART, "How was work?", "layman", [], [], undefined, "en", undefined, undefined, undefined, pinned, thread);
 
-const systemOf = (messages: readonly { role: string; content: string }[]): string =>
+type Messages = readonly { readonly role: string; readonly content: string }[];
+const systemOf = (messages: Messages): string =>
   messages.find((message) => message.role === "system")?.content ?? "";
 
-const LEGACY_SECTION_SYSTEMS = ALL_SECTIONS.flatMap((section) =>
-  [false, true].map((lite) => [`${section} lite=${lite}`, systemOf(buildSectionMessages(section, REPORT_CHART, "layman", lite, "en"))] as const),
+const LEGACY_SECTIONS = ALL_SECTIONS.flatMap((section) =>
+  [false, true].map((lite) => [`${section} lite=${lite}`, buildSectionMessages(section, REPORT_CHART, "layman", lite, "en")] as const),
 );
-const REPORT_SECTION_SYSTEMS = REPORT_SECTIONS.flatMap((section) =>
+const REPORT_V2_SECTIONS = REPORT_SECTIONS.flatMap((section) =>
   [false, true].map(
-    (lite) => [`report ${section} lite=${lite}`, systemOf(buildSectionMessages(section, REPORT_CHART, "layman", lite, "en", REPORT_PROMPT_SET))] as const,
+    (lite) => [`report ${section} lite=${lite}`, buildSectionMessages(section, REPORT_CHART, "layman", lite, "en", REPORT_PROMPT_SET)] as const,
   ),
 );
 const EVIDENCE_MESSAGES = buildEvidenceAnnotationMessages({
@@ -56,16 +58,17 @@ const EVIDENCE_MESSAGES = buildEvidenceAnnotationMessages({
     baseUrl: "http://localhost:11434/v1",
   },
 });
-const SYSTEM_PROMPTS: readonly (readonly [string, string])[] = [
-  ["chat, trip thread", systemOf(chat(TRIP, MAY_2019))],
-  ["chat, today thread", systemOf(chat(TODAY))],
-  ["chat, single pass", systemOf(buildChatMessages(REPORT_CHART, "How is work?"))],
-  ["interpretation, layman", systemOf(buildInterpretationMessages(REPORT_CHART, "layman"))],
-  ["interpretation, expert", systemOf(buildInterpretationMessages(REPORT_CHART, "expert"))],
-  ["evidence annotation", systemOf(EVIDENCE_MESSAGES)],
-  ...LEGACY_SECTION_SYSTEMS,
-  ...REPORT_SECTION_SYSTEMS,
+const PROMPTS: readonly (readonly [string, Messages])[] = [
+  ["chat, trip thread", chat(TRIP, MAY_2019)],
+  ["chat, today thread", chat(TODAY)],
+  ["chat, single pass", buildChatMessages(REPORT_CHART, "How is work?")],
+  ["interpretation, layman", buildInterpretationMessages(REPORT_CHART, "layman")],
+  ["interpretation, expert", buildInterpretationMessages(REPORT_CHART, "expert")],
+  ["evidence annotation", EVIDENCE_MESSAGES],
+  ...LEGACY_SECTIONS,
+  ...REPORT_V2_SECTIONS,
 ];
+const SYSTEM_PROMPTS = PROMPTS.map(([name, messages]) => [name, systemOf(messages)] as const);
 
 describe("the reflection rule", () => {
   it("asks for named indicators, comparisons and hard themes, without fear", () => {
@@ -250,5 +253,39 @@ describe("the narration scans", () => {
     expect([...toolNarration("Saturno se estaciona directo el 17; la lectura destaca la casa 9.", "es"), ...lifeGuesses("Saturno se estaciona directo el 17.", "es")]).toEqual([]);
     expect([...toolNarration("Saturno fica direto no dia 17; a leitura destaca a casa 9.", "pt"), ...lifeGuesses("Saturno fica direto no dia 17.", "pt")]).toEqual([]);
     expect([...toolNarration("शनि 17 सितंबर को मार्गी होता है; यह नवम भाव को रेखांकित करता है।", "hi"), ...lifeGuesses("शनि 17 सितंबर को मार्गी होता है।", "hi")]).toEqual([]);
+  });
+});
+
+describe("the yoga rule", () => {
+  const userOf = (section: "yoga" | "remedial", lite: boolean): string =>
+    buildSectionMessages(section, REPORT_CHART, "layman", lite, "en", REPORT_PROMPT_SET)[1]!.content;
+
+  const timesSaid = (messages: Messages): number =>
+    messages.map(({ content }) => content).join("\n").split(YOGA_RULE).length - 1;
+
+  it("says what strong means, and how to speak of a challenging or a cancelled yoga", () => {
+    expect(YOGA_RULE).toContain("how clearly a yoga shows, not how good it is");
+    expect(YOGA_RULE).toContain("never as good news, as a threat, or as a reason to pay for a remedy");
+    expect(YOGA_RULE).toContain("A cancelled yoga does not count");
+  });
+
+  it.each(PROMPTS)("is said once in every prompt that carries yogas: %s", (_name, messages) => {
+    expect(timesSaid(messages)).toBe(1);
+  });
+
+  // A small model's chat prompt has room for little more than its rules and one remembered note.
+  it("takes no room in the chat of a chart without yogas", () => {
+    expect(timesSaid(buildChatMessages({ ...REPORT_CHART, yogas: [] }, "How is work?"))).toBe(0);
+  });
+
+  it("builds the life story on a good or mixed yoga, and gives a challenging one its own place", () => {
+    expect(userOf("yoga", false)).toContain("The STRONGEST-graded supportive or mixed yoga is the CORE THEME");
+    expect(userOf("yoga", false)).toContain("A challenging yoga is a real difficulty in the story");
+    expect(userOf("yoga", true)).toMatch(/A challenging\s+one is a difficulty, never a gift/);
+  });
+
+  it.each([false, true])("aims a remedy at a challenging yoga, not at a good one that is faint (lite=%s)", (lite) => {
+    expect(userOf("remedial", lite)).toMatch(/a challenging yoga\s+that nothing cancels/);
+    expect(userOf("remedial", lite)).not.toMatch(/`grade` is weak|low-strength/);
   });
 });

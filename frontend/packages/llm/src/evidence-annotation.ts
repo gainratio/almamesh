@@ -39,6 +39,7 @@ import {
   type ReflectionIssue,
 } from "./reflection";
 import type { SanitizedChart } from "./sanitize";
+import { YOGA_RULE } from "./yoga-facts";
 
 // =============================================================================
 // Public contract
@@ -153,6 +154,8 @@ const EVIDENCE_SYSTEM_PROMPT = [
   PLAIN_LANGUAGE_BLOCK,
   "",
   REFLECTION_RULE,
+  "",
+  YOGA_RULE,
   "",
   OUTPUT_DISCIPLINE_RULES,
   "",

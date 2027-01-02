@@ -11,12 +11,16 @@
 
 import { describe, expect, it } from "vitest";
 
+import type { SiderealChart } from "@almamesh/browser/types";
+
+import golden from "../../../../../backend/tests/fixtures/chart_golden_de421.json";
 import { estimateTokens } from "../budget";
 import {
   buildSectionMessages,
   SECTION_CHART_TOKEN_BUDGET,
 } from "../structured-interpretation";
-import type { SanitizedChart } from "../sanitize";
+import { sanitizeChartForLlm, type SanitizedChart } from "../sanitize";
+import { yogaBlock } from "../yoga-facts";
 
 const SMALL_CHART: SanitizedChart = {
   as_of: { date: "2026-01-01", basis: "chart" },
@@ -151,5 +155,22 @@ describe("buildSectionMessages — per-section slimming over the budget", () => 
     expect(remedial).not.toContain("337");
     expect(upcoming).toContain("ENGINE TIMING CONTEXT");
     expect(upcoming).toContain("337");
+  });
+});
+
+describe("the yogas' share of a prompt", () => {
+  // The most in 4,000 made-up births (backend/tests/yoga_frequency.py); half have 10 or fewer.
+  const MOST_YOGAS = 20;
+  const charts = Object.values(golden as unknown as Record<string, SiderealChart>);
+  const kinds = new Map(charts.flatMap(({ yogas }) => yogas).map((yoga) => [yoga.key, yoga]));
+  const { yogas } = sanitizeChartForLlm(
+    { ...charts[0]!, yogas: [...kinds.values()].slice(0, MOST_YOGAS) },
+    { basis: "chart", instant: new Date("2026-01-01T00:00:00Z") },
+  );
+
+  it("stays small for the busiest chart, in a report section and in a chat", () => {
+    expect(yogas).toHaveLength(MOST_YOGAS);
+    expect(estimateTokens(JSON.stringify(yogas))).toBeLessThan(5_000);
+    expect(estimateTokens(yogaBlock(yogas))).toBeLessThan(1_100);
   });
 });

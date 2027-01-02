@@ -98,8 +98,11 @@ D9 Navamsa (engine-computed divisional chart):
 - Lagna: scorpio (lord mars)
 - mars: capricorn (lord saturn)
 
-Detected yogas:
-- Gaja Kesari Yoga (Jupiter in the 1st from the Moon) [moderate] (planets: jupiter, moon) — basis: Jupiter in the 1st from the Moon
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
+Supportive and mixed patterns:
+- Gajakesari Yoga [supportive, moderate]: Intelligence, a generous nature, and a good name that lasts. Why: Jupiter is in the 1st sign from the Moon.
+Patterns that ask for care:
+- Kemadruma Yoga [challenging, cancelled]: Hard times, money worries, and little support. Why: No planet is in the sign right before or right after the Moon. Cancelled: The Moon is in an angle of the chart (the 4th house).
 
 === ENGINE TIMING CONTEXT (deterministic engine output) ===
 Narrate ONLY what this block states. Its month-precision windows (e.g.
@@ -229,8 +232,11 @@ D9 Navamsa (engine-computed divisional chart):
 - Lagna: scorpio (lord mars)
 - mars: capricorn (lord saturn)
 
-Detected yogas:
-- Gaja Kesari Yoga (Jupiter in the 1st from the Moon) [moderate] (planets: jupiter, moon) — basis: Jupiter in the 1st from the Moon
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
+Supportive and mixed patterns:
+- Gajakesari Yoga [supportive, moderate]: Intelligence, a generous nature, and a good name that lasts. Why: Jupiter is in the 1st sign from the Moon.
+Patterns that ask for care:
+- Kemadruma Yoga [challenging, cancelled]: Hard times, money worries, and little support. Why: No planet is in the sign right before or right after the Moon. Cancelled: The Moon is in an angle of the chart (the 4th house).
 
 === ENGINE TIMING CONTEXT (deterministic engine output) ===
 Narrate ONLY what this block states. Its month-precision windows (e.g.
@@ -354,8 +360,11 @@ D9 Navamsa (engine-computed divisional chart):
 - Lagna: scorpio (lord mars)
 - mars: capricorn (lord saturn)
 
-Detected yogas:
-- Gaja Kesari Yoga (Jupiter in the 1st from the Moon) [moderate] (planets: jupiter, moon) — basis: Jupiter in the 1st from the Moon
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
+Supportive and mixed patterns:
+- Gajakesari Yoga [supportive, moderate]: Intelligence, a generous nature, and a good name that lasts. Why: Jupiter is in the 1st sign from the Moon.
+Patterns that ask for care:
+- Kemadruma Yoga [challenging, cancelled]: Hard times, money worries, and little support. Why: No planet is in the sign right before or right after the Moon. Cancelled: The Moon is in an angle of the chart (the 4th house).
 
 === ENGINE TIMING CONTEXT (deterministic engine output) ===
 Narrate ONLY what this block states. Its month-precision windows (e.g.
@@ -524,13 +533,13 @@ STRENGTH-SIGNAL HIERARCHY (this chart provides ONLY these signals — use no oth
     houses a graha rules (\`houses_ruled\`), and \`is_yogakaraka\`. There is NO numeric
     planet strength (no shadbala field, no shadbala_ratio) — NEVER state a numeric
     or percentage strength for a planet.
-  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (exactly one
-    of strong, moderate, weak) and its \`strength_factors[]\` (each factor's \`value\`
-    and \`basis\` already phrase the 'why' in the engine's own words — QUOTE or
-    paraphrase them; never invent numbers). The engine DOES compute a numeric
-    yoga strength (\`strength_pct\`), and the report prints it — but it is
-    deliberately WITHHELD from the facts you are given, so that you can neither
-    re-weight it nor reason about a number you cannot verify. If no percentage
+  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (strong, moderate
+    or weak; a cancelled yoga and the overall shape of the chart have none) and its
+    \`strength_factors[]\` (each factor's \`value\` and \`basis\` already phrase the 'why' in
+    the engine's own words — QUOTE or paraphrase them; never invent numbers). The
+    engine DOES compute a numeric yoga strength (\`strength_pct\`), and the report prints
+    it — but it is deliberately WITHHELD from the facts you are given, so that you can
+    neither re-weight it nor reason about a number you cannot verify. If no percentage
     appears in your input, that is by design: narrate the grade, never a number.
 
 DIGNITY VOCABULARY FENCE (ABSOLUTE): the ONLY dignities that exist in this chart are
@@ -581,6 +590,8 @@ Never narrate the tools or what a reading leaves out: when a dated change has no
 say what that planet and house highlight, or leave the line out. And never describe what the person
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
+
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
 
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
@@ -669,7 +680,7 @@ The reader is a layperson; make the layman fields especially warm and clear. Wri
 Chart Data (sanitized; no identifying information). The 'yogas' field is the
 EXHAUSTIVE list of yogas in this chart — discuss no others. Fields that are
 null or absent are simply UNKNOWN — omit them silently, never guess a value:
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}",
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}",
     "role": "user",
   },
 ]
@@ -703,13 +714,13 @@ STRENGTH-SIGNAL HIERARCHY (this chart provides ONLY these signals — use no oth
     houses a graha rules (\`houses_ruled\`), and \`is_yogakaraka\`. There is NO numeric
     planet strength (no shadbala field, no shadbala_ratio) — NEVER state a numeric
     or percentage strength for a planet.
-  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (exactly one
-    of strong, moderate, weak) and its \`strength_factors[]\` (each factor's \`value\`
-    and \`basis\` already phrase the 'why' in the engine's own words — QUOTE or
-    paraphrase them; never invent numbers). The engine DOES compute a numeric
-    yoga strength (\`strength_pct\`), and the report prints it — but it is
-    deliberately WITHHELD from the facts you are given, so that you can neither
-    re-weight it nor reason about a number you cannot verify. If no percentage
+  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (strong, moderate
+    or weak; a cancelled yoga and the overall shape of the chart have none) and its
+    \`strength_factors[]\` (each factor's \`value\` and \`basis\` already phrase the 'why' in
+    the engine's own words — QUOTE or paraphrase them; never invent numbers). The
+    engine DOES compute a numeric yoga strength (\`strength_pct\`), and the report prints
+    it — but it is deliberately WITHHELD from the facts you are given, so that you can
+    neither re-weight it nor reason about a number you cannot verify. If no percentage
     appears in your input, that is by design: narrate the grade, never a number.
 
 DIGNITY VOCABULARY FENCE (ABSOLUTE): the ONLY dignities that exist in this chart are
@@ -760,6 +771,8 @@ Never narrate the tools or what a reading leaves out: when a dated change has no
 say what that planet and house highlight, or leave the line out. And never describe what the person
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
+
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
 
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
@@ -848,7 +861,7 @@ The reader is an astrologer; make the technical fields especially rigorous. Writ
 Chart Data (sanitized; no identifying information). The 'yogas' field is the
 EXHAUSTIVE list of yogas in this chart — discuss no others. Fields that are
 null or absent are simply UNKNOWN — omit them silently, never guess a value:
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}",
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}",
     "role": "user",
   },
 ]
@@ -908,6 +921,8 @@ Never narrate the tools or what a reading leaves out: when a dated change has no
 say what that planet and house highlight, or leave the line out. And never describe what the person
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
+
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
 
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
@@ -970,7 +985,7 @@ ONLY — read it, do NOT copy it back. The 'yogas' field is the EXHAUSTIVE list 
 yogas; discuss no others. Null/absent fields are simply UNKNOWN — never guess them.
 
 CHART (reference):
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
 
 ------------------------------------------------------------------
 TASK: Core Analysis — WHO this person is (their nature and personality).
@@ -1057,6 +1072,8 @@ say what that planet and house highlight, or leave the line out. And never descr
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
 
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
+
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
     theme (planets, signs, house numbers, lordships, dasha lords, Moon tags, yogas).
@@ -1112,7 +1129,7 @@ ONLY — read it, do NOT copy it back. The 'yogas' field is the EXHAUSTIVE list 
 yogas; discuss no others. Null/absent fields are simply UNKNOWN — never guess them.
 
 CHART (reference):
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
 
 ------------------------------------------------------------------
 TASK: Core Analysis — WHO this person is (their nature and personality).
@@ -1172,13 +1189,13 @@ STRENGTH-SIGNAL HIERARCHY (this chart provides ONLY these signals — use no oth
     houses a graha rules (\`houses_ruled\`), and \`is_yogakaraka\`. There is NO numeric
     planet strength (no shadbala field, no shadbala_ratio) — NEVER state a numeric
     or percentage strength for a planet.
-  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (exactly one
-    of strong, moderate, weak) and its \`strength_factors[]\` (each factor's \`value\`
-    and \`basis\` already phrase the 'why' in the engine's own words — QUOTE or
-    paraphrase them; never invent numbers). The engine DOES compute a numeric
-    yoga strength (\`strength_pct\`), and the report prints it — but it is
-    deliberately WITHHELD from the facts you are given, so that you can neither
-    re-weight it nor reason about a number you cannot verify. If no percentage
+  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (strong, moderate
+    or weak; a cancelled yoga and the overall shape of the chart have none) and its
+    \`strength_factors[]\` (each factor's \`value\` and \`basis\` already phrase the 'why' in
+    the engine's own words — QUOTE or paraphrase them; never invent numbers). The
+    engine DOES compute a numeric yoga strength (\`strength_pct\`), and the report prints
+    it — but it is deliberately WITHHELD from the facts you are given, so that you can
+    neither re-weight it nor reason about a number you cannot verify. If no percentage
     appears in your input, that is by design: narrate the grade, never a number.
 
 DIGNITY VOCABULARY FENCE (ABSOLUTE): the ONLY dignities that exist in this chart are
@@ -1229,6 +1246,8 @@ Never narrate the tools or what a reading leaves out: when a dated change has no
 say what that planet and house highlight, or leave the line out. And never describe what the person
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
+
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
 
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
@@ -1297,7 +1316,7 @@ The reader is a layperson; make the layman fields especially warm and clear. Wri
 Chart Data (sanitized; no identifying information). The 'yogas' field is the
 EXHAUSTIVE list of yogas in this chart — discuss no others. Fields that are
 null or absent are simply UNKNOWN — omit them silently, never guess a value:
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"dashas":{"maha_dasha_sequence":[{"lord":"sun","duration_years":6,"status":"current (4 years remaining)"},{"lord":"moon","duration_years":10,"status":"future (starts in 4 years)"}],"current_maha":{"lord":"sun","duration_years":6,"months_remaining":48},"current_antar":{"lord":"mercury","duration_years":17,"months_remaining":9},"current_pratyantar":null},"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}",
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"dashas":{"maha_dasha_sequence":[{"lord":"sun","duration_years":6,"status":"current (4 years remaining)"},{"lord":"moon","duration_years":10,"status":"future (starts in 4 years)"}],"current_maha":{"lord":"sun","duration_years":6,"months_remaining":48},"current_antar":{"lord":"mercury","duration_years":17,"months_remaining":9},"current_pratyantar":null},"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}",
     "role": "user",
   },
 ]
@@ -1331,13 +1350,13 @@ STRENGTH-SIGNAL HIERARCHY (this chart provides ONLY these signals — use no oth
     houses a graha rules (\`houses_ruled\`), and \`is_yogakaraka\`. There is NO numeric
     planet strength (no shadbala field, no shadbala_ratio) — NEVER state a numeric
     or percentage strength for a planet.
-  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (exactly one
-    of strong, moderate, weak) and its \`strength_factors[]\` (each factor's \`value\`
-    and \`basis\` already phrase the 'why' in the engine's own words — QUOTE or
-    paraphrase them; never invent numbers). The engine DOES compute a numeric
-    yoga strength (\`strength_pct\`), and the report prints it — but it is
-    deliberately WITHHELD from the facts you are given, so that you can neither
-    re-weight it nor reason about a number you cannot verify. If no percentage
+  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (strong, moderate
+    or weak; a cancelled yoga and the overall shape of the chart have none) and its
+    \`strength_factors[]\` (each factor's \`value\` and \`basis\` already phrase the 'why' in
+    the engine's own words — QUOTE or paraphrase them; never invent numbers). The
+    engine DOES compute a numeric yoga strength (\`strength_pct\`), and the report prints
+    it — but it is deliberately WITHHELD from the facts you are given, so that you can
+    neither re-weight it nor reason about a number you cannot verify. If no percentage
     appears in your input, that is by design: narrate the grade, never a number.
 
 DIGNITY VOCABULARY FENCE (ABSOLUTE): the ONLY dignities that exist in this chart are
@@ -1388,6 +1407,8 @@ Never narrate the tools or what a reading leaves out: when a dated change has no
 say what that planet and house highlight, or leave the line out. And never describe what the person
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
+
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
 
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
@@ -1465,7 +1486,7 @@ The reader is a layperson; make the layman fields especially warm and clear. Wri
 Chart Data (sanitized; no identifying information). The 'yogas' field is the
 EXHAUSTIVE list of yogas in this chart — discuss no others. Fields that are
 null or absent are simply UNKNOWN — omit them silently, never guess a value:
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}",
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}",
     "role": "user",
   },
 ]
@@ -1526,6 +1547,8 @@ say what that planet and house highlight, or leave the line out. And never descr
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
 
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
+
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
     theme (planets, signs, house numbers, lordships, dasha lords, Moon tags, yogas).
@@ -1581,7 +1604,7 @@ ONLY — read it, do NOT copy it back. The 'yogas' field is the EXHAUSTIVE list 
 yogas; discuss no others. Null/absent fields are simply UNKNOWN — never guess them.
 
 CHART (reference):
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
 
 ------------------------------------------------------------------
 TASK: Life Guidance Part 1 — four life areas. Return JSON with EXACTLY these FOUR
@@ -1637,13 +1660,13 @@ STRENGTH-SIGNAL HIERARCHY (this chart provides ONLY these signals — use no oth
     houses a graha rules (\`houses_ruled\`), and \`is_yogakaraka\`. There is NO numeric
     planet strength (no shadbala field, no shadbala_ratio) — NEVER state a numeric
     or percentage strength for a planet.
-  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (exactly one
-    of strong, moderate, weak) and its \`strength_factors[]\` (each factor's \`value\`
-    and \`basis\` already phrase the 'why' in the engine's own words — QUOTE or
-    paraphrase them; never invent numbers). The engine DOES compute a numeric
-    yoga strength (\`strength_pct\`), and the report prints it — but it is
-    deliberately WITHHELD from the facts you are given, so that you can neither
-    re-weight it nor reason about a number you cannot verify. If no percentage
+  - PER-YOGA strength comes ONLY from each yoga's qualitative \`grade\` (strong, moderate
+    or weak; a cancelled yoga and the overall shape of the chart have none) and its
+    \`strength_factors[]\` (each factor's \`value\` and \`basis\` already phrase the 'why' in
+    the engine's own words — QUOTE or paraphrase them; never invent numbers). The
+    engine DOES compute a numeric yoga strength (\`strength_pct\`), and the report prints
+    it — but it is deliberately WITHHELD from the facts you are given, so that you can
+    neither re-weight it nor reason about a number you cannot verify. If no percentage
     appears in your input, that is by design: narrate the grade, never a number.
 
 DIGNITY VOCABULARY FENCE (ABSOLUTE): the ONLY dignities that exist in this chart are
@@ -1694,6 +1717,8 @@ Never narrate the tools or what a reading leaves out: when a dated change has no
 say what that planet and house highlight, or leave the line out. And never describe what the person
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
+
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
 
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
@@ -1783,7 +1808,7 @@ The reader is a layperson; make the layman fields especially warm and clear. Wri
 Chart Data (sanitized; no identifying information). The 'yogas' field is the
 EXHAUSTIVE list of yogas in this chart — discuss no others. Fields that are
 null or absent are simply UNKNOWN — omit them silently, never guess a value:
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"dashas":{"maha_dasha_sequence":[{"lord":"sun","duration_years":6,"status":"current (4 years remaining)"},{"lord":"moon","duration_years":10,"status":"future (starts in 4 years)"}],"current_maha":{"lord":"sun","duration_years":6,"months_remaining":48},"current_antar":{"lord":"mercury","duration_years":17,"months_remaining":9},"current_pratyantar":null},"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"dashas":{"maha_dasha_sequence":[{"lord":"sun","duration_years":6,"status":"current (4 years remaining)"},{"lord":"moon","duration_years":10,"status":"future (starts in 4 years)"}],"current_maha":{"lord":"sun","duration_years":6,"months_remaining":48},"current_antar":{"lord":"mercury","duration_years":17,"months_remaining":9},"current_pratyantar":null},"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
 === ENGINE TIMING CONTEXT (deterministic engine output) ===
 Narrate ONLY what this block states. Its month-precision windows (e.g.
 2030-03) are the ONLY dates you may cite — quote them verbatim, never
@@ -1854,6 +1879,8 @@ say what that planet and house highlight, or leave the line out. And never descr
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
 
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
+
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
     theme (planets, signs, house numbers, lordships, dasha lords, Moon tags, yogas).
@@ -1917,7 +1944,7 @@ ONLY — read it, do NOT copy it back. The 'yogas' field is the EXHAUSTIVE list 
 yogas; discuss no others. Null/absent fields are simply UNKNOWN — never guess them.
 
 CHART (reference):
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"dashas":{"maha_dasha_sequence":[{"lord":"sun","duration_years":6,"status":"current (4 years remaining)"},{"lord":"moon","duration_years":10,"status":"future (starts in 4 years)"}],"current_maha":{"lord":"sun","duration_years":6,"months_remaining":48},"current_antar":{"lord":"mercury","duration_years":17,"months_remaining":9},"current_pratyantar":null},"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"dashas":{"maha_dasha_sequence":[{"lord":"sun","duration_years":6,"status":"current (4 years remaining)"},{"lord":"moon","duration_years":10,"status":"future (starts in 4 years)"}],"current_maha":{"lord":"sun","duration_years":6,"months_remaining":48},"current_antar":{"lord":"mercury","duration_years":17,"months_remaining":9},"current_pratyantar":null},"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
 === ENGINE TIMING CONTEXT (deterministic engine output) ===
 Narrate ONLY what this block states. Its month-precision windows (e.g.
 2030-03) are the ONLY dates you may cite — quote them verbatim, never
@@ -2008,6 +2035,8 @@ say what that planet and house highlight, or leave the line out. And never descr
 went through or how things went for them (what was stuck, what moved forward, what they may have
 sensed): say what the indicators highlight and how the period compares.
 
+Yogas: strong, moderate and weak say how clearly a yoga shows, not how good it is. Tell a challenging yoga plainly and calmly, with what softens it: never as good news, as a threat, or as a reason to pay for a remedy. A cancelled yoga does not count. If you name one, say what cancels it.
+
 VOICE CLARITY & HOW REFLECTION APPLIES PER VOICE (MANDATORY):
   - In "technical" ("For Astrologer"): name the exact chart indicators behind every
     theme (planets, signs, house numbers, lordships, dasha lords, Moon tags, yogas).
@@ -2068,7 +2097,7 @@ ONLY — read it, do NOT copy it back. The 'yogas' field is the EXHAUSTIVE list 
 yogas; discuss no others. Null/absent fields are simply UNKNOWN — never guess them.
 
 CHART (reference):
-{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gaja Kesari Yoga","display_name":"Gaja Kesari Yoga (Jupiter in the 1st from the Moon)","category":"auspicious","description":"Jupiter angular to the Moon.","effects":"Wisdom and prosperity.","grade":"moderate","strength_factors":[{"factor_type":"dignity","planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"planetary_signature":"jupiter_moon_h1_h4","formation_rules":[{"rule":"chandra.gaja_kesari","description":"Jupiter in the 1st from the Moon","source":"BPHS, Chandra-yoga adhyaya","planets":["jupiter","moon"],"houses":[1]}]}],"dashas":{"maha_dasha_sequence":[{"lord":"sun","duration_years":6,"status":"current (4 years remaining)"},{"lord":"moon","duration_years":10,"status":"future (starts in 4 years)"}],"current_maha":{"lord":"sun","duration_years":6,"months_remaining":48},"current_antar":{"lord":"mercury","duration_years":17,"months_remaining":9},"current_pratyantar":null},"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
+{"as_of":{"date":"2026-01-01","basis":"chart"},"ayanamsa_value":24.1,"lagna":{"longitude":12.3,"sign":"aries","sign_degrees":12.3,"sign_lord":"mars","nakshatra":"ashwini","nakshatra_pada":2,"nakshatra_lord":"ketu"},"planets":{"mars":{"name":"mars","longitude":280.5,"latitude":0,"distance":1,"speed":0.5,"is_retrograde":false,"sign":"capricorn","sign_degrees":10.5,"sign_lord":"saturn","nakshatra":"shravana","nakshatra_pada":1,"nakshatra_lord":"moon","house":10,"dignity":"exalted","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[1,8],"is_yogakaraka":false},"saturn":{"name":"saturn","longitude":100.2,"latitude":0,"distance":1,"speed":-0.1,"is_retrograde":true,"sign":"cancer","sign_degrees":10.2,"sign_lord":"moon","nakshatra":"pushya","nakshatra_pada":2,"nakshatra_lord":"saturn","house":4,"dignity":"debilitated","is_combust":false,"combustion_separation_deg":null,"houses_ruled":[10,11],"is_yogakaraka":true}},"houses":{},"yogas":[{"name":"Gajakesari Yoga","nature":"supportive","category":"auspicious","effects":"Intelligence, a generous nature, and a good name that lasts","grade":"moderate","strength_factors":[{"planet":"jupiter","value":"exalted","basis":"Sign dignity per the BPHS exaltation/own-sign doctrine"}],"planets_involved":["jupiter","moon"],"houses_involved":[1,4],"formation_rules":[{"description":"Jupiter is in the 1st sign from the Moon.","source":"BPHS 36.3-4"}]},{"name":"Kemadruma Yoga","nature":"challenging","category":"dosha","effects":"Hard times, money worries, and little support","planets_involved":["moon"],"houses_involved":[4],"formation_rules":[{"description":"No planet is in the sign right before or right after the Moon.","source":"BPHS 37.11-12"}],"cancellations":[{"effect":"cancels","description":"The Moon is in an angle of the chart (the 4th house)."}]}],"dashas":{"maha_dasha_sequence":[{"lord":"sun","duration_years":6,"status":"current (4 years remaining)"},{"lord":"moon","duration_years":10,"status":"future (starts in 4 years)"}],"current_maha":{"lord":"sun","duration_years":6,"months_remaining":48},"current_antar":{"lord":"mercury","duration_years":17,"months_remaining":9},"current_pratyantar":null},"navamsa":{"name":"D9","lagna_sign":"scorpio","lagna_sign_lord":"mars","planets":{"mars":{"name":"mars","sign":"capricorn","sign_lord":"saturn"}}}}
 
 ------------------------------------------------------------------
 TASK: The Road Ahead — this person's upcoming dasha periods, in order.

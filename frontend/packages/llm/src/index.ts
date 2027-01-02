@@ -147,6 +147,7 @@ export {
   TOOLS_LINE,
 } from "./prompt";
 export type { ViewMode, ChatRectificationContext, ChatPromptBudget, ThreadFacts, ThreadHome, ThreadTrip } from "./prompt";
+export { YOGA_GROUP_HEADINGS } from "./yoga-facts";
 
 export {
   ALL_SPECIALISTS,

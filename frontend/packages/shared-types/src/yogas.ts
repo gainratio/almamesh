@@ -33,8 +33,14 @@ export type YogaGroup = 'main' | 'care' | 'shape';
 
 const GROUP_ORDER: readonly YogaGroup[] = ['main', 'care', 'shape'];
 
-function groupOf({ category, nature }: GroupableYoga): YogaGroup {
-  if (category === 'nabhasa') return 'shape';
+/** How all seven planets are spread over the chart, which is either there or not. */
+function isOverallShape({ category }: GroupableYoga): boolean {
+  return category === 'nabhasa';
+}
+
+function groupOf(yoga: GroupableYoga): YogaGroup {
+  if (isOverallShape(yoga)) return 'shape';
+  const { category, nature } = yoga;
   const difficult = nature ? nature === 'challenging' : category === 'dosha';
   return difficult ? 'care' : 'main';
 }
@@ -52,4 +58,19 @@ export function groupYogas<Yoga extends GroupableYoga>(
 /** True when something in the chart cancels the yoga outright. */
 export function isYogaCancelled({ cancellations }: GroupableYoga): boolean {
   return cancellations?.some(({ effect }) => effect === 'cancels') ?? false;
+}
+
+/**
+ * True when "strong" or "weak" says something about the yoga. A cancelled one no
+ * longer counts, and an overall shape is made by all seven planets at once.
+ */
+export function showsStrength(yoga: GroupableYoga): boolean {
+  return !isOverallShape(yoga) && !isYogaCancelled(yoga);
+}
+
+/** The yogas that say something about one planet. The engine's `yogas_of` has the same rule. */
+export function yogasOfPlanet<
+  Yoga extends GroupableYoga & { readonly planets_involved: readonly string[] },
+>(yogas: readonly Yoga[], planet: string): readonly Yoga[] {
+  return yogas.filter((yoga) => showsStrength(yoga) && yoga.planets_involved.includes(planet));
 }

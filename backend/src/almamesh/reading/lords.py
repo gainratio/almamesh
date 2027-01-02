@@ -29,8 +29,8 @@ def _says_something_about(graha: PlanetName, yoga: YogaData) -> bool:
 
 
 def _label(yoga: YogaData) -> str:
-    """The name is all the reading says of a yoga, so a difficult one is marked as such."""
-    return f"{yoga.name} (difficult)" if yoga.nature == "challenging" else yoga.name
+    """The name is all the reading says of a yoga, so a challenging one is marked as such."""
+    return f"{yoga.name} (challenging)" if yoga.nature == "challenging" else yoga.name
 
 
 def yogas_of(natal: SiderealContext, graha: PlanetName) -> list[str]:

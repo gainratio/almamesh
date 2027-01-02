@@ -62,6 +62,22 @@ describe("reportAsOfMonth", () => {
 });
 
 describe("currentPeriodSlice", () => {
+  it("names the yogas that say something about a period's lord, and marks the difficult ones", () => {
+    const yoga = { ...REPORT_CHART.yogas[0]!, planets_involved: ["saturn"] };
+    const cancels = { effect: "cancels", description: "Jupiter is with the Moon." } as const;
+    const chart: SanitizedChart = {
+      ...SMALL,
+      yogas: [
+        { ...yoga, name: "Shasha Yoga", nature: "supportive" },
+        { ...yoga, name: "Dainya Parivartana Yoga", nature: "challenging" },
+        { ...yoga, name: "Kemadruma Yoga", nature: "challenging", cancellations: [cancels] },
+        { ...yoga, name: "Pasha Yoga", nature: "mixed", category: "nabhasa" },
+      ],
+    };
+    const [saturn] = currentPeriodSlice(chart).lord_facts;
+    expect(saturn?.yogas).toEqual(["Shasha Yoga", "Dainya Parivartana Yoga (challenging)"]);
+  });
+
   it("carries the running periods, the current maha's antars, the next maha, fusion and lord facts", () => {
     const slice = currentPeriodSlice(SMALL);
     expect(slice.as_of_month).toBe("2026-10");

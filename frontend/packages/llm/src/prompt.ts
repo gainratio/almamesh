@@ -16,6 +16,7 @@ import { buildPredictiveFactsBlock } from "./predictive-facts";
 import { pinnedPeriodRules, type PinnedPrompt } from "./period-pin";
 import { REFLECTION_RULE } from "./reflection";
 import type { SanitizedChart } from "./sanitize";
+import { YOGA_RULE } from "./yoga-facts";
 import type {
   VedicInterpretation,
   TitledPersona,
@@ -165,6 +166,8 @@ const SYSTEM_PROMPT = [
   "Do not make up planetary positions; strictly adhere to the JSON context provided.",
   "",
   REFLECTION_RULE,
+  "",
+  YOGA_RULE,
   "",
   OUTPUT_DISCIPLINE_RULES,
   "",

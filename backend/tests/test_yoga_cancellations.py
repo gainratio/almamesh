@@ -209,8 +209,8 @@ def _moon_yogas(**moved: ZodiacSign) -> list[str]:
     return yogas_of(chart.model_copy(update={"yogas": yogas_in(chart)}), MOON)
 
 
-def test_the_period_reading_marks_a_difficult_yoga_and_leaves_out_a_cancelled_one() -> None:
-    assert _moon_yogas() == ["Kemadruma Yoga (difficult)"]
+def test_the_period_reading_marks_a_challenging_yoga_and_leaves_out_a_cancelled_one() -> None:
+    assert _moon_yogas() == ["Kemadruma Yoga (challenging)"]
     with_mars = _moon_yogas(mars=Z.GEMINI)
     assert with_mars
     assert not any("Kemadruma" in name for name in with_mars)

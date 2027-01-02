@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { YogaData } from '@almamesh/browser/types';
+import { YOGA_GROUP_HEADINGS } from '@almamesh/llm';
 import i18n from '../../i18n/config';
 import { CATALOG, GOLDEN, goldenYoga, SAVED } from '../../test/yogaFixtures';
 import { buildYogaList, type YogaEntry, type YogaLine, type YogaList } from '../yogaList';
@@ -31,6 +32,11 @@ describe('buildYogaList', () => {
       ['Patterns that ask for care', 'Dainya Parivartana Yoga'],
       ['The overall shape of the chart', 'Pasha Yoga'],
     ]);
+  });
+
+  it('uses the headings that an AI is given', () => {
+    const { sections } = list([SHAPE, DIFFICULT, GOOD]);
+    expect(Object.fromEntries(sections.map(({ group, heading }) => [group, heading]))).toEqual(YOGA_GROUP_HEADINGS);
   });
 
   it('leaves out a heading with nothing under it', () => {

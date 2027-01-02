@@ -9,6 +9,7 @@ import type { YogaCancellation, YogaData, YogaFormationRule } from '@almamesh/br
 import {
   groupYogas,
   isYogaCancelled,
+  showsStrength,
   type YogaGroup,
   type YogaNature,
 } from '@almamesh/shared-types';
@@ -108,14 +109,9 @@ function strengthBadge(yoga: YogaData, t: TFunction): string {
   return t('yogas.strength.badge', { grade, pct: yogaStrength(yoga).pct });
 }
 
-/** A cancelled yoga no longer counts, and the chart's shape is either there or not. */
-function hasGrade(yoga: YogaData, group: YogaGroup): boolean {
-  return group !== 'shape' && !isYogaCancelled(yoga);
-}
-
-function badgesOf(yoga: YogaData, group: YogaGroup, t: TFunction): readonly YogaBadge[] {
+function badgesOf(yoga: YogaData, t: TFunction): readonly YogaBadge[] {
   const { nature, tradition, dasha_activation: activation } = yoga;
-  const graded = hasGrade(yoga, group);
+  const graded = showsStrength(yoga);
   return present({
     nature: nature && t(`yogas.nature.${nature}`),
     tradition: tradition === 'modern' && t('yogas.modern'),
@@ -131,14 +127,9 @@ function sayRelief(yoga: YogaData, t: TFunction): string {
   return t(`yogas.relief.${yogaKey(yoga)}`, { defaultValue: t('yogas.relief.none') });
 }
 
-function linesOf(
-  yoga: YogaData,
-  group: YogaGroup,
-  t: TFunction,
-  locale: string,
-): readonly YogaLine[] {
+function linesOf(yoga: YogaData, t: TFunction, locale: string): readonly YogaLine[] {
   const { formation_rules: reasons, cancellations = [], dasha_activation: activation } = yoga;
-  const graded = hasGrade(yoga, group);
+  const graded = showsStrength(yoga);
   const weakenedBy = (effect: YogaCancellation['effect']): string =>
     once(
       cancellations.filter((found) => found.effect === effect).map((found) => say(found, t, locale)),
@@ -172,8 +163,8 @@ export function buildYogaList(
         claimId: yogaClaimId(yoga.name),
         name: yoga.name,
         nature: yoga.nature,
-        badges: badgesOf(yoga, group, t),
-        lines: linesOf(yoga, group, t, locale),
+        badges: badgesOf(yoga, t),
+        lines: linesOf(yoga, t, locale),
       })),
     })),
     books: t('yogas.books'),
