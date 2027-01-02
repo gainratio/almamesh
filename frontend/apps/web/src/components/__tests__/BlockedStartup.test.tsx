@@ -14,13 +14,19 @@
  * update that fixes whatever stranded them.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { useLanguageStore } from '@almamesh/store';
 
+/** The two ways storage fails at startup, each with what a chart page then says. */
+const FAILURES = [
+  { persistence: 'blocked', reason: 'storage-blocked' },
+  { persistence: 'unavailable', reason: 'database-unavailable' },
+] as const;
+
+const store = vi.hoisted(() => ({ persistence: 'blocked' as 'blocked' | 'unavailable' }));
 vi.mock('@almamesh/store', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@almamesh/store')>()),
-  portableStatePersistence: () => 'blocked',
-  siteStorageBlocked: () => true,
+  portableStatePersistence: () => store.persistence,
 }));
 vi.mock('../UpdateBanner', () => ({
   UpdateBanner: () => <div data-testid="update-banner-mounted" />,
@@ -28,7 +34,7 @@ vi.mock('../UpdateBanner', () => ({
 // The force-field is WebGL (no support in happy-dom).
 vi.mock('../forcefield', () => ({ ForceFieldExperience: () => null }));
 
-import '../../i18n/config';
+import i18n from '../../i18n/config';
 import { PUBLIC_ROUTE_PATHS } from '../../seo/routeHead';
 import { BlockedStartup } from '../BlockedStartup';
 
@@ -43,9 +49,14 @@ async function settle(): Promise<void> {
 }
 
 beforeEach(() => useLanguageStore.setState({ language: 'en' }));
-afterEach(() => window.history.replaceState({}, '', '/'));
+afterEach(() => {
+  vi.restoreAllMocks();
+  window.history.replaceState({}, '', '/');
+});
 
-describe('BlockedStartup', () => {
+describe.each(FAILURES)('BlockedStartup while storage is $persistence', ({ persistence, reason }) => {
+  beforeEach(() => { store.persistence = persistence; });
+
   it.each(PUBLIC_ROUTE_PATHS)('shows the page at %s', async (path) => {
     renderAt(path);
     expect(await screen.findByRole('heading', { level: 1 })).toBeTruthy();
@@ -53,13 +64,14 @@ describe('BlockedStartup', () => {
     expect(screen.getByTestId('update-banner-mounted')).toBeTruthy();
   });
 
-  it.each(['/onboarding', '/dashboard', '/settings/data'])('shows the block screen at %s', async (path) => {
+  it.each(['/onboarding', '/dashboard', '/settings/data'])('says what is wrong at %s', async (path) => {
     renderAt(path);
-    expect(await screen.findByTestId('storage-blocked-notice')).toBeTruthy();
+    const notice = await screen.findByTestId('storage-blocked-notice');
+    expect(notice.getAttribute('data-reason')).toBe(reason);
     expect(screen.getByTestId('update-banner-mounted')).toBeTruthy();
   });
 
-  it('shows the block screen once the visitor starts a chart', async () => {
+  it('says what is wrong once the visitor starts a chart', async () => {
     renderAt('/');
     fireEvent.click(await screen.findByTestId('hero-cta'));
     expect(await screen.findByTestId('storage-blocked-notice')).toBeTruthy();
@@ -72,7 +84,31 @@ describe('BlockedStartup', () => {
     await settle();
     expect(screen.queryByTestId('first-run-restore')).toBeNull();
   });
+});
 
+describe('the home page when the saved data cannot be opened', () => {
+  it('says so above the page and offers to refresh it', async () => {
+    store.persistence = 'unavailable';
+    renderAt('/');
+    expect(await screen.findByTestId('hero-cta')).toBeTruthy();
+    const notice = screen.getByRole('alert');
+    expect(notice.textContent).toContain(i18n.t('storage_unavailable.title'));
+
+    const reload = vi.fn();
+    vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload });
+    fireEvent.click(within(notice).getByRole('button', { name: 'Refresh Page' }));
+    expect(reload).toHaveBeenCalledOnce();
+  });
+
+  it('says nothing about saved data while the browser blocks storage', async () => {
+    store.persistence = 'blocked';
+    renderAt('/');
+    expect(await screen.findByTestId('hero-cta')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+});
+
+describe('BlockedStartup', () => {
   it('changes the language of the page', async () => {
     renderAt('/');
     fireEvent.change(await screen.findByTestId('landing-language-select'), { target: { value: 'hi' } });
