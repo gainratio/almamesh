@@ -1,8 +1,8 @@
-import { predictiveRequestKey, usePredictiveStore, type EnsurePredictiveInput } from '@almamesh/store';
+import { predictiveRequestKey, usePredictiveStore, type EnsurePredictiveInput, type StoredChart } from '@almamesh/store';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ChartEngineContextValue } from '../../providers/chartEngineContext';
-import { ensurePredictiveForExport, predictiveContextsFor } from '../predictiveForExport';
+import { ensurePredictiveForExport, predictiveContextsFor, predictiveInputFor } from '../predictiveForExport';
 
 const INPUT: EnsurePredictiveInput = {
   profileKey: 'profile-1',
@@ -36,6 +36,32 @@ function restoreFacts(): void {
     rawContexts: contexts as never,
   });
 }
+
+describe('predictiveInputFor', () => {
+  const FALLBACK = { profileId: 'on-screen', day: '2027-01-01T00:00:00Z', ayanamsa: 'LAHIRI' } as const;
+
+  function storedChart({ timezone, ...recorded }: { readonly timezone?: string } & Partial<StoredChart>): StoredChart {
+    const { datetimeUtc, latitude, longitude } = INPUT;
+    const birth_data = { birth_datetime_utc: datetimeUtc, birth_location_details: { latitude, longitude, timezone } };
+    return { chart_id: 'chart-1', birth_data, ...recorded } as unknown as StoredChart;
+  }
+
+  it('asks for the person, the moment and the ayanamsa that the stored chart itself has', () => {
+    const snapshot = { reference_date: INPUT.referenceInstant, ayanamsa: 'RAMAN' };
+    const sidereal_chart = { snapshot } as StoredChart['sidereal_chart'];
+    const stored = storedChart({ timezone: 'Asia/Kolkata', profile_id: 'profile-1', sidereal_chart });
+    expect(predictiveInputFor(stored, FALLBACK)).toEqual({ ...INPUT, ayanamsaType: 'RAMAN' });
+  });
+
+  it("uses the page's own for what an old chart does not record", () => {
+    const expected = { ...INPUT, profileKey: 'on-screen', referenceInstant: FALLBACK.day };
+    expect(predictiveInputFor(storedChart({ timezone: 'Asia/Kolkata' }), FALLBACK)).toEqual(expected);
+  });
+
+  it('asks for nothing when the birthplace has no time zone', () => {
+    expect(predictiveInputFor(storedChart({}), FALLBACK)).toBeNull();
+  });
+});
 
 describe('ensurePredictiveForExport', () => {
   beforeEach(() => usePredictiveStore.getState().reset());

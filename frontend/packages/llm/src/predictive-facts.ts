@@ -75,11 +75,9 @@ function slowHitLine(hit: SanitizedSlowHit): string {
   return `- ${hit.graha} ${words(hit.kind)} on natal ${point} around ${hit.month} (${hit.severity})`;
 }
 
-function timelineLine(event: SanitizedTransitEvent): string {
-  const graha = event.graha ? ` — ${event.graha}` : "";
-  const signs =
-    event.from_sign && event.to_sign ? ` ${event.from_sign} -> ${event.to_sign}` : "";
-  return `- ${event.month}: ${words(event.kind)}${graha}${signs} (${event.severity}): ${words(event.descriptor)}`;
+/** The engine's event key already names the planet and what it does, but not the sign it comes from. */
+function timelineLine({ month, descriptor, from_sign: from, severity }: SanitizedTransitEvent): string {
+  return `- ${month}: ${words(descriptor)}${from ? `, from ${from}` : ""} (${severity})`;
 }
 
 function transitsSection(transits: SanitizedTransits): string {
@@ -141,9 +139,7 @@ function windowEvent(domain: string, { descriptor, source }: DomainWindow): stri
 }
 
 function domainWindowLine(domain: string, window: DomainWindow): string {
-  const trigger = window.trigger ? ` via ${window.trigger}` : "";
-  const event = words(windowEvent(domain, window));
-  return `  - ${window.month}: ${window.source} ${words(window.kind)}${trigger} (${window.severity}): ${event}`;
+  return `  - ${window.month}: ${words(windowEvent(domain, window))} (${window.severity})`;
 }
 
 /** What makes a life area's window and an entry of the transit list the same event. */

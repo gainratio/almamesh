@@ -1,4 +1,5 @@
-import type { SiderealChart } from '@almamesh/browser/types';
+import type { DashaPeriod, SiderealChart } from '@almamesh/browser/types';
+import { monthOf } from '@almamesh/llm';
 import i18next from 'i18next';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -35,10 +36,10 @@ describe('buildAssistantFile', () => {
       'Instructions for the assistant',
       'How this chart was calculated',
       'Ascendant',
-      'Planets and periods',
+      'Planets and Navamsa',
       'Yogas',
       'Houses',
-      'All major periods',
+      'Periods',
       'Divisional charts',
       'Strength by sign',
       'Current sky, strengths and life areas',
@@ -98,6 +99,7 @@ describe('the facts', () => {
     expect(TEXT).toContain('House system: whole sign');
     expect(TEXT).toContain('Lunar nodes (rahu and ketu): mean');
     expect(TEXT).toContain('Engine: AlmaMesh 0.1.0, ephemeris de421.bsp');
+    expect(TEXT).toContain('Dasha-year convention: julian_365_25');
     expect(TEXT).toContain('As-of date: 2026-06-09');
   });
 
@@ -157,6 +159,10 @@ describe('the facts', () => {
       expect(TEXT).toContain(`- ${planet.name}: ${planet.sign} ${planet.sign_degrees.toFixed(2)}°`);
       expect(TEXT).toContain(`nakshatra ${planet.nakshatra} pada ${planet.nakshatra_pada}`);
     }
+    expect(TEXT).toContain(
+      '- venus: Capricorn 6.97° (8th house), retrograde, combust — nakshatra Uttara Ashadha pada 4 (lord sun)\n',
+    );
+    expect(TEXT).toContain('- mars: Scorpio 26.19° (6th house), own — nakshatra Jyeshtha pada 3 (lord mercury)\n');
   });
 
   it('lists all twelve houses with lord, lord house and occupants', () => {
@@ -166,12 +172,41 @@ describe('the facts', () => {
     expect(TEXT.match(/^- House \d+:/gm)).toHaveLength(12);
   });
 
-  it('dates the current and coming major periods, and every sub-period of the current one', () => {
+  it('says each fact in one place: the ascendant, who rules a house, and when a period runs', () => {
+    expect(TEXT.match(/^Ascendant\b.*: Gemini/gm)).toHaveLength(1);
+    expect(TEXT).not.toContain('House lordships');
+    const spans = TEXT.match(/\d{4}-\d{2} -> \d{4}-\d{2}/g)!;
+    expect(spans.length).toBeGreaterThan(20);
+    expect(new Set(spans).size).toBe(spans.length);
+    expect(TEXT).not.toContain('months remaining');
+  });
+
+  it('dates the current and coming major periods', () => {
     expect(TEXT).toContain('- rahu: 2017-05 -> 2035-05, current.');
     expect(TEXT).toContain('- jupiter: 2035-05 -> 2051-05, future.');
     expect(TEXT).toContain('- venus: past.');
-    expect(TEXT).toContain('Sub-periods (antardasha) of the rahu major period: rahu 2017-05 -> 2020-01;');
-    expect(TEXT).toContain('mercury 2025-04 -> 2027-11;');
+  });
+
+  it('dates every sub-period of the current major period, and every part of that sub-period, and marks the current ones', () => {
+    const { maha_dasha_sequence: majorPeriods, pratyantar_sequence: parts } = ASSISTANT_CHART.dashas;
+    const listed = (rows: readonly DashaPeriod[], current: string): string =>
+      rows
+        .map(({ lord, start_date: start, end_date: end }) => `${lord} ${monthOf(start)} -> ${monthOf(end)}${lord === current ? ' (current)' : ''}`)
+        .join('; ');
+    const subPeriods = majorPeriods.find(({ lord }) => lord === 'rahu')!.antar_sequence!;
+    expect([subPeriods, parts]).toEqual([expect.objectContaining({ length: 9 }), expect.objectContaining({ length: 9 })]);
+    const lines = TEXT.split('\n');
+    expect(lines).toContain(`Sub-periods (antardasha) of the rahu major period: ${listed(subPeriods, 'mercury')}`);
+    expect(lines).toContain(`Sub-sub-periods (pratyantardasha) of the mercury sub-period: ${listed(parts!, 'moon')}`);
+    expect(TEXT).toContain('mercury 2025-04 -> 2027-11 (current); ');
+  });
+
+  it('still names the current ones when an old chart has no dates for them', () => {
+    const { maha_dasha_sequence: rows, pratyantar_sequence: _parts, ...current } = ASSISTANT_CHART.dashas;
+    const undated = rows.map(({ antar_sequence: _subPeriods, ...row }) => row);
+    const text = textOf({ ...ASSISTANT_INPUT, chart: { ...ASSISTANT_CHART, dashas: { ...current, maha_dasha_sequence: undated } } });
+    expect(text.split('\n')).toContain('Sub-periods (antardasha) of the rahu major period: mercury (current)');
+    expect(text.split('\n')).toContain('Sub-sub-periods (pratyantardasha) of the mercury sub-period: moon (current)');
   });
 
   it('says that past periods have no dates, and does not claim that this hides the birth date', () => {
@@ -204,6 +239,13 @@ describe('the facts', () => {
     expect(text).toContain(`listed above: ${careerChanges.map(({ date, trigger }) => `${monthOnScreen(date)} ${trigger}`).join('; ')}\n`);
   });
 
+  it.each([undefined, BIRTH_DETAILS])('says nothing about periods when a very old chart has none (birth details: %o)', (birthDetails) => {
+    const chart = { ...ASSISTANT_CHART, dashas: undefined } as unknown as SiderealChart;
+    const headings = buildAssistantFile({ ...ASSISTANT_INPUT, chart, birthDetails }).sections.map(({ heading }) => heading);
+    expect(headings).toContain('Houses');
+    expect(headings).not.toContain('Periods');
+  });
+
   it("gives every major period the themes of its planet, in the app's own words", () => {
     expect(TEXT).toContain(
       '- rahu: 2017-05 -> 2035-05, current. Themes: ambitious reach, unconventional paths, and rapid change',
@@ -213,8 +255,8 @@ describe('the facts', () => {
     expect(TEXT).toContain('A planet has the same themes when it rules a sub-period.');
   });
 
-  it('gives each period its dates only, with no second, rounded count of the years left', () => {
-    expect(TEXT).not.toMatch(/years remaining|starts in \d+ years/);
+  it('gives each period its dates only, with no second, rounded count of the time left', () => {
+    expect(TEXT).not.toMatch(/(?:years|months) remaining|starts in \d+ years/);
   });
 
   it('covers the current sky, strengths and life areas', () => {
@@ -253,11 +295,20 @@ describe('the facts', () => {
     expect(TEXT).not.toMatch(/\b(?:dasha|ingress|natal|sade_sati|sign|station|transit)[._][a-z]/);
   });
 
-  it('lists the other divisional charts and the bindus of all twelve signs', () => {
-    expect(TEXT.match(/^- D\d+: lagna /gm)).toHaveLength(14);
-    expect(TEXT).toMatch(/^- D10: lagna \w+; .*sun \w+/m);
-    expect(TEXT).toContain('Aries 35');
-    expect(TEXT).toContain('Pisces 27');
+  it('lists the other divisional charts with every sign as the engine gives it', () => {
+    const others = Object.values(ASSISTANT_CHART.varga_context_full!.charts).filter(({ chart }) => !['D1', 'D9'].includes(chart));
+    expect(others).toHaveLength(14);
+    for (const { chart, lagna_sign: lagna, placements } of others) {
+      const signs = Object.values(placements).map(({ graha, sign }) => `${graha} ${sign}`);
+      expect(signs).toHaveLength(9);
+      expect(TEXT).toContain(`- ${chart}: lagna ${lagna}; ${signs.join('; ')}\n`);
+    }
+  });
+
+  it('gives the bindus of all twelve signs', () => {
+    const bindus = Object.entries(ASSISTANT_CHART.strength_context!.ashtakavarga.sarva.bindus);
+    expect(bindus).toHaveLength(12);
+    expect(TEXT).toContain(`Sarvashtakavarga bindus: ${bindus.map(([sign, count]) => `${sign} ${count}`).join(', ')}\n`);
   });
 
   it('names what is missing when the sky and strength facts were not calculated', () => {
@@ -334,14 +385,16 @@ describe('what the default file leaves out', () => {
   it('hides the birth month even while the first major period is still running', () => {
     const { dashas } = ASSISTANT_CHART;
     const first = dashas.maha_dasha_sequence[0]!;
-    const chart = { ...ASSISTANT_CHART, dashas: { ...dashas, current_maha: first } };
-    const text = textOf({
-      ...ASSISTANT_INPUT,
-      chart,
-      asOf: { basis: 'chart', instant: new Date('1991-06-01T00:00:00Z') },
-    });
-    expect(text).not.toContain('1990');
-    expect(text).toMatch(/- venus: birth -> \d{4}-\d{2}, current/);
+    const [born, mercury] = first.antar_sequence!;
+    const parts = [{ ...born!, lord: 'jupiter' }, { ...mercury!, lord: 'saturn' }];
+    const chart = {
+      ...ASSISTANT_CHART,
+      dashas: { ...dashas, current_maha: first, current_antar: mercury!, pratyantar_sequence: parts, current_pratyantar: parts[1]! },
+    };
+    const text = textOf({ ...ASSISTANT_INPUT, chart, asOf: { basis: 'chart', instant: new Date('1991-06-01T12:00:00Z') } });
+    expect(text).toContain('- venus: birth -> 1994-05, current');
+    expect(text).toContain('Sub-periods (antardasha) of the venus major period: mercury 1990-05 -> 1993-03 (current); ketu 1993-03 -> 1994-05\n');
+    expect(text).toContain('Sub-sub-periods (pratyantardasha) of the mercury sub-period: saturn 1990-05 -> 1993-03 (current)\n');
   });
 
   it('adds the details, and says so, only when the person ticked the box', () => {

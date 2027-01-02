@@ -54,7 +54,7 @@ function planetLine(planet: PlanetPosition): string {
 }
 
 /** The planet block: one line per graha, in the chart's own key order. */
-function planetBlock(chart: SanitizedChart): string {
+export function planetBlock(chart: SanitizedChart): string {
   const lines = Object.values(chart.planets).map(planetLine);
   return ["Planets:", ...lines].join("\n");
 }
@@ -272,7 +272,7 @@ function upcomingPeriodsBlock(chart: SanitizedChart): string {
 }
 
 /** The D9 Navamsa block (engine-computed divisional signs), if present. */
-function navamsaBlock(chart: SanitizedChart): string {
+export function navamsaBlock(chart: SanitizedChart): string {
   if (!chart.navamsa) {
     return "";
   }

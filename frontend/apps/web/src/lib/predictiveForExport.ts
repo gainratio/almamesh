@@ -2,17 +2,41 @@
  * predictiveForExport: get a chart's sky and strength facts ready before a PDF is
  * made from them. Shared by the report PDF and the PDF for an AI assistant.
  */
+import type { AyanamsaType } from '@almamesh/browser/types';
+import type { ProcessedBirthData } from '@almamesh/shared-types';
 import {
   predictiveRequestKey,
   usePredictiveStore,
   type EnsurePredictiveInput,
+  type StoredChart,
 } from '@almamesh/store';
 
 import type { ChartEngineContextValue } from '../providers/chartEngineContext';
+import { storedChartReferenceInstant } from './analysisInstant';
+import { buildEnsurePredictiveInput, predictiveProfileKeyOf, storedChartAyanamsa } from './predictive';
 import { waitForPredictiveFacts } from './predictiveWait';
 import { resolveReadyEngine } from './resolveReadyEngine';
 
 type PredictiveSnapshot = ReturnType<typeof usePredictiveStore.getState>;
+
+/** The page's own values, for what an old stored chart does not record. */
+export interface PredictiveInputFallback {
+  readonly profileId: string | null;
+  /** Today, as an instant. */
+  readonly day: string;
+  readonly ayanamsa: AyanamsaType;
+}
+
+/** The request for a stored chart's sky and strength facts, or null when its birth data cannot be calculated from. */
+export function predictiveInputFor(stored: StoredChart, fallback: PredictiveInputFallback): EnsurePredictiveInput | null {
+  return buildEnsurePredictiveInput(
+    predictiveProfileKeyOf(stored, fallback.profileId),
+    stored.birth_data as ProcessedBirthData | undefined,
+    storedChartReferenceInstant(stored, fallback.day),
+    {},
+    storedChartAyanamsa(stored, fallback.ayanamsa),
+  );
+}
 
 /** The engine's own contexts for exactly this request, or undefined when they are not ready. */
 export function predictiveContextsFor(

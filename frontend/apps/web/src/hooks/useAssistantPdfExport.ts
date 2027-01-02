@@ -20,17 +20,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { AssistantFileInput } from '../components/assistant-pdf/assistantFile';
-import { storedChartReferenceInstant, viewerTimeZone } from '../lib/analysisInstant';
+import { viewerTimeZone } from '../lib/analysisInstant';
 import { assistantPdfInput } from '../lib/assistantPdfInput';
 import { chartReanchorSettled } from '../lib/chartReanchorStatus';
 import { downloadAssistantPdf, type SavedAssistantFile } from '../lib/downloadAssistantPdf';
-import {
-  buildEnsurePredictiveInput,
-  predictiveProfileKeyOf,
-  selectPrimaryStoredChart,
-  storedChartAyanamsa,
-} from '../lib/predictive';
-import { ensurePredictiveForExport, predictiveContextsFor } from '../lib/predictiveForExport';
+import { predictiveProfileKeyOf, selectPrimaryStoredChart, storedChartAyanamsa } from '../lib/predictive';
+import { ensurePredictiveForExport, predictiveContextsFor, predictiveInputFor } from '../lib/predictiveForExport';
 import { useOptionalChartEngine } from '../providers/chartEngineContext';
 import { useDailyReferenceInstant } from './useDailyReferenceInstant';
 
@@ -99,9 +94,7 @@ export function useAssistantPdfExport(): UseAssistantPdfExportResult {
     includeBirthDetails: boolean,
     signal: AbortSignal,
   ): Promise<AssistantFileInput> => {
-    const ayanamsa = storedChartAyanamsa(chart, preferredAyanamsa);
-    const profileKey = predictiveProfileKeyOf(chart, activeProfileId);
-    const request = buildEnsurePredictiveInput(profileKey, birth, storedChartReferenceInstant(chart, todayDay), {}, ayanamsa);
+    const request = predictiveInputFor(chart, { profileId: activeProfileId, day: todayDay, ayanamsa: preferredAyanamsa });
     await ensurePredictiveForExport(engineCtx, request, signal, { requireProof: false }).catch((error: unknown) =>
       safeWarn('report.assistant_pdf_sky_facts_missing', error),
     );
@@ -109,9 +102,9 @@ export function useAssistantPdfExport(): UseAssistantPdfExportResult {
     return assistantPdfInput({
       stored: chart,
       birth,
-      record: useRectificationRecordsStore.getState().recordsByProfile[profileKey],
+      record: useRectificationRecordsStore.getState().recordsByProfile[predictiveProfileKeyOf(chart, activeProfileId)],
       chart: { ...sidereal, ...predictiveContextsFor(request) },
-      ayanamsa,
+      ayanamsa: storedChartAyanamsa(chart, preferredAyanamsa),
       includeBirthDetails,
       t,
     });

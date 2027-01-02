@@ -38,14 +38,9 @@ import type { ProcessedBirthData, RectificationRecord } from '@almamesh/shared-t
 import { useStreamingInterpretation } from './useStreamingInterpretation';
 import { awaitInFlightEvidenceAnnotations } from './evidenceAnnotations';
 import { useDailyReferenceInstant } from './useDailyReferenceInstant';
-import {
-  buildEnsurePredictiveInput,
-  predictiveProfileKeyOf,
-  selectPrimaryStoredChart,
-  storedChartAyanamsa,
-} from '../lib/predictive';
-import { storedChartReferenceInstant, viewerTimeZone } from '../lib/analysisInstant';
-import { ensurePredictiveForExport } from '../lib/predictiveForExport';
+import { selectPrimaryStoredChart, storedChartAyanamsa } from '../lib/predictive';
+import { storedChartReferenceDay, viewerTimeZone } from '../lib/analysisInstant';
+import { ensurePredictiveForExport, predictiveInputFor } from '../lib/predictiveForExport';
 import { useOptionalChartEngine } from '../providers/chartEngineContext';
 import { cuspInfo } from '../lib/lagnaCusp';
 import { rectificationDelta } from '../lib/rectification';
@@ -60,11 +55,6 @@ import { glyphSafe } from '../components/report-pdf/glyphSafe';
 import { ayanamsaDisplayName } from '../lib/reportData';
 import { formatYogaActivation } from '../lib/yogaActivation';
 import type { ReportAudience } from '../lib/reportSelectors';
-
-/** A short ISO date (YYYY-MM-DD) for the PDF file/title. */
-function isoDate(date: Date): string {
-  return date.toISOString().slice(0, 10);
-}
 
 /** Capitalize a sign name for the cusp lookup (matches the on-screen cover). */
 function titleCaseSign(sign: string): string {
@@ -171,15 +161,7 @@ export function useReportPdfExport(audience: ReportAudience): UseReportPdfExport
     void (async () => {
       try {
         const chartAyanamsa = storedChartAyanamsa(storedChart, ayanamsa);
-        const profileKey = predictiveProfileKeyOf(storedChart, activeProfileId);
-        const referenceInstant = storedChartReferenceInstant(storedChart, todayDay);
-        const predictiveInput = buildEnsurePredictiveInput(
-          profileKey,
-          birth,
-          referenceInstant,
-          {},
-          chartAyanamsa,
-        );
+        const predictiveInput = predictiveInputFor(storedChart, { profileId: activeProfileId, day: todayDay, ayanamsa });
         try {
           await ensurePredictiveForExport(engineCtx, predictiveInput, controller.signal, {
             requireProof: true,
@@ -445,7 +427,7 @@ export function useReportPdfExport(audience: ReportAudience): UseReportPdfExport
               annotationError: freshProse.evidenceAnnotationError,
             },
           ),
-          fileBaseName: t('pdf_title', { name: personName, date: isoDate(new Date()) }),
+          fileBaseName: t('pdf_title', { name: personName, date: storedChartReferenceDay(storedChart, todayDay).slice(0, 10) }),
           locale: i18n.language,
         });
       } catch (err) {

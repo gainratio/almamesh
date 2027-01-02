@@ -148,7 +148,7 @@ export {
   CLOUD_CHAT_BUDGET,
   TOOLS_LINE,
 } from "./prompt";
-export { buildChartFactsBlock } from "./facts";
+export { navamsaBlock, planetBlock } from "./facts";
 export type { ViewMode, ChatRectificationContext, ChatPromptBudget, ThreadFacts, ThreadHome, ThreadTrip } from "./prompt";
 
 export {

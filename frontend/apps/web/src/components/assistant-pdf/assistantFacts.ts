@@ -1,37 +1,25 @@
 /**
- * The facts half of the file. Every value is one the engine emitted; nothing is
- * computed here. Planets, periods, yogas, transits and strengths come from the
- * same facts block the in-app AI reads, and `sanitizeChartForLlm` has already
- * reduced its dates to months. The engine's raw chart is read only for values
- * that carry no date or place.
+ * The facts half of the file, each fact in one place. Every value is one the engine
+ * emitted; nothing is computed here. The planets, the Navamsa, the current sky and the
+ * strengths are written by the functions that write them for the in-app AI, and
+ * `sanitizeChartForLlm` has already reduced the dates to months. The engine's raw chart
+ * is read only for values that carry no date or place.
  */
-import type { MahaDashaPeriod, SiderealChart } from '@almamesh/browser/types';
-import {
-  buildChartFactsBlock,
-  monthOf,
-  predictiveFacts,
-  type SanitizedChart,
-  type SanitizedMahaPeriod,
-} from '@almamesh/llm';
+import type { SiderealChart } from '@almamesh/browser/types';
+import { navamsaBlock, planetBlock, predictiveFacts, type SanitizedChart } from '@almamesh/llm';
 
 import { cuspInfo } from '../../lib/lagnaCusp';
-import enPredictive from '../../locales/en/predictive.json';
+import { periodsSection, type PeriodsInput } from './assistantPeriods';
 import { yogasSection } from './assistantYogas';
 import type { AssistantBirthTime, AssistantSection } from './types';
 
-export interface AssistantFactsInput {
-  readonly chart: SiderealChart;
+export interface AssistantFactsInput extends PeriodsInput {
   readonly ayanamsaName: string;
   readonly birthTime: AssistantBirthTime;
-  /** True when the birth date itself is in the file, so a date that would reveal it has nothing left to reveal. */
-  readonly hasBirthDetails: boolean;
 }
 
-/** Already in the facts block: D1 as the planets, D9 as the Navamsa. */
-const CHARTS_IN_FACTS_BLOCK: ReadonlySet<string> = new Set(['D1', 'D9']);
-
-/** What a planet stands for when it rules a period: the app's own words, from its page about periods. */
-const PERIOD_THEMES: Readonly<Record<string, { readonly layman: string }>> = enPredictive.subperiod.core;
+/** Told above the other divisional charts: D1 as the planets, D9 as the Navamsa. */
+const CHARTS_TOLD_ABOVE: ReadonlySet<string> = new Set(['D1', 'D9']);
 
 /** An engine figure that looks like something it is not, explained for a reader who cannot ask the engine. */
 const BINDUS_ADD_UP =
@@ -68,13 +56,15 @@ function engineLines({ snapshot }: SiderealChart): readonly string[] {
 }
 
 function methodSection(input: AssistantFactsInput, facts: SanitizedChart): AssistantSection {
+  const yearLength = facts.dashas?.convention;
   return {
     heading: 'How this chart was calculated',
     lines: [
       `Zodiac: sidereal, ${input.ayanamsaName} ayanamsa`,
       'House system: whole sign (each house is one whole sign, counted from the ascendant)',
       ...engineLines(input.chart),
-      `As-of date: ${facts.as_of.date}. "Current", "now" and "remaining" in this file are measured from this date. Dates are written year-month.`,
+      ...(yearLength ? [`Dasha-year convention: ${yearLength}`] : []),
+      `As-of date: ${facts.as_of.date}. "Current" and "now" in this file are measured from this date. Dates are written year-month.`,
       BIRTH_TIME_LINES[input.birthTime],
       NO_ASPECTS,
       facts.predictive ? BINDUS_ADD_UP : NO_SKY_FACTS,
@@ -107,10 +97,9 @@ function houseLine(house: SiderealChart['houses'][string], planets: SanitizedCha
   return `- House ${house.house}: ${house.sign}, lord ${lord}, planets: ${occupants.join(', ') || 'none'}`;
 }
 
-/** The facts block without its timing part and its yogas, which have sections of their own here. */
-function birthChartSection(facts: SanitizedChart): AssistantSection {
-  const { predictive: _timing, ...natal } = facts;
-  return { heading: 'Planets and periods', lines: buildChartFactsBlock({ ...natal, yogas: [] }).split('\n') };
+function planetsSection(facts: SanitizedChart): AssistantSection {
+  const blocks = [planetBlock(facts), navamsaBlock(facts)].filter((block) => block !== '');
+  return { heading: 'Planets and Navamsa', lines: blocks.join('\n\n').split('\n') };
 }
 
 /** Vimshopaka stays out: the engine counts only a planet's own signs in it, so an exalted planet gets 0. */
@@ -126,50 +115,10 @@ function housesSection({ houses, planets }: SanitizedChart): AssistantSection {
   return { heading: 'Houses', lines: Object.values(houses).map((house) => houseLine(house, planets)) };
 }
 
-type Period = { readonly lord: string; readonly start_month?: string; readonly end_month?: string };
-
-function span({ start_month: start, end_month: end }: Period): string {
-  return start && end ? `${start} -> ${end}` : '';
-}
-
-/** The engine's own dates, cut to the month like every other date in the file. */
-function monthSpan({ start_date: start, end_date: end }: MahaDashaPeriod): string {
-  return `${monthOf(start)} -> ${monthOf(end)}`;
-}
-
-/** "past", "current" or "future". The rounded years after it would compete with the dates beside it. */
-function stage({ status }: SanitizedMahaPeriod): string {
-  return status.replace(/ \(.*\)$/, '');
-}
-
-function majorPeriodLine(row: SanitizedMahaPeriod, dates: string): string {
-  const themes = PERIOD_THEMES[row.lord]?.layman;
-  return `- ${row.lord}: ${[dates, stage(row)].filter(Boolean).join(', ')}.${themes ? ` Themes: ${themes}` : ''}`;
-}
-
-function majorPeriodsSection({ dashas }: SanitizedChart, input: AssistantFactsInput): AssistantSection | null {
-  if (!dashas) return null;
-  const rows = dashas.maha_dasha_sequence;
-  const dates = input.hasBirthDetails ? input.chart.dashas.maha_dasha_sequence.map(monthSpan) : rows.map(span);
-  // The first row starts at birth, so its past sub-periods would pin down the birth month.
-  // The facts block still lists that period's current and remaining sub-periods.
-  const current = rows.slice(1).find((row) => row.antar_sequence);
-  const subPeriods = current?.antar_sequence?.map((row) => `${row.lord} ${span(row)}`).join('; ');
-  return {
-    heading: 'All major periods',
-    lines: [
-      'Major periods (mahadasha) in order, with the themes of the planet that rules each one. A planet has the same themes when it rules a sub-period.',
-      ...(input.hasBirthDetails ? [] : ['Dates are left out for the past ones.']),
-      ...rows.map((row, index) => majorPeriodLine(row, dates[index] ?? '')),
-      ...(subPeriods ? [`Sub-periods (antardasha) of the ${current?.lord} major period: ${subPeriods}`] : []),
-    ],
-  };
-}
-
 function divisionalChartsSection({ varga_context_full: vargas }: SiderealChart): AssistantSection | null {
   if (!vargas) return null;
   const charts = Object.values(vargas.charts)
-    .filter(({ chart }) => !CHARTS_IN_FACTS_BLOCK.has(chart))
+    .filter(({ chart }) => !CHARTS_TOLD_ABOVE.has(chart))
     .sort((a, b) => Number(a.chart.slice(1)) - Number(b.chart.slice(1)));
   return {
     heading: 'Divisional charts',
@@ -192,10 +141,10 @@ export function assistantFacts(facts: SanitizedChart, input: AssistantFactsInput
   return [
     methodSection(input, facts),
     ascendantSection(facts),
-    birthChartSection(facts),
+    planetsSection(facts),
     yogasSection(facts),
     housesSection(facts),
-    majorPeriodsSection(facts, input),
+    periodsSection(facts, input),
     divisionalChartsSection(input.chart),
     signStrengthSection(input.chart),
     timingSection(facts),
