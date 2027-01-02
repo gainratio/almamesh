@@ -19,7 +19,7 @@ To find gaps, we went through three books entry by entry. The full answer for ev
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Raman, *Three Hundred Important Combinations* | 300 | 52 | 14 | 97 | 137 |
 | BPHS, chapters 35 to 42 | 156 | 40 | 9 | 4 | 103 |
-| Phaladeepika, chapter 6 | 74 | 28 | 5 | 1 | 40 |
+| Phaladeepika, chapter 6 | 74 | 29 | 5 | 1 | 39 |
 
 - **BPHS** is the *Brihat Parashara Hora Shastra*, in R. Santhanam's English translation.
 - **300IC** is *Three Hundred Important Combinations* by B.V. Raman.
@@ -30,17 +30,23 @@ The same yoga is often in more than one book, so the numbers in this table do no
 ## How to read a yoga in your chart
 
 **Supportive, mixed or challenging.** This is what the books say about the yoga, not a verdict on your life. A mixed yoga
-has good and hard sides, or depends on which planets make it.
+has good and hard sides, or depends on which planets make it. The app marks a challenging yoga "Asks for care" and lists
+it under its own heading.
 
 **Strength.** The percentage says how clearly the pattern shows in your chart. AlmaMesh looks at each planet that makes
 the yoga: whether its sign and house suit it, whether it is too close to the Sun, and whether it is retrograde. Each of
-these adds or takes away one point, and the report prints them all so you can redo the sum. 75% or more is called
-strong, 40% or more is moderate, and the rest is weak.
+these adds or takes away one point, and the app prints them all so you can redo the sum. From 75% it says "Shows
+strongly", from 40% "Shows in part", and below that "Shows weakly".
 
-A planet in good condition makes a supportive yoga stronger and a challenging one weaker. So a strong challenging yoga
-means the pattern is easy to see in your chart. It does not mean those planets are doing well.
+A planet in good condition makes a supportive yoga stronger and a challenging one weaker. So a challenging yoga that
+shows strongly is easy to see in your chart. It does not mean those planets are doing well.
 
-**Old or modern.** Some names people search for today are not in the old books. AlmaMesh marks those "modern name".
+**Cancelled.** Some books say what takes a challenging yoga away. If your chart has that, the app says so next to the
+yoga. A cancelled yoga no longer counts, so it has no percentage. The overall shape of the chart has none either: it is
+there or it is not.
+
+**Old or modern.** Some names people search for today are not in the old books. The app marks those "Modern name, not in
+the old books".
 
 ## What we leave out on purpose
 
@@ -694,7 +700,7 @@ Each row is one entry in the book. The third column says what became of it:
 | 5 | Anapha | yes | `anapha` | |
 | 5 | Durudhura | yes | `durudhara` | |
 | 5 | Kemadruma | yes | `kemadruma` | |
-| 5 | What cancels Kemadruma | not yet | |  |
+| 5 | What cancels Kemadruma | yes | `kemadruma` | Shown next to the yoga |
 | 6-7 | What they were said to bring | no yoga | |  |
 | 8 | Vesi, helpful and harsh forms | part of | `vesi` | AlmaMesh does not yet say which form it is |
 | 8 | Vasi, helpful and harsh forms | part of | `vasi` | AlmaMesh does not yet say which form it is |

@@ -33,10 +33,15 @@ All notable changes to AlmaMesh are documented here. Format follows
   make together, so every chart has at least one. [docs/YOGAS.md](docs/YOGAS.md)
   gives the exact rule and the book and verse for every yoga, and says which
   ones we leave out and why.
-- **Each yoga says whether it is supportive, mixed or challenging.** The
-  dashboard, the report and the PDF now show yogas in the same three groups:
-  the main ones, "Patterns that ask for care", and the overall shape of the
-  chart.
+- **Each yoga says what it means and why it is in your chart.** One plain
+  sentence each, in all four languages: "Jupiter and the Moon are together in the
+  9th house." It also says whether the tradition calls the yoga supportive, mixed
+  or difficult. The dashboard, the report and the PDF show the same list, with
+  the difficult ones under "Patterns that ask for care".
+- **A difficult yoga shows what takes it away.** When something in your chart
+  cancels or softens it, you see that next to the yoga, and a cancelled one no
+  longer counts. The AI is told the same, and told never to frighten you or sell
+  you a remedy.
 - **Saved charts get the new yogas too.** The app works them out again on your
   device from the birth details you saved. Your readings and chats are kept.
 - **Day and place time travel on every device tier.** Phones can compute the
@@ -73,6 +78,11 @@ All notable changes to AlmaMesh are documented here. Format follows
   make Kemadruma Yoga "strong". Good condition now lowers the strength of a
   challenging yoga. Strong means the pattern shows clearly, never that the
   planets are doing well.
+- **A weak Moon no longer cancels its own weakness.** One rule for Neecha Bhanga
+  Raja Yoga counts from the Moon, and it counted the Moon from itself. About 1
+  chart in 60 loses this yoga, which was never there.
+- **The report's evidence chapter talks about yogas in your language**, and a
+  chart with several Raja yogas no longer prints the same line again and again.
 - **Yoga sources you can look up.** Every yoga from the old books now names the
   chapter and verse. Three pointed to the wrong place: Gajakesari, Parivartana
   and Dhana.
