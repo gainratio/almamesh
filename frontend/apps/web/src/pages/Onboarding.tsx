@@ -794,7 +794,7 @@ export default function OnboardingPage() {
                   <p className="text-text-muted text-xs uppercase tracking-wide mb-1">{t("steps.birth_date")}</p>
                   <p className="text-text-primary font-medium">{formatBirthDateForDisplay(birthDay)}</p>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-text-muted text-xs uppercase tracking-wide mb-1">{t("birth_time.location_label")}</p>
                     <p className="text-text-primary font-medium">
