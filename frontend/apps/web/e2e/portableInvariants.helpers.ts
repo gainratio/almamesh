@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, type BrowserContext, type Page, type Route } from '@playwright/test';
 import type { EventDatePrecision, LifeEventCategory } from '@almamesh/shared-types';
 import { generalAnswer, toolCallSse } from './stubChatProvider';
+import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 /**
@@ -227,8 +228,7 @@ export async function fakeThirdParties(context: BrowserContext): Promise<string[
 
 interface NativeBirthDetails {
   readonly name: string;
-  /** MMDDYYYY typed into the segmented (en-US) date field. */
-  readonly date: string;
+  readonly birthDay: string;
   /** hhmm typed into the segmented time field, plus the am/pm key. */
   readonly time: string;
   readonly meridiem: 'a' | 'p';
@@ -261,7 +261,7 @@ export async function onboard(page: Page, native: Native): Promise<void> {
   await expect(name).toBeVisible({ timeout: 60_000 });
   if ((await name.inputValue()) !== native.name) await name.fill(native.name);
   await page.getByTestId('next-button').click();
-  await typeSegments(page, 'birth-date-input', native.date);
+  await fillBirthDate(page, native.birthDay);
   await page.getByTestId('next-button').click();
   await page.getByTestId('location-search-input').fill(native.city);
   await page.locator('[role="option"]').filter({ hasText: native.city }).first().click();

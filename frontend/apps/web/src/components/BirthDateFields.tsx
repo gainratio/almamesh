@@ -24,11 +24,14 @@ interface BirthDateFieldsProps {
   readonly onChange: (fields: DateFields) => void;
 }
 
-/** Each box is as wide as what goes into it, and the month takes the rest. */
-const WIDTH: Record<DatePart, string> = { day: 'w-14', month: 'min-w-0 flex-1', year: 'w-20' };
+/**
+ * Each box is as wide as what goes into it. The month takes the rest, and is never too
+ * narrow for its longest name: on the smallest screens the year moves to a second line.
+ */
+const WIDTH: Record<DatePart, string> = { day: 'w-[3.25rem]', month: 'min-w-max flex-1', year: 'w-[4.5rem]' };
 
 const BOX =
-  'w-full bg-background-tertiary border border-ui-border rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-gold/50';
+  'w-full grow bg-background-tertiary border border-ui-border rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-gold/50';
 
 /** What is typed so far can still become a date, so the sentence is a reminder, not a mistake. */
 const UNFINISHED: ReadonlySet<DateProblem | null> = new Set<DateProblem | null>(['missing', 'year_digits']);
@@ -51,7 +54,7 @@ export function BirthDateFields({ legend, legendClassName, boxClassName, fields,
   return (
     <fieldset className="min-w-0" aria-describedby={`${id}-problem`} data-testid="birth-date-input">
       <legend className={legendClassName}>{legend}</legend>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {order.map((part) => {
           const box = {
             id: `${id}-${part}`,
@@ -62,8 +65,8 @@ export function BirthDateFields({ legend, legendClassName, boxClassName, fields,
               onChange({ ...fields, [part]: digitsOf(event.target.value) }),
           };
           return (
-            <div key={part} className={WIDTH[part]}>
-              <label htmlFor={box.id} className="mb-1 block text-sm text-text-secondary">
+            <div key={part} className={`flex flex-col ${WIDTH[part]}`}>
+              <label htmlFor={box.id} className="mb-1 text-sm text-text-secondary">
                 {t(`date_fields.${part}`)}
               </label>
               {part === 'month' ? (

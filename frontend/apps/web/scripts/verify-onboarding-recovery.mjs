@@ -25,13 +25,14 @@
 
 import { mkdirSync } from 'node:fs'
 import { chromium } from '@playwright/test'
+import { fillBirthDate } from './birthDateFields.mjs'
 import { passOnboardingAiStep } from './onboardingAiStep.mjs'
 
 const BASE_URL = process.argv[2] ?? 'http://localhost:4173'
 const PROOF_DIR = '/tmp/almamesh-proof-onboarding-recovery'
 mkdirSync(PROOF_DIR, { recursive: true })
 
-const REF = { name: 'Reference Native', date: '08081988', time: '0644', meridiem: 'a', city: 'Bengaluru' }
+const REF = { name: 'Reference Native', birthDay: '1988-08-08', time: '0644', meridiem: 'a', city: 'Bengaluru' }
 
 // Engine-data requests to abort to simulate a failed/stale/blocked bundle. The
 // app shell (/assets/*), fonts, and the offline city DB are left alone so the
@@ -48,7 +49,7 @@ async function shot(page, name) {
   await page.screenshot({ path: `${PROOF_DIR}/${name}`, fullPage: false }).catch(() => {})
 }
 
-/** Drive a MUI X v8 accessible picker field: focus the first section, then type. */
+/** Drive the MUI X time field: focus the first section, then type. */
 async function driveSectionField(page, testid, digits, trailing) {
   const first = page.locator(`[data-testid="${testid}"] [role="spinbutton"]`).first()
   await first.click()
@@ -62,8 +63,7 @@ async function driveOnboardingToGenerate(page) {
   await page.getByTestId('name-input').fill(REF.name)
   await page.getByTestId('next-button').click()
 
-  await page.waitForSelector('[data-testid="birth-date-input"]', { timeout: 15_000 })
-  await driveSectionField(page, 'birth-date-input', REF.date)
+  await fillBirthDate(page, REF.birthDay)
   await page.waitForSelector('[data-testid="next-button"]:not([disabled])', { timeout: 10_000 })
   await page.getByTestId('next-button').click()
 

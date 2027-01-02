@@ -18,6 +18,7 @@ import { readFileSync } from 'node:fs';
 import { devices, expect, test, type CDPSession, type Page, type Route } from '@playwright/test';
 import { detectMemoryTier, type MemoryTier } from '@gainratio/browser/sqlite';
 
+import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { formatMemoryReport } from '../scripts/processMemory.mjs';
 import { BOOT_MEMORY_BUDGET, PLACE_LOOKUP_HEAP_GROWTH_MIB, overBudget, type BootMemorySample } from './memoryBudget';
 import { waitForMemoryDashboard } from './timeTravelMemory.helpers';
@@ -156,7 +157,7 @@ async function onboardToDashboard(page: Page): Promise<void> {
   await page.goto('/onboarding');
   await page.getByTestId('name-input').fill('Memory Budget');
   await page.getByTestId('next-button').click();
-  await typeSections(page, 'birth-date-input', '08081988');
+  await fillBirthDate(page, '1988-08-08');
   await page.getByTestId('next-button').click();
   await page.getByTestId('location-search-input').fill('Bengaluru');
   await page.locator('[role="option"]').first().click({ timeout: 120_000 });

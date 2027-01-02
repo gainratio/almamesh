@@ -36,6 +36,7 @@ import { readFileSync } from 'node:fs';
 
 import { responseHeadersKey } from '../src/lib/precacheHeadersKey';
 import { startTwoBuildServer, type TwoBuildServer } from './swUpdateServer';
+import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 const PORT = Number(process.env.RETURNING_VISITOR_E2E_PORT ?? 4197);
@@ -202,7 +203,7 @@ async function typeSections(page: Page, testId: string, digits: string, trailing
 async function generateChart(page: Page): Promise<void> {
   await page.getByTestId('name-input').fill('Reference Native');
   await page.getByTestId('next-button').click();
-  await typeSections(page, 'birth-date-input', '08081988');
+  await fillBirthDate(page, '1988-08-08');
   await page.getByTestId('next-button').click();
   await page.getByTestId('location-search-input').fill('Bengaluru');
   await page.locator('[role="option"]').first().click();
