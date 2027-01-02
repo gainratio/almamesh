@@ -33,8 +33,21 @@ All notable changes to AlmaMesh are documented here. Format follows
   that refuses tools altogether gets the plain-prose answer.
 - Each tool row under a chat answer says when, then where, and fits a phone
   screen. The chat code loads only when you first send a message.
+- **The report page's buttons line up**, on phones too. The bar now scrolls away
+  with the page. Before, it slid under the header, where you could not press it.
+- **The facts the app's own AI reads are shorter and plainer.** Figures have two
+  decimals at most, sky events are in words, and each change is told once. A
+  change of period is called one, and months follow the calendar on your screen.
 
 ### Added
+- **Download your chart for an AI assistant.** A second button next to the PDF
+  export, on the dashboard and the report page, saves your chart as a PDF that
+  you can upload to ChatGPT, Claude or another assistant and ask about. It works
+  offline and with no AI set up, and AlmaMesh does not send the file anywhere.
+  Your name, birth date, time and place are left out unless you tick a box. Even
+  then, anyone who knows astrology can work out when and where you were born from
+  the planets' positions, and the assistant's company sees everything in the
+  file. The app says so before you download.
 - **Day and place time travel on every device tier.** Phones can compute the
   selected day's dashas and transits without AI. Offline city searches and
   reusable period skies use derived SQLite; one computed period stays in the
@@ -74,6 +87,13 @@ All notable changes to AlmaMesh are documented here. Format follows
   nothing while the date is not right, and says in one sentence what is missing. What
   you typed for one person is no longer in the form of the next one, in Settings or in
   setup.
+- **Spanish and Portuguese words print correctly in PDFs.** "año" came out as
+  "ano", and "à" as "a".
+- **Fewer Hindi lines in PDFs lose their last letter.** Words such as "महीनों" and
+  "कई" no longer cause it. A few others still do.
+- **The report PDF is named by your own day.** On an evening in America the file
+  name already had tomorrow's date.
+- The footer text in PDFs no longer touches the line above it.
 - **Pages about privacy match what the app does.** The privacy page no longer
   describes a Google Drive backup that almamesh.com does not offer, and it lists
   everything AI chat sends. The calculator pages no longer say that nothing is

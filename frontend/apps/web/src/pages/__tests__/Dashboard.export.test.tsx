@@ -18,7 +18,7 @@
  *
  * All chart data below is SYNTHETIC.
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactElement, ReactNode } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
@@ -66,6 +66,10 @@ vi.mock('../../components/features/dashboard', () => ({
   DashboardInterpretation: () => null,
   ReadingGrounding: () => null,
 }));
+
+// The page loads the chat panel's code in the background. Loading it for real
+// stops whichever test is running for a second or more on a busy machine.
+vi.mock('../../components/features/chat/FloatingChatPanel', () => ({ default: () => null }));
 
 import { downloadReportPdf } from '../../lib/downloadReportPdf';
 import { readLocalPrimaryChart } from '../../lib/localChartRead';
@@ -172,6 +176,11 @@ describe('Dashboard — Export PDF (one click, stored data only)', () => {
     usePredictiveStore.getState().reset();
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+  });
+
   // THE RED TEST. Before the fix the button was `disabled={!canExportPdf(...)}`,
   // so with no interpretation it was disabled and its onClick navigated to
   // /report instead of exporting.
@@ -184,6 +193,36 @@ describe('Dashboard — Export PDF (one click, stored data only)', () => {
     fireEvent.click(button);
 
     await waitFor(() => expect(downloadReportPdf).toHaveBeenCalledTimes(1));
+  });
+
+  it('offers the file for an AI assistant beside it, with no AI set up', async () => {
+    renderDashboard();
+
+    const button = await screen.findByRole<HTMLButtonElement>('button', { name: 'Download for an AI assistant' });
+    expect(button.disabled).toBe(false);
+    expect(screen.getByTestId('print-chart-button').nextElementSibling).toBe(button);
+    expect(button.nextElementSibling?.textContent).toBe(
+      'Upload this file to ChatGPT, Claude, Gemini, Grok, Muse or Codex and ask about your chart.',
+    );
+
+    fireEvent.click(button);
+    expect(screen.getByRole('dialog').textContent).toContain('Download the PDF');
+  });
+
+  it("names the file by the person's own day, when it is already the next day in London", async () => {
+    vi.stubEnv('TZ', 'America/Los_Angeles');
+    const now = '2027-01-02T02:50:00Z';
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(now) });
+    const chart = storedChart();
+    chart.astronomical_calculations = { ...chart.astronomical_calculations, calculation_timestamp: now };
+    useChartLibraryStore.setState({ charts: { 'chart-1': chart } });
+    renderDashboard();
+
+    fireEvent.click(await screen.findByTestId('print-chart-button'));
+
+    await waitFor(() => expect(downloadReportPdf).toHaveBeenCalledTimes(1));
+    const [{ fileBaseName }] = vi.mocked(downloadReportPdf).mock.calls[0]!;
+    expect(fileBaseName).toBe('AlmaMesh Vedic Report — Asha Rao (2027-01-01)');
   });
 
   it('does NOT navigate away — the export happens in place', async () => {

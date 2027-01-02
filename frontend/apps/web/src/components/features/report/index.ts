@@ -24,3 +24,4 @@ export { ReportProse } from './ReportProse';
 export { ReportAssumptions } from './ReportAssumptions';
 export { StabilityChip } from './StabilityChip';
 export { ReportFooter } from './ReportFooter';
+export { AssistantFileExport } from './AssistantFileExport';
