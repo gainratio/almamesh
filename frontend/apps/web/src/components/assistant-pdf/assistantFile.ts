@@ -11,6 +11,7 @@ import type { TFunction } from 'i18next';
 import { signName } from '../../lib/predictiveEventCopy';
 import { assistantFacts } from './assistantFacts';
 import { assistantRules } from './assistantRules';
+import { ASSISTANT_QUESTIONS } from './questions';
 import type { AssistantBirthDetails, AssistantBirthTime, AssistantFile, AssistantSection } from './types';
 
 export interface AssistantFileInput {
@@ -21,8 +22,6 @@ export interface AssistantFileInput {
   readonly birthDetails?: AssistantBirthDetails;
   readonly t: TFunction<'report'>;
 }
-
-const QUESTIONS = ['work', 'periods', 'yogas', 'relationships', 'year'] as const;
 
 function birthDetailsSection(details: AssistantBirthDetails, birthTime: AssistantBirthTime): AssistantSection {
   const { time } = details;
@@ -40,9 +39,10 @@ function birthDetailsSection(details: AssistantBirthDetails, birthTime: Assistan
 }
 
 /** "almamesh-for-ai-leo-rising-sagittarius-moon-2027-01-01": tells two people's files apart without a name. */
-function baseNameOf({ lagna, planets, as_of }: SanitizedChart, birthTime: AssistantBirthTime): string {
+function baseNameOf({ lagna, planets, as_of }: SanitizedChart, { birthTime, birthDetails }: AssistantFileInput): string {
   const rising = birthTime === 'unknown' ? [] : [lagna.sign, 'rising'];
-  return ['almamesh-for-ai', ...rising, planets.moon.sign, 'moon', as_of.date].join('-').toLowerCase();
+  const details = birthDetails ? ['with-birth-details'] : [];
+  return ['almamesh-for-ai', ...rising, planets.moon.sign, 'moon', as_of.date, ...details].join('-').toLowerCase();
 }
 
 /** The same signs and day for the person to read, as the first line of the file. */
@@ -72,13 +72,15 @@ export function buildAssistantFile(input: AssistantFileInput): AssistantFile {
   const { t, birthDetails, birthTime } = input;
   const facts = sanitizeChartForLlm(input.chart, input.asOf);
   return {
-    baseName: baseNameOf(facts, birthTime),
+    baseName: baseNameOf(facts, input),
+    asOfDay: facts.as_of.date,
+    hasSkyFacts: facts.predictive !== undefined,
     title: t('assistant_file.title'),
     sections: [
       personSection(facts, input),
       {
         heading: t('assistant_file.questions_heading'),
-        lines: QUESTIONS.map((key, index) => `${index + 1}. ${t(`assistant_file.questions.${key}`)}`),
+        lines: ASSISTANT_QUESTIONS.map((key, index) => `${index + 1}. ${t(`assistant_file.questions.${key}`)}`),
       },
       { heading: 'Instructions for the assistant', lines: assistantRules(birthTime, birthDetails !== undefined) },
       ...(birthDetails ? [birthDetailsSection(birthDetails, birthTime)] : []),

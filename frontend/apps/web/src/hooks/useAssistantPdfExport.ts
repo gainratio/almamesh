@@ -2,18 +2,28 @@
  * useAssistantPdfExport: make the PDF a person hands to their own AI assistant.
  *
  * Like the report export it reads stored values only, so it works offline, with no
- * AI set up and no written reading. It waits for the chart's sky and strength
- * facts when the engine can calculate them; without them the file is still made
- * and says what is missing.
+ * AI set up and no written reading. It waits until the chart is as of today and its
+ * sky and strength facts are calculated; without those the file is still made, and
+ * both the file and `status` say what is missing.
  */
+import type { SiderealChart } from '@almamesh/browser/types';
 import { safeError, safeWarn, type ProcessedBirthData } from '@almamesh/shared-types';
-import { useAyanamsaStore, useChartLibraryStore, useProfilesStore } from '@almamesh/store';
+import {
+  useAyanamsaStore,
+  useChartLibraryStore,
+  useProfilesStore,
+  useRectificationRecordsStore,
+  whenRectificationRecordsHydrated,
+  type StoredChart,
+} from '@almamesh/store';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import type { AssistantFileInput } from '../components/assistant-pdf/assistantFile';
 import { storedChartReferenceInstant, viewerTimeZone } from '../lib/analysisInstant';
 import { assistantPdfInput } from '../lib/assistantPdfInput';
-import { downloadAssistantPdf } from '../lib/downloadAssistantPdf';
+import { chartReanchorSettled } from '../lib/chartReanchorStatus';
+import { downloadAssistantPdf, type SavedAssistantFile } from '../lib/downloadAssistantPdf';
 import {
   buildEnsurePredictiveInput,
   predictiveProfileKeyOf,
@@ -24,14 +34,47 @@ import { ensurePredictiveForExport, predictiveContextsFor } from '../lib/predict
 import { useOptionalChartEngine } from '../providers/chartEngineContext';
 import { useDailyReferenceInstant } from './useDailyReferenceInstant';
 
-type AssistantPdfStatus = 'idle' | 'working' | 'failed';
+export type AssistantPdfStatus =
+  | { readonly kind: 'idle' | 'working' | 'failed' }
+  | ({ readonly kind: 'saved'; readonly isOutdated: boolean } & SavedAssistantFile);
 
 export interface UseAssistantPdfExportResult {
-  /** Make and save the file. Resolves true once it is saved, false if it failed or the page closed. */
-  readonly exportAssistantPdf: (includeBirthDetails: boolean) => Promise<boolean>;
+  /** Make and save the file; `status` says how it went. Nothing is saved once the page has closed. */
+  readonly exportAssistantPdf: (includeBirthDetails: boolean) => Promise<void>;
   readonly status: AssistantPdfStatus;
+  /** Forget how the last file went. A file that is still being made goes on. */
+  readonly reset: () => void;
   /** True when a chart is stored. Nothing else is needed. */
   readonly canExport: boolean;
+}
+
+interface ExportableChart {
+  readonly stored: StoredChart;
+  readonly sidereal: SiderealChart;
+  readonly birth: ProcessedBirthData;
+}
+
+function exportable(stored: StoredChart | undefined): ExportableChart | null {
+  const birth = stored?.birth_data as ProcessedBirthData | undefined;
+  return stored?.sidereal_chart && birth ? { stored, sidereal: stored.sidereal_chart, birth } : null;
+}
+
+/**
+ * What `prepare` makes of the stored chart, once that chart is as of today. On the
+ * first visit of a new day the app is still refreshing it, and the refresh can also
+ * land while `prepare` runs. Then the work was for an old chart, so start over.
+ */
+async function fromChartOfToday<Prepared>(
+  chartId: string,
+  prepare: (chart: ExportableChart) => Promise<Prepared>,
+): Promise<Prepared> {
+  await chartReanchorSettled(chartId);
+  const chart = exportable(useChartLibraryStore.getState().charts[chartId]);
+  if (!chart) throw new Error('The chart to export is no longer stored.');
+  const prepared = await prepare(chart);
+  await chartReanchorSettled(chartId);
+  const isStillStored = useChartLibraryStore.getState().charts[chartId] === chart.stored;
+  return isStillStored ? prepared : fromChartOfToday(chartId, prepare);
 }
 
 export function useAssistantPdfExport(): UseAssistantPdfExportResult {
@@ -41,10 +84,9 @@ export function useAssistantPdfExport(): UseAssistantPdfExportResult {
   const todayDay = useDailyReferenceInstant(viewerTimeZone());
   const activeProfileId = useProfilesStore((s) => s.activeProfileId);
   const stored = selectPrimaryStoredChart(useChartLibraryStore((s) => s.charts), activeProfileId);
-  const sidereal = stored?.sidereal_chart;
-  const birth = stored?.birth_data as ProcessedBirthData | undefined;
+  const chartId = exportable(stored)?.stored.chart_id;
 
-  const [status, setStatus] = useState<AssistantPdfStatus>('idle');
+  const [status, setStatus] = useState<AssistantPdfStatus>({ kind: 'idle' });
   const lifetime = useRef<AbortController | null>(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -52,33 +94,45 @@ export function useAssistantPdfExport(): UseAssistantPdfExportResult {
     return () => controller.abort();
   }, []);
 
-  const exportAssistantPdf = async (includeBirthDetails: boolean): Promise<boolean> => {
-    const signal = lifetime.current?.signal;
-    if (!stored || !sidereal || !birth || !signal || signal.aborted) return false;
-    setStatus('working');
-    const ayanamsa = storedChartAyanamsa(stored, preferredAyanamsa);
-    const request = buildEnsurePredictiveInput(
-      predictiveProfileKeyOf(stored, activeProfileId),
-      birth,
-      storedChartReferenceInstant(stored, todayDay),
-      {},
-      ayanamsa,
+  const fileInput = async (
+    { stored: chart, sidereal, birth }: ExportableChart,
+    includeBirthDetails: boolean,
+    signal: AbortSignal,
+  ): Promise<AssistantFileInput> => {
+    const ayanamsa = storedChartAyanamsa(chart, preferredAyanamsa);
+    const profileKey = predictiveProfileKeyOf(chart, activeProfileId);
+    const request = buildEnsurePredictiveInput(profileKey, birth, storedChartReferenceInstant(chart, todayDay), {}, ayanamsa);
+    await ensurePredictiveForExport(engineCtx, request, signal, { requireProof: false }).catch((error: unknown) =>
+      safeWarn('report.assistant_pdf_sky_facts_missing', error),
     );
-    try {
-      await ensurePredictiveForExport(engineCtx, request, signal, { requireProof: false }).catch((error: unknown) =>
-        safeWarn('report.assistant_pdf_sky_facts_missing', error),
-      );
-      if (signal.aborted) return false;
-      const chart = { ...sidereal, ...predictiveContextsFor(request) };
-      await downloadAssistantPdf(assistantPdfInput({ stored, birth, chart, ayanamsa, includeBirthDetails, t }));
-    } catch (error) {
-      safeError('report.assistant_pdf_failed', error);
-      setStatus('failed');
-      return false;
-    }
-    setStatus('idle');
-    return true;
+    await whenRectificationRecordsHydrated();
+    return assistantPdfInput({
+      stored: chart,
+      birth,
+      record: useRectificationRecordsStore.getState().recordsByProfile[profileKey],
+      chart: { ...sidereal, ...predictiveContextsFor(request) },
+      ayanamsa,
+      includeBirthDetails,
+      t,
+    });
   };
 
-  return { exportAssistantPdf, status, canExport: Boolean(sidereal && birth) };
+  const exportAssistantPdf = async (includeBirthDetails: boolean): Promise<void> => {
+    const signal = lifetime.current?.signal;
+    if (!signal || chartId === undefined) return;
+    setStatus({ kind: 'working' });
+    try {
+      const input = await fromChartOfToday(chartId, (chart) => fileInput(chart, includeBirthDetails, signal));
+      if (signal.aborted) return;
+      const saved = await downloadAssistantPdf(input);
+      setStatus({ kind: 'saved', isOutdated: saved.asOfDay < todayDay.slice(0, 'YYYY-MM-DD'.length), ...saved });
+    } catch (error) {
+      safeError('report.assistant_pdf_failed', error);
+      setStatus({ kind: 'failed' });
+    }
+  };
+
+  const reset = (): void => setStatus((now) => (now.kind === 'working' ? now : { kind: 'idle' }));
+
+  return { exportAssistantPdf, status, reset, canExport: chartId !== undefined };
 }

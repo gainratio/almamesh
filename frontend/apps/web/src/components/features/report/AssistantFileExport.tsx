@@ -1,8 +1,8 @@
 /**
  * The control for the "PDF for an AI assistant": a button with one line under it,
- * and a dialog that says how to use the file and what it can reveal before
- * anything is saved. One component serves every page, so the wording and the
- * private default cannot differ.
+ * and a dialog that says what the file gives away before anything is saved, how it
+ * went, and what to do with the file. One component serves every page, so the
+ * wording and the private default cannot differ.
  */
 import { useId, useState, type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,9 +10,8 @@ import { useTranslation } from 'react-i18next';
 import { useAssistantPdfExport } from '../../../hooks/useAssistantPdfExport';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
-
-/** What a person does with the file, in order. */
-const STEPS = ['download', 'attach', 'ask'] as const;
+import { AssistantFileNextSteps } from './AssistantFileNextSteps';
+import { AssistantFileStatus } from './AssistantFileStatus';
 
 export interface AssistantFileExportProps {
   /** Styles of the button and of the line under it; each page has its own toolbar look. */
@@ -24,18 +23,16 @@ export interface AssistantFileExportProps {
 export function AssistantFileExport({ className, hintClassName, icon }: AssistantFileExportProps): ReactElement {
   const { t } = useTranslation('report');
   const hintId = useId();
-  const { exportAssistantPdf, status, canExport } = useAssistantPdfExport();
+  const { exportAssistantPdf, status, reset, canExport } = useAssistantPdfExport();
   const [open, setOpen] = useState(false);
   const [includeDetails, setIncludeDetails] = useState(false);
-  const isWorking = status === 'working';
+  const isWorking = status.kind === 'working';
 
   // The tick never outlives the dialog: each file starts without birth details.
   const close = (): void => {
     setOpen(false);
     setIncludeDetails(false);
-  };
-  const download = async (): Promise<void> => {
-    if (await exportAssistantPdf(includeDetails)) close();
+    reset();
   };
 
   return (
@@ -50,18 +47,14 @@ export function AssistantFileExport({ className, hintClassName, icon }: Assistan
         onClick={() => setOpen(true)}
       >
         {icon}
-        {t('assistant_file.button')}
+        {t(isWorking ? 'assistant_file.preparing' : 'assistant_file.button')}
       </button>
       <p id={hintId} className={hintClassName}>
         {t('assistant_file.hint')}
       </p>
       <Dialog open={open} onClose={close} title={t('assistant_file.button')}>
         <div className="space-y-4 text-sm text-text-secondary" data-testid="assistant-file-dialog">
-          <ol className="list-decimal space-y-2 pl-5 text-text-primary">
-            {STEPS.map((step) => (
-              <li key={step}>{t(`assistant_file.steps.${step}`)}</li>
-            ))}
-          </ol>
+          <p>{t('assistant_file.privacy')}</p>
           <label className="flex cursor-pointer items-start gap-3 text-text-primary">
             <input
               type="checkbox"
@@ -72,15 +65,15 @@ export function AssistantFileExport({ className, hintClassName, icon }: Assistan
             />
             {t('assistant_file.include_details')}
           </label>
-          <p>{t('assistant_file.privacy')}</p>
-          {status === 'failed' && (
-            <p role="alert" className="text-status-error">
-              {t('assistant_file.error')}
-            </p>
-          )}
-          <Button onClick={() => void download()} disabled={isWorking} data-testid="assistant-file-download">
+          <Button
+            onClick={() => void exportAssistantPdf(includeDetails)}
+            disabled={isWorking}
+            data-testid="assistant-file-download"
+          >
             {t(isWorking ? 'assistant_file.preparing' : 'assistant_file.download')}
           </Button>
+          <AssistantFileStatus status={status} />
+          <AssistantFileNextSteps />
         </div>
       </Dialog>
     </>

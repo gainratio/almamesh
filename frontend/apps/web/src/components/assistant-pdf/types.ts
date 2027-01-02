@@ -10,6 +10,10 @@ export interface AssistantSection {
 export interface AssistantFile {
   /** Without the extension. It names the chart by its signs and day, never the person: assistants show file names. */
   readonly baseName: string;
+  /** The day the chart is as of ("2026-06-09"), in the viewer's calendar. */
+  readonly asOfDay: string;
+  /** False when the engine could not calculate the current sky and the strengths, so they are missing. */
+  readonly hasSkyFacts: boolean;
   readonly title: string;
   readonly sections: readonly AssistantSection[];
 }

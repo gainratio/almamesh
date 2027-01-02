@@ -25,6 +25,8 @@ const KEEP_WITH_NEXT = 40;
 const LABEL_MAX_CHARS = 90;
 
 const styles = StyleSheet.create({
+  /** Draws "fi" as two letters. Joined into one sign, some assistants' PDF readers keep only the "f". */
+  separateLetters: { fontFeatureSettings: { liga: 0 } },
   title: { fontFamily: FONT_DISPLAY, fontSize: typeScale.h2, marginBottom: space.xs, color: palette.inkSoft },
   heading: {
     fontFamily: FONT_DISPLAY,
@@ -82,7 +84,7 @@ export function AssistantDocument({ file, footerNote, creationDate }: AssistantD
   const page = useReportStyles().page;
   return (
     <Document title={file.title} author="AlmaMesh" creator="AlmaMesh" producer="AlmaMesh" creationDate={creationDate}>
-      <Page size="A4" style={page}>
+      <Page size="A4" style={[page, styles.separateLetters]}>
         <Words text={file.title} style={[styles.title]} />
         {file.sections.flatMap(({ heading, lines }) => [
           <Words key={heading} text={heading} style={[styles.heading]} keepWithNext />,

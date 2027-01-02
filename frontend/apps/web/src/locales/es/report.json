@@ -16,8 +16,8 @@
     "preparing": "Creando el archivo…",
     "wait": "Puede tardar hasta medio minuto. No salgas de esta página hasta que se guarde el archivo.",
     "saved": "Guardado como {{file}}. Búscalo en Descargas o en Archivos.",
-    "missing_sky": "En este archivo falta: dónde están hoy los planetas, qué fuerza tiene cada uno, las cartas divisionales aparte de la D9 y las áreas de la vida. AlmaMesh no pudo calcularlo. Crea el archivo otra vez para tenerlo.",
-    "stale": "AlmaMesh no pudo poner la carta al día, así que este archivo es de la fecha {{date}}. Crea el archivo otra vez dentro de un momento.",
+    "missing_sky": "En este archivo falta: dónde están hoy los planetas, qué fuerza tiene cada uno, las cartas divisionales aparte de la D9 y las áreas de la vida. AlmaMesh no pudo calcularlo esta vez, así que prueba a crear el archivo otra vez.",
+    "stale": "AlmaMesh no pudo poner la carta al día, así que este archivo es de la fecha {{date}}. Vuelve a cargar la página y crea el archivo otra vez.",
     "error": "No se pudo crear el archivo. Inténtalo de nuevo.",
     "next": "Qué hacer después",
     "steps": {

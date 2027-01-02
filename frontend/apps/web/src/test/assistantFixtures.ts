@@ -15,6 +15,19 @@ import type { AssistantBirthDetails, AssistantFile } from '../components/assista
 
 export const ASSISTANT_CHART = REPORT_RAW_CHART;
 
+const {
+  transit_context,
+  varga_context_full,
+  strength_context,
+  domains_context,
+  period_reading: _periodReading,
+  ...natal
+} = ASSISTANT_CHART;
+
+/** The chart as it is stored: without the sky and strength facts, which the engine calculates apart from it. */
+export const NATAL_CHART: SiderealChart = natal;
+export const SKY_FACTS = { transit_context, varga_context_full, strength_context, domains_context };
+
 export const ASSISTANT_INPUT: AssistantFileInput = {
   chart: ASSISTANT_CHART,
   asOf: REPORT_AS_OF,

@@ -3,6 +3,8 @@
  * The file must come back out of the PDF as the words that went in, in order:
  * an assistant reads the extracted text, not the picture of the page.
  */
+import { inflateSync } from 'node:zlib';
+
 import i18next from 'i18next';
 import { beforeAll, describe, expect, it } from 'vitest';
 
@@ -11,6 +13,7 @@ import {
   ASSISTANT_INPUT,
   BIRTH_DETAILS,
   MANY_YOGAS,
+  NATAL_CHART,
   assistantFileText,
   chartWithManyYogas,
 } from '../../../test/assistantFixtures';
@@ -46,10 +49,18 @@ function bodyText(pdf: InspectedPdf): string {
   return normalizePdfText(words.map((word) => word.text).join(' '));
 }
 
+/** The letters each drawn sign stands for, from the tables that turn the signs of a PDF back into text. */
+function lettersOfSigns(pdf: Uint8Array): readonly string[] {
+  const streams = Buffer.from(pdf).toString('latin1').matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g);
+  const tables = [...streams].map(([, data]) => inflateSync(Buffer.from(data!, 'latin1')).toString('latin1'));
+  const entries = tables.flatMap((table) => [...(table.split('beginbfrange')[1] ?? '').matchAll(/<([\da-f ]+)>/g)]);
+  return entries.map(([, codes]) => String.fromCodePoint(...codes!.split(' ').map((code) => parseInt(code, 16))));
+}
+
 beforeAll(async () => {
   registerReportFonts('public/fonts');
   // The Hindi font stays loaded and remembers the words of the first PDF, so start as if another one was saved before.
-  await renderFile({ title: 'वर्तमान', sections: [] }, '');
+  await renderFile({ ...buildAssistantFile(ASSISTANT_INPUT), title: 'वर्तमान', sections: [] }, '');
 });
 
 describe('the assistant PDF', () => {
@@ -64,6 +75,12 @@ describe('the assistant PDF', () => {
     for (const question of questions.lines) expect(bodyText({ ...pdf, pages: [firstPage!] })).toContain(question);
   });
 
+  it.each(['en', 'es', 'pt', 'hi'])('draws no Latin letters joined into one sign, because some readers keep only the first (%s)', async (language) => {
+    const signs = lettersOfSigns(await render({ ...ASSISTANT_INPUT, t: i18next.getFixedT(language, 'report') }));
+    expect(signs).toEqual(expect.arrayContaining(['f', 'i', 'l', '-', '>']));
+    expect(signs.filter((letters) => /^[ -~]{2,}$/.test(letters))).toEqual([]);
+  });
+
   it('keeps the rules and facts whole in the Hindi file, where they stay in English', async () => {
     const input = { ...ASSISTANT_INPUT, t: i18next.getFixedT('hi', 'report') };
     const pdf = await inspectPdfWithPoppler(await render(input));
@@ -74,11 +91,21 @@ describe('the assistant PDF', () => {
     }
   });
 
-  it('keeps the end of every Hindi sentence', async () => {
-    const input = { ...ASSISTANT_INPUT, t: i18next.getFixedT('hi', 'report') };
+  it.each([
+    ['as most people save it', {}],
+    ['with every other sentence it can have', { birthTime: 'unknown', birthDetails: BIRTH_DETAILS, chart: NATAL_CHART }],
+  ] as const)('keeps the end of every Hindi sentence %s', async (_, variant) => {
+    const input: AssistantFileInput = { ...ASSISTANT_INPUT, ...variant, t: i18next.getFixedT('hi', 'report') };
     const body = bodyText(await inspectPdfWithPoppler(await render(input)));
     const sentenceEnds = /[?।]/g;
     expect(body.match(sentenceEnds)).toEqual(assistantFileText(buildAssistantFile(input)).match(sentenceEnds));
+  });
+
+  it.each(['ईशा', 'ऐश्वर्या', 'ओंकार', 'सौंदर्या'])('keeps the end of a line with the name %s', async (name) => {
+    // The first two words make the library remember the signs these names share with other letters.
+    const lines = [`वर्तमान में ${name} 12345`];
+    const file = { ...buildAssistantFile(ASSISTANT_INPUT), sections: [{ heading: '-', lines }] };
+    expect(bodyText(await inspectPdfWithPoppler(await renderFile(file, '')))).toContain('12345');
   });
 
   it.each([

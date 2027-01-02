@@ -8,6 +8,7 @@ import {
   ASSISTANT_INPUT,
   BIRTH_DETAILS,
   MANY_YOGAS,
+  NATAL_CHART,
   assistantFileText,
   chartWithManyYogas,
 } from '../../../test/assistantFixtures';
@@ -62,8 +63,14 @@ describe('buildAssistantFile', () => {
   });
 
   it('is named by its signs and day, so that two people can tell their files apart, and never by a person', () => {
+    expect(buildAssistantFile(ASSISTANT_INPUT).baseName).toBe('almamesh-for-ai-gemini-rising-leo-moon-2026-06-09');
+  });
+
+  it('has another name when the birth details are in it, so that nobody uploads that one by mistake', () => {
     const named = { ...ASSISTANT_INPUT, birthDetails: BIRTH_DETAILS };
-    expect(buildAssistantFile(named).baseName).toBe('almamesh-for-ai-gemini-rising-leo-moon-2026-06-09');
+    expect(buildAssistantFile(named).baseName).toBe(
+      'almamesh-for-ai-gemini-rising-leo-moon-2026-06-09-with-birth-details',
+    );
   });
 
   it('claims no rising sign in the name of a chart without a birth time', () => {
@@ -254,15 +261,7 @@ describe('the facts', () => {
   });
 
   it('names what is missing when the sky and strength facts were not calculated', () => {
-    const {
-      transit_context: _t,
-      varga_context_full: _v,
-      strength_context: _s,
-      domains_context: _d,
-      period_reading: _p,
-      ...natal
-    } = ASSISTANT_CHART;
-    const text = textOf({ ...ASSISTANT_INPUT, chart: natal });
+    const text = textOf({ ...ASSISTANT_INPUT, chart: NATAL_CHART });
     expect(text).toContain('Not in this file: current transits, strength figures, divisional charts other than D9');
     expect(text).toContain('- moon: Leo 23.78°');
     expect(text).not.toContain('Divisional charts\n');
@@ -271,9 +270,8 @@ describe('the facts', () => {
   });
 
   it('tells the person, in their own language, when those facts are missing', () => {
-    const { transit_context: _t, varga_context_full: _v, strength_context: _s, domains_context: _d, ...natal } = ASSISTANT_CHART;
     const t = i18next.getFixedT('es', 'report');
-    const [forYou] = buildAssistantFile({ ...ASSISTANT_INPUT, chart: natal, t }).sections;
+    const [forYou] = buildAssistantFile({ ...ASSISTANT_INPUT, chart: NATAL_CHART, t }).sections;
     expect(forYou!.lines).toContain(t('assistant_file.missing_sky'));
     expect(buildAssistantFile({ ...ASSISTANT_INPUT, t }).sections[0]!.lines).not.toContain(t('assistant_file.missing_sky'));
   });

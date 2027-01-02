@@ -25,7 +25,7 @@ const ENTERED: BirthMeta = {
 function confirmedInWizard(representativeTimeLocal: string): RectificationRecord {
   return buildRectificationRecord({
     profileId: 'profile-1',
-    result: { mode: 'window', band: 'clear', margin: 0.4, recordedTimeSign: 'gemini' } as RectificationResult,
+    result: { mode: 'window', band: 'clear', margin: 0.4, recordedTimeSign: 'gemini' } as unknown as RectificationResult,
     candidate: { ascendantSign: 'gemini', representativeTimeLocal } as RectificationCandidate,
     originalTime: ENTERED.time,
     structuredEventIds: ['event-1', 'event-2'],
