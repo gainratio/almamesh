@@ -228,6 +228,15 @@ function renderRectify() {
 // Tests
 // ---------------------------------------------------------------------------
 
+/** One dated event, as the life-events step or an earlier visit leaves it. */
+const SAVED_EVENT = {
+  id: 'evt-1',
+  label: 'Got a job',
+  date: '2010-06-01',
+  category: 'career',
+  needsStructuring: false,
+} as never;
+
 describe('RectifyPage', () => {
   let mockRun: ReturnType<typeof vi.fn>;
   let mockReset: ReturnType<typeof vi.fn>;
@@ -306,8 +315,8 @@ describe('RectifyPage', () => {
 
   it('renders intro step', async () => {
     renderRectify();
-    expect(await screen.findByText('Refine Your Birth Time')).toBeTruthy();
-    expect(screen.getByText('Narrow your rising sign')).toBeTruthy();
+    expect(await screen.findByText('Check your birth time')).toBeTruthy();
+    expect(screen.getByText('Not sure of your birth time?')).toBeTruthy();
     expect(screen.getByTestId('intro-start-btn')).toBeTruthy();
   });
 
@@ -320,22 +329,16 @@ describe('RectifyPage', () => {
 
   it('returning user with existing structured events starts on the events step', async () => {
     // Seed one structured event for the profile so the wizard skips the intro
-    useLifeEventsStore.setState({
-      eventsByProfile: {
-        [PROFILE_ID]: [
-          {
-            id: 'evt-1',
-            label: 'Got a job',
-            date: '2010-06-01',
-            category: 'career',
-            needsStructuring: false,
-          } as never,
-        ],
-      },
-    });
+    useLifeEventsStore.setState({ eventsByProfile: { [PROFILE_ID]: [SAVED_EVENT] } });
     renderRectify();
     expect(await screen.findByTestId('event-entry-step')).toBeTruthy();
     expect(screen.queryByTestId('intro-start-btn')).toBeNull();
+  });
+
+  it('someone who came from their chart is not sent back to it', async () => {
+    renderRectify();
+    await screen.findByTestId('intro-start-btn');
+    expect(screen.queryByTestId('intro-see-chart')).toBeNull();
   });
 
   it('Start navigates to events step', async () => {
@@ -670,6 +673,27 @@ describe('RectifyPage', () => {
         </MemoryRouter>,
       );
     }
+
+    it('leads to the chart first, and says it was made for 12 noon', async () => {
+      renderFromOnboarding();
+      const seeChart = await screen.findByTestId('intro-see-chart');
+      expect(seeChart.textContent).toBe('See my chart');
+      expect(seeChart.getAttribute('href')).toBe('/dashboard');
+      expect(document.activeElement).toBe(seeChart);
+      const start = screen.getByTestId('intro-start-btn');
+      expect(seeChart.compareDocumentPosition(start) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Your chart is ready');
+      expect(screen.getByText(/we used 12 noon/i)).toBeTruthy();
+      expect(screen.getByText(/may not match a magazine horoscope/)).toBeTruthy();
+    });
+
+    it('leads to the chart first for someone who already wrote down dates', async () => {
+      useLifeEventsStore.setState({ eventsByProfile: { [PROFILE_ID]: [SAVED_EVENT] } });
+      renderFromOnboarding();
+      expect(await screen.findByTestId('intro-see-chart')).toBeTruthy();
+      fireEvent.click(screen.getByTestId('intro-start-btn'));
+      expect(await screen.findByTestId('event-entry-step')).toBeTruthy();
+    });
 
     it('keep recorded goes on to the AI step', async () => {
       const { rerender } = renderFromOnboarding();

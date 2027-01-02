@@ -105,12 +105,7 @@ async function driveRealOnboarding(page: Page): Promise<void> {
   await cityResult.click();
   await advanceStep(page, () => page.getByTestId('birth-time-input'));
   await fillTimePicker(page, 'birth-time-input');
-  await advanceStep(page, () => page.getByTestId('life-events-input'));
-  // "Skip for now" since the #44 warm-invitation reframe; the testid is
-  // copy/locale-proof (same locator as scripts/verify-real-onboarding.mjs).
-  const skip = page.getByTestId('skip-life-events-button');
-  await skip.waitFor({ state: 'visible', timeout: 15_000 });
-  await skip.click();
+  await advanceStep(page, () => page.getByTestId('computing-chart-hint'));
   await passOnboardingAiStep(page, { timeout: 180_000 });
 }
 

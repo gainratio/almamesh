@@ -4,7 +4,8 @@
   },
   "app_name": "AlmaMesh",
   "accessibility": {
-    "reduced_motion": "Movimiento reducido"
+    "reduced_motion": "Movimiento reducido",
+    "planet_view": "Imagen 3D de los planetas de esta carta. Periodos planetarios (dashas), del más largo al más corto: {{periods}}."
   },
   "profiles": {
     "add_person": "Añadir persona",
@@ -33,8 +34,10 @@
     "close": "Cerrar",
     "back": "Atrás",
     "continue": "Continuar",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "see_chart": "Ver mi carta"
   },
+  "sign_note": "Puede que tus signos aquí no coincidan con el horóscopo de una revista. La astrología de la India mide el cielo a partir de las estrellas, así que muchos signos salen uno antes: Piscis pasa a ser Acuario, por ejemplo.",
   "nav": {
     "dashboard": "Panel",
     "astrologer_view": "Vista de astrólogo",
@@ -48,8 +51,8 @@
   },
   "loading": "Cargando",
   "storage_blocked": {
-    "title": "AlmaMesh no puede funcionar hasta que este navegador le permita guardar datos",
-    "body": "AlmaMesh necesita permiso para almacenar datos en este dispositivo para que SQLite pueda guardar tu carta. Hasta que lo permitas, AlmaMesh (incluidas Importar y Exportar) no puede funcionar.",
+    "title": "Tu navegador no deja que AlmaMesh guarde nada",
+    "body": "AlmaMesh guarda tu carta en este dispositivo, así que necesita permiso para guardar datos aquí. Hasta que lo permitas, no puedes crear una carta ni abrir una copia de seguridad.",
     "reassure": "Permitirlo solo deja que AlmaMesh guarde tus datos aquí, en este dispositivo.",
     "steps_title": "Cómo permitirlo en {{browser}}",
     "no_settings_link": "Una página web no puede abrir los ajustes de tu navegador, así que este paso te toca a ti. Lleva más o menos un minuto.",
@@ -105,23 +108,23 @@
     "allow": "Permitir almacenamiento",
     "check_again": "Comprobar de nuevo",
     "checking": "Comprobando…",
-    "still_blocked": "Sigue bloqueado. El navegador sigue rechazando el almacenamiento para este sitio. Sigue los pasos de arriba y pulsa Comprobar de nuevo."
+    "still_blocked": "Tu navegador sigue bloqueándolo. Sigue los pasos de arriba y pulsa Comprobar de nuevo."
   },
   "engine_other_tab": {
     "title": "AlmaMesh está abierto en otra pestaña",
-    "body": "Solo una pestaña de AlmaMesh puede usar el motor de cartas a la vez. Cierra la otra pestaña de AlmaMesh y pulsa Intentar de nuevo.",
+    "body": "AlmaMesh solo puede crear cartas en una pestaña a la vez. Cierra la otra pestaña de AlmaMesh y pulsa Intentar de nuevo.",
     "retry": "Intentar de nuevo"
   },
   "storage_unavailable": {
-    "title": "AlmaMesh no puede acceder a su base de datos en el dispositivo",
-    "body": "AlmaMesh no pudo abrir o leer la base de datos local que necesita para cargar y guardar tus datos.",
-    "fix": "Vuelve a cargar esta página para intentarlo de nuevo. Si el problema continúa, comprueba que usas un navegador actualizado en una ventana normal (no privada)."
+    "title": "AlmaMesh no puede abrir tus datos guardados",
+    "body": "AlmaMesh lo guarda todo en este dispositivo, y ahora mismo no ha podido abrir esos datos.",
+    "fix": "Vuelve a cargar esta página para intentarlo de nuevo. Si no funciona, usa un navegador actualizado en una ventana normal, no en una privada."
   },
   "storage_in_memory": {
     "title": "Este navegador no está guardando tus datos.",
-    "body": "Aquí rechaza el almacenamiento en el dispositivo (por ejemplo, en una ventana privada), así que AlmaMesh funciona en memoria: todo lo que añadas desaparece al cerrar o recargar esta pestaña.",
+    "body": "Suele ocurrir en una ventana privada. Puedes crear una carta, pero todo lo que añadas desaparece al cerrar o recargar esta pestaña.",
     "export": "Exporta una copia de seguridad para conservarlo.",
-    "engine": "El motor de cartas tampoco se conserva, así que volver a empezar requiere conexión a internet."
+    "engine": "El programa que calcula la carta tampoco se guarda, así que necesitas conexión a internet cada vez que empieces."
   },
   "error_boundary": {
     "title": "Algo salió mal",
@@ -131,7 +134,7 @@
     "details": "Detalles del error (solo desarrollo)",
     "warning_aria": "advertencia",
     "reset_app_data": "Restablecer datos de la app",
-    "reset_hint": "¿Sigue sin funcionar tras una actualización? Esto borra los datos en caché y recarga una copia nueva. Tus cartas guardadas podrían eliminarse.",
+    "reset_hint": "¿Sigue sin funcionar? Esto borra todo lo que AlmaMesh ha guardado en este navegador, incluidas tus cartas, y empieza de cero.",
     "update_title": "Actualizando a la última versión",
     "update_body": "Hay una nueva versión de AlmaMesh disponible. Recargando ahora — tus cartas guardadas permanecen en este dispositivo.",
     "update_reload": "Recargar ahora"
@@ -158,7 +161,7 @@
   "location": {
     "search_placeholder": "Busca una ciudad...",
     "no_results": "No se encontraron ciudades",
-    "offline_hint": "Se envían el nombre de la ciudad y metadatos normales de la solicitud HTTPS · también funciona sin conexión",
+    "offline_hint": "Con conexión a internet, lo que escribes aquí va a Open-Meteo, un servicio gratuito de búsqueda de lugares, que también puede ver tu dirección IP. Sin conexión, AlmaMesh usa su propia lista de ciudades.",
     "memory_notice": "Este navegador no permite que AlmaMesh guarde la lista de ciudades sin conexión en este dispositivo, así que se mantiene en memoria solo durante esta visita.",
     "search_aria": "Buscar una ciudad",
     "clear_aria": "Borrar búsqueda de ubicación",
@@ -202,8 +205,8 @@
     "hindi": "हिन्दी"
   },
   "engine_rollback": {
-    "warning": "Este servidor ofreció una versión del motor más antigua que la que ya tienes. Eso puede significar que alguien la está manipulando. Bórrala solo si confías en este sitio y en tu red.",
-    "confirm_prompt": "Al borrarla, este dispositivo pierde la protección frente a la versión antigua. ¿Borrar de todos modos?",
+    "warning": "Este sitio ofreció una versión del programa más antigua que la que ya tienes. Eso puede significar que alguien lo está manipulando. Borra la versión que ya tienes solo si confías en este sitio y en tu red.",
+    "confirm_prompt": "Si la borras, este dispositivo ya no podrá rechazar la versión antigua. ¿Borrarla de todos modos?",
     "confirm": "Sí, borrarla",
     "cancel": "Cancelar"
   },

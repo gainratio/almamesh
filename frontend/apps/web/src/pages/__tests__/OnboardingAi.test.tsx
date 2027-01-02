@@ -60,19 +60,28 @@ describe('Onboarding AI step', () => {
     useChartLibraryStore.setState({ charts: {} });
   });
 
-  it('shows one line of context, a primary Connect AI button (focused), and a Not now link when no AI is set up', () => {
+  it('puts "See my chart" first, and offers AI second with what it sends and what it may cost', () => {
     renderStep();
     expect(screen.getByRole('heading', { name: 'Your chart is ready' })).toBeTruthy();
-    expect(screen.getByTestId('onboarding-ai-body').textContent).toMatch(/connect an ai model/i);
+    const seeChart = screen.getByTestId('onboarding-ai-not-now');
+    expect(seeChart.textContent).toBe('See my chart');
+    expect(document.activeElement).toBe(seeChart);
     const connect = screen.getByTestId('onboarding-ai-connect');
     expect(connect.textContent).toBe('Connect AI');
-    expect(document.activeElement).toBe(connect);
-    expect(screen.getByTestId('onboarding-ai-not-now').textContent).toBe('Not now');
+    expect(seeChart.compareDocumentPosition(connect) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const aiNote = screen.getByTestId('onboarding-ai-body').textContent;
+    expect(aiNote).toContain('sends your chart to the AI company you choose');
+    expect(aiNote).toContain('may charge you');
     // The panel stays out of the way until asked for.
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('"Not now" goes to the dashboard', async () => {
+  it('says that the signs can differ from a magazine horoscope', () => {
+    renderStep();
+    expect(screen.getByText(/may not match a magazine horoscope/)).toBeTruthy();
+  });
+
+  it('"See my chart" goes to the dashboard', async () => {
     renderStep();
     fireEvent.click(screen.getByTestId('onboarding-ai-not-now'));
     expect(await screen.findByTestId('dashboard-page')).toBeTruthy();

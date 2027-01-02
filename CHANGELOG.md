@@ -7,6 +7,14 @@ All notable changes to AlmaMesh are documented here. Format follows
 ## [Unreleased]
 
 ### Changed
+- **The home page says what AlmaMesh does in plain words**, in English, Spanish,
+  Portuguese and Hindi. It shows an example chart with signs, birth star, kundli
+  and current periods, and says why a sign can differ from a magazine horoscope.
+- **Setup leads to your chart.** "See my chart" is the main button at the end,
+  also for people who do not know their birth time. AI is the second choice, and
+  it says what it sends and that it may cost money. People with an exact birth
+  time are no longer asked for life events. Each answer about the birth time now
+  says how far off it can be.
 - **Chat answers about a time are steadier and always grounded.** The AI now
   has two tools instead of many: `read_period` reads any span in one call ("the
   rest of 2019", "the next 3 months", up to 24 months), and `travel` moves the
@@ -66,6 +74,16 @@ All notable changes to AlmaMesh are documented here. Format follows
   nothing while the date is not right, and says in one sentence what is missing. What
   you typed for one person is no longer in the form of the next one, in Settings or in
   setup.
+- **Pages about privacy match what the app does.** The privacy page no longer
+  describes a Google Drive backup that almamesh.com does not offer, and it lists
+  everything AI chat sends. The calculator pages no longer say that nothing is
+  sent: the birthplace you type goes to Open-Meteo. "Reset & reload" says that it
+  deletes your charts.
+- **The accuracy claim is the one we can show**: planet positions, compared with
+  astropy. The pages said JPL Horizons, which only one position was checked with.
+- **The kundli keeps every sign number inside the drawing.** With two or more
+  planets in house 2 or 12, the number was cut off at the top edge. Mars, Saturn,
+  Rahu and Ketu are now light enough to read on the dark screen.
 - **Historical chat and today's outlook use their own dates.** A historical
   thread no longer substitutes current dasha markers for the selected period,
   and an explicit question about today reads today's facts. Failed answers,

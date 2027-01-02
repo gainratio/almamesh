@@ -84,13 +84,13 @@ function calculatorAlternates(
 export const PUBLIC_ROUTE_HEADS: readonly RouteHead[] = [
   route(
     '/',
-    'AlmaMesh — Free Local-First Vedic Astrology in Your Browser',
-    'Free Vedic (sidereal) astrology computed entirely in your browser. No accounts, no server, offline after first load. Open-source engine, honest readings.',
+    'Free Kundli and Vedic Birth Chart, No Sign-up | AlmaMesh',
+    'Enter when and where you were born and see your kundli, your nakshatra and the dasha you are in now. Free, with no sign-up. In 4 languages.',
   ),
   route(
     '/welcome',
-    'Welcome to AlmaMesh — Vedic Astrology That Respects Your Data',
-    'Meet AlmaMesh: authentic Vedic charts — planets, nakshatras, dashas — calculated on your device, free forever. No sign-up, no scams, no data collection.',
+    'What AlmaMesh Is and How It Works: Free Vedic Astrology',
+    'What you get in a free AlmaMesh chart, how your device calculates it, what goes over the internet, and how the calculations are checked.',
   ),
   route(
     '/free-kundli',
@@ -131,7 +131,7 @@ export const PUBLIC_ROUTE_HEADS: readonly RouteHead[] = [
   route(
     '/privacy',
     'Privacy Policy — AlmaMesh',
-    'Charts run in your browser. Only city search, optional encrypted Drive backup, and optional AI touch the network; AI data can reveal your birth date.',
+    'What AlmaMesh sends over the internet: your birthplace search, any feedback you write and, if you turn on AI, chart data that can reveal your birth date.',
   ),
   route(
     '/terms',
@@ -141,7 +141,7 @@ export const PUBLIC_ROUTE_HEADS: readonly RouteHead[] = [
   route(
     '/data-deletion',
     'Data Deletion — AlmaMesh',
-    'Your data lives only in your browser. Deleting it is a local action you control — clear it in-app or via browser storage. No server copies exist.',
+    'Your charts are saved only in your browser, so you delete them there. This page shows how, and what happens to feedback you have sent us.',
   ),  route(
     '/how-we-test',
     'How We Test Readings — AlmaMesh',

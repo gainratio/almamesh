@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { isDriveBackupEnabled } from '../../lib/drive/providerConfig';
 import { LegalPageLayout } from './LegalPageLayout';
 
 export default function DataDeletion() {
@@ -53,7 +54,7 @@ export default function DataDeletion() {
         <li>{t('data_deletion.deleted_li5')}</li>
       </ul>
       <p>{t('data_deletion.deleted_quarantine')}</p>
-      <p>{t('data_deletion.deleted_drive')}</p>
+      {isDriveBackupEnabled() && <p>{t('data_deletion.deleted_drive')}</p>}
 
       <h2>{t('data_deletion.retention_heading')}</h2>
       <ul>

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 /**
  * Why I built this — the founder's note. A deliberately quieter, narrower column
  * with a manuscript treatment, set apart from the marketing voice. The paragraphs
- * and signature are the spec's approved copy, rendered VERBATIM from i18n.
+ * and signature are the maker's own words, rendered as written from i18n.
  */
 export function FounderNote(): ReactElement {
   const { t } = useTranslation('landing');
@@ -15,7 +15,7 @@ export function FounderNote(): ReactElement {
       {/* A still, narrow column — no force-field, no glow; the page exhales here. */}
       <div className="mx-auto w-full max-w-2xl px-5 md:px-8">
         <p className="mb-3 text-center text-xs uppercase tracking-[0.24em] text-accent-gold/70">
-          06 — A note from the maker
+          07
         </p>
         <h2
           id="founder-title"

@@ -267,13 +267,12 @@ export async function onboard(page: Page, native: Native): Promise<void> {
   await page.locator('[role="option"]').filter({ hasText: native.city }).first().click();
   await page.getByTestId('next-button').click();
   await typeSegments(page, 'birth-time-input', `${native.time}${native.meridiem}`);
-  await page.getByTestId('confidence-option-exact').click();
+  // Life events are only asked for when the birth time is not exact.
+  await page.getByTestId(`confidence-option-${native.narrative ? 'approximate' : 'exact'}`).click();
   await page.getByTestId('next-button').click();
   if (native.narrative) {
     await page.getByTestId('life-events-input').fill(native.narrative);
     await page.getByTestId('extract-events-button').click();
-  } else {
-    await page.getByTestId('skip-life-events-button').click();
   }
   await passOnboardingAiStep(page, { timeout: 240_000 });
   await expectDashboardChart(page, native.name);

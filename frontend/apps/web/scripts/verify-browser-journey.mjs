@@ -100,7 +100,6 @@ async function onboard(page) {
   await typeSections(page, 'birth-time-input', '0644', 'a')
   await page.getByTestId('confidence-option-exact').click()
   await page.getByTestId('next-button').click()
-  await page.getByTestId('skip-life-events-button').click()
 }
 
 async function throttle(context, page) {
@@ -155,7 +154,7 @@ try {
 
   await onboard(page)
   const generated = Date.now()
-  // A fresh chart with no AI stops at the onboarding AI step; take "Not now".
+  // A fresh chart with no AI stops at the onboarding AI step; take "See my chart".
   await passOnboardingAiStep(page, { timeout: CHART_BUDGET_MS })
     .catch(async () => invariant(false, `no dashboard within ${seconds(CHART_BUDGET_MS)} of Generate: ${await bodyText(page)}`
       + ` | console (${errors.length}): ${errors.slice(0, 5).join(' | ')}`))

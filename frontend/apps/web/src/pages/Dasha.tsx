@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { LandingFooter, LandingNav } from '../components/features/landing';
 import { FaqJsonLd } from '../components/seo/FaqJsonLd';
 import { RelatedTools } from '../components/seo/RelatedTools';
+import { WhyInTheBrowser } from '../components/seo/WhyInTheBrowser';
 
 /** Crawlable intent page; the app itself remains client-side. */
 export default function Dasha(): ReactElement {
@@ -15,7 +16,7 @@ export default function Dasha(): ReactElement {
         <p className="mt-5 text-lg text-text-secondary">
           Calculate your 100% free 120-year Vimshottari Dasha timeline — Mahadasha and Antardasha (Bhukti) planetary periods — from your birth date, time, and place.
           AlmaMesh computes your exact sidereal Moon Nakshatra balance on
-          your own device. Free forever: no account, no upload, no server.
+          your own device. Free forever, with no account.
         </p>
         <h2 className="mt-10 text-2xl font-semibold">What the free Vimshottari Dasha report includes</h2>
         <ul className="mt-4 space-y-3 text-text-secondary">
@@ -25,12 +26,7 @@ export default function Dasha(): ReactElement {
           <li><strong>Divisional charts:</strong> Rashi (D1) and Navamsa (D9) placements of each Dasha lord.</li>
           <li><strong>Plain-language reading:</strong> themes of each planetary period, without fatalism or fear.</li>
         </ul>
-        <h2 className="mt-10 text-2xl font-semibold">Why compute it in the browser?</h2>
-        <p className="mt-4 text-text-secondary">
-          Birth details are sensitive. AlmaMesh does not send them to a server, does not require
-          an account, and keeps working offline after the first load. The engine is open source,
-          so the calculation can be inspected rather than trusted on faith.
-        </p>
+        <WhyInTheBrowser />
         <Link
           className="mt-10 inline-flex rounded-full bg-accent-gold px-6 py-3 font-semibold text-background-primary transition-colors hover:bg-accent-gold-bright"
           to="/onboarding"
