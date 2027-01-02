@@ -903,7 +903,7 @@
           "strength": "strong",
           "vargottama": false,
           "yogas": [
-            "Parivartana Yoga",
+            "Maha Parivartana Yoga",
             "Raja Yoga"
           ]
         },
@@ -937,7 +937,7 @@
           "strength": "strong",
           "vargottama": false,
           "yogas": [
-            "Vipareeta Raja Yoga"
+            "Harsha Vipareeta Raja Yoga"
           ]
         },
         "mercury": {
@@ -956,7 +956,7 @@
           "strength": "strong",
           "vargottama": false,
           "yogas": [
-            "Parivartana Yoga",
+            "Maha Parivartana Yoga",
             "Raja Yoga",
             "Vasi Yoga"
           ]
@@ -975,9 +975,7 @@
           "sign": "leo",
           "strength": "strong",
           "vargottama": false,
-          "yogas": [
-            "Kemadruma Yoga"
-          ]
+          "yogas": []
         },
         "rahu": {
           "combust": false,
@@ -1047,7 +1045,7 @@
           "strength": "weak",
           "vargottama": false,
           "yogas": [
-            "Vipareeta Raja Yoga"
+            "Vimala Vipareeta Raja Yoga"
           ]
         }
       },
@@ -5138,7 +5136,7 @@
           "strength": "strong",
           "vargottama": false,
           "yogas": [
-            "Parivartana Yoga",
+            "Maha Parivartana Yoga",
             "Raja Yoga"
           ]
         },
@@ -5172,7 +5170,7 @@
           "strength": "strong",
           "vargottama": false,
           "yogas": [
-            "Vipareeta Raja Yoga"
+            "Harsha Vipareeta Raja Yoga"
           ]
         },
         "mercury": {
@@ -5191,7 +5189,7 @@
           "strength": "strong",
           "vargottama": false,
           "yogas": [
-            "Parivartana Yoga",
+            "Maha Parivartana Yoga",
             "Raja Yoga",
             "Vasi Yoga"
           ]
@@ -5210,9 +5208,7 @@
           "sign": "leo",
           "strength": "strong",
           "vargottama": false,
-          "yogas": [
-            "Kemadruma Yoga"
-          ]
+          "yogas": []
         },
         "rahu": {
           "combust": false,
@@ -5282,7 +5278,7 @@
           "strength": "weak",
           "vargottama": false,
           "yogas": [
-            "Vipareeta Raja Yoga"
+            "Vimala Vipareeta Raja Yoga"
           ]
         }
       },
@@ -9356,7 +9352,7 @@
           "vargottama": false,
           "yogas": [
             "Budha-Aditya Yoga",
-            "Vipareeta Raja Yoga"
+            "Vimala Vipareeta Raja Yoga"
           ]
         },
         "moon": {
@@ -9375,7 +9371,6 @@
           "vargottama": false,
           "yogas": [
             "Gajakesari Yoga",
-            "Kemadruma Yoga",
             "Raja Yoga"
           ]
         },
@@ -9409,7 +9404,7 @@
           "strength": "strong",
           "vargottama": false,
           "yogas": [
-            "Parivartana Yoga",
+            "Dainya Parivartana Yoga (difficult)",
             "Raja Yoga"
           ]
         },
@@ -9447,7 +9442,7 @@
           "strength": "strong",
           "vargottama": false,
           "yogas": [
-            "Parivartana Yoga",
+            "Dainya Parivartana Yoga (difficult)",
             "Raja Yoga"
           ]
         }
