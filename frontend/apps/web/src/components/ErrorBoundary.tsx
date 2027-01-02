@@ -7,9 +7,8 @@ import { isRollbackRefusal, lastEngineBootFailure } from '../lib/engineLifecycle
 import { RollbackResetGuard } from './RollbackResetGuard';
 import { incompleteDatabases, ResetIncompleteNotice } from './ResetIncompleteNotice';
 import { isChunkLoadError } from '../lib/chunkError';
-import { claimReload } from '../lib/claimReload';
 import { isDocumentLeaving } from '../lib/documentLeaving';
-import { reloadForUpdate } from '../lib/swSelfHeal';
+import { claimReload, reloadForUpdate } from '../lib/swSelfHeal';
 
 /** One automatic engine-preserving reload per session for a chunk failure. */
 const EB_CHUNK_HEAL_KEY = 'almamesh:eb-chunk-heal';

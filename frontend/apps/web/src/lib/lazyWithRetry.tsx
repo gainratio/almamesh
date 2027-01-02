@@ -1,8 +1,8 @@
 import { lazy, type ComponentType } from 'react';
 
 import { isChunkLoadError } from './chunkError';
-import { claimReload } from './claimReload';
 import { isDocumentLeaving, LEAVING_WINDOW_MS } from './documentLeaving';
+import { claimReload } from './swSelfHeal';
 
 /**
  * `React.lazy` hardened against a failed code-split `import()` — the symptom of a

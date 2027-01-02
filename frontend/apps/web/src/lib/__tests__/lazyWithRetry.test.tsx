@@ -69,7 +69,7 @@ describe('loadWithRetry', () => {
     expect(reload).not.toHaveBeenCalled();
   });
 
-  // 147 page loads in 20 s (2027-01-01): storage blocked, one chunk missing.
+  // More than 50 page loads in 20 s (2027-01-01): storage blocked, one chunk missing.
   it('does not reload when the browser refuses storage, where the first reload would be forgotten', async () => {
     const { reload } = stubBrowser();
     vi.stubGlobal('sessionStorage', refusedStorage);
