@@ -90,10 +90,11 @@ export async function generateChart(page: Page): Promise<void> {
 }
 
 /**
- * Releases up to 2026-12 asked everyone for life events, even with an exact
- * birth time. After a rollback this journey drives one of those.
+ * Releases up to 2026-12 asked everyone for life events, even with an exact birth
+ * time. Two checks still drive one: this journey after a rollback, and the Mac
+ * memory job, which measures the first release beside the new one.
  */
-async function skipLifeEventsIfAsked(page: Page): Promise<void> {
+export async function skipLifeEventsIfAsked(page: Page): Promise<void> {
   const skip = page.getByTestId('skip-life-events-button');
   await skip.or(page.getByTestId('computing-chart-hint')).waitFor();
   if (await skip.isVisible()) await skip.click();

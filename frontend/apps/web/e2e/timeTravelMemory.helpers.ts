@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, type Browser, type CDPSession, type Page } from '@playwright/test';
 
 import { waitForLifeAtlasAsOf } from './lifeAtlas.helpers';
+import { skipLifeEventsIfAsked } from './live/liveJourney';
 import type { TimeTravelMemoryPhase } from './memoryBudget';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
@@ -82,6 +83,7 @@ export async function onboardForTimeTravelMemory(page: Page): Promise<void> {
   await typeSections(page, 'birth-time-input', '0644', 'a');
   await page.getByTestId('confidence-option-exact').click();
   await page.getByTestId('next-button').click();
+  await skipLifeEventsIfAsked(page);
   await waitForMemoryDashboard(page);
   await page.getByTestId('chart-visualization').first().waitFor({ state: 'attached', timeout: 300_000 });
   await expect(page.getByTestId('dashboard-time-travel-button')).toBeEnabled();
