@@ -68,6 +68,13 @@ interface Requests {
   readonly sent: readonly string[];
 }
 
+/**
+ * The app asks its own site if there is a newer version: every five minutes, and when the
+ * network comes back, as it does in this test. That carries the time and nothing else.
+ */
+const asksForNewerVersion = (request: string, site: string): boolean =>
+  request.startsWith(`GET ${site}/version.json?t=`) && /\?t=\d+$/.test(request);
+
 interface SavedFile {
   readonly path: string;
   readonly name: string;
@@ -320,6 +327,7 @@ test('a person can give their chart to an AI assistant without sending it from h
   expect(identified.name, 'the file name never names the person').toBe(FILE_NAME_WITH_BIRTH_DETAILS);
 
   await page.waitForTimeout(LISTEN_AFTER_LAST_FILE_MS);
-  expect((await requests()).sent, 'from the first press on, nothing may be sent').toEqual([]);
+  const sent = (await requests()).sent.filter((request) => !asksForNewerVersion(request, baseURL ?? ''));
+  expect(sent, 'from the first press on, nothing may be sent').toEqual([]);
   expectCleanBrowser(problems, 'assistant PDF');
 });
