@@ -61,10 +61,14 @@ describe('birthDateLocale', () => {
     expect(birthDateLocale('en', browser)).toBe('en-GB'),
   );
 
-  it('copes with a browser language Intl refuses to read', () => {
-    // Headless Chromium on Linux really reports this.
+  it('reads the region of a browser set to en-US@posix, as Chromium on Linux can be', () => {
     expect(birthDateLocale('en', 'en-US@posix')).toBe('en-US');
   });
+
+  it.each(['', 'C', 'C.UTF-8', 'en_US.UTF-8', 'x-private'])(
+    'puts the day first when Intl cannot read the browser language, as with "%s"',
+    (browser) => expect(birthDateLocale('en', browser)).toBe('en-GB'),
+  );
 });
 
 describe('formatBirthDateForDisplay', () => {

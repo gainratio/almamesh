@@ -35,6 +35,17 @@ const DATE_IN_WORDS: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long
 /** The regions that write the month first. Every other one puts the day first. */
 const MONTH_FIRST_REGIONS: ReadonlySet<string | undefined> = new Set(['US', 'CA', 'PH']);
 
+/** The region of a browser's language, or nothing when Intl cannot read that language. */
+function regionOf(browserLanguage: string): string | undefined {
+  // Headless Chromium on Linux reports "en-US@posix", and Intl throws on the suffix.
+  const [tag] = browserLanguage.split('@');
+  try {
+    return new Intl.Locale(tag).maximize().region;
+  } catch {
+    return undefined; // no language tag at all, such as the "C" of a bare Linux system
+  }
+}
+
 /**
  * The locale a birth date is typed and shown in. Spanish, Portuguese and Hindi put the
  * day first. English depends on the region of the browser's own language, not on how that
@@ -43,9 +54,7 @@ const MONTH_FIRST_REGIONS: ReadonlySet<string | undefined> = new Set(['US', 'CA'
  */
 export function birthDateLocale(language: Language, browserLanguage: string): string {
   if (language !== 'en') return localeForLanguage(language);
-  // Headless Chromium on Linux reports "en-US@posix", and Intl throws on the suffix.
-  const [tag] = browserLanguage.split('@');
-  return MONTH_FIRST_REGIONS.has(new Intl.Locale(tag).maximize().region) ? 'en-US' : 'en-GB';
+  return MONTH_FIRST_REGIONS.has(regionOf(browserLanguage)) ? 'en-US' : 'en-GB';
 }
 
 /**
