@@ -11,6 +11,7 @@ import type { TimeConfidence } from '@almamesh/constants';
 import { safeError } from '@almamesh/shared-types';
 import { type DstFold, resolveLocalTime } from './adapters/localBirthTime';
 import { type DateFields, fieldsOf, readDateFields } from './dateFields';
+import { useProfilesStore } from './profiles';
 
 /**
  * Callback type for saving onboarding progress after each step.
@@ -359,3 +360,13 @@ export const onboardingStoreCreator: StateCreator<OnboardingStore> = (set, get) 
  * Onboarding status is fetched from API endpoint.
  */
 export const useOnboardingStore = create<OnboardingStore>()(onboardingStoreCreator);
+
+/**
+ * Setup belongs to the person it was typed for, so it starts over when another person takes
+ * over. Two changes of the active person are not that: the people on this device being read
+ * from the disk, and the first person being created, out of this setup, while their chart is made.
+ */
+useProfilesStore.subscribe((now, before) => {
+  const { isLoading: makingChart, reset } = useOnboardingStore.getState();
+  if (before.hydrated && !makingChart && now.activeProfileId !== before.activeProfileId) reset();
+});

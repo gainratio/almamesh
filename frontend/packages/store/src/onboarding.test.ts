@@ -15,7 +15,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createStore } from 'zustand/vanilla';
 
 import { fieldsOf } from './dateFields';
-import { onboardingStoreCreator, type OnboardingStore } from './onboarding';
+import { onboardingStoreCreator, type OnboardingStore, useOnboardingStore } from './onboarding';
+import { useProfilesStore } from './profiles';
 
 describe('onboarding store — step validation follows the flow order', () => {
   let store: ReturnType<typeof createStore<OnboardingStore>>;
@@ -162,3 +163,32 @@ describe('onboarding store — "I don\'t know" sends noon, never a stale clock',
   });
 });
 
+describe('setup belongs to the person it was typed for', () => {
+  const people = useProfilesStore.getState();
+  const typed = { name: 'Test Native', birthDate: fieldsOf('1990-01-15') };
+
+  beforeEach(() => {
+    useProfilesStore.setState({ profiles: {}, activeProfileId: null, hydrated: true });
+    const setup = useOnboardingStore.getState();
+    setup.reset();
+    setup.setName(typed.name);
+    setup.setBirthDate(typed.birthDate);
+  });
+
+  it('and starts over when another person takes over', () => {
+    people.createProfile('Somebody Else');
+    expect(useOnboardingStore.getState().data).toMatchObject({ name: '', birthDate: fieldsOf('') });
+  });
+
+  it('but not while the chart is made, which is when the first person is created', () => {
+    useOnboardingStore.getState().setLoading(true);
+    people.createProfile(typed.name);
+    expect(useOnboardingStore.getState().data).toMatchObject(typed);
+  });
+
+  it('and not when the people on this device are only now read from the disk', () => {
+    useProfilesStore.setState({ hydrated: false });
+    useProfilesStore.setState({ activeProfileId: 'on-disk' });
+    expect(useOnboardingStore.getState().data).toMatchObject(typed);
+  });
+});

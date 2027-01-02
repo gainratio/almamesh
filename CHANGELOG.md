@@ -63,8 +63,9 @@ All notable changes to AlmaMesh are documented here. Format follows
   Now there are three plain fields, you pick the month by name, and only a whole,
   real date counts. The birth-time step shows the date in words before the chart is
   made, and the report says it the same way. Settings has the same fields. It saves
-  nothing while the date is not right, says in one sentence what is missing, and no
-  longer carries an unsaved date over to the next person.
+  nothing while the date is not right, and says in one sentence what is missing. What
+  you typed for one person is no longer in the form of the next one, in Settings or in
+  setup.
 - **Historical chat and today's outlook use their own dates.** A historical
   thread no longer substitutes current dasha markers for the selected period,
   and an explicit question about today reads today's facts. Failed answers,

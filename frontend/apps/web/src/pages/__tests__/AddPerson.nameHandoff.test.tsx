@@ -15,7 +15,7 @@ import { useState, type ReactElement } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useLanguageStore, useOnboardingStore, useProfilesStore } from '@almamesh/store';
+import { fieldsOf, useLanguageStore, useOnboardingStore, useProfilesStore } from '@almamesh/store';
 
 import '../../i18n/config';
 
@@ -141,6 +141,24 @@ describe('adding a person hands the name to the onboarding wizard', () => {
       .find((p) => p.name === 'Meera');
     expect(created).toBeDefined();
     expect(wizardNameInput().value).toBe('Meera');
+  });
+
+  it('the birth date typed for somebody else is not handed over', async () => {
+    useOnboardingStore.getState().setName('Asha');
+    useOnboardingStore.getState().setBirthDate(fieldsOf('1972-03-10'));
+    useOnboardingStore.getState().goToStep(2);
+    renderFlow(<ProfileSwitcher />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add a person' }));
+    fireEvent.change(screen.getByLabelText('New person name'), { target: { value: 'Ravi' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+    await screen.findByTestId('name-input');
+    expect(wizardNameInput().value).toBe('Ravi');
+    fireEvent.click(screen.getByTestId('next-button'));
+    for (const field of ['Day', 'Month', 'Year']) {
+      expect((await screen.findByLabelText<HTMLInputElement>(field)).value).toBe('');
+    }
   });
 });
 
