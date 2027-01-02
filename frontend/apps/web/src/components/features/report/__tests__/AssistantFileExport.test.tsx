@@ -324,21 +324,43 @@ describe('AssistantFileExport', () => {
     expect(status().textContent).not.toContain('could not bring the chart up to today');
   });
 
-  it('starts over when the chart is brought up to today while its sky facts are being calculated', async () => {
-    store(refreshedTo('2026-01-01T12:00:00Z'));
-    const today = refreshedTo('2026-06-09T17:59:00Z');
+  /** An engine whose first calculation of the sky facts also lets `happens` happen. */
+  const whileSkyFactsAreCalculated = (happens: () => void): void => {
     const ensurePredictive = vi.fn(async () => {
-      if (ensurePredictive.mock.calls.length > 1) return;
-      store(today);
-      skyFactsReadyFor(today);
+      if (ensurePredictive.mock.calls.length === 1) happens();
     });
     usePredictiveStore.setState({ ensurePredictive } as never);
     vi.mocked(useOptionalChartEngine).mockReturnValue({ engine: {} } as ChartEngineContextValue);
+  };
+  const broughtUpToToday = (): void => {
+    const today = refreshedTo('2026-06-09T17:59:00Z');
+    store(today);
+    skyFactsReadyFor(today);
+  };
+
+  it('starts over when the chart is brought up to today while its sky facts are being calculated', async () => {
+    store(refreshedTo('2026-01-01T12:00:00Z'));
+    whileSkyFactsAreCalculated(broughtUpToToday);
     openDialog();
     download();
     const text = await savedText();
     expect(text).toContain('As-of date: 2026-06-09.');
     expect(text).toContain('Current transits (Gochara):');
+  });
+
+  it('also waits for a refresh that a slow device begins only while the sky facts are being calculated', async () => {
+    store(refreshedTo('2026-01-01T12:00:00Z'));
+    whileSkyFactsAreCalculated(() => useChartReanchorStatus.getState().begin('chart-1', 'late'));
+    openDialog();
+    download();
+    await settle();
+    expect(renderAssistantPdf).not.toHaveBeenCalled();
+
+    await act(async () => {
+      broughtUpToToday();
+      useChartReanchorStatus.getState().settle('chart-1', 'late');
+    });
+    expect(await savedText()).toContain('As-of date: 2026-06-09.');
   });
 
   it('says how old the file is when the chart could not be brought up to today', async () => {
