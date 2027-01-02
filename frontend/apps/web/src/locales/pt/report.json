@@ -14,7 +14,7 @@
     "include_details": "Adicionar meu nome e minha data, hora e local de nascimento",
     "download": "Baixar o PDF",
     "preparing": "Criando o arquivo…",
-    "wait": "Pode levar até meio minuto. Não saia desta página até o arquivo ser salvo.",
+    "wait": "Pode levar um minuto. Não saia desta página até o arquivo ser salvo.",
     "saved": "Salvo como {{file}}. Procure em Downloads ou em Arquivos.",
     "missing_sky": "Neste arquivo falta: onde os planetas estão hoje, a força de cada um, os mapas divisionais além do D9 e as áreas da vida. O AlmaMesh não conseguiu calcular isso desta vez, então tente criar o arquivo de novo.",
     "stale": "O AlmaMesh não conseguiu atualizar o mapa para hoje, por isso este arquivo é da data {{date}}. Recarregue a página e crie o arquivo de novo.",

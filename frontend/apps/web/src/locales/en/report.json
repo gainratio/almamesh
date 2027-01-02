@@ -11,7 +11,7 @@
     "include_details": "Add my name, birth date, time and place",
     "download": "Download the PDF",
     "preparing": "Making the file…",
-    "wait": "This can take up to half a minute. Stay on this page until the file is saved.",
+    "wait": "This can take a minute. Stay on this page until the file is saved.",
     "saved": "Saved as {{file}}. Look in Downloads or Files.",
     "missing_sky": "Missing from this file: where the planets are today, how strong each one is, the divisional charts other than D9, and the life areas. AlmaMesh could not calculate them this time, so try making the file again.",
     "stale": "AlmaMesh could not bring the chart up to today, so this file is as of {{date}}. Reload the page and make the file again.",
