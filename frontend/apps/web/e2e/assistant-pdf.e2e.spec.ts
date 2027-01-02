@@ -197,8 +197,8 @@ async function expectSameSky(page: Page, text: string): Promise<void> {
   }
 }
 
-/** The report page's name of a yoga ends in the reason, in brackets. The file gives the reason on its own. */
-const shortName = (onScreen: string): string => normalizePdfText(onScreen).replace(/ \(.*$/, '');
+/** The report page writes a yoga as "name (reason)", the file as "- name [grade] (planets: …): reason". */
+const reasonOf = (onScreen: string): string => normalizePdfText(onScreen).replace(/^[^(]*\(/, '').slice(0, -1);
 
 async function expectSameYogas(page: Page, text: string): Promise<void> {
   const yogas = await page.locator('.report-yoga-item').evaluateAll((items) =>
@@ -208,7 +208,12 @@ async function expectSameYogas(page: Page, text: string): Promise<void> {
     })),
   );
   expect(yogas.length).toBeGreaterThan(0);
-  for (const { name, grade } of yogas) expect(text).toContain(`- ${shortName(name)} [${grade}`);
+  const lines = text.split(' - ');
+  for (const { name, grade } of yogas) {
+    const line = lines.find((each) => each.includes(`): ${reasonOf(name)}`)) ?? '';
+    expect(line, `the file has the yoga "${name}"`).toContain(`[${grade}`);
+    expect(name).toContain(line.slice(0, line.indexOf(' [')));
+  }
   expect(text.match(/\[(?:strong|moderate|weak)\b/g)).toHaveLength(yogas.length);
 }
 
