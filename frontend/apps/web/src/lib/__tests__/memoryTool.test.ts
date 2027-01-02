@@ -16,7 +16,7 @@ describe('remember_fact tool', () => {
 
     const result = await tool.execute(
       {
-        fact: 'Building an AI fintech startup; contact me@example.com or 38.1074, -122.5697',
+        fact: 'Opening a small bakery; contact me@example.com or 40.7128, -74.0060',
         category: 'career',
       },
       CTX,
@@ -27,9 +27,9 @@ describe('remember_fact tool', () => {
       category: 'career',
     });
     const text = (result as { fact: string }).fact;
-    expect(text).toContain('Building an AI fintech startup');
+    expect(text).toContain('Opening a small bakery');
     expect(text).not.toContain('me@example.com');
-    expect(text).not.toContain('38.1074');
+    expect(text).not.toContain('40.7128');
 
     const stored = getProfileMemoryFacts(useProfilesStore.getState().profiles[profileId]);
     expect(stored).toHaveLength(1);
@@ -41,7 +41,7 @@ describe('remember_fact tool', () => {
     const tool = createRememberFactTool({ profileId });
 
     const result = await tool.execute(
-      { fact: 'me@example.com 38.1074, -122.5697', category: 'life' },
+      { fact: 'me@example.com 40.7128, -74.0060', category: 'life' },
       CTX,
     );
 

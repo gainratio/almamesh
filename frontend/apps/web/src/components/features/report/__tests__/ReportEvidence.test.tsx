@@ -65,7 +65,7 @@ describe('ReportEvidence — the on-screen evidence ledger', () => {
     const alternate = screen.getByTestId('report-evidence-alternate').textContent ?? '';
     expect(ledger.alternateLagna).not.toBeNull();
     expect(alternate).toContain(ledger.alternateLagna?.alternateSign ?? '');
-    expect(alternate).toContain('1.18°');
+    expect(alternate).toContain('1.37°');
     for (const shift of ledger.alternateLagna?.shifts ?? []) {
       // Engine planet keys are lower-case; the report title-cases them for display.
       expect(alternate.toLowerCase(), `shift for ${shift.planet} must print`).toContain(
@@ -95,7 +95,7 @@ describe('ReportEvidence — the on-screen evidence ledger', () => {
     const houseYoga = screen.getByTestId('report-evidence-row-yoga:Test House Yoga').textContent ?? '';
 
     expect(alternate).toContain('Pisces');
-    expect(alternate).toContain('1.18°');
+    expect(alternate).toContain('1.37°');
     expect(lagna).not.toContain('well inside its sign');
     expect(rulership).toContain('Low');
     expect(rulership).toContain('lagna fork');

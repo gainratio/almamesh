@@ -11,8 +11,8 @@ import { TRIP_ACCEPTANCE_MODELS } from './realModel';
 import { test } from './webkitProfile';
 
 /**
- * The trip/today acceptance matrix against LIVE OpenRouter models (2026-10-14). Harish's 09:22 PT
- * turn failed: a September question in a May 2019 trip read May, and two rows were errors. One run
+ * The trip/today acceptance matrix against LIVE OpenRouter models (2026-10-14). A real turn
+ * failed: a September question in a May 2019 trip read May, and two rows were errors. One run
  * per question on one model had passed before; this runs every question on every model
  * TRIP_ACCEPTANCE_RUNS times and fails a run on any miss.
  *

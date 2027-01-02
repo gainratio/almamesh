@@ -6,7 +6,7 @@ import type { VimshottariDashaData } from '@almamesh/shared-types';
 
 import '../../../../i18n/config';
 import { IdentityStrip } from '../IdentityStrip';
-import { FOUNDER_DASHA_CTX } from '../../../../test/dashaFixtures';
+import { SAMPLE_DASHA_CTX } from '../../../../test/dashaFixtures';
 
 const DASHA: VimshottariDashaData = {
   maha_dasha: {
@@ -131,8 +131,8 @@ describe('IdentityStrip', () => {
     expect(strip.textContent).toContain('2029');
   });
 
-  it('derives the engine-dated "now + next" line by pure list lookup (founder example)', () => {
-    renderStrip({ dasha: FOUNDER_DASHA_CTX });
+  it('derives the engine-dated "now + next" line by pure list lookup', () => {
+    renderStrip({ dasha: SAMPLE_DASHA_CTX });
     const next = screen.getByTestId('identity-next-periods');
     // Running Saturn PD ends 2026-06-13 → next PD is Mercury from that date…
     expect(next.textContent).toContain('Next:');

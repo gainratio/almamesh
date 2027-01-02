@@ -82,7 +82,7 @@ describe('chart-specific deductions — the same claim, two charts', () => {
 
     expect(nearVerdict.level).toBe('low');
     expect(nearVerdict.deductions).toEqual([
-      { code: 'lagna-fork', subject: 'lagna', marginDeg: 1.183 },
+      { code: 'lagna-fork', subject: 'lagna', marginDeg: 1.372 },
     ]);
   });
 

@@ -21,21 +21,21 @@ beforeEach(() => {
 describe('profileMemory: pure sanitization and bounded upsert', () => {
   it('strips emails, phone numbers, and coordinates while keeping clean life context', () => {
     const raw =
-      'Building a fintech startup; email me at founder@example.com or +1 (415) 555-0199 at 38.1074, -122.5697 lat: 28.6139';
+      'Opening a small bakery; email me at someone@example.com or +1 (212) 555-0199 at 40.7128, -74.0060 lat: 28.6139';
     const cleaned = sanitizeMemoryFactText(raw);
-    expect(cleaned).not.toContain('founder@example.com');
+    expect(cleaned).not.toContain('someone@example.com');
     expect(cleaned).not.toContain('555-0199');
-    expect(cleaned).not.toContain('38.1074');
-    expect(cleaned).not.toContain('122.5697');
+    expect(cleaned).not.toContain('40.7128');
+    expect(cleaned).not.toContain('74.0060');
     expect(cleaned).not.toContain('28.6139');
-    expect(cleaned).toContain('Building a fintech startup');
+    expect(cleaned).toContain('Opening a small bakery');
   });
 
   it('caps length at 160 characters and rejects empty notes', () => {
     const long = `Starting a new chapter ${'x'.repeat(200)}`;
     expect(sanitizeMemoryFactText(long).length).toBeLessThanOrEqual(MAX_MEMORY_FACT_CHARS);
     expect(upsertProfileMemoryFact([], { text: '   ', category: 'life' })).toBeUndefined();
-    expect(upsertProfileMemoryFact([], { text: 'founder@example.com', category: 'life' })).toBeUndefined();
+    expect(upsertProfileMemoryFact([], { text: 'someone@example.com', category: 'life' })).toBeUndefined();
   });
 
   it('deduplicates case-insensitively and enforces the 15-item cap', () => {

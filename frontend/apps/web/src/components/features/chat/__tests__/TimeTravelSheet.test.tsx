@@ -58,7 +58,7 @@ describe('TimeTravelSheet', () => {
     expect(screen.getByTestId('time-travel-sheet').textContent).toContain('new chat');
   });
 
-  // Contract reversed 2026-10-13 (Harish's trip came out as his birth place, silently): with no
+  // Contract reversed 2026-10-13 (a trip came out at the birth place, silently): with no
   // earlier trip, "Where?" is empty and asks where they lived, offering the birth place to CONFIRM.
   it('opens on Month; with no earlier trip it asks where they were living and offers the birth place to confirm', () => {
     renderSheet();

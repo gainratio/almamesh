@@ -994,41 +994,41 @@ import '../../../../i18n/config';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { FOUNDER_DASHAS } from '../../../../test/dashaFixtures';
+import { SAMPLE_DASHAS } from '../../../../test/dashaFixtures';
 import { DashboardMomentCard } from '../DashboardMomentCard';
 
 const MARCH_2025 = { start: '2025-03-01', end: '2025-03-31', granularity: 'month' } as const;
 
 describe('DashboardMomentCard', () => {
   it('shows the maha and antar at the moment, from the chart dasha list', () => {
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'dashas-only' }} onRetry={() => {}} language="en" />);
     expect(screen.getByTestId('time-travel-moment-maha')).toHaveTextContent('Saturn');
     expect(screen.getByTestId('time-travel-moment-antar')).toHaveTextContent('Venus');
   });
 
   it('on a weak device, says dashas only (no transits table)', () => {
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'dashas-only' }} onRetry={() => {}} language="en" />);
     expect(screen.getByTestId('time-travel-moment-dashas-only')).toHaveTextContent('dashas only');
     expect(screen.queryByTestId('time-travel-moment-transits')).toBeNull();
   });
 
   it('while working, names the period in the progress line', () => {
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'working' }} onRetry={() => {}} language="en" />);
     expect(screen.getByTestId('time-travel-moment-working')).toHaveTextContent('Working out the sky for March 2025');
   });
 
   it('a failed compute offers Try again', () => {
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'failed' }} onRetry={() => {}} language="en" />);
     expect(screen.getByTestId('time-travel-moment-failed')).toHaveTextContent('Try again');
   });
 });
 ```
 
-Check `FOUNDER_DASHAS`'s Saturn maha (2017→2036) and Venus antar (2023-12-01→2027-01-31) in `src/test/dashaFixtures.ts` before running; pick a month inside both if they differ. `birthYear` must be at or before the fixture's first maha year.
+Check `SAMPLE_DASHAS`'s Saturn maha (2017→2036) and Venus antar (2023-12-01→2027-01-31) in `src/test/dashaFixtures.ts` before running; pick a month inside both if they differ. `birthYear` must be at or before the fixture's first maha year.
 
 - [ ] **Step 6: Run to verify it fails**
 

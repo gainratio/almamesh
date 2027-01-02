@@ -1,11 +1,10 @@
 /**
  * Synthetic charts for the evidence-layer suites.
  *
- * `nearCuspChart` deliberately mirrors the SHAPE of the hardest real case: an
- * ascendant a hair inside Aquarius, with grahas spread so that the Aquarius ->
- * Pisces flip moves every one of them. It is synthetic — no real birth data
- * lives in this repository — but the geometry is the geometry that breaks
- * things, which is the point of a fixture.
+ * `nearCuspChart` is an invented birth (28 March 1981, 05:14, Lima), worked out by
+ * the engine: an ascendant a hair inside Aquarius, with grahas spread so that the
+ * Aquarius -> Pisces flip moves every one of them. The dasha block is made up
+ * separately: it does not follow from this Moon.
  *
  * `secureLagnaChart` is the control: the same grahas, an ascendant parked
  * mid-sign, so nothing about it should attract a near-cusp caveat.
@@ -39,9 +38,9 @@ function planet(over: Partial<PlanetPosition> & Pick<PlanetPosition, 'name'>): P
 /** Venus exalted AND combust — the case a dignity-only column cannot express. */
 const VENUS_EXALTED_COMBUST = planet({
   name: 'venus',
-  longitude: 342.92,
+  longitude: 341.51,
   sign: 'Pisces',
-  sign_degrees: 12.92,
+  sign_degrees: 11.51,
   sign_lord: 'jupiter',
   nakshatra: 'Uttara Bhadrapada',
   nakshatra_pada: 3,
@@ -49,7 +48,7 @@ const VENUS_EXALTED_COMBUST = planet({
   house: 2,
   dignity: 'exalted',
   is_combust: true,
-  combustion_separation_deg: 2.759,
+  combustion_separation_deg: 2.542,
   houses_ruled: [4, 9],
   is_yogakaraka: true,
   speed: 1.24,
@@ -57,9 +56,9 @@ const VENUS_EXALTED_COMBUST = planet({
 
 const SUN = planet({
   name: 'sun',
-  longitude: 345.68,
+  longitude: 344.05,
   sign: 'Pisces',
-  sign_degrees: 15.68,
+  sign_degrees: 14.05,
   sign_lord: 'jupiter',
   nakshatra: 'Uttara Bhadrapada',
   nakshatra_pada: 4,
@@ -71,50 +70,50 @@ const SUN = planet({
 
 const MOON = planet({
   name: 'moon',
-  longitude: 289.51,
-  sign: 'Capricorn',
-  sign_degrees: 19.51,
-  sign_lord: 'saturn',
-  nakshatra: 'Shravana',
+  longitude: 249.65,
+  sign: 'Sagittarius',
+  sign_degrees: 9.65,
+  sign_lord: 'jupiter',
+  nakshatra: 'Mula',
   nakshatra_pada: 3,
-  nakshatra_lord: 'moon',
-  house: 12,
-  combustion_separation_deg: 56.17,
+  nakshatra_lord: 'ketu',
+  house: 11,
+  combustion_separation_deg: 94.4,
   houses_ruled: [6],
-  speed: 12.82,
+  speed: 12.4,
 });
 
 const MERCURY = planet({
   name: 'mercury',
-  longitude: 321.86,
+  longitude: 319.35,
   sign: 'Aquarius',
-  sign_degrees: 21.86,
+  sign_degrees: 19.35,
   sign_lord: 'saturn',
-  nakshatra: 'Purva Bhadrapada',
-  nakshatra_pada: 1,
-  nakshatra_lord: 'jupiter',
+  nakshatra: 'Shatabhisha',
+  nakshatra_pada: 4,
+  nakshatra_lord: 'rahu',
   house: 1,
-  combustion_separation_deg: 23.82,
+  combustion_separation_deg: 24.7,
   houses_ruled: [5, 8],
-  speed: 0.28,
+  speed: 1.43,
 });
 
-/** Retrograde, and just OUTSIDE its 15 deg orb — a deliberate boundary case. */
+/** Retrograde, its separation set by hand just OUTSIDE the 15 deg orb: a deliberate boundary case. */
 const SATURN_RETRO_NEAR_ORB = planet({
   name: 'saturn',
-  longitude: 51.93,
-  sign: 'Taurus',
-  sign_degrees: 21.93,
-  sign_lord: 'venus',
-  nakshatra: 'Rohini',
-  nakshatra_pada: 4,
+  longitude: 162.75,
+  sign: 'Virgo',
+  sign_degrees: 12.75,
+  sign_lord: 'mercury',
+  nakshatra: 'Hasta',
+  nakshatra_pada: 1,
   nakshatra_lord: 'moon',
-  house: 4,
+  house: 8,
   is_retrograde: true,
   is_combust: false,
   combustion_separation_deg: 15.4,
   houses_ruled: [1, 12],
-  speed: -0.077,
+  speed: -0.078,
 });
 
 const PLANETS: Readonly<Record<string, PlanetPosition>> = {
@@ -196,14 +195,14 @@ const DASHAS: SiderealChart['dashas'] = {
   maha_dasha_sequence: [
     {
       lord: 'saturn',
-      start_date: '2017-02-08T21:22:52.961049Z',
-      end_date: '2036-02-09T15:22:52.961049Z',
+      start_date: '2017-02-26T21:00:00Z',
+      end_date: '2036-02-27T15:00:00Z',
       duration_years: 19,
       antar_sequence: [
         {
           lord: 'venus',
-          start_date: '2023-12-01T15:13:52.961049Z',
-          end_date: '2027-01-31T06:13:52.961049Z',
+          start_date: '2023-12-19T14:51:00Z',
+          end_date: '2027-02-18T05:51:00Z',
           duration_years: 3.1666666666666665,
         },
       ],
@@ -211,20 +210,20 @@ const DASHAS: SiderealChart['dashas'] = {
   ],
   current_maha: {
     lord: 'saturn',
-    start_date: '2017-02-08T21:22:52.961049Z',
-    end_date: '2036-02-09T15:22:52.961049Z',
+    start_date: '2017-02-26T21:00:00Z',
+    end_date: '2036-02-27T15:00:00Z',
     duration_years: 19,
   },
   current_antar: {
     lord: 'venus',
-    start_date: '2023-12-01T15:13:52.961049Z',
-    end_date: '2027-01-31T06:13:52.961049Z',
+    start_date: '2023-12-19T14:51:00Z',
+    end_date: '2027-02-18T05:51:00Z',
     duration_years: 3.1666666666666665,
   },
   current_pratyantar: {
     lord: 'mercury',
-    start_date: '2026-06-13T22:25:52.961049Z',
-    end_date: '2026-11-24T18:57:22.961049Z',
+    start_date: '2026-07-01T22:03:00Z',
+    end_date: '2026-12-12T18:34:30Z',
     duration_years: 0.44861111111111107,
   },
   convention: 'julian_365_25',
@@ -240,19 +239,19 @@ const HOUSES: SiderealChart['houses'] = Object.fromEntries(
   ]),
 );
 
-/** Ascendant 28.82 deg into Aquarius — 1.18 deg short of the Pisces boundary. */
+/** Ascendant 28.63 deg into Aquarius, 1.37 deg short of the Pisces boundary. */
 export function nearCuspChart(): SiderealChart {
   return {
-    ayanamsa_value: 23.48,
+    ayanamsa_value: 23.59,
     lagna: {
-      longitude: 328.817,
+      longitude: 328.628,
       sign: 'Aquarius',
-      sign_degrees: 28.817,
+      sign_degrees: 28.628,
       sign_lord: 'saturn',
       nakshatra: 'Purva Bhadrapada',
       nakshatra_pada: 3,
       nakshatra_lord: 'jupiter',
-      lagna_cusp_distance_deg: 1.183,
+      lagna_cusp_distance_deg: 1.372,
       lagna_adjacent_sign: 'Pisces',
       is_near_cusp: true,
     },

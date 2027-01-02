@@ -74,7 +74,7 @@ class TestPanchaMahapurusha:
         assert "Malavya Yoga" in names_for(VIRGO, {VENUS: PISCES})  # 7th
 
     def test_malavya_does_not_fire_for_venus_in_the_2nd_even_exalted(self) -> None:
-        # The founder-chart bug: Venus in the 2nd is NOT a kendra.
+        # Regression: Venus in the 2nd is NOT a kendra.
         assert "Malavya Yoga" not in names_for(AQUARIUS, {VENUS: PISCES})
 
     def test_malavya_does_not_fire_in_a_kendra_without_dignity(self) -> None:
@@ -234,7 +234,7 @@ class TestKartariYogas:
         assert "Shubha Kartari Yoga" not in names
 
     def test_mixed_hemming_forms_neither_kartari(self) -> None:
-        # The founder-chart bug: a benefic on one side plus malefics mixed in
+        # Regression: a benefic on one side plus malefics mixed in
         # used to fire Shubha Kartari. Mixed hemming is no kartari at all.
         names = names_for(
             CAPRICORN,

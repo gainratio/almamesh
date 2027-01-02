@@ -1,14 +1,13 @@
 /**
- * Founder-example Vimśottarī fixtures for the period surfaces, in BOTH engine
- * payload shapes: the browser engine's `VimshottariDasha` (raw
- * `sidereal_chart.dashas`, consumed by the Periods explorer + report) and
- * shared-types' `VimshottariDashaData` (the adapted `dasha_ctx`, consumed by
- * the dashboard identity strip).
+ * Sample Vimśottarī data for the period surfaces, in BOTH engine payload
+ * shapes: the browser engine's `VimshottariDasha` (raw `sidereal_chart.dashas`,
+ * consumed by the Periods explorer + report) and shared-types'
+ * `VimshottariDashaData` (the adapted `dasha_ctx`, consumed by the dashboard
+ * identity strip).
  *
- * The running stack mirrors the founder example: Saturn mahā 2017→2036 with
- * Venus antar 2023-12-01→2027-01-31 (running; then Sun → 2028-01-13, Moon →
- * 2029-08-13, Mars, Rahu, Jupiter…) and the running Saturn pratyantar ending
- * 2026-06-13, then Mercury → 2026-11-24, Ketu → 2027-01-31.
+ * The running stack: Saturn mahā 2017→2036, Venus antar 2023-12-01→2027-01-31
+ * (then Sun → 2028-01-13, Moon → 2029-08-13, Mars, Rahu, Jupiter…), and Saturn
+ * pratyantar ending 2026-06-13 (then Mercury → 2026-11-24, Ketu → 2027-01-31).
  *
  * Values are plausible, display-only engine output — nothing here is computed
  * by the app (the UI renders sequences verbatim).
@@ -41,7 +40,7 @@ function addDays(iso: string, days: number): string {
 
 /**
  * Nine evenly-split, wheel-ordered antar rows for a fixture mahā — plausible
- * filler for the non-founder mahās so every tree row is expandable in tests.
+ * filler for the other mahās so every tree row is expandable in tests.
  */
 function evenAntars(maha: { lord: Lord; start_date: string; end_date: string }): DashaData[] {
   const startIndex = WHEEL.indexOf(maha.lord);
@@ -59,7 +58,7 @@ function evenAntars(maha: { lord: Lord; start_date: string; end_date: string }):
   }));
 }
 
-/** The Saturn mahā's nine antar-daśās — the founder example, verbatim dates. */
+/** The Saturn mahā's nine antar-daśās. */
 export const SATURN_ANTARS: readonly DashaData[] = [
   { lord: 'saturn', start_date: '2017-01-09', end_date: '2020-01-13', level: 'antar', duration_years: 3.0083 },
   { lord: 'mercury', start_date: '2020-01-13', end_date: '2022-09-21', level: 'antar', duration_years: 2.6917 },
@@ -105,7 +104,7 @@ const MAHA_SPECS: readonly MahaSpec[] = [
 ];
 
 /** The nine mahā rows, each carrying its nine dated antar-daśās. */
-export const FOUNDER_MAHA_ROWS: readonly MahaDashaPeriod[] = MAHA_SPECS.map((maha) => ({
+export const SAMPLE_MAHA_ROWS: readonly MahaDashaPeriod[] = MAHA_SPECS.map((maha) => ({
   ...maha,
   antar_sequence: maha.lord === 'saturn' ? SATURN_ANTARS : evenAntars(maha),
 }));
@@ -129,9 +128,9 @@ const CURRENT_PD = {
   duration_years: 0.5014,
 } as const;
 
-/** The founder example as the raw `sidereal_chart.dashas` payload. */
-export const FOUNDER_DASHAS: VimshottariDasha = {
-  maha_dasha_sequence: FOUNDER_MAHA_ROWS,
+/** The sample as the raw `sidereal_chart.dashas` payload. */
+export const SAMPLE_DASHAS: VimshottariDasha = {
+  maha_dasha_sequence: SAMPLE_MAHA_ROWS,
   current_maha: CURRENT_MAHA,
   current_antar: CURRENT_ANTAR,
   current_pratyantar: CURRENT_PD,
@@ -140,7 +139,7 @@ export const FOUNDER_DASHAS: VimshottariDasha = {
 };
 
 /** An OLDER payload: same current legs, NO depth fields (absent-state path). */
-export const FOUNDER_DASHAS_NO_DEPTH: VimshottariDasha = {
+export const SAMPLE_DASHAS_NO_DEPTH: VimshottariDasha = {
   maha_dasha_sequence: MAHA_SPECS.map((maha) => ({ ...maha })),
   current_maha: CURRENT_MAHA,
   current_antar: CURRENT_ANTAR,
@@ -154,8 +153,8 @@ const FULL_SEQUENCE_CTX: MahaDashaData[] = MAHA_SPECS.map((maha) => ({
   antar_sequence: maha.lord === 'saturn' ? [...SATURN_ANTARS] : evenAntars(maha),
 }));
 
-/** The founder example as the adapted `dasha_ctx` (identity-strip shape). */
-export const FOUNDER_DASHA_CTX: VimshottariDashaData = {
+/** The sample as the adapted `dasha_ctx` (identity-strip shape). */
+export const SAMPLE_DASHA_CTX: VimshottariDashaData = {
   maha_dasha: { ...CURRENT_MAHA, level: 'maha' },
   antar_dasha: { ...CURRENT_ANTAR, level: 'antar' },
   pratyantar_dasha: { ...CURRENT_PD, level: 'pratyantar' },
