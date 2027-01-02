@@ -40,7 +40,7 @@ import { CHART, FULL_INTERPRETATION, storedChart } from '../../test/reportFixtur
 import { predictiveReferenceInstant } from '../../lib/predictive';
 import { storedChartReferenceInstant, viewerTimeZone } from '../../lib/analysisInstant';
 import { ChartEngineContext } from '../../providers/chartEngineContext';
-import { useRectificationRecordsStore } from '@almamesh/store';
+import { useLifeEventsStore, useRectificationRecordsStore } from '@almamesh/store';
 
 
 function seed(interpretationComplete = true): void {
@@ -74,6 +74,7 @@ describe('ReportView', () => {
     useChartLibraryStore.setState({ charts: {}, hydrated: true });
     useInterpretationStore.setState({ byChart: {} });
     useRectificationRecordsStore.setState({ recordsByProfile: {} });
+    useLifeEventsStore.setState({ eventsByProfile: {} });
     usePredictiveStore.getState().reset();
   });
 
@@ -461,6 +462,48 @@ describe('ReportView predictive sections', () => {
     expect(screen.getByTestId('report-assumptions-omitted').textContent).toContain(
       'Sections IX–XII',
     );
+  });
+
+  it('says only "2018" for a wedding known by its year, on the page and in the export', async () => {
+    seed();
+    useLifeEventsStore.setState({
+      eventsByProfile: {
+        'chart-1': [
+          {
+            id: 'wedding',
+            date: '2018-01-01',
+            precision: 'year',
+            category: 'marriage',
+            createdAt: '2026-06-05T00:00:00Z',
+          },
+        ],
+      },
+    });
+    useRectificationRecordsStore.setState({
+      recordsByProfile: {
+        'chart-1': {
+          profileId: 'chart-1',
+          confirmedAt: '2026-06-20T09:00:00.000Z',
+          mode: 'cusp',
+          band: 'leans',
+          margin: 0.62,
+          originalTime: '06:30',
+          originalSign: 'aries',
+          rectifiedTime: '06:14',
+          rectifiedSign: 'aries',
+          supportingEventIds: ['wedding'],
+        },
+      },
+    });
+    renderReport('you');
+
+    const onThePage = within(screen.getByTestId('report-rectification-events'));
+    expect(onThePage.getByText('2018')).toBeTruthy();
+
+    fireEvent.click(screen.getByTestId('report-download-pdf'));
+    await waitFor(() => expect(downloadReportPdf).toHaveBeenCalled());
+    const [input] = vi.mocked(downloadReportPdf).mock.calls[0];
+    expect(input.rectification?.events.rows[0]?.cells[0]).toBe('2018');
   });
 
   it('computes predictive Sections IX–XII before exporting when an engine is mounted after a dasha rollover', async () => {
