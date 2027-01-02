@@ -154,29 +154,75 @@ class TestChandraYogas:
         assert "Sunapha Yoga" not in names
 
 
+# Nobody in Leo's neighbours, Cancer and Virgo, except the planets a test puts there.
+_ALONE: dict[PlanetName, Placement] = {
+    SUN: LEO,
+    MARS: SAGITTARIUS,
+    MERCURY: LIBRA,
+    JUPITER: AQUARIUS,
+    VENUS: LIBRA,
+    SATURN: SCORPIO,
+    PlanetName.RAHU: TAURUS,
+    PlanetName.KETU: SCORPIO,
+}
+
+
 class TestSuryaYogas:
-    """Vesi/Vasi/Ubhayachari — occupancy of the 2nd/12th from the SUN by
-    planets other than the Moon (nodes excluded). BPHS, Surya-yogas."""
+    """Vesi, Vasi and Ubhayachari: who is in the signs beside the Sun. The Moon and
+    the nodes do not count. Helpful planets give the Shubha form and harsh ones the
+    Papa form (BPHS 38.1-4; Phaladeepika 6.8-10)."""
 
-    def test_vesi_when_only_the_2nd_from_sun_is_occupied(self) -> None:
-        names = names_for(ARIES, {SUN: LEO, JUPITER: VIRGO, VENUS: LIBRA})
-        assert "Vesi Yoga" in names
-        assert "Vasi Yoga" not in names
+    @staticmethod
+    def _surya(beside: dict[PlanetName, Placement]) -> list[YogaData]:
+        found = yogas_for(ARIES, {**_ALONE, **beside})
+        return [yoga for yoga in found if yoga.category == "surya"]
 
-    def test_vasi_when_only_the_12th_from_sun_is_occupied(self) -> None:
-        names = names_for(ARIES, {SUN: LEO, SATURN: CANCER, MARS: SAGITTARIUS, VENUS: LIBRA})
-        assert "Vasi Yoga" in names
-        assert "Vesi Yoga" not in names
+    @pytest.mark.parametrize(
+        ("beside", "name", "nature"),
+        [
+            ({JUPITER: VIRGO}, "Shubha Vesi Yoga", "supportive"),
+            ({MARS: VIRGO}, "Papa Vesi Yoga", "challenging"),
+            ({JUPITER: VIRGO, MARS: VIRGO}, "Vesi Yoga", "mixed"),
+            ({JUPITER: CANCER}, "Shubha Vasi Yoga", "supportive"),
+            ({MARS: CANCER}, "Papa Vasi Yoga", "challenging"),
+            ({JUPITER: CANCER, MARS: CANCER}, "Vasi Yoga", "mixed"),
+            ({JUPITER: CANCER, VENUS: VIRGO}, "Shubha Ubhayachari Yoga", "supportive"),
+            ({MARS: CANCER, SATURN: VIRGO}, "Papa Ubhayachari Yoga", "challenging"),
+            ({JUPITER: CANCER, SATURN: VIRGO}, "Ubhayachari Yoga", "mixed"),
+        ],
+    )
+    def test_the_planets_beside_the_sun_decide_which_form_it_is(
+        self, beside: dict[PlanetName, Placement], name: str, nature: str
+    ) -> None:
+        assert [(y.name, y.nature) for y in self._surya(beside)] == [(name, nature)]
 
-    def test_moon_alone_does_not_create_vasi(self) -> None:
-        names = names_for(ARIES, {SUN: LEO, MOON: CANCER, MARS: SAGITTARIUS, VENUS: LIBRA})
-        assert "Vasi Yoga" not in names
+    def test_mercury_counts_as_harsh_when_a_harsh_planet_is_with_it(self) -> None:
+        alone = self._surya({MERCURY: VIRGO})
+        beside_ketu = self._surya({MERCURY: VIRGO, PlanetName.KETU: VIRGO})
+        assert [y.name for y in alone] == ["Shubha Vesi Yoga"]
+        assert [y.name for y in beside_ketu] == ["Papa Vesi Yoga"]
 
-    def test_ubhayachari_when_both_sides_are_occupied(self) -> None:
-        names = names_for(ARIES, {SUN: LEO, JUPITER: VIRGO, SATURN: CANCER, VENUS: LIBRA})
-        assert "Ubhayachari Yoga" in names
-        assert "Vesi Yoga" not in names
-        assert "Vasi Yoga" not in names
+    def test_the_moon_rahu_and_ketu_do_not_count(self) -> None:
+        nodes: dict[PlanetName, Placement] = {PlanetName.RAHU: VIRGO, PlanetName.KETU: PISCES}
+        assert self._surya({MOON: CANCER, **nodes}) == []
+
+    def test_the_reason_says_which_planets_are_helpful_and_which_are_harsh(self) -> None:
+        [helpful] = self._surya({JUPITER: VIRGO})
+        assert helpful.description == (
+            "Jupiter is in the sign right after the Sun, and Jupiter is a helpful planet."
+        )
+        [both] = self._surya({JUPITER: CANCER, VENUS: CANCER, SATURN: VIRGO})
+        assert both.description == (
+            "Jupiter and Venus are in the sign right before the Sun, "
+            "Saturn is in the sign right after the Sun, "
+            "Jupiter and Venus are helpful planets, and Saturn is a harsh planet."
+        )
+
+    def test_no_form_says_what_would_be_true_of_another_form(self) -> None:
+        [harsh] = self._surya({MARS: VIRGO})
+        [helpful] = self._surya({JUPITER: VIRGO})
+        assert "opposite" not in harsh.effects + helpful.effects
+        assert harsh.effects != helpful.effects
 
 
 class TestAdhiYoga:

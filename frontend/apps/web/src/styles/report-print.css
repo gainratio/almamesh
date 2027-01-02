@@ -655,6 +655,11 @@
   color: var(--report-ink-soft);
 }
 
+/* The line under the last yoga, on where to find the full list. */
+.report-yoga-list + .report-assumptions-intro {
+  margin-top: 14px;
+}
+
 /* ---- Marks shared with the life areas ------------------------------------- */
 .report-strength-pct {
   font-family: var(--report-sans);

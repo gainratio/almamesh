@@ -120,6 +120,10 @@
         "intro": "Estes olham só para como os sete planetas, do Sol a Saturno, se espalham pelo mapa. Todo mapa tem pelo menos um."
       }
     },
+    "full_list": {
+      "question": "Procurando um yoga que não está aqui?",
+      "link": "Veja a lista completa do que o AlmaMesh verifica e do que não verifica (em inglês)."
+    },
     "nature": {
       "supportive": "Favorável",
       "mixed": "Misto",
@@ -158,7 +162,6 @@
       "notes": "notas"
     },
     "strength": {
-      "badge": "{{grade}} ({{pct}}%)",
       "mark": "{{planet}} {{condition}} ({{mark}})",
       "total": "Total {{net}} em uma escala de {{min}} a {{max}}.",
       "conditions": {
@@ -239,6 +242,10 @@
       "is_right_before": "{{planets}} está no signo anterior, contando desde {{other}}",
       "are_right_before": "{{planets}} estão no signo anterior, contando desde {{other}}",
       "nobody_beside": "nenhum planeta está no signo anterior nem no seguinte, contando desde {{other}} (o Sol, Rahu e Ketu não contam)",
+      "is_helpful": "{{planets}} é um planeta favorável",
+      "are_helpful": "{{planets}} são planetas favoráveis",
+      "is_harsh": "{{planets}} é um planeta difícil",
+      "are_harsh": "{{planets}} são planetas difíceis",
       "rules_house": "{{planets}} rege a casa {{houses}}",
       "rules_houses": "{{planets}} rege as casas {{houses}}",
       "ruler_is_in": "{{planets}} rege a casa {{ruled}} e está na casa {{place}}",
@@ -277,9 +284,15 @@
       "budha_aditya": "Uma mente hábil e esperta e um bom nome.",
       "chandra_mangala": "Jeito para ganhar dinheiro, nem sempre por meios justos.",
       "guru_mangala": "Liderar uma cidade ou comunidade, e ganhar bem.",
-      "vesi": "Ser sincero e contente, com pouco dinheiro; o contrário quando planetas difíceis o formam.",
-      "vasi": "Habilidade, generosidade, estudo e bom nome; o contrário quando planetas difíceis o formam.",
-      "ubhayachari": "Alta posição e felicidade; o contrário quando planetas difíceis o formam.",
+      "shubha_vesi": "Ser sincero e contente, com pouco dinheiro.",
+      "papa_vesi": "Falar mal dos outros e andar em más companhias.",
+      "vesi": "Ser sincero e contente, com pouco dinheiro. Planetas favoráveis e difíceis o formam juntos, e isso enfraquece o lado bom.",
+      "shubha_vasi": "Habilidade, generosidade, estudo e bom nome.",
+      "papa_vasi": "Dizer uma coisa e fazer outra, e andar em más companhias.",
+      "vasi": "Habilidade, generosidade, estudo e bom nome. Planetas favoráveis e difíceis o formam juntos, e isso enfraquece o lado bom.",
+      "shubha_ubhayachari": "Alta posição e felicidade.",
+      "papa_ubhayachari": "Preocupação com o bom nome, e pouco dinheiro, estudo ou sorte.",
+      "ubhayachari": "Alta posição e felicidade. Planetas favoráveis e difíceis o formam juntos, e isso enfraquece o lado bom.",
       "amala": "Um caráter gentil e honesto, e bom nome.",
       "shubha_kartari": "Segurança, boa saúde e uma vida feliz.",
       "papa_kartari": "Pressão por todos os lados, preocupações com dinheiro e tristeza.",

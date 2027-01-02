@@ -117,6 +117,10 @@
         "intro": "These look only at how the seven planets, from the Sun to Saturn, are spread around the chart. Every chart has at least one."
       }
     },
+    "full_list": {
+      "question": "Looking for a yoga that isn't here?",
+      "link": "See the full list of what AlmaMesh checks, and what it doesn't."
+    },
     "nature": {
       "supportive": "Supportive",
       "mixed": "Mixed",
@@ -155,7 +159,6 @@
       "notes": "notes"
     },
     "strength": {
-      "badge": "{{grade}} ({{pct}}%)",
       "mark": "{{planet}} {{condition}} ({{mark}})",
       "total": "Total {{net}} on a scale from {{min}} to {{max}}.",
       "conditions": {
@@ -236,6 +239,10 @@
       "is_right_before": "{{planets}} is in the sign right before {{other}}",
       "are_right_before": "{{planets}} are in the sign right before {{other}}",
       "nobody_beside": "no planet is in the sign right before or right after {{other}} (the Sun, Rahu, and Ketu do not count)",
+      "is_helpful": "{{planets}} is a helpful planet",
+      "are_helpful": "{{planets}} are helpful planets",
+      "is_harsh": "{{planets}} is a harsh planet",
+      "are_harsh": "{{planets}} are harsh planets",
       "rules_house": "{{planets}} rules the {{houses}} house",
       "rules_houses": "{{planets}} rules the {{houses}} houses",
       "ruler_is_in": "{{planets}} rules the {{ruled}} house and is in the {{place}} house",
@@ -274,9 +281,15 @@
       "budha_aditya": "A clever, skilful mind and a good name.",
       "chandra_mangala": "A gift for earning money, not always by fair means.",
       "guru_mangala": "Leading a town or a community, and earning well.",
-      "vesi": "Being truthful and content, with little money; the opposite when harsh planets form it.",
-      "vasi": "Skill, generosity, learning, and a good name; the opposite when harsh planets form it.",
-      "ubhayachari": "High standing and happiness; the opposite when harsh planets form it.",
+      "shubha_vesi": "Being truthful and content, with little money.",
+      "papa_vesi": "Speaking badly of others and keeping the wrong company.",
+      "vesi": "Being truthful and content, with little money. Helpful and harsh planets form it together, which weakens the good side.",
+      "shubha_vasi": "Skill, generosity, learning, and a good name.",
+      "papa_vasi": "Saying one thing and doing another, and keeping the wrong company.",
+      "vasi": "Skill, generosity, learning, and a good name. Helpful and harsh planets form it together, which weakens the good side.",
+      "shubha_ubhayachari": "High standing and happiness.",
+      "papa_ubhayachari": "Worry about one's good name, and little money, learning, or luck.",
+      "ubhayachari": "High standing and happiness. Helpful and harsh planets form it together, which weakens the good side.",
       "amala": "A kind, honest character and a good name.",
       "shubha_kartari": "Safety, good health, and a happy life.",
       "papa_kartari": "Pressure from all sides, money worries, and unhappiness.",

@@ -1,10 +1,13 @@
-"""Yogas read from the Sun: Vesi, Vasi and Ubhayachari."""
+"""Yogas read from the Sun: Vesi, Vasi and Ubhayachari, each in its three forms."""
 
 from __future__ import annotations
 
+from typing import NamedTuple
+
+from almamesh.constants.astrology import PlanetName
 from almamesh.schemas.astrology import PlanetPosition, SiderealContext, YogaData
 from almamesh.yogas.books import bphs, cite, phaladeepika
-from almamesh.yogas.facts import right_after, right_before
+from almamesh.yogas.facts import helpful_or_harsh, on_either_side
 from almamesh.yogas.lordship import sign_of_house
 from almamesh.yogas.primitives import (
     JUPITER,
@@ -16,25 +19,56 @@ from almamesh.yogas.primitives import (
     YogaFamily,
     YogaKind,
     formation,
+    hemming_kind,
     make_yoga,
+    natural_benefics,
     occupants_of_sign,
 )
 
-_SRC_SURYA_TRIO = cite(bphs(38, "1-4"), phaladeepika(6, "8"))
-
+_SRC_SURYA_TRIO = cite(bphs(38, "1-4"), phaladeepika(6, "8-10"))
 
 _SURYA_COUNTABLE = (MARS, MERCURY, JUPITER, VENUS, SATURN)
 
 
-def _kind(key: str, name: str, effects: str) -> YogaKind:
-    """BPHS 38.4: benefics here give good results and malefics the reverse, so "mixed"."""
-    turned_round = f"{effects}; the opposite when harsh planets form it"
-    return YogaKind(key, name, "surya", "mixed", turned_round)
+class _Forms(NamedTuple):
+    """One yoga, by who forms it. BPHS 38.4: harsh planets turn its results round."""
+
+    helpful: YogaKind
+    harsh: YogaKind
+    both: YogaKind
+
+    def formed_by(self, who: list[PlanetPosition], helpful: set[PlanetName]) -> YogaKind:
+        by_kind = {True: self.helpful, False: self.harsh, None: self.both}
+        return by_kind[hemming_kind(who, helpful)]
 
 
-_VESI = _kind("vesi", "Vesi Yoga", "Being truthful and content, with little money")
-_VASI = _kind("vasi", "Vasi Yoga", "Skill, generosity, learning, and a good name")
-_UBHAYACHARI = _kind("ubhayachari", "Ubhayachari Yoga", "High standing and happiness")
+def _forms(key: str, name: str, good: str, hard: str) -> _Forms:
+    weakened = "Helpful and harsh planets form it together, which weakens the good side"
+    return _Forms(
+        helpful=YogaKind(f"shubha_{key}", f"Shubha {name}", "surya", "supportive", good),
+        harsh=YogaKind(f"papa_{key}", f"Papa {name}", "surya", "challenging", hard),
+        both=YogaKind(key, name, "surya", "mixed", f"{good}. {weakened}"),
+    )
+
+
+_VESI = _forms(
+    "vesi",
+    "Vesi Yoga",
+    good="Being truthful and content, with little money",
+    hard="Speaking badly of others and keeping the wrong company",
+)
+_VASI = _forms(
+    "vasi",
+    "Vasi Yoga",
+    good="Skill, generosity, learning, and a good name",
+    hard="Saying one thing and doing another, and keeping the wrong company",
+)
+_UBHAYACHARI = _forms(
+    "ubhayachari",
+    "Ubhayachari Yoga",
+    good="High standing and happiness",
+    hard="Worry about one's good name, and little money, learning, or luck",
+)
 
 
 def rule_surya_yogas(chart: SiderealContext) -> list[YogaData]:
@@ -51,15 +85,18 @@ def rule_surya_yogas(chart: SiderealContext) -> list[YogaData]:
 
 def _surya_yoga(
     chart: SiderealContext,
-    kind: YogaKind,
+    forms: _Forms,
     before: list[PlanetPosition],
     after: list[PlanetPosition],
 ) -> YogaData:
-    facts = [right_before(before, SUN)] if before else []
-    facts += [right_after(after, SUN)] if after else []
-    who = [chart.planets[SUN], *before, *after]
-    why = formation(f"surya.{kind.key}", _SRC_SURYA_TRIO, facts, who)
+    who = [*before, *after]
+    helpful = natural_benefics(chart)
+    kind = forms.formed_by(who, helpful)
+    facts = [*on_either_side(SUN, before, after), *helpful_or_harsh(who, helpful)]
+    why = formation(f"surya.{kind.key}", _SRC_SURYA_TRIO, facts, [chart.planets[SUN], *who])
     return make_yoga(chart, kind, [why])
 
 
-FAMILY = YogaFamily(kinds=(_VESI, _VASI, _UBHAYACHARI), rules=(("surya_yogas", rule_surya_yogas),))
+FAMILY = YogaFamily(
+    kinds=(*_VESI, *_VASI, *_UBHAYACHARI), rules=(("surya_yogas", rule_surya_yogas),)
+)

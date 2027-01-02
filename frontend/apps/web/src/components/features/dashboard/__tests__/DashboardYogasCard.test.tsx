@@ -75,6 +75,14 @@ describe('DashboardYogasCard', () => {
     expect(screen.getByText(/están cada uno en el signo del otro/)).toBeTruthy();
   });
 
+  it('points to the full list, with or without a yoga to show', () => {
+    render(<DashboardYogasCard yogas={[DIFFICULT]} />);
+    expect(screen.getByTestId('yoga-list-link')).toBeTruthy();
+    cleanup();
+    render(<DashboardYogasCard yogas={[]} />);
+    expect(screen.getByTestId('yoga-list-link')).toBeTruthy();
+  });
+
   it('says so when the chart has none of them', () => {
     render(<DashboardYogasCard yogas={[]} />);
     expect(screen.getByText('None of the yogas AlmaMesh looks for is in this chart.')).toBeTruthy();

@@ -136,7 +136,7 @@ export interface ReportPdfYoga {
   /** Different for every card, even for two yogas of one name. */
   readonly id: string;
   readonly name: string;
-  /** What kind of yoga it is and how clearly it shows: "Asks for care · Shows in part (50%)". */
+  /** What kind of yoga it is and how clearly it shows: "Asks for care · Shows in part". */
   readonly badges: string;
   /** Whether it depends on the exact birth time, in the words of the screen's chip. */
   readonly stability?: string;

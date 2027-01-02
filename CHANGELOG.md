@@ -27,18 +27,21 @@ All notable changes to AlmaMesh are documented here. Format follows
   screen. The chat code loads only when you first send a message.
 
 ### Added
-- **30 more yogas, and a page that lists them all.** A yoga is a pattern the
-  planets make in a birth chart. AlmaMesh now looks for 63 yogas, up from 33.
-  The new ones are the Nabhasa yogas, which describe the shape all seven planets
-  make together, so every chart has at least one. [docs/YOGAS.md](docs/YOGAS.md)
-  gives the exact rule and the book and verse for every yoga, and says which
-  ones we leave out and why.
+- **36 more yogas, and a page that lists them all.** A yoga is a pattern the
+  planets make in a birth chart. AlmaMesh now looks for 69 yogas, up from 33.
+  Most of the new ones are the Nabhasa yogas, which describe the shape all seven
+  planets make together, so every chart has at least one. The yogas of the planets
+  beside the Sun now say whether helpful or harsh planets form them.
+  [docs/YOGAS.md](docs/YOGAS.md) gives the exact rule and the book and verse for
+  every yoga, and says which ones we leave out and why. A link under your list
+  leads there.
 - **Each yoga says what it means and why it is in your chart.** One plain
   sentence each, in all four languages: "Jupiter and the Moon are together in the
   9th house." It also says whether the tradition calls the yoga supportive, mixed
-  or difficult, and where the rule is written: "Phaladeepika, chapter 6, verse
-  32". The dashboard, the report and the PDF show the same list, with the
-  difficult ones under "Patterns that ask for care".
+  or difficult, how clearly it shows (in words now, not as a percentage), and
+  where the rule is written: "Phaladeepika, chapter 6, verse 32". The dashboard,
+  the report and the PDF show the same list, with the difficult ones under
+  "Patterns that ask for care".
 - **A difficult yoga shows what takes it away.** When something in your chart
   cancels or softens it, you see that next to the yoga, and a cancelled one no
   longer counts. The AI is told the same, and told never to frighten you or sell
