@@ -3,9 +3,10 @@
 /**
  * POST /api/feedback — anonymous product-feedback collector.
  *
- * This is the isolated same-origin feedback touchpoint listed in the README
- * network/data-flow inventory. It records an anonymous "is this valuable?"
- * signal plus an optional "what's missing?" free-text suggestion.
+ * This is the isolated same-origin feedback touchpoint listed in
+ * docs/ARCHITECTURE.md under "What goes over the internet". It records an
+ * anonymous "is this valuable?" signal plus an optional "what's missing?"
+ * free-text suggestion.
  *
  * It stores ONLY: created_at, the page slug, a sentiment ('up'|'down'|null),
  * the optional free-text message, and an optional coarse app_version. It NEVER

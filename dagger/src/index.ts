@@ -301,10 +301,11 @@ export class AlmameshCi {
           "frontend/packages/browser/integration/parity.mjs",
           "frontend/packages/browser/integration/rectification-precision.mjs",
           "testdata/**",
-          // backend/tests/test_readme_contract.py: the README, the package
-          // description it must equal, and every file the README links to.
+          // backend/tests/test_readme_contract.py: the front pages of the docs,
+          // the package description, and every file those pages link to.
           "README.md",
           "CHANGELOG.md",
+          "CLAUDE.md",
           "CODE_OF_CONDUCT.md",
           "CONTRIBUTING.md",
           "LICENSE",
@@ -318,6 +319,8 @@ export class AlmameshCi {
           "examples/**",
           "frontend/README.md",
           "frontend/package.json",
+          "frontend/apps/web/.env.example",
+          "frontend/apps/web/public/_headers",
         ]),
       )
       .withWorkdir(`${ROOT}/backend`)
