@@ -19,7 +19,7 @@ export function AssistantFileNextSteps(): ReactElement {
             {questions.map((question) => (
               <li key={question} className="flex items-start justify-between gap-3">
                 {question}
-                <CopyMessageButton text={question} />
+                <span className="shrink-0"><CopyMessageButton text={question} /></span>
               </li>
             ))}
           </ul>
