@@ -56,6 +56,13 @@ All notable changes to AlmaMesh are documented here. Format follows
   network code yet.
 
 ### Fixed
+- **A birth date is read the way you write it.** The birth date box put the month
+  first in every language. Someone in India, Spain or Brazil who typed 10/03/1972
+  for 10 March got a chart for 3 October, and nothing on the page said so. In
+  Hindi, Spanish and Portuguese the day now comes first. In English it follows the
+  language your browser is set to: month first for the United States, day first for
+  India or Britain. The date is also written out under the box ("10 March 1972")
+  and on the report, in the app's language. Settings uses the same box.
 - **Historical chat and today's outlook use their own dates.** A historical
   thread no longer substitutes current dasha markers for the selected period,
   and an explicit question about today reads today's facts. Failed answers,

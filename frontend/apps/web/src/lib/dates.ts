@@ -4,11 +4,12 @@
  * IMPORTANT: Use formatLocalDate() instead of toISOString().split('T')[0]
  * toISOString() converts to UTC which can shift dates by a day depending on timezone
  *
- * DISPLAY formatting (formatBirthDateForDisplay, formatBirthTimeForDisplay,
+ * DISPLAY formatting (formatCalendarDate, formatBirthTimeForDisplay,
  * formatDisplayDate, formatDisplayTime) is LOCALE-AWARE — it follows the user's
  * chosen UI language via `@almamesh/store`'s language store (en→en-US, es→es-ES,
- * pt→pt-BR). MACHINE formats (formatLocalDate / parseLocalDate, the YYYY-MM-DD
- * form-value round-trip) are intentionally NOT localized.
+ * pt→pt-BR). The BIRTH DATE also follows the country for English readers, see
+ * `birthDateLocale`. MACHINE formats (formatLocalDate / parseLocalDate, the
+ * YYYY-MM-DD form-value round-trip) are intentionally NOT localized.
  */
 
 import { type Language, useLanguageStore } from '@almamesh/store';
@@ -32,6 +33,28 @@ export function localeForLanguage(lang: Language): string {
  */
 export function activeLocale(): string {
   return localeForLanguage(useLanguageStore.getState().language);
+}
+
+/** The month as a word, so 10 March can never be read as 3 October. */
+const DATE_IN_WORDS: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+
+/** Whether a locale writes "10 March" rather than "March 10". */
+function writesDayFirst(locale: string): boolean {
+  // Headless Chromium on Linux reports "en-US@posix", and Intl throws on the suffix.
+  const [tag] = locale.split('@');
+  const order = new Intl.DateTimeFormat(tag, DATE_IN_WORDS).formatToParts().map(({ type }) => type);
+  return order.indexOf('day') < order.indexOf('month');
+}
+
+/**
+ * The locale a birth date is typed and shown in. Spanish, Portuguese and Hindi put
+ * the day first. English depends on the country, so it follows the browser's own
+ * language: month first for the United States, day first for India, Britain or a
+ * browser set to Hindi.
+ */
+export function birthDateLocale(language: Language, browserLanguage: string): string {
+  if (language !== 'en') return localeForLanguage(language);
+  return writesDayFirst(browserLanguage) ? 'en-GB' : 'en-US';
 }
 
 /**
@@ -119,16 +142,14 @@ export function parseLocalDate(dateString: string): Date {
 }
 
 /**
- * Format a stored tz-naive birth-local datetime ("YYYY-MM-DDTHH:mm:ss" or
- * "YYYY-MM-DD") in the active UI locale (en→MM/DD/YYYY, es/pt→DD/MM/YYYY).
+ * Format the calendar day of a stored tz-naive datetime ("YYYY-MM-DDTHH:mm:ss" or
+ * "YYYY-MM-DD"). Text that is not a date comes back unchanged.
  *
  * tz-naive guarantee: the stored value is a birth-local WALL CLOCK, never an
- * instant. We parse the integer Y/M/D parts and build the `Date` at LOCAL NOON
- * (`new Date(y, m-1, d, 12, 0, 0)`) — never `new Date("YYYY-MM-DD…")`, which
- * reparses as UTC and can roll the calendar date back a day west of GMT. Noon
- * keeps the date stable regardless of the viewer's timezone before Intl runs.
+ * instant. We parse the integer Y/M/D parts, build the `Date` at noon UTC and
+ * format it in UTC, so the viewer's own timezone never moves the day.
  */
-export function formatBirthDateForDisplay(local: string): string {
+function formatStoredDay(local: string, locale: string, options: Intl.DateTimeFormatOptions): string {
   const datePart = local.split('T')[0] ?? '';
   const [year, month, day] = datePart.split('-').map(Number);
   if (!Number.isFinite(year) || !Number.isFinite(month) || !Number.isFinite(day) || !year || !month || !day) {
@@ -138,12 +159,18 @@ export function formatBirthDateForDisplay(local: string): string {
   if (Number.isNaN(safe.getTime())) {
     return local;
   }
-  return new Intl.DateTimeFormat(activeLocale(), {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    timeZone: 'UTC',
-  }).format(safe);
+  return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(safe);
+}
+
+/** A stored birth date in words: "10 March 1972", or "March 10, 1972" in the United States. */
+export function formatBirthDateForDisplay(local: string): string {
+  const { language } = useLanguageStore.getState();
+  return formatStoredDay(local, birthDateLocale(language, navigator.language), DATE_IN_WORDS);
+}
+
+/** Any other stored day in digits, in the UI language's order (en→MM/DD/YYYY, es/pt/hi→DD/MM/YYYY). */
+export function formatCalendarDate(local: string): string {
+  return formatStoredDay(local, activeLocale(), { year: 'numeric', month: '2-digit', day: '2-digit' });
 }
 
 /**

@@ -5,7 +5,12 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker as MuiDatePicker } from '@mui/x-date-pickers/DatePicker';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import dayjs, { Dayjs } from 'dayjs';
+import 'dayjs/locale/es';
+import 'dayjs/locale/hi';
+import 'dayjs/locale/pt-br';
 import { colors } from '@almamesh/constants';
+import { type Language, useLanguageStore } from '@almamesh/store';
+import { birthDateLocale, formatBirthDateForDisplay, formatLocalDate } from '../lib/dates';
 
 interface BirthDatePickerProps {
   value: Date | null;
@@ -156,10 +161,17 @@ const calendarSx = {
 
 const MIN_DATE = dayjs('1900-01-01');
 
+/** Month and weekday names in the calendar, by app language. */
+const DAYJS_LOCALE: Record<Language, string> = { en: 'en', es: 'es', pt: 'pt-br', hi: 'hi' };
+
 /**
  * Birth date picker component using MUI X DatePicker
  * Accepts and returns Date objects (native JavaScript Date)
- * Displays in MM/DD/YYYY format
+ *
+ * The digits go in the order this person writes dates (`birthDateLocale`), and the
+ * date is repeated in words right under the box, so a mix-up shows at once. The box
+ * itself stays in digits: MUI can show the month as a word, but then a phone swaps
+ * to the letter keyboard halfway through the date.
  *
  * The picker holds an internal DRAFT Dayjs value and only propagates
  * complete, in-range dates to the parent (MUI emits null for ANY incomplete
@@ -189,6 +201,8 @@ const MIN_DATE = dayjs('1900-01-01');
  * CPU-throttled Playwright probe.
  */
 function BirthDatePickerImpl({ value, onChange, className }: BirthDatePickerProps) {
+  const language = useLanguageStore((s) => s.language);
+  const monthFirst = birthDateLocale(language, navigator.language) === 'en-US';
   // Draft buffer: the field renders from this, never from a mid-edit echo.
   const [draft, setDraft] = useState<Dayjs | null>(() => (value ? dayjs(value) : null));
   // Timestamp of the last value THIS picker emitted upward, so a parent
@@ -242,14 +256,19 @@ function BirthDatePickerImpl({ value, onChange, className }: BirthDatePickerProp
     }
   };
 
+  const inWords =
+    draft !== null && isCommittable(draft)
+      ? formatBirthDateForDisplay(formatLocalDate(draft.toDate()))
+      : '';
+
   return (
     <ThemeProvider theme={darkTheme}>
-      <LocalizationProvider dateAdapter={AdapterDayjs}>
+      <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={DAYJS_LOCALE[language]}>
         <div className={className || "w-full"} onKeyDownCapture={settleBeforeKeystroke}>
           <MuiDatePicker
             value={draft}
             onChange={handleChange}
-            format="MM/DD/YYYY"
+            format={monthFirst ? 'MM/DD/YYYY' : 'DD/MM/YYYY'}
             maxDate={dayjs()}
             minDate={MIN_DATE}
             openTo="year"
@@ -295,6 +314,13 @@ function BirthDatePickerImpl({ value, onChange, className }: BirthDatePickerProp
               '& .MuiPickersLayout-contentWrapper': calendarSx,
             }}
           />
+          <p
+            aria-live="polite"
+            data-testid="birth-date-in-words"
+            className="mt-2 min-h-7 text-lg font-medium text-text-primary"
+          >
+            {inWords}
+          </p>
         </div>
       </LocalizationProvider>
     </ThemeProvider>
@@ -305,7 +331,8 @@ const sameDate = (a: Date | null, b: Date | null): boolean =>
   a === null ? b === null : b !== null && a.getTime() === b.getTime();
 
 /**
- * Re-renders only when the committed date or the className changes. A parent
+ * Re-renders only when the committed date, the className or the app language
+ * changes (the language comes from its own store, not from the parent). A parent
  * re-render with the same date (engine progress, i18n, store churn) stops
  * here, so the MUI field inside is never part of an unrelated commit.
  */

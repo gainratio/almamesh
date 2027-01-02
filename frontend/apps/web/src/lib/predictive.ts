@@ -23,7 +23,7 @@ import {
   type VargaPlanet,
 } from '@almamesh/store';
 import {
-  formatBirthDateForDisplay,
+  formatCalendarDate,
   formatDisplayDate,
   formatDisplayTime,
   resolvedViewerTimeZone,
@@ -80,7 +80,7 @@ export function formatReferenceDay(day: string): string {
  */
 export function formatTransitInstant(instant: string): string {
   if (DATE_ONLY.test(instant)) {
-    return `${formatBirthDateForDisplay(instant)} (UTC)`;
+    return `${formatCalendarDate(instant)} (UTC)`;
   }
   const parsed = new Date(instant);
   if (Number.isNaN(parsed.getTime())) {
@@ -239,11 +239,11 @@ export function toVargaChart(data: VargaChartFullData): VargaChart {
  */
 export function formatPredictiveDate(iso: string): string {
   if (DATE_ONLY.test(iso)) {
-    return formatBirthDateForDisplay(iso);
+    return formatCalendarDate(iso);
   }
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) {
-    return formatBirthDateForDisplay(iso.split('T')[0] ?? iso);
+    return formatCalendarDate(iso.split('T')[0] ?? iso);
   }
   return formatDisplayDate(parsed, {
     year: 'numeric',
