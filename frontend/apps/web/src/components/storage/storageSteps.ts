@@ -16,7 +16,7 @@ export interface BrowserSteps {
 export const BROWSER_STEPS: Readonly<Record<StorageBrowser, BrowserSteps>> = {
   'safari-macos': {
     key: 'safari_macos',
-    steps: ['open', 'privacy', 'untick', 'back', 'private'],
+    steps: ['open', 'advanced', 'untick', 'back', 'private'],
     art: 'checkbox-off',
     setting: 'safari_macos_setting',
   },

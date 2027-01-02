@@ -8,8 +8,8 @@ import type { StorageRecheck } from './useStorageRecheck';
 
 export type StorageBlockReason = 'site-storage-blocked' | 'storage-blocked' | 'database-unavailable';
 
-function useFocusOnMount(): RefObject<HTMLHeadingElement | null> {
-  const ref = useRef<HTMLHeadingElement>(null);
+function useFocusOnMount<T extends HTMLElement>(): RefObject<T | null> {
+  const ref = useRef<T>(null);
   useEffect(() => ref.current?.focus(), []);
   return ref;
 }
@@ -39,7 +39,7 @@ interface HeadlineProps {
 }
 
 function Headline({ children }: HeadlineProps) {
-  const ref = useFocusOnMount();
+  const ref = useFocusOnMount<HTMLHeadingElement>();
   return (
     <h1
       ref={ref}
@@ -122,15 +122,18 @@ function Actions({ recheck }: RecheckProps) {
   );
 }
 
-function CheckResult({ recheck }: RecheckProps) {
+/** The answer to "Check again". It takes the focus, so the visitor sees it although the page was reloaded. */
+function StillBlocked() {
   const { t } = useTranslation();
+  const ref = useFocusOnMount<HTMLParagraphElement>();
   return (
-    <p role="status" className="mt-4 min-h-[1.5rem] text-sm">
-      {recheck.status === 'still-blocked' ? (
-        <span data-testid="storage-still-blocked" className="text-status-warning">
-          {t('storage_blocked.still_blocked')}
-        </span>
-      ) : null}
+    <p
+      ref={ref}
+      tabIndex={-1}
+      data-testid="storage-still-blocked"
+      className="mt-4 text-sm text-status-warning outline-none"
+    >
+      {t('storage_blocked.still_blocked')}
     </p>
   );
 }
@@ -155,6 +158,7 @@ export function StorageBlockedScreen({ reason, recheck }: StorageBlockedScreenPr
     <Panel reason={reason}>
       <Headline>{t('storage_blocked.title')}</Headline>
       <p className="mt-3 text-text-body">{t('storage_blocked.body')}</p>
+      <p className="mt-3 text-text-body">{t('storage_blocked.saved_before')}</p>
       <p className="mt-2 text-sm text-text-secondary">{t('storage_blocked.reassure')}</p>
       <h2 className="mt-6 font-display text-lg text-text-primary">
         {t('storage_blocked.steps_title', { browser: t(`storage_blocked.browser.${steps.key}`) })}
@@ -169,7 +173,7 @@ export function StorageBlockedScreen({ reason, recheck }: StorageBlockedScreenPr
         />
       </div>
       <Actions recheck={recheck} />
-      <CheckResult recheck={recheck} />
+      {recheck.status === 'still-blocked' && <StillBlocked />}
     </Panel>
   );
 }

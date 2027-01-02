@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cn, buttonVariants } from '../../ui';
 import { useChartCta } from '../../../hooks/useChartCta';
+import { usePortablePersistence } from '../../../hooks/usePortablePersistence';
 import { HeroForceField } from './HeroForceField';
 import { SampleChartCard } from './SampleChartCard';
 import { GITHUB_URL, GithubMark } from './LandingFooter';
@@ -25,13 +26,17 @@ const RestoreFromBackup = lazyWithRetry(async () => {
  * with a saved chart gets "Open my chart" → straight to the dashboard.
  *
  * A first-time visitor also gets "Restore from a backup": someone moving to a
- * new phone restores their file here instead of creating a chart first.
+ * new phone restores their file here instead of creating a chart first. While
+ * the browser refuses storage a restore could not be saved, so it is not offered.
+ * Someone who saved a chart here before then reads why AlmaMesh can't open it.
  *
  * `children` stand right under the example chart.
  */
 export function Hero({ children }: { readonly children?: ReactNode }): ReactElement {
   const { t } = useTranslation('landing');
   const { to, labelKey, intentProps } = useChartCta();
+  const persistence = usePortablePersistence();
+  const canSave = persistence !== 'blocked' && persistence !== 'unavailable';
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -92,10 +97,15 @@ export function Hero({ children }: { readonly children?: ReactNode }): ReactElem
             {t(`hero.${labelKey}`)}
           </Link>
 
-          {labelKey === 'cta' && (
+          {labelKey === 'cta' && canSave && (
             <Suspense fallback={null}>
               <RestoreFromBackup />
             </Suspense>
+          )}
+          {persistence === 'blocked' && (
+            <p data-testid="hero-storage-blocked" className="max-w-md text-sm text-text-secondary">
+              {t('common:storage_blocked.saved_before')}
+            </p>
           )}
 
           {/* Goodwill signal: free, open source, no accounts — one click to the repo. */}

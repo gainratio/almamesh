@@ -28,11 +28,10 @@ signs) and **window / unknown-time** (rank the plausible rising signs).
 
 ## Context & trigger
 
-Two reports for the same birth (30 Mar 1973, recorded 05:45, Vadodara) diverged **only** on the Lagna,
-because the two times straddle the Aquarius/Pisces ascendant cusp (recorded 05:45 → Aquarius 28.82°,
-~4 min from the boundary; rectified ~06:00 → Pisces 3.8°). Whole-sign houses then rotate one sign,
+Two reports for the same birth differed **only** in the rising sign, because the two times lie on both
+sides of a sign boundary, about four minutes away. Whole-sign houses then rotate one sign,
 cascading the whole interpretation. The engine is byte-identical and correct — there is no bug. The
-external Bayesian "Pisces 57%" was a coin-flip with false precision. The product principle (owner's,
+external Bayesian "57%" was a coin-flip with false precision. The product principle (owner's,
 standing): recorded times are unreliable, **event-based rectification is the legitimate way to find the
 true ascendant, the rectified time is the working authority, both times are always shown, and
 confidence must be shown honestly** — a near-tie is a labeled hypothesis, never a verdict.
@@ -82,7 +81,7 @@ confidence must be shown honestly** — a near-tie is a labeled hypothesis, neve
 The discrimination physics (confirmed against the engine): dasha *timing* is Moon-driven and therefore
 ascendant-invariant, but **whether a dated period is "about" marriage / career / children depends on
 house lordships, which rotate when the ascendant flips a sign.** Transit-to-house at the event date
-rotates too. These are the signals that distinguish Aquarius-rising from Pisces-rising for the same day.
+rotates too. These are the signals that tell two neighbouring rising signs apart for the same day.
 
 Per candidate ascendant, reusing **one warm `SkyfieldAstronomy`** (not a DE421 reload per candidate):
 

@@ -6,7 +6,7 @@ import type { SiderealChart } from '@almamesh/browser/types';
 import { toTransitCtx, useChartLibraryStore } from '@almamesh/store';
 
 import { SKY_CHART } from '../../../../lib/__tests__/timingFixtures';
-import { FOUNDER_DASHAS } from '../../../../test/dashaFixtures';
+import { SAMPLE_DASHAS } from '../../../../test/dashaFixtures';
 import { useMomentSky } from '../../../../lib/momentSky';
 import { formatPinLabel } from '../../../../lib/timeTravelSheet';
 import { DashboardMoment, DashboardMomentCard } from '../DashboardMomentCard';
@@ -30,14 +30,14 @@ describe('DashboardMomentCard', () => {
   });
 
   it('shows the maha and antar at the moment, from the chart dasha list', () => {
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'dashas-only' }} onRetry={() => {}} language="en" />);
     expect(text('time-travel-moment-maha')).toContain('Saturn');
     expect(text('time-travel-moment-antar')).toContain('Venus');
   });
 
   it('a year that crosses an antar boundary shows both lords, in order', () => {
-    render(<DashboardMomentCard asOf={YEAR_2027} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={YEAR_2027} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'dashas-only' }} onRetry={() => {}} language="en" />);
     expect(text('time-travel-moment-maha')).toBe('Saturn');
     expect(text('time-travel-moment-antar')).toBe('Venus → Sun');
@@ -51,21 +51,21 @@ describe('DashboardMomentCard', () => {
   });
 
   it('on a weak device, says dashas only (no transits table)', () => {
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'dashas-only' }} onRetry={() => {}} language="en" />);
     expect(text('time-travel-moment-dashas-only')).toContain('dashas only');
     expect(screen.queryByTestId('time-travel-moment-transits')).toBeNull();
   });
 
   it('while working, names the period in the progress line', () => {
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'working' }} onRetry={() => {}} language="en" />);
     expect(text('time-travel-moment-working').replace(/\s+/g, ' ')).toContain('Working out the sky for March 2025');
   });
 
   it('a failed compute says so once, offers a Try again button, and the button retries', () => {
     const onRetry = vi.fn();
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'failed' }} onRetry={onRetry} language="en" />);
     const failed = screen.getByTestId('time-travel-moment-failed');
     expect(failed.getAttribute('role')).toBe('alert');
@@ -88,7 +88,7 @@ describe('DashboardMomentCard', () => {
   });
 
   it('reads as then, not now: the title is "At that moment"', () => {
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'dashas-only' }} onRetry={() => {}} language="en" />);
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('At that moment');
   });
@@ -105,7 +105,7 @@ describe('DashboardMomentCard', () => {
   it("the transits section carries no \"Current Sky\" heading of its own", () => {
     const transits = toTransitCtx(SKY_CHART.transit_context);
     if (!transits) throw new Error('fixture has no transits');
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'ready', transits }} onRetry={() => {}} language="en" />);
     const transitsText = text('time-travel-moment-transits');
     expect(transitsText).not.toContain('Current Sky');
@@ -117,7 +117,7 @@ describe('DashboardMomentCard', () => {
   it('one polite live region carries only the short status line, working to ready', () => {
     const transits = toTransitCtx(SKY_CHART.transit_context);
     if (!transits) throw new Error('fixture has no transits');
-    const props = { asOf: MARCH_2025, dashas: FOUNDER_DASHAS, birthYear: 1980, onRetry: () => {}, language: 'en' };
+    const props = { asOf: MARCH_2025, dashas: SAMPLE_DASHAS, birthYear: 1980, onRetry: () => {}, language: 'en' };
     const { rerender } = render(<DashboardMomentCard {...props} sky={{ kind: 'working' }} />);
     const region = screen.getByTestId('time-travel-moment-status');
     expect(region.getAttribute('aria-live')).toBe('polite');
@@ -131,7 +131,7 @@ describe('DashboardMomentCard', () => {
   });
 
   it('a failure is an alert outside the polite region', () => {
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'failed' }} onRetry={() => {}} language="en" />);
     const region = screen.getByTestId('time-travel-moment-status');
     expect(region.contains(screen.getByTestId('time-travel-moment-failed'))).toBe(false);
@@ -147,7 +147,7 @@ describe('DashboardMomentCard', () => {
 
   it('the progress line is the chat\'s own "working" string (one copy, es)', async () => {
     await i18n.changeLanguage('es');
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'working' }} onRetry={() => {}} language="es" />);
     const expected = i18n.t('chat:time_travel.status_working', { period: formatPinLabel(MARCH_2025, 'es') });
     expect(text('time-travel-moment-working').replace(/\s+/g, ' ')).toBe(expected.replace(/\s+/g, ' '));
@@ -158,7 +158,7 @@ describe('DashboardMomentCard', () => {
   it('when the sky is ready, shows the transits table and no progress line', () => {
     const transits = toTransitCtx(SKY_CHART.transit_context);
     if (!transits) throw new Error('fixture has no transits');
-    render(<DashboardMomentCard asOf={MARCH_2025} dashas={FOUNDER_DASHAS} birthYear={1980}
+    render(<DashboardMomentCard asOf={MARCH_2025} dashas={SAMPLE_DASHAS} birthYear={1980}
       sky={{ kind: 'ready', transits }} onRetry={() => {}} language="en" />);
     expect(text('time-travel-moment-transits')).toContain('Planets in the sky then');
     expect(screen.queryByTestId('time-travel-moment-working')).toBeNull();
@@ -191,7 +191,7 @@ describe('DashboardMoment (the card wired to the period sky)', () => {
   });
 
   it('reads the dashas from the chart it is given', () => {
-    const chart = { dashas: FOUNDER_DASHAS } as unknown as SiderealChart;
+    const chart = { dashas: SAMPLE_DASHAS } as unknown as SiderealChart;
     render(<DashboardMoment asOf={MARCH_2025} chart={chart} chartId={null} engine={null} birthYear={1980} language="en" />);
     expect(text('time-travel-moment-maha')).toContain('Saturn');
   });

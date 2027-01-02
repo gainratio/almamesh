@@ -1,7 +1,9 @@
-import { Suspense, useEffect, type ReactElement, type ReactNode } from 'react'
-import { Route, Routes, Navigate } from 'react-router-dom'
+import { Suspense, useEffect, useState, type ReactElement, type ReactNode } from 'react'
+import { Route, Routes, Navigate, useSearchParams } from 'react-router-dom'
+import { useChartLibraryStore } from '@almamesh/store'
 import { lazyWithRetry } from './lib/lazyWithRetry'
-import { useTranslation } from 'react-i18next'
+import { onboardingPerson } from './lib/onboardingPerson'
+import { selectPrimaryStoredChart } from './lib/predictive'
 import { SetAsideNotice } from './components/SetAsideNotice'
 import { InMemoryStorageNotice } from './components/InMemoryStorageNotice'
 import { UpdateBanner } from './components/UpdateBanner'
@@ -10,36 +12,24 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { AnimatedRoutes } from './components/AnimatedRoutes'
 import { AnimatedPage } from './components/AnimatedPage'
 import { AppLayout } from './components/features/layout/AppLayout'
+import { PageLoadingFallback } from './components/PageLoadingFallback'
 import { StorageGate } from './components/StorageGate'
-import { Spinner } from './components/ui'
 import { useOnboardingStatus } from './hooks/useOnboardingStatus'
 import { useChatScopeSync } from './hooks/useChatScopeSync'
 import { useLanguageSync } from './hooks/useLanguageSync'
 import { useRegenerationSubscription } from './hooks/useRegenerationSubscription'
 import { useChartReanchor } from './hooks/useChartReanchor'
 import OAuthCallbackPage from './pages/OAuthCallback'
-
-/** Wrap a page element in the animated-page transition wrapper. */
-function page(element: ReactNode): ReactNode {
-  return <AnimatedPage>{element}</AnimatedPage>
-}
+import { HomeLandingPage, LEGAL_ROUTES, MARKETING_ROUTES } from './publicRoutes'
 
 /** A page that reads or writes on-device state: explain, don't hang, when storage is blocked. */
 function storagePage(element: ReactNode): ReactNode {
-  return page(<StorageGate>{element}</StorageGate>)
+  return <AnimatedPage><StorageGate>{element}</StorageGate></AnimatedPage>
 }
 
 // Lazy-loaded page components for code splitting. `lazyWithRetry` makes a failed
 // chunk import (a stale/poisoned SW cache after a deploy) self-recover — retry
 // once, then a single guarded reload — instead of white-screening the route.
-const HomeLandingPage = lazyWithRetry(async () => {
-  const { default: Landing } = await import('./pages/Landing')
-  return { default: () => <Landing variant="home" /> }
-}, 'Landing')
-const WelcomeLandingPage = lazyWithRetry(async () => {
-  const { default: Landing } = await import('./pages/Landing')
-  return { default: () => <Landing variant="welcome" /> }
-}, 'Landing')
 const OnboardingPage = lazyWithRetry(() => import('./pages/Onboarding'), 'Onboarding')
 const DashboardPage = lazyWithRetry(() => import('./pages/Dashboard'), 'Dashboard')
 const PredictivePage = lazyWithRetry(() => import('./pages/Predictive'), 'Predictive')
@@ -49,37 +39,12 @@ const MeshEdgePage = lazyWithRetry(() => import('./pages/MeshEdge'), 'MeshEdge')
 const RectifyPage = lazyWithRetry(() => import('./pages/Rectify'), 'Rectify')
 const OnboardingAiPage = lazyWithRetry(() => import('./pages/OnboardingAi'), 'OnboardingAi')
 const ReportViewPage = lazyWithRetry(() => import('./pages/ReportView'), 'ReportView')
-const PrivacyPolicy = lazyWithRetry(() => import('./pages/legal/PrivacyPolicy'), 'PrivacyPolicy')
-const TermsOfService = lazyWithRetry(() => import('./pages/legal/TermsOfService'), 'TermsOfService')
-const DataDeletion = lazyWithRetry(() => import('./pages/legal/DataDeletion'), 'DataDeletion')
-const HowWeTest = lazyWithRetry(() => import('./pages/legal/HowWeTest'), 'HowWeTest')
-const FreeKundliPage = lazyWithRetry(() => import('./pages/FreeKundli'), 'FreeKundli')
-const BirthChartPage = lazyWithRetry(() => import('./pages/BirthChart'), 'BirthChart')
-const NakshatraPage = lazyWithRetry(() => import('./pages/Nakshatra'), 'Nakshatra')
-const DashaPage = lazyWithRetry(() => import('./pages/Dasha'), 'Dasha')
-const KundliMatchingPage = lazyWithRetry(() => import('./pages/KundliMatching'), 'KundliMatching')
-const MuhurtaPage = lazyWithRetry(() => import('./pages/Muhurta'), 'Muhurta')
 const SettingsLayout = lazyWithRetry(() => import('./pages/settings/SettingsLayout'), 'SettingsLayout')
 const ProfileSettings = lazyWithRetry(() => import('./pages/settings/ProfileSettings'), 'ProfileSettings')
 const PeopleSettings = lazyWithRetry(() => import('./pages/settings/PeopleSettings'), 'PeopleSettings')
 const PreferencesSettings = lazyWithRetry(() => import('./pages/settings/PreferencesSettings'), 'PreferencesSettings')
 const AiSettings = lazyWithRetry(() => import('./pages/settings/AiSettings'), 'AiSettings')
 const DataSettings = lazyWithRetry(() => import('./pages/settings/DataSettings'), 'DataSettings')
-
-/**
- * Loading fallback component for Suspense boundaries
- */
-function PageLoadingFallback() {
-  const { t } = useTranslation()
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-background-primary">
-      <div className="text-center">
-        <Spinner size="lg" className="mx-auto mb-4" />
-        <p className="text-text-secondary text-sm">{t('loading')}</p>
-      </div>
-    </div>
-  )
-}
 
 /**
  * Root path (`/`) routing (single local user, no auth):
@@ -106,14 +71,18 @@ function RootRoute() {
 }
 
 /**
- * Stable, shareable splash at `/welcome`. Unlike `/`, this ALWAYS renders the
- * marketing splash regardless of whether a chart is saved locally — so a
- * returning visitor (and anyone with the link) can revisit or share the splash
- * without being bounced to `/dashboard`. Rendered OUTSIDE `AppLayout`, exactly
- * like the landing at `/`, and equally engine-free.
+ * The setup form makes a person's first chart. For someone who has one it would
+ * put a new chart in its place without asking, so they go to theirs instead.
+ * Decided once, on the way in: the form saves a chart too, then moves on itself.
  */
-function WelcomeRoute() {
-  return <WelcomeLandingPage />
+function OnboardingRoute(): ReactElement {
+  const [link] = useSearchParams()
+  const [hasChart] = useState(() => {
+    const { charts } = useChartLibraryStore.getState()
+    return selectPrimaryStoredChart(charts, onboardingPerson(link)?.id) !== undefined
+  })
+
+  return hasChart ? <Navigate to="/dashboard" replace /> : <OnboardingPage />
 }
 
 function NotFoundPage(): ReactElement {
@@ -152,7 +121,7 @@ function AppRoutes() {
   return (
     <AppLayout>
       <AnimatedRoutes>
-        <Route path="/onboarding" element={storagePage(<OnboardingPage />)} />
+        <Route path="/onboarding" element={storagePage(<OnboardingRoute />)} />
         <Route path="/onboarding/ai" element={storagePage(<OnboardingAiPage />)} />
         <Route path="/dashboard" element={storagePage(<DashboardPage />)} />
         <Route path="/predictive" element={storagePage(<PredictivePage />)} />
@@ -174,11 +143,7 @@ function AppRoutes() {
           <Route path="data" element={<DataSettings />} />
         </Route>
 
-        {/* Legal pages - publicly accessible */}
-        <Route path="/privacy" element={page(<PrivacyPolicy />)} />
-        <Route path="/terms" element={page(<TermsOfService />)} />
-        <Route path="/data-deletion" element={page(<DataDeletion />)} />
-        <Route path="/how-we-test" element={page(<HowWeTest />)} />
+        {LEGAL_ROUTES}
 
         <Route path="*" element={<NotFoundPage />} />
       </AnimatedRoutes>
@@ -209,17 +174,7 @@ function App() {
             splash renders full-bleed, outside the app shell. */}
         <Routes>
           <Route path="/" element={<RootRoute />} />
-          {/* Stable, shareable splash — always renders the landing, outside the
-              app shell, even for a returning visitor with a saved chart. */}
-          <Route path="/welcome" element={<WelcomeRoute />} />
-          {/* SEO calculator landing pages — own their own LandingNav, <main>, and
-              LandingFooter chrome outside AppLayout, and stay engine-free on arrival. */}
-          <Route path="/free-kundli" element={<FreeKundliPage />} />
-          <Route path="/birth-chart" element={<BirthChartPage />} />
-          <Route path="/nakshatra" element={<NakshatraPage />} />
-          <Route path="/dasha" element={<DashaPage />} />
-          <Route path="/kundli-matching" element={<KundliMatchingPage />} />
-          <Route path="/muhurta" element={<MuhurtaPage />} />
+          {MARKETING_ROUTES}
           <Route path="/oauth/callback" element={<StorageGate><OAuthCallbackPage /></StorageGate>} />
           <Route path="*" element={<AppRoutes />} />
         </Routes>

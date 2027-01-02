@@ -25,6 +25,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import { chromium, firefox, webkit } from '@playwright/test'
+import { fillBirthDate } from './birthDateFields.mjs'
 
 const BASE_URL = process.argv.find((argument) => /^https?:\/\//.test(argument)) ?? 'http://127.0.0.1:4199'
 const BROWSER_NAME = process.argv.find((argument) => argument.startsWith('--browser='))
@@ -45,7 +46,7 @@ async function typeSections(page, testId, digits, trailing) {
 async function onboard(page) {
   await page.getByTestId('name-input').fill('Reference Native')
   await page.getByTestId('next-button').click()
-  await typeSections(page, 'birth-date-input', '08081988')
+  await fillBirthDate(page, '1988-08-08')
   await page.getByTestId('next-button').click()
   await page.getByTestId('location-search-input').fill('Bengaluru')
   await page.locator('[role="option"]').first().click()

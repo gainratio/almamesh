@@ -45,6 +45,19 @@ export const useChartReanchorStatus = create<ChartReanchorStatusState>((set) => 
     set((s) => ({ pendingAttempts: withoutAttempt(s.pendingAttempts, chartId, attempt) })),
 }));
 
+/** Resolves when no attempt to re-anchor this chart to today is in flight any more: at once if none is. */
+export async function chartReanchorSettled(chartId: string): Promise<void> {
+  const isPending = (): boolean => useChartReanchorStatus.getState().pendingAttempts.has(chartId);
+  if (!isPending()) return;
+  await new Promise<void>((resolve) => {
+    const unsubscribe = useChartReanchorStatus.subscribe(() => {
+      if (isPending()) return;
+      unsubscribe();
+      resolve();
+    });
+  });
+}
+
 /** True while any attempt to re-anchor this chart to today is in flight. */
 export function useChartReanchorPending(chartId: string | null): boolean {
   return useChartReanchorStatus((s) => chartId !== null && s.pendingAttempts.has(chartId));

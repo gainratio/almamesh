@@ -27,9 +27,8 @@ To run your own copy, install [uv](https://docs.astral.sh/uv/) and [Bun](https:/
 git clone https://github.com/gainratio/almamesh.git && cd almamesh && make demo
 ```
 
-The first run takes a few minutes. Then your browser opens the same home page at
-http://localhost:4173. The [quickstart](docs/QUICKSTART.md) also shows how to print a chart in the
-terminal.
+The first run takes a few minutes. Then your browser opens http://localhost:4173. The
+[quickstart](docs/QUICKSTART.md) has more.
 
 ## What you can do with it
 
@@ -38,8 +37,8 @@ terminal.
   today.
 - Compare two charts for marriage (guna milan).
 - Narrow down a birth time you are not sure of, using dates you remember.
-- Save your chart as a PDF.
-- Turn on an AI, if you want one, to explain your chart and answer questions about it.
+- Save your chart as a PDF. A second one is made for ChatGPT, Claude and other AI assistants to read.
+- If you want, turn on an AI that explains your chart and answers your questions.
 
 It works in English, Hindi, Spanish and Portuguese. Here is [everything it
 does](docs/README.md#what-almamesh-can-do).
@@ -54,6 +53,7 @@ things do go over the internet:
 - **If you turn on the AI**, the AI service you choose gets your chart, what you write to it, and the
   city you live in or ask about. AlmaMesh leaves out your name and birth date, but the planet
   positions can still give away your birth date and rough birth time.
+- **If you upload your PDF to an AI assistant**, the company behind it sees everything in the file.
 - **If you send feedback**, we get your message, your thumbs up or down, and the page you were on.
 
 One table lists [every request the app makes](docs/ARCHITECTURE.md#what-goes-over-the-internet).
@@ -83,6 +83,6 @@ software such as Jagannatha Hora.
   calculations](docs/ARCHITECTURE.md#how-we-check-the-calculations)
 - [All the docs](docs/README.md)
 - [Change the code](docs/GETTING_STARTED.md)
-- [Security](SECURITY.md): what is protected, what is not, and how to report a problem privately
+- [Security](SECURITY.md), and how to report a problem privately
 - [Ask a question or report a bug](https://github.com/gainratio/almamesh/issues)
 - [MIT license](LICENSE)

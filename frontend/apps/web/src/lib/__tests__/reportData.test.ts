@@ -87,14 +87,14 @@ describe('formatBirthDateTime', () => {
   it('formats the stored birth-local wall clock in the birth timezone (no UTC roll)', () => {
     const out = formatBirthDateTime(birth());
     // Reuses lib/dates helpers — birth-local 1988-08-08 06:44 stays as written.
-    expect(out.date).toBe('08/08/1988');
+    expect(out.date).toBe('August 8, 1988');
     expect(out.time).toBe('6:44 AM');
     expect(out.tzLabel).toBe('Asia/Kolkata');
   });
 
   it('never silently rolls the calendar date back a day west of GMT', () => {
     const out = formatBirthDateTime(birth());
-    expect(out.date).not.toBe('08/07/1988');
+    expect(out.date).not.toContain('7');
   });
 });
 

@@ -6,6 +6,7 @@ import { EngineOperationError } from '@almamesh/browser';
 import '../../i18n/config';
 import { ErrorBoundary } from '../ErrorBoundary';
 import { recordEngineBootFailure } from '../../lib/engineLifecycle';
+import { refusedStorage } from '../../test/refusedStorage';
 
 // Keep the reset hermetic: no real sync Worker in jsdom.
 const clearAlmaBundleCache = vi.fn().mockResolvedValue(undefined);
@@ -117,6 +118,23 @@ describe('ErrorBoundary', () => {
     expect(screen.getByText('Updating to the latest version')).toBeTruthy();
     await new Promise((r) => setTimeout(r, 10));
     expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('does NOT auto-reload when the browser refuses storage: nothing would remember the first reload', async () => {
+    const { reload } = stubBrowserForReload();
+    vi.stubGlobal('sessionStorage', refusedStorage);
+
+    render(
+      <ErrorBoundary>
+        <ChunkBoom />
+      </ErrorBoundary>,
+    );
+
+    expect(screen.getByText('Updating to the latest version')).toBeTruthy();
+    await new Promise((r) => setTimeout(r, 10));
+    expect(reload).not.toHaveBeenCalled();
+    // So the card must not say that the page is reloading.
+    expect(document.body.textContent).toContain("If this page doesn't reload by itself, press Reload now.");
   });
 
   it('does NOT auto-reload for a chunk the visitor\'s own navigation cancelled', async () => {

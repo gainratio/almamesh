@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -25,6 +26,7 @@ const boot = vi.hoisted(() => ({
   app: vi.fn(),
   migrate: vi.fn(),
   checkAgain: vi.fn(),
+  keepPlace: vi.fn(),
 }));
 
 function publishPersistence(next: typeof boot.persistence): void {
@@ -44,7 +46,10 @@ vi.mock('react-dom/client', async (importOriginal) => {
 
 vi.mock('@almamesh/store', () => ({
   getInitialLanguage: () => 'en',
-  useLanguageStore: { getState: () => ({ language: 'en' }) },
+  useLanguageStore: Object.assign(
+    (select: (state: { language: string }) => unknown) => select({ language: 'en' }),
+    { getState: () => ({ language: 'en' }) },
+  ),
   portableStatePersistence: () => boot.persistence,
   subscribePortableStatePersistence: (listener: () => void) => {
     boot.listeners.add(listener);
@@ -76,6 +81,9 @@ vi.mock('./lib/portablePreferences', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./lib/portablePreferences')>()),
   initializePortableState: () => boot.hydration!.promise,
 }));
+vi.mock('./lib/keepReadersPlace', () => ({
+  keepReadersPlace: (page: Element) => { boot.keepPlace(page.textContent); },
+}));
 vi.mock('./lib/swSelfHeal', () => ({ installChunkErrorRecovery: vi.fn() }));
 vi.mock('./components/ErrorBoundary', () => ({
   ErrorBoundary: ({ children }: { children: ReactNode }) => <div data-testid="error-boundary-shell">{children}</div>,
@@ -89,6 +97,7 @@ vi.mock('./providers/AlmaMeshRuntimeProvider', () => ({
     return <div data-testid="runtime-provider-mounted">{children}</div>;
   },
 }));
+vi.mock('./pages/Landing', () => ({ default: () => <Link to="/onboarding" data-testid="landing-mounted" /> }));
 vi.mock('./App', () => ({
   default: () => {
     boot.app();
@@ -169,6 +178,28 @@ describe('main bootstrap storage/engine ownership', () => {
     expect(window.location.pathname).toBe('/dashboard');
   });
 
+  // Nothing on the home page can open storage, so the app always opens further
+  // on, where the visitor met the storage screen.
+  it('leads from the home page to the storage screen, then opens the app at that address', async () => {
+    window.history.replaceState({}, '', '/');
+    await start();
+    const landing = await screen.findByTestId('landing-mounted');
+    expect(screen.queryByTestId('storage-blocked-notice')).toBeNull();
+
+    await act(async () => { fireEvent.click(landing); });
+    await act(async () => { fireEvent.click(screen.getByTestId('storage-check-again-button')); });
+    expect(boot.provider).not.toHaveBeenCalled();
+    expect(boot.app).not.toHaveBeenCalled();
+
+    await act(async () => {
+      boot.hydration!.resolve();
+      boot.ownership!.resolve();
+    });
+    expect(screen.getByTestId('app-mounted')).toBeTruthy();
+    expect(screen.queryByTestId('landing-mounted')).toBeNull();
+    expect(window.location.pathname).toBe('/onboarding');
+  });
+
   it('never mounts the engine or App when an initially open database fails hydration', async () => {
     boot.persistence = 'opfs';
     await start();
@@ -190,5 +221,49 @@ describe('main bootstrap storage/engine ownership', () => {
     expect(screen.getByTestId('storage-blocked-notice').getAttribute('data-reason')).toBe('database-unavailable');
     expect(boot.provider).not.toHaveBeenCalled();
     expect(boot.app).not.toHaveBeenCalled();
+  });
+});
+
+describe('somebody already reading the finished page when the app starts', () => {
+  const FINISHED_PAGE = 'What you get';
+
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/');
+    document.getElementById('root')!.innerHTML = `<h2>${FINISHED_PAGE}</h2>`;
+  });
+
+  /** The reader's place is read while the finished page is still there, and once for each view drawn over it. */
+  const placeWasKept = (views: number): void => {
+    expect(boot.keepPlace).toHaveBeenCalledTimes(views);
+    expect(boot.keepPlace.mock.calls[0]).toEqual([FINISHED_PAGE]);
+  };
+
+  it('keeps their place when the app opens', async () => {
+    boot.persistence = 'opfs';
+    await start();
+    await act(async () => { boot.hydration!.resolve(); boot.ownership!.resolve(); });
+    expect(screen.getByTestId('app-mounted')).toBeTruthy();
+    placeWasKept(1);
+  });
+
+  it('keeps their place when the browser blocks storage', async () => {
+    await start();
+    expect(await screen.findByTestId('landing-mounted')).toBeTruthy();
+    placeWasKept(1);
+  });
+
+  it('keeps their place when the saved data cannot be opened', async () => {
+    boot.persistence = 'opfs';
+    await start();
+    await act(async () => { boot.hydration!.reject(new Error('read failed')); });
+    expect(await screen.findByTestId('landing-mounted')).toBeTruthy();
+    placeWasKept(1);
+  });
+
+  it('does not take them back to an old place when storage stays shut after the first view', async () => {
+    await start();
+    await screen.findByTestId('landing-mounted');
+    await act(async () => { boot.hydration!.reject(new Error('read failed')); });
+    placeWasKept(1);
   });
 });

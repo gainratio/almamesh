@@ -37,8 +37,21 @@ All notable changes to AlmaMesh are documented here. Format follows
   that refuses tools altogether gets the plain-prose answer.
 - Each tool row under a chat answer says when, then where, and fits a phone
   screen. The chat code loads only when you first send a message.
+- **The report page's buttons line up**, on phones too. The bar now scrolls away
+  with the page. Before, it slid under the header, where you could not press it.
+- **The facts the app's own AI reads are shorter and plainer.** Figures have two
+  decimals at most, sky events are in words, and each change is told once. A
+  change of period is called one, and months follow the calendar on your screen.
 
 ### Added
+- **Download your chart for an AI assistant.** A second button next to the PDF
+  export, on the dashboard and the report page, saves your chart as a PDF that
+  you can upload to ChatGPT, Claude or another assistant and ask about. It works
+  offline and with no AI set up, and AlmaMesh does not send the file anywhere.
+  Your name, birth date, time and place are left out unless you tick a box. Even
+  then, anyone who knows astrology can work out when and where you were born from
+  the planets' positions, and the assistant's company sees everything in the
+  file. The app says so before you download.
 - **Day and place time travel on every device tier.** Phones can compute the
   selected day's dashas and transits without AI. Offline city searches and
   reusable period skies use derived SQLite; one computed period stays in the
@@ -75,6 +88,33 @@ All notable changes to AlmaMesh are documented here. Format follows
 - **The security page says which files are signed**: the chart program, its table
   of planet positions and its astronomy packages. The app itself and the Python
   that runs the chart program are not. The docs said that every file is checked.
+- **The birth date is asked as day, month and year, and the month is a word.** The old
+  box put the month first in every language. Someone in India, Spain or Brazil who
+  typed 10/03/1972 for 10 March got a chart for 3 October, and nothing on the page
+  said so. If you cleared the date or typed half of it, the last one stayed in use.
+  Now there are three plain fields, you pick the month by name, and only a whole,
+  real date counts. The birth-time step shows the date in words before the chart is
+  made, and the report says it the same way. Settings has the same fields. It saves
+  nothing while the date is not right, and says in one sentence what is missing. What
+  you typed for one person is no longer in the form of the next one, in Settings or in
+  setup.
+- **Spanish and Portuguese words print correctly in PDFs.** "año" came out as
+  "ano", and "à" as "a".
+- **Fewer Hindi lines in PDFs lose their last letter.** Words such as "महीनों" and
+  "कई" no longer cause it. A few others still do.
+- **The report PDF is named by your own day.** On an evening in America the file
+  name already had tomorrow's date.
+- The footer text in PDFs no longer touches the line above it.
+- **Old city names find the right city.** "Bombay", "Madras" and "Calcutta" used
+  to list only places abroad as the birthplace. Now the Indian city comes first,
+  under both names: "Mumbai (Bombay), Maharashtra, India". Names in Hindi (मुंबई),
+  Spanish (Nueva York) and Portuguese (Nova York) work too, also without a network.
+  When two cities share a name, both are listed with their region and country, so
+  that you can choose, and a phone no longer cuts those off. This adds 86 KB to
+  the download.
+- **Cities in the offline list have today's names and states**, for example Mysuru,
+  Kochi and Prayagraj. The former names still find them. 237 cities had an outdated
+  state or province, or none: Hanoi was listed under Quang Tri.
 - **Pages about privacy match what the app does.** The privacy page no longer
   describes a Google Drive backup that almamesh.com does not offer, and it lists
   everything AI chat sends. The calculator pages no longer say that nothing is
@@ -125,6 +165,18 @@ All notable changes to AlmaMesh are documented here. Format follows
   Pyodide failed to load is now a typed `PyodidePackageLoadError` naming it,
   not a later `No module named 'micropip'`. The exit gate now holds the service
   worker until the engine is ready, so every run tests this worst case.
+- **The public pages open even when your browser blocks storage.** A visitor who
+  blocks cookies used to get only a screen about browser settings, or a blank page
+  in Firefox, and never saw what AlmaMesh is. The landing page, the calculator
+  pages and the legal pages now open as usual. That screen appears when the visitor
+  starts a chart. If you saved a chart here before, the home page and that screen say
+  why AlmaMesh can't open it. The steps for Safari now name the right place, the
+  Advanced settings. After you allow storage, one press of "Check again" is enough:
+  it loads the page again when the browser needs that, in the language you chose.
+- **The setup form never takes the place of a saved chart.** Someone who already had
+  a chart could still open the form, for example from a calculator page. Finishing
+  it put a new chart in the place of theirs without asking. They now get their own
+  chart instead.
 
 ### Changed
 - **Deploys wait on the lanes that represent real users.** almamesh.com now

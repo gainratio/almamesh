@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 
+import { refusedStorage } from '../../test/refusedStorage';
 import { LEAVING_WINDOW_MS } from '../documentLeaving';
 import { loadWithRetry } from '../lazyWithRetry';
 
@@ -66,6 +67,18 @@ describe('loadWithRetry', () => {
     const factory = vi.fn().mockRejectedValue(err);
     await expect(loadWithRetry(factory, 'Dashboard')).rejects.toBe(err);
     expect(reload).not.toHaveBeenCalled();
+  });
+
+  // More than 50 page loads in 20 s (2027-01-01): storage blocked, one chunk missing.
+  it('does not reload when the browser refuses storage, where the first reload would be forgotten', async () => {
+    const { reload } = stubBrowser();
+    vi.stubGlobal('sessionStorage', refusedStorage);
+    const err = chunkError();
+    let outcome: unknown = 'pending';
+    void loadWithRetry(vi.fn().mockRejectedValue(err), 'Dashboard').catch((error: unknown) => { outcome = error; });
+    await flush();
+    expect(reload).not.toHaveBeenCalled();
+    expect(outcome).toBe(err);
   });
 
   it('rethrows a non-chunk error without reloading', async () => {

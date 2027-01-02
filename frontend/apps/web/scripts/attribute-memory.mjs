@@ -28,6 +28,7 @@ import { clearInterval, setInterval } from 'node:timers'
 import { chromium, devices, webkit } from '@playwright/test'
 
 import { readProcessTree } from './processMemory.mjs'
+import { fillBirthDate } from './birthDateFields.mjs'
 import { passOnboardingAiStep } from './onboardingAiStep.mjs'
 
 const BASE_URL = process.argv.find((argument) => /^https?:\/\//.test(argument)) ?? 'http://127.0.0.1:4199'
@@ -201,7 +202,7 @@ try {
   await stage(page, 'onboarding-ready')
   await page.getByTestId('name-input').fill('Memory Attribution')
   await page.getByTestId('next-button').click()
-  await typeSections(page, 'birth-date-input', '08081988')
+  await fillBirthDate(page, '1988-08-08')
   await page.getByTestId('next-button').click()
   await page.getByTestId('location-search-input').fill('Bengaluru')
   await page.locator('[role="option"]').first().click({ timeout: 120_000 })

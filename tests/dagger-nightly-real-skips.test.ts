@@ -8,13 +8,13 @@ import {
   NIGHTLY_REAL_SECRET,
   nightlyRealSkipCheckScript,
 } from "../dagger/src/nightlyRealSkips.ts"
+import { PAID_AI_SKIP_REASON, paidAiKey } from "../frontend/apps/web/e2e/paidAi.ts"
 
 // Fixtures mirror the exact shape Playwright 1.63's JSON reporter writes for an
 // in-body `test.skip(!KEY, reason)` (captured from a real run): the skip shows
 // up as test.status "skipped" plus a { type: "skip", description } annotation.
 type Spec = { title: string; status: "expected" | "skipped" | "unexpected"; reason?: string }
 
-const KEY_REASON = "OPENROUTER_API_KEY not set"
 const OLLAMA_TITLE = "[real] interpretation renders against a live local Ollama model"
 
 function report(specs: Spec[]): object {
@@ -62,7 +62,7 @@ describe("nightly fails when a [real] spec skips itself", () => {
   test("a [real] spec skipped for a missing key exits 1 and names the secret", () => {
     const dir = reportsDir({
       "chat-rag-real.json": report([
-        { title: "[real] chat: single-pass streaming", status: "skipped", reason: KEY_REASON },
+        { title: "[real] chat: single-pass streaming", status: "skipped", reason: PAID_AI_SKIP_REASON },
       ]),
     })
     const run = runCheck(dir)
@@ -75,10 +75,12 @@ describe("nightly fails when a [real] spec skips itself", () => {
   test("an untitled spec that skips on the missing key also fails", () => {
     const dir = reportsDir({
       "dual-voice.json": report([
-        { title: "B+C: dual-voice summary toggle", status: "skipped", reason: KEY_REASON },
+        { title: "B+C: dual-voice summary toggle", status: "skipped", reason: PAID_AI_SKIP_REASON },
       ]),
     })
-    expect(runCheck(dir).status).toBe(1)
+    const run = runCheck(dir)
+    expect(run.status).toBe(1)
+    expect(run.err).toContain("B+C: dual-voice summary toggle")
   })
 
   test("all passed exits 0 and reports the count", () => {
@@ -146,6 +148,13 @@ describe("nightly fails when a [real] spec skips itself", () => {
     expect(source.split("nightlyRealSkipCheckScript(").length - 1).toBe(1)
     const prWorkflow = readFileSync(resolve(import.meta.dir, "../.github/workflows/dagger.yml"), "utf8")
     expect(prWorkflow).not.toContain("nightly")
+  })
+
+  test("the nightly asks for the paid tests, and does so only when it has the key", () => {
+    const source = readFileSync(resolve(import.meta.dir, "../dagger/src/index.ts"), "utf8")
+    const withKey = /openrouterApiKey\s*\?([^:]+):/.exec(source)?.[1] ?? ""
+    const settings = [...withKey.matchAll(/\.withEnvVariable\("(\w+)", "(\w+)"\)/g)].map(([, name, value]) => [name, value])
+    expect(paidAiKey({ ...Object.fromEntries(settings), [NIGHTLY_REAL_SECRET]: "made-up-key" })).toBe("made-up-key")
   })
 
   test("non-json files in the directory are ignored", () => {

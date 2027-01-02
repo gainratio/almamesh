@@ -1,5 +1,7 @@
 /** Browser-only file I/O for portable AlmaMesh backups. */
 
+import { saveBlob } from './saveBlob';
+
 export type BackupFileContent = string | Uint8Array;
 export const MAX_BACKUP_FILE_BYTES = 128 * 1024 * 1024;
 
@@ -61,8 +63,6 @@ const ALL_BACKUP_PICKER_TYPES = [
   JSON_PICKER_TYPE,
   BINARY_BACKUP_PICKER_TYPE,
 ];
-/** FileSaver.js's figure: WebKit can read a download's Blob URL long after the click. */
-const DOWNLOAD_BLOB_URL_LIFETIME_MS = 40_000;
 /**
  * When iOS Safari populates `input.files[0]` before refocus and drops `change`
  * on a detached input, read it promptly (300 ms) rather than making the user wait.
@@ -281,17 +281,7 @@ function downloadFile(suggestedName: string, content: BackupFileContent): void {
     typeof content === 'string'
       ? content
       : Uint8Array.from(content).buffer;
-  const blob = new Blob([part], { type: mimeTypeFor(suggestedName, content) });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = suggestedName;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  // WebKit may read the Blob URL well after the click task; revoking it early
-  // silently empties the download.
-  globalThis.setTimeout(() => URL.revokeObjectURL(url), DOWNLOAD_BLOB_URL_LIFETIME_MS);
+  saveBlob(new Blob([part], { type: mimeTypeFor(suggestedName, content) }), suggestedName);
 }
 
 export async function pickBackupFile(): Promise<BackupFileContent | null> {

@@ -6,6 +6,7 @@
 
 import type { BuildMatchPdfInput } from '../components/report-pdf/buildMatchPdfData';
 import { canonicalizeFontSubsetTags } from './reportPdfDeterminism';
+import { saveBlob } from './saveBlob';
 
 export interface DownloadMatchPdfInput extends BuildMatchPdfInput {
   readonly fileBaseName: string;
@@ -24,13 +25,5 @@ export async function downloadMatchPdf(input: DownloadMatchPdfInput): Promise<vo
   const rawBytes = new Uint8Array(await rawBlob.arrayBuffer());
   const canonical = canonicalizeFontSubsetTags(rawBytes);
   const blob = new Blob([canonical as Uint8Array<ArrayBuffer>], { type: 'application/pdf' });
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `${input.fileBaseName}.pdf`;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  saveBlob(blob, `${input.fileBaseName}.pdf`);
 }

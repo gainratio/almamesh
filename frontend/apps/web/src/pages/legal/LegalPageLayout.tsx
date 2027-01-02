@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useInAppShell } from '../../components/features/layout/appShellContext';
 import { Logo } from '../../components/ui/Logo';
+import { useStartWhereLinkPoints } from '../../hooks/useStartWhereLinkPoints';
 
 interface LegalPageLayoutProps {
   title: string;
@@ -31,22 +32,27 @@ function WayBack() {
   );
 }
 
+/** The app shell has a header of its own, and its routes open each page at the top. Without it, both are here. */
+function OwnHeader() {
+  useStartWhereLinkPoints();
+  return (
+    <header className="bg-background-secondary border-b border-ui-border py-4 px-6">
+      <div className="max-w-3xl mx-auto flex items-center justify-between">
+        <Logo size="md" linkToHome />
+        <WayBack />
+      </div>
+    </header>
+  );
+}
+
 export function LegalPageLayout({ title, lastUpdated, children, lead, translationNote = true }: LegalPageLayoutProps) {
   const { t, i18n } = useTranslation('legal');
   const isTranslated = translationNote && i18n.language !== 'en';
-  // The app shell already has the one header; a prerendered page has none, so it draws its own.
   const inShell = useInAppShell();
 
   return (
     <div className="min-h-screen bg-background-primary flex flex-col">
-      {!inShell && (
-        <header className="bg-background-secondary border-b border-ui-border py-4 px-6">
-          <div className="max-w-3xl mx-auto flex items-center justify-between">
-            <Logo size="md" linkToHome />
-            <WayBack />
-          </div>
-        </header>
-      )}
+      {!inShell && <OwnHeader />}
 
       {/* Content */}
       <main className="flex-1 max-w-3xl mx-auto px-6 py-12 w-full">

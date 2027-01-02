@@ -367,6 +367,19 @@ const LAYOUT_WIDTHS = [
   { width: 1512, height: 982 },
 ] as const;
 
+/**
+ * Resize, then wait until nothing slides any more. From a phone to a laptop width the open chat grows from
+ * 390 to 440 px in about 30 ms, and the trip row gets shorter on the way, because its links move up beside
+ * the title: a box measured before that is out of date a moment later.
+ */
+async function resizeSettled(page: Page, size: { width: number; height: number }): Promise<void> {
+  await page.setViewportSize(size);
+  await page.evaluate(async () => {
+    const slides = document.getAnimations().filter((animation) => animation instanceof CSSTransition);
+    await Promise.allSettled(slides.map((slide) => slide.finished));
+  });
+}
+
 async function expectCleanLayoutAtWidths(page: Page, testInfo: TestInfo, state: 'trip-empty' | 'trip-answered', period: string): Promise<void> {
   const project = testInfo.project.name;
   const answered = state === 'trip-answered';
@@ -376,7 +389,7 @@ async function expectCleanLayoutAtWidths(page: Page, testInfo: TestInfo, state: 
   }
   const original = page.viewportSize();
   for (const size of LAYOUT_WIDTHS) {
-    await page.setViewportSize(size);
+    await resizeSettled(page, size);
     await expectCleanLayout(page, `${SCREENS}/e2e-${project}-${size.width}-${state}-v2.png`, period, answered);
   }
   if (original) await page.setViewportSize(original);

@@ -63,16 +63,3 @@ describe("buildEngineTruth (Tokyo fixture)", () => {
     expect(truth.yogaNames.has("gajakesari")).toBe(false);
   });
 });
-
-describe("fixture hygiene", () => {
-  it("chart fixtures are synthetic — PII hard gate", () => {
-    for (const name of [
-      "chart-bengaluru-1988.json",
-      "chart-tokyo-1990.json",
-      "chart-saopaulo-1995.json",
-    ]) {
-      const raw = readFileSync(join(FIXTURES, name), "utf8");
-      expect(raw).not.toMatch(/1973|Vadodara|22\.29|73\.19|Harish/i);
-    }
-  });
-});

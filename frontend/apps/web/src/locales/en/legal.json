@@ -99,6 +99,7 @@
     "s3_li1": "AI interpretation and chat are optional and are never required to draw a chart. They work only if YOU configure an OpenAI-compatible endpoint (for example, OpenRouter or your own).",
     "s3_li2": "AlmaMesh leaves your name and birth date out of the chart data it sends. What you type in chat or in a life story is sent as you wrote it. If you set your AI to stay on this device, no AI request goes to an outside service. The AI service's own privacy policy and terms apply to what it receives, not ours.",
     "s3_li3": "If you never configure an endpoint, no prompt ever leaves your device. The chart engine itself is zero-egress.",
+    "s3_li4": "Your chart as a file for an AI assistant: when you choose \"Download for an AI assistant\", AlmaMesh makes a PDF on your device and does not send it anywhere. If you upload it to an assistant such as ChatGPT or Claude, the company behind that assistant sees everything in the file, under its own terms and privacy policy. Your name, birth date, birth time and birth place are left out unless you tick the box to add them. Even without them, anyone who knows astrology can work out when and where you were born from the planets' positions.",
     "s4_heading": "4. Cookies and Tracking",
     "s4_p1": "AlmaMesh uses no advertising or analytics trackers. Cloudflare Turnstile loads only when you open the optional feedback form and may process normal anti-bot request metadata. Product data otherwise stays in the browser storage described above.",
     "s5_heading": "5. Your Rights",

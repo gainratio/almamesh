@@ -29,16 +29,21 @@ function validRow(value: unknown): value is CityRow {
     && typeof row.p === 'number' && Number.isSafeInteger(row.p) && row.p >= 0;
 }
 
-async function readPart(index: number): Promise<readonly CityRow[]> {
-  const url = `${import.meta.env.BASE_URL}cities/cities-part-${String(index).padStart(2, '0')}.json`;
-  const response = await fetch(url, { credentials: 'same-origin' });
+/** One of this app's own city files, and only the exact one this version was built with. */
+export async function readCityFile(name: string, expectedHash: string, signal?: AbortSignal): Promise<unknown> {
+  const url = `${import.meta.env.BASE_URL}cities/${name}`;
+  const response = await fetch(url, { credentials: 'same-origin', signal });
   if (!response.ok) throw new Error(`City data could not be loaded (${response.status}).`);
   const text = await response.text();
   if (text.length > 256_000) throw new Error('City data batch is too large.');
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
-  if (hash !== manifest.partHashes[index]) throw new Error('City data does not match this app version.');
-  const rows: unknown = JSON.parse(text);
+  if (hash !== expectedHash) throw new Error('City data does not match this app version.');
+  return JSON.parse(text);
+}
+
+async function readPart(index: number, signal?: AbortSignal): Promise<readonly CityRow[]> {
+  const rows = await readCityFile(`cities-part-${String(index).padStart(2, '0')}.json`, manifest.partHashes[index], signal);
   if (!Array.isArray(rows) || rows.length > CITY_PART_ROWS || !rows.every(validRow)) {
     throw new Error('City data batch is invalid.');
   }
@@ -115,4 +120,9 @@ export async function cityRowAt(db: SqlDatabase, index: number): Promise<CityRow
   if (!Number.isSafeInteger(index) || index < 0) return undefined;
   const row = (await db.query<SqlCityRow>('SELECT n, s, c, cc, lat, lon, p FROM cities WHERE idx = ?', [index]))[0];
   return row && fromSql(row);
+}
+
+/** The same row from its file, for a search that has no database open. */
+export async function cityRowFromFile(index: number, signal: AbortSignal): Promise<CityRow | undefined> {
+  return (await readPart(Math.floor(index / CITY_PART_ROWS), signal))[index % CITY_PART_ROWS];
 }

@@ -92,15 +92,14 @@ engine gains a disputes area; that change is then measured as a before/after on 
 - **Frozen before results.** Mapping, families, window ±36 and k 3,6 hash to digest `2ae6e16d…`
   (full literal pinned in `tests/test_retrodiction_mapping.py`; a change goes red and needs a dated
   amendment here). Other windows or k are labelled "NOT the pre-registered run".
-- **No tuning on reported events.** Harish's events are the held-out set. A change made after
-  seeing them is judged on events entered afterwards, never re-scored on the same ones.
+- **No tuning on reported events.** The events in the personal file are the held-out set. A change
+  made after seeing them is judged on events entered afterwards, never re-scored on the same ones.
 - **Misses, nulls and exclusions are reported**, each event with its rank. Synthetic reports say
   "not evidence" in the title. Tests include a planted signal (lift N/k, p < 1e-20) and mutations.
 
 ## Datasets
 
-1. **Personal:** `~/.almamesh/retrodiction/events.yaml`, outside every git tree. Harish's known
-   cases: a 2019 job start and a 2019 legal problem; he fills in the months.
+1. **Personal:** `~/.almamesh/retrodiction/events.yaml`, outside every git tree.
 2. **Synthetic:** `examples/retrodiction/synthetic_null.yaml`, 10 fake natives, 30 events at
    uniformly random months (`random.Random(20261014)`). Harness sanity only.
 3. **Public:** none is legally clean today (below).
@@ -743,7 +742,7 @@ so those rows equal BASELINE exactly, as designed.
 Per-category n is 2, so those rows mean nothing. One of 32 ablation cells has p < 0.05
 (`only:transit_mars`, 0.04), the false positive multiple comparisons predict. Saturation is real
 (every target scores above zero in 97-100% of months; disputes averages 3.7 of 7) but ties at the
-window top stay at 2-5%, so ranking still discriminates. The real baseline is Harish's file.
+window top stay at 2-5%, so ranking still discriminates. The real baseline is the personal file.
 
 ## Later (not v1)
 

@@ -38,7 +38,7 @@ Working out a chart sends nothing. This table lists every request the app makes.
 | When | Where it goes | What is sent | What is not sent |
 |---|---|---|---|
 | You open the site, or it updates | `almamesh.com` | Ordinary requests for the app's own files, the chart program and the small model that searches your chats | Names, birth details, charts, life events |
-| You search for a birthplace while online | Open-Meteo, a free place search | The place name you type and the language of the page. Like any website, it also sees your IP address. Without internet, AlmaMesh uses its own list of cities | Name, birth date, birth time, chart |
+| You search for a birthplace while online | Open-Meteo, a free place search | The place name you type and the language of the page. Like any website, it also sees your IP address. Without internet, AlmaMesh uses its own list of cities. Old and foreign names, such as Bombay or मुंबई, are looked up on your device | Name, birth date, birth time, chart |
 | You ask the AI for a reading, or chat with it | The AI service you choose: OpenRouter, or a model on your own computer | The planet positions, and the dates of your periods to the month. Chat also sends the conversation so far, your saved reading, notes the app kept, earlier messages it looks up, today's date, your time zone, the name and time zone of the city you live in or ask about, and a short note if your birth time was corrected | Your name, the birth date and time you typed, coordinates. The planet positions and dates can still give away your birth date and rough birth time |
 | You ask the AI about two people | The same AI service | How the two charts compare, with roles such as "partner" instead of names | Names, birth dates and times |
 | You ask the AI to sort your life story into dates | The same AI service | The story exactly as you wrote it, after the app has told you so | Birth details, chart |
@@ -46,6 +46,12 @@ Working out a chart sends nothing. This table lists every request the app makes.
 | You open the feedback box | Cloudflare Turnstile, which checks that you are not a robot | What a browser normally sends, and a check token | Charts, birth details |
 | You send feedback | `almamesh.com/api/feedback` | Thumbs up or down, your message as written, the page you were on, the app version and the check token. We add the time. We store no name and no IP address | Charts and birth details, unless you write them in the message |
 | You back up to Google Drive. **This is built, but switched off on almamesh.com** | Your own Google Drive | The backup file, locked with your password, and a file name with the time, your browser, your system and a random device code | Readable data, your password, names, birth details |
+
+**A PDF you download stays on your device.** AlmaMesh sends neither the report nor the file for an AI
+assistant anywhere. If you upload one to ChatGPT, Claude or another assistant yourself, the company
+behind it sees everything in the file. Your name, birth date, time and place are in the file for an AI
+assistant only if you tick a box. Even without them, anyone who knows astrology can work out from the
+planets when and where you were born.
 
 **Your browser enforces this list.** The site tells your browser which addresses the app may talk to:
 the site itself, OpenRouter, Open-Meteo, Cloudflare's robot check, two Google addresses for the Drive
@@ -244,26 +250,45 @@ or downloaded again. This is how a chart gets from Chrome on a computer to Safar
 OPFS but allows site storage (Safari Private Browsing, older iOS, some WebViews), the same SQLite
 database runs in memory for that tab, the engine's bundle cache does too, and a notice says plainly
 that nothing is kept after the tab closes or reloads, with a link to export a backup. It never falls
-back to IndexedDB or localStorage. When the browser blocks site storage entirely (Safari "Block all
-cookies") or the OPFS probe never answers, AlmaMesh shows a storage block screen with the steps for
-that browser, an "Allow storage" button (`navigator.storage.persist()`), and "Check again", which
-re-probes OPFS and continues into the app without a reload.
+back to IndexedDB or localStorage.
+
+When the browser blocks site storage entirely (Safari "Block all cookies") or the OPFS probe never
+answers, the public pages still open: the home page, the calculator pages and the legal pages need no
+storage. Any page that needs a chart shows a storage block screen instead, with the steps for that
+browser, an "Allow storage" button (`navigator.storage.persist()`) and "Check again". That probes
+OPFS once more. If OPFS still refuses, it loads the page again, because Chromium applies a changed
+setting only to a newly loaded page. The address then carries the chosen language (`?lang=`), since
+nothing else can keep it.
+
+When storage is allowed but the saved database can't be opened, the public pages open too, and the
+home page says so and offers "Refresh Page". In both cases the home page can't know who has a chart,
+so it greets everyone as new and tells people who saved a chart here before why AlmaMesh can't open
+it. `/onboarding` opens the saved chart of anyone who has one, never the setup form.
 
 ### The search through your old chats
 
-The optional chat can look up what you talked about before. All of it happens on your own device.
-`@almamesh/memory` cuts messages into pieces, and a small language model (MiniLM, served from our own
-site, in its own Worker) turns each piece into 384 numbers. A second Worker,
-`@gainratio/browser/vector/sqlite`, keeps them in SQLite and finds the closest pieces by exact cosine
-distance, for the right person and conversation.
+The optional chat can look up what you talked about before. All of it happens on your own device, in
+two ways.
 
-The chats in the main database are what counts. The index can be rebuilt from them after a restore.
+**By words, on every device.** SQLite keeps an index of the words in your last 2,000 messages (the
+first 4,000 characters of each) in a second database, `almamesh-derived`. The index holds words and
+ids, never the messages themselves.
+
+**By meaning, on devices with enough memory.** `@almamesh/memory` cuts messages into pieces, and a
+small language model (MiniLM, served from our own site, in its own Worker) turns each piece into 384
+numbers. A second Worker, `@gainratio/browser/vector/sqlite`, keeps them in SQLite and finds the
+closest pieces by exact cosine distance, for the right person and conversation. The search box merges
+both lists, and the titles of your conversations, by rank. This needs a browser that reports at least
+8 GB of memory, and more than two processor cores. iPhones, iPads, and browsers that report less or
+nothing search by words only and never download the model.
+
+The chats in the main database are what counts. Both indexes can be rebuilt from them after a restore.
 Ids carry the generation number, and deletions are checked against the record of deletions, so a late
-write can't bring back something you deleted. Deleting a person, a conversation or everything is one
-SQLite transaction.
+write can't bring back something you deleted. Each index forgets a person, a conversation or
+everything in one SQLite transaction.
 
-This search needs OPFS. If the browser doesn't have it, or offers it and then refuses, the search is
-switched off. There is deliberately no slower substitute in JavaScript, in memory or in IndexedDB.
+The search by meaning needs OPFS. If the browser doesn't have it, or offers it and then refuses, that
+search is switched off, with no slower substitute in JavaScript or in IndexedDB.
 The COOP and COEP headers make the page cross-origin isolated, which the SQLite Worker needs
 (`SharedArrayBuffer` and `Atomics.waitAsync`). CI checks that in Chromium and WebKit, including an
 offline reload. It also checks writing, searching, closing and reopening with real SQLite in Chromium,

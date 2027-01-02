@@ -4,6 +4,7 @@
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { armor } from 'age-encryption';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BackupError } from './backup';
 import {
@@ -13,11 +14,8 @@ import {
   sealBackup,
   type SealRunner,
 } from './backupSealing';
+import { cheaplySealed } from './cheapSeal.testkit';
 import { handleSealRequest, type SealReply, type SealRequest } from './passphraseSeal';
-
-// Real age scrypt at the production work factor (128 MiB). ~0.5 s on a laptop, but the
-// shared CI runner has taken over 5 s, Vitest's default limit.
-const REAL_SCRYPT_MS = 60_000;
 
 const FIXTURES = new URL('./__fixtures__/legacy-backups/', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('manifest.json', FIXTURES), 'utf8')) as Record<
@@ -30,7 +28,11 @@ const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest(
 
 const DATABASE = new TextEncoder().encode('SQLite format 3\0 sealed database bytes');
 const PASSPHRASE = 'twelve chars or more';
-const inThread: SealRunner = handleSealRequest;
+
+/** What the worker does, with a cheap seal: these tests are about where the bytes go, not how strong the seal is. */
+const inThread: SealRunner = async (request) => request.op === 'seal'
+  ? { ok: true, bytes: await cheaplySealed(request.bytes, request.passphrase) }
+  : handleSealRequest(request);
 
 function replying(reply: SealReply): SealRunner {
   return vi.fn<SealRunner>().mockResolvedValue(reply);
@@ -45,7 +47,7 @@ describe('sealBackup / openBackup (age)', () => {
       name: 'BackupCryptoError',
       code: 'bad_passphrase',
     });
-  }, REAL_SCRYPT_MS);
+  });
 
   it('refuses a passphrase under 12 characters before any sealing work', async () => {
     const runner = vi.fn<SealRunner>();
@@ -56,21 +58,17 @@ describe('sealBackup / openBackup (age)', () => {
   });
 
   it('asks for a passphrase before opening an encrypted file without one', async () => {
-    const sealed = await sealBackup(DATABASE, PASSPHRASE, inThread);
+    const sealed = await cheaplySealed(DATABASE, PASSPHRASE);
     const runner = vi.fn<SealRunner>();
     await expect(openBackup(sealed, '', runner)).rejects.toMatchObject({ code: 'bad_passphrase' });
     await expect(openBackup(fixtureText('legacy-v1.json'), undefined, runner)).rejects.toMatchObject({
       code: 'bad_passphrase',
     });
     expect(runner).not.toHaveBeenCalled();
-  }, REAL_SCRYPT_MS);
+  });
 
   it('opens an ASCII-armored age file read as text', async () => {
-    const { armor, Encrypter } = await import('age-encryption');
-    const encrypter = new Encrypter();
-    encrypter.setScryptWorkFactor(10);
-    encrypter.setPassphrase(PASSPHRASE);
-    const armored = armor.encode(await encrypter.encrypt(DATABASE));
+    const armored = armor.encode(await cheaplySealed(DATABASE, PASSPHRASE));
     await expect(openBackup(armored, PASSPHRASE, inThread)).resolves.toMatchObject({
       format: 'age',
       database: DATABASE,
@@ -162,8 +160,9 @@ describe('defaultSealRunner', () => {
 
   it('runs on the current thread where there is no Worker (Node, tests)', async () => {
     vi.stubGlobal('Worker', undefined);
-    const reply = await defaultSealRunner()({ op: 'seal', bytes: DATABASE, passphrase: PASSPHRASE });
-    expect(reply.ok).toBe(true);
+    const sealed = await cheaplySealed(DATABASE, PASSPHRASE);
+    const reply = await defaultSealRunner()({ op: 'open', bytes: sealed, passphrase: PASSPHRASE });
+    expect(reply).toEqual({ ok: true, bytes: DATABASE });
   });
 
   it('posts each request to a fresh module worker and terminates it after the reply', async () => {
@@ -180,7 +179,8 @@ describe('defaultSealRunner', () => {
       }
       postMessage(request: SealRequest, transfer: Transferable[]): void {
         expect(transfer).toEqual([request.bytes.buffer]);
-        void handleSealRequest(request).then((data) => {
+        expect(request.passphrase).toBe(PASSPHRASE);
+        void inThread(request).then((data) => {
           this.dispatchEvent(new MessageEvent('message', { data }));
         });
       }

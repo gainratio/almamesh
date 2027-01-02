@@ -42,6 +42,7 @@ const POPUP_SHOT = 'test-results/place-search-popup.png';
 const NOVATO = 'Novato, California, United States';
 const VADODARA = 'Vadodara, Gujarat, India';
 const SPRINGFIELD_IL = 'Springfield, Illinois, United States';
+const RAJAHMUNDRY = 'Rajamahendravaram (Rajahmundry), Andhra Pradesh, India';
 
 const MAY_QUESTION = 'What did May 2019 look like for me?';
 const MAY_ANSWER = 'May 2019 in Novato was a restless, changeable month.';
@@ -161,6 +162,10 @@ async function openSheet(page: Page, tab: 'month' | 'year'): Promise<void> {
 }
 
 const options = (page: Page, prefix: string): Locator => page.locator(`[data-testid^="${prefix}-option-"][role="option"]`);
+
+/** Pixels of a row's text that are cut off at its right edge, where nobody can read them. */
+const cutOff = (row: Locator): Promise<number> =>
+  row.locator('[data-part="region"]').evaluate(({ parentElement: line }) => line!.scrollWidth - line!.clientWidth);
 
 async function goAndLand(page: Page): Promise<void> {
   await expect(page.getByTestId('time-travel-go')).toBeEnabled();
@@ -354,5 +359,28 @@ test('[contract/stubbed] Escape in "Which Springfield?" answers place_not_chosen
   const readRow = page.locator('[data-testid="chat-tool-call"][data-tool-name="read_period"]');
   await expect(readRow).toHaveCount(1);
   await expect(readRow, 'a cancel is not a failed lookup').not.toHaveAttribute('data-status', 'error');
+  expect(consoleErrors, 'the journey must keep a clean console').toEqual([]);
+});
+
+test('[contract] on a phone an old city name finds the city in both place boxes, and the row shows its state and country in full', async ({ page }, testInfo) => {
+  const consoleErrors = await prepare(page, testInfo);
+  await stubModelCatalog(page);
+  // The birthplace box also asks the geocoder. It knows nothing here, so the answer is the app's own.
+  await page.route('https://geocoding-api.open-meteo.com/**', (route) => route.fulfill({ json: {} }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await bootEngine(page);
+  await seedChart(page);
+  await gotoSettled(page, '/settings/profile');
+
+  for (const box of ['current-place-input', 'location-search-input']) {
+    const input = page.getByTestId(box);
+    await input.fill('Rajahmundry');
+    // Only the place list is a listbox; the page's own dropdowns have options too.
+    const rows = page.getByRole('listbox').getByRole('option');
+    await expect(rows.first(), box).toHaveText(RAJAHMUNDRY, { timeout: 60_000 });
+    expect(await cutOff(rows.first()), `${box}: pixels of the row nobody can read`).toBe(0);
+    await input.fill('');
+    await expect(rows).toHaveCount(0);
+  }
   expect(consoleErrors, 'the journey must keep a clean console').toEqual([]);
 });

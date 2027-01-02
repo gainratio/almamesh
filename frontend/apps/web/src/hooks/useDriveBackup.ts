@@ -3,14 +3,9 @@
  * sealing (`buildBackupExport`), SHA-256 read-back verification, per-device keep-10
  * retention (`planPrune`), and staging downloaded backups into `useBackupRestore`.
  */
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  checkBackupPassphrase,
-  type DeviceRows,
-  portableStatePersistence,
-  subscribePortableStatePersistence,
-} from '@almamesh/store';
+import { checkBackupPassphrase, type DeviceRows } from '@almamesh/store';
 import { MAX_BACKUP_FILE_BYTES } from '../lib/backupFile';
 import { buildBackupExport } from '../lib/backupService';
 import { type BackupDrive, type DriveBackupEntry, DriveError, withSilentRenewalAllowed } from '../lib/drive';
@@ -29,6 +24,7 @@ import {
   uploadVerifyAndPrune,
 } from './driveBackupHelpers';
 import type { BackupRestore } from './useBackupRestore';
+import { usePortablePersistence } from './usePortablePersistence';
 
 export { LAST_BACKUP_ROW_KEY, resetDriveSessionPassphraseForTests };
 
@@ -94,12 +90,7 @@ export function useDriveBackup(options: UseDriveBackupOptions): DriveBackupContr
   const now = options.now ?? (() => new Date());
   const userAgent = options.userAgent ?? (typeof navigator === 'undefined' ? '' : navigator.userAgent);
   const online = useBrowserOnline();
-  const persistence = useSyncExternalStore(
-    subscribePortableStatePersistence,
-    portableStatePersistence,
-    portableStatePersistence,
-  );
-  const inMemoryOnly = persistence === 'memory';
+  const inMemoryOnly = usePortablePersistence() === 'memory';
   const [connected, setConnected] = useState(false);
   const [hasFreshToken, setHasFreshToken] = useState(false);
   const [listLoaded, setListLoaded] = useState(false);

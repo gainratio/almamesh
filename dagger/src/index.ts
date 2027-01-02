@@ -92,7 +92,7 @@ const CONTRACT_SHA = "1111111111111111111111111111111111111111"
 // Owner of the Git source a Git-linked Pages project stays bound to. Pinned to
 // today's owner so the binding survives the hseshadr -> gainratio transfer.
 const PAGES_GIT_SOURCE_OWNER = "hseshadr"
-const CENTRAL_MODULE_SHA = "8420264d5560b0817579d9c5323ae3a69ce4558d"
+const CENTRAL_MODULE_SHA = "03e7c5cb184e3b91fafa1ee65b87e4e0da3df185"
 const NODE_IMAGE =
   "ghcr.io/gainratio/mirror/docker.io/library/node:22-trixie-slim@sha256:7b8a0c89c54499bee567618f96578e1a12a800f062fbdbfd1fb6a443fa6f6284"
 const PAGES_NODE_IMAGE =
@@ -523,7 +523,9 @@ exec ${inline.join(" ")}`,
           "dagger.json",
           "dagger/scripts/**",
           "dagger/src/**",
-          "frontend/apps/web/vitest.config.ts",
+          // The unit-test limits contract reads the limits and every config that must use them.
+          "frontend/vitest.limits.mjs",
+          "frontend/*/*/vitest.config.ts",
           // The toolchain contract reads the locked Playwright version.
           "frontend/bun.lock",
           // The astronomy ingress contract also checks these files exist.
@@ -548,6 +550,8 @@ exec ${inline.join(" ")}`,
           // The AI panel egress contract reads its config and spec.
           "frontend/apps/web/playwright.ai-setup-panel.egress.config.ts",
           "frontend/apps/web/e2e/ai-setup-panel.egress.spec.ts",
+          // The nightly contract checks it turns the paid AI tests on.
+          "frontend/apps/web/e2e/paidAi.ts",
           // The browser Lego pin contract ties BROWSER_LEGO_SPEC to these.
           "frontend/packages/browser/package.json",
           "frontend/packages/memory/package.json",
@@ -1038,7 +1042,9 @@ exec ${inline.join(" ")}`,
   nightly(openrouterApiKey?: Secret): Container {
     const runner = this.browserBase(["chromium"])
       .withoutMount("/root/.cache/uv").withoutMount("/root/.bun/install/cache").withoutMount("/root/.skyfield-data")
-    const base = (openrouterApiKey ? runner.withSecretVariable("OPENROUTER_API_KEY", openrouterApiKey) : runner)
+    const base = (openrouterApiKey
+      ? runner.withSecretVariable("OPENROUTER_API_KEY", openrouterApiKey).withEnvVariable("RUN_PAID_AI_TESTS", "1")
+      : runner)
       .withExec(["node", "scripts/build-sw-update-fixtures.mjs"])
       .withExec(["bun", "run", "test:e2e:sw-update"])
       .withExec(["bun", "run", "test:e2e:ai"])

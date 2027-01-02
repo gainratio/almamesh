@@ -21,6 +21,8 @@ see your chart, open [almamesh.com](https://almamesh.com). You need none of this
 
 - Your kundli in the North Indian or South Indian style, with the degree, nakshatra (birth star) and
   pada (quarter of a nakshatra) of every planet.
+- You can type the birthplace by an old name, or in Hindi, Spanish or Portuguese. Bombay and मुंबई both
+  find Mumbai.
 - The 16 divisional charts, D1 to D60. The navamsa (D9) is drawn as a kundli. The others are tables.
 - Yogas (named planet combinations), and ashtakavarga, a traditional measure of a planet's strength.
 - Lahiri is the ayanamsa (the starting point of the star zodiac) unless you choose True Chitra, KP,
@@ -48,6 +50,8 @@ see your chart, open [almamesh.com](https://almamesh.com). You need none of this
 **Keeping and moving your charts**
 
 - A PDF report, made without AI. Export the same chart twice and the two files are identical.
+- A second PDF, made for ChatGPT, Claude or another AI assistant: upload it there and ask about your
+  chart. Your name and birth details are left out unless you tick a box.
 - One `.almamesh` file with everything in it, locked with a password of at least 12 characters. Open
   it in another browser or on another device.
 - Install it like an app. After the first chart it works without internet.

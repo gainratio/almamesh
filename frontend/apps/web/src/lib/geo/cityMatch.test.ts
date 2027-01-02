@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { cityDisplayName, placeRegion, cityMatchRank, placeQualifiersMatch, placeTokens, splitPlaceQuery, type CityRow } from './cityMatch';
+import {
+  cityDisplayName, cityMatchRank, foldPlaceText, placeLabel, placeName, placeQualifiersMatch, placeRegion, placeTokens, splitPlaceQuery, withoutOtherName,
+  type CityRow,
+} from './cityMatch';
 
 function row(n: string, s: string | undefined, c: string, cc: string, p: number): CityRow {
   return { n, ...(s ? { s } : {}), c, cc, lat: 0, lon: 0, p };
@@ -16,6 +19,22 @@ const TORONTO = row('Toronto', 'Ontario', 'Canada', 'CA', 2_600_000);
 function rank(city: CityRow, query: string): number {
   return cityMatchRank(city, placeTokens(query));
 }
+
+describe('foldPlaceText: one Hindi name, spelled two ways', () => {
+  it.each([
+    ['मुम्बई', 'मुंबई'],
+    ['इन्दौर', 'इंदौर'],
+    ['चण्डीगढ़', 'चंडीगढ़'],
+    ['राँची', 'रांची'],
+    ['बेङ्गलूरु', 'बेंगलुरु'],
+    ['बेङ्गलोर', 'बैंगलोर'],
+  ])('%s is %s', (one, other) => expect(foldPlaceText(one)).toBe(foldPlaceText(other)));
+
+  it('keeps different names apart', () => {
+    const names = ['पटना', 'पुणे', 'आगरा', 'अजमेर', 'सूरत', 'सिरसा', 'कोटा', 'कटक'];
+    expect(new Set(names.map(foldPlaceText)).size).toBe(names.length);
+  });
+});
 
 describe('splitPlaceQuery', () => {
   it('splits the city from comma qualifiers, folded', () => {
@@ -108,5 +127,23 @@ describe('cityDisplayName', () => {
     expect(placeRegion('Istanbul', 'Istanbul', 'Türkiye')).toBe('Türkiye');
     expect(placeRegion('Bogotá', 'Bogota D.C.', 'Colombia')).toBe('Colombia');
     expect(placeRegion('Novato', 'California', 'United States')).toBe('California, United States');
+  });
+});
+
+describe('a place found by another name', () => {
+  it('reads today\'s name first and the other one in brackets', () => {
+    expect(placeName('Mumbai', 'Bombay')).toBe('Mumbai (Bombay)');
+    expect(placeLabel('Mumbai', 'Maharashtra', 'India', 'मुंबई')).toBe('Mumbai (मुंबई), Maharashtra, India');
+  });
+
+  it('has no brackets when today\'s name already says it', () => {
+    expect(placeName('New York City', 'New York')).toBe('New York City');
+    expect(placeName('Bogotá', 'Bogota')).toBe('Bogotá');
+    expect(placeName('Mumbai')).toBe('Mumbai');
+  });
+
+  it('can be searched again by its label; brackets that end a name are left alone', () => {
+    expect(withoutOtherName('Mumbai (Bombay), Maharashtra, India')).toBe('Mumbai, Maharashtra, India');
+    expect(withoutOtherName('Halle (Saale)')).toBe('Halle (Saale)');
   });
 });

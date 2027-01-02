@@ -6,13 +6,14 @@ import { expect, type Page } from '@playwright/test';
 import { placeCallMisses, rangeCallMisses, spanCallMisses, spanFits, textMisses, turnErrorBubble, type RangeCall, type SpanCall } from './answerChecks';
 import { LLM_SETTINGS_KEY, bootEngine, seedChart, type SeedBirthSpec } from './interpretation.helpers';
 import { waitForLifeAtlasAsOf } from './lifeAtlas.helpers';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import { gotoSettled } from './portableInvariants.helpers';
 import { TRIP_ACCEPTANCE_MODELS } from './realModel';
 import { test } from './webkitProfile';
 
 /**
- * The trip/today acceptance matrix against LIVE OpenRouter models (2026-10-14). Harish's 09:22 PT
- * turn failed: a September question in a May 2019 trip read May, and two rows were errors. One run
+ * The trip/today acceptance matrix against LIVE OpenRouter models (2026-10-14). A real turn
+ * failed: a September question in a May 2019 trip read May, and two rows were errors. One run
  * per question on one model had passed before; this runs every question on every model
  * TRIP_ACCEPTANCE_RUNS times and fails a run on any miss.
  *
@@ -21,7 +22,7 @@ import { test } from './webkitProfile';
  *
  * The persona is synthetic (Mumbai, 17 Mar 1985 06:22 IST): Aquarius lagna, Capricorn Moon in
  * Shravana, like the profile under test, so 2019 is Sade Sati phase 1. Self-skips without
- * OPENROUTER_API_KEY.
+ * RUN_PAID_AI_TESTS=1 and OPENROUTER_API_KEY.
  *
  * trip-obstacles (2026-10-14) asks the obstacles question on OBSTACLES_PERSONA, the engine's
  * SYNTHETIC_AQUARIUS (backend/tests/test_difficult_houses.py): Aquarius lagna ~28°53', Moon in
@@ -445,8 +446,8 @@ for (const model of MODELS) {
   for (let run = 1; run <= RUNS; run += 1) {
     for (const journey of journeys()) {
       test(`[real] ${model} run ${run}: ${journey.id}`, async ({ page }, testInfo) => {
-        const key = process.env.OPENROUTER_API_KEY;
-        test.skip(!key, 'OPENROUTER_API_KEY not set');
+        const key = paidAiKey();
+        test.skip(!key, PAID_AI_SKIP_REASON);
         test.skip(testInfo.project.name !== 'chromium', 'Chromium only.');
         await configureModel(page, model, key ?? '');
         await bootEngine(page);

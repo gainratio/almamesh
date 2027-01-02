@@ -20,6 +20,7 @@ import {
   type ReportTimelineContent,
 } from '@almamesh/llm';
 import { completionUsage } from './openrouterUsage';
+import { PAID_AI_SKIP_REASON, paidAiKey } from './paidAi';
 import {
   catalogCostUsd,
   completedRunStats,
@@ -58,7 +59,7 @@ import {
  * total above the estimate, and any provider that ignored the reasoning cap,
  * are annotations, not failures.
  *
- * Nightly:  OPENROUTER_API_KEY=... bun run test:e2e:report:real
+ * Nightly:  RUN_PAID_AI_TESTS=1 OPENROUTER_API_KEY=... bun run test:e2e:report:real
  * The default is the production report-engine model. REPORT_REAL_MODEL is the
  * explicit alternate-model override. REPORT_P90_BUDGET_MS adds a latency gate.
  */
@@ -330,8 +331,8 @@ async function runOnce(chart: SiderealChart, config: ProviderConfig, pricing: Mo
 }
 
 test('[real] full report-v2 reading against live OpenRouter (3 runs)', async () => {
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  test.skip(!apiKey, 'OPENROUTER_API_KEY not set');
+  const apiKey = paidAiKey();
+  test.skip(!apiKey, PAID_AI_SKIP_REASON);
   test.setTimeout(RUNS * RUN_DEADLINE_MS + 600_000);
 
   const config: ProviderConfig = {

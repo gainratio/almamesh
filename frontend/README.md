@@ -25,7 +25,7 @@ bun run build && bun run preview               # open the printed URL, generate 
 frontend/
 ├── package.json                Bun workspace root (workspaces: packages/*, apps/web)
 ├── tsconfig.base.json
-├── scripts/generate-cities.mjs builds the offline geocoder city dataset
+├── scripts/generate-cities.mjs builds the offline city list and the other names of its cities
 ├── packages/
 │   ├── shared-types/           UI-facing TS contract: ChartData, DashaData, etc.
 │   ├── constants/              SINGLE design-token source (colors/typography/astrology) + Tailwind preset
@@ -168,7 +168,8 @@ node scripts/verify-browser-parity.mjs http://localhost:4199 \
 cd packages/browser && bun run test:parity
 # (one-time browser install: bunx playwright install chromium)
 
-# Regenerate the offline geocoder dataset
+# Rebuild the offline city list and its old and foreign names (no download;
+# scripts/extract-city-names.mjs says how to fetch newer names from GeoNames)
 bun run --filter @almamesh/web data:cities
 ```
 

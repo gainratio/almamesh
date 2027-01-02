@@ -50,6 +50,13 @@ const PRIVATE_CI_NAMES = [
   'GITHUB_TOKEN', 'GITHUB_SECRET', 'GITHUB_RUN_ID_SECRET', 'GITHUB_WORKFLOW_SHA_SECRET',
   'GITHUB_RUN_ID_CONTROL', 'GITHUB_WORKFLOW_SHA_CONTROL',
 ];
+// In every browser-journey container, and in the trace of every failed journey: where the uv image puts its
+// tools, and the made-up Google client ID the test build is given.
+const PUBLIC_JOURNEY = {
+  UV_TOOL_BIN_DIR: '/usr/local/bin',
+  VITE_GOOGLE_CLIENT_ID_OVERRIDE: 'e2e-google-client-id.apps.googleusercontent.com',
+};
+const PRIVATE_JOURNEY_NAMES = ['OPENROUTER_API_KEY', 'UV_PUBLISH_TOKEN', 'VITE_GOOGLE_CLIENT_SECRET', 'VITE_LLM_API_KEY'];
 const b64 = (text: string): string => Buffer.from(text).toString('base64');
 const roots: string[] = [];
 
@@ -144,6 +151,22 @@ describe('envNeedles', () => {
     const result = runScan(dir, { ...PUBLIC_CI_ACTOR, GITHUB_TOKEN: PUBLIC_CI_ACTOR.GITHUB_ACTOR });
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('environment variable GITHUB_TOKEN');
+    expect(existsSync(dir)).toBe(false);
+  });
+
+  it('keeps the trace of a failed browser journey', () => {
+    const dir = evidenceDir({ 'time-travel/t/trace.zip': zipSync({ 'trace.trace': strToU8(JSON.stringify(PUBLIC_JOURNEY)) }) });
+    const result = runScan(dir, { ...PUBLIC_JOURNEY, GITHUB_TOKEN: SECRET });
+    expect(result.status, result.stderr).toBe(0);
+    expect(existsSync(dir)).toBe(true);
+  });
+
+  it.each(PRIVATE_JOURNEY_NAMES)('still deletes the trace of a failed browser journey that holds the secret %s', (name) => {
+    const dir = evidenceDir({ 'time-travel/t/trace.zip': zipSync({ 'trace.trace': strToU8(JSON.stringify({ ...PUBLIC_JOURNEY, [name]: SECRET })) }) });
+    const result = runScan(dir, { ...PUBLIC_JOURNEY, [name]: SECRET });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(`environment variable ${name}`);
+    expect(result.stdout + result.stderr).not.toContain(SECRET);
     expect(existsSync(dir)).toBe(false);
   });
 

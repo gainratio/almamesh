@@ -36,6 +36,7 @@ import type { ReportChartFields } from './reportData';
 import type { RectificationDelta } from './rectification';
 import { verifyStrengthProvenance, type StrengthProvenance } from './strengthProvenance';
 import { canonicalizeFontSubsetTags } from './reportPdfDeterminism';
+import { saveBlob } from './saveBlob';
 import { containsDevanagari } from '../components/report-pdf/glyphSafe';
 
 /** All localized chrome strings the document needs (passed from React/i18n). */
@@ -237,18 +238,5 @@ export async function downloadReportPdf(input: DownloadReportPdfInput): Promise<
   // The last step before the file leaves: pin the font subset tags @react-pdf
   // draws from Math.random, so the same chart downloads as the same bytes.
   const bytes = canonicalizeFontSubsetTags(new Uint8Array(await rendered.arrayBuffer()));
-  triggerDownload(new Blob([bytes], { type: 'application/pdf' }), `${input.fileBaseName}.pdf`);
-}
-
-/** Save a Blob to disk via a transient object-URL anchor. */
-function triggerDownload(blob: Blob, fileName: string): void {
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = fileName;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  // Revoke on the next tick so the click's navigation has consumed the URL.
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+  saveBlob(new Blob([bytes], { type: 'application/pdf' }), `${input.fileBaseName}.pdf`);
 }

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { PREDICTIVE_PERSIST_VERSION } from '../../../packages/store/src/predictive';
 import type { SiderealChart } from '@almamesh/browser/types';
 import type { DivisionalChartId, VargaCtxFull } from '@almamesh/shared-types';
-import { FOUNDER_DASHAS } from '../src/test/dashaFixtures';
+import { SAMPLE_DASHAS } from '../src/test/dashaFixtures';
 import { LIFE_DOMAINS } from '../src/lib/lifeAtlas';
 import {
   DOMAINS_CTX,
@@ -23,6 +23,7 @@ import {
   inspectPdfWithPoppler,
   normalizePdfText,
 } from '../src/components/report-pdf/__tests__/pdfPoppler';
+import { fillBirthDate } from '../scripts/birthDateFields.mjs';
 import { passOnboardingAiStep } from '../scripts/onboardingAiStep.mjs';
 
 const execFileAsync = promisify(execFile);
@@ -264,7 +265,7 @@ const SYNTHETIC_SIDEREAL: SiderealChart = {
       { house: index + 1, longitude: index * 30, sign: 'Aries', sign_lord: 'mars' },
     ]),
   ) as SiderealChart['houses'],
-  dashas: FOUNDER_DASHAS,
+  dashas: SAMPLE_DASHAS,
   yogas: Array.from({ length: 9 }, (_, index) => syntheticYoga(index)),
   navamsa: {
     name: 'D9',
@@ -603,11 +604,11 @@ function collectConsole(page: Page): { errors: string[] } {
 }
 
 /**
- * Type a value into ONE segment of a MUI X "section list" picker (DatePicker /
- * TimePicker). These fields are NOT a plain <input>: the visible field is a
- * contenteditable container with per-segment spinbuttons (Month/Day/Year, or
- * Hours/Minutes/Meridiem) and the real <input> is aria-hidden + pointer-events-
- * intercepted, so click the addressed spinbutton segment and type into it.
+ * Type a value into ONE segment of the MUI X TimePicker. The field is NOT a
+ * plain <input>: the visible field is a contenteditable container with
+ * per-segment spinbuttons (Hours/Minutes/Meridiem) and the real <input> is
+ * aria-hidden + pointer-events-intercepted, so click the addressed spinbutton
+ * segment and type into it.
  */
 async function typeSection(
   page: Page,
@@ -618,21 +619,6 @@ async function typeSection(
   const seg = page.getByTestId(testId).locator(`[role="spinbutton"][aria-label="${ariaLabel}"]`).first();
   await seg.click();
   await page.keyboard.type(keys, { delay: 40 });
-}
-
-/**
- * Fill the MUI DatePicker as 08/08/1988. CRITICAL ORDER: Year, then Month, then
- * Day. Typing the year LAST re-clamps the day (MUI re-validates the day segment
- * when a later segment changes), so the day must be the final segment entered.
- * Verified live against the production build.
- */
-async function fillDatePicker(page: Page, testId: string): Promise<void> {
-  const container = page.getByTestId(testId).locator('.MuiPickersSectionList-root').first();
-  await container.waitFor({ state: 'visible', timeout: 15_000 });
-  await typeSection(page, testId, 'Year', '1988');
-  await typeSection(page, testId, 'Month', '08');
-  await typeSection(page, testId, 'Day', '08');
-  await page.keyboard.press('Escape'); // close any popper so the next click hits Next
 }
 
 /** Fill the MUI TimePicker as 06:44 AM. */
@@ -698,8 +684,8 @@ async function driveRealOnboarding(page: Page, consoleErrors: readonly string[])
   await page.getByTestId('name-input').fill('Reference Native');
   await advanceStep(page, () => page.getByTestId('birth-date-input'));
 
-  // Step 2 — birth date (MUI DatePicker -> 08/08/1988).
-  await fillDatePicker(page, 'birth-date-input');
+  // Step 2 — birth date.
+  await fillBirthDate(page, '1988-08-08');
   await advanceStep(page, () => page.getByTestId('location-search-input'));
 
   // Step 3 — birth location (offline city DB). Type "Bengaluru", select India.
@@ -1511,11 +1497,11 @@ test('synthetic maximal state -> real browser download preserves report families
   expect(horizontalWordOverlapViolations(inspectedPdf, 'SADBALA')).toEqual([]);
   expect(horizontalWordOverlapViolations(inspectedPdf, 'ANTAR-DASAS')).toEqual([]);
 
-  const expectedMahaRows = FOUNDER_DASHAS.maha_dasha_sequence.map(dashaRowTuple);
-  const expectedAntarRows = FOUNDER_DASHAS.maha_dasha_sequence.flatMap((maha) =>
+  const expectedMahaRows = SAMPLE_DASHAS.maha_dasha_sequence.map(dashaRowTuple);
+  const expectedAntarRows = SAMPLE_DASHAS.maha_dasha_sequence.flatMap((maha) =>
     (maha.antar_sequence ?? []).map(dashaRowTuple),
   );
-  const expectedPratyantarRows = (FOUNDER_DASHAS.pratyantar_sequence ?? []).map(dashaRowTuple);
+  const expectedPratyantarRows = (SAMPLE_DASHAS.pratyantar_sequence ?? []).map(dashaRowTuple);
   const expectedDashaRows = [
     ...expectedMahaRows,
     ...expectedAntarRows,

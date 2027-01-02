@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { buildChartFactsBlock, hasUpcomingRoadAheadWindows } from "../facts";
+import { buildPredictiveFactsBlock, predictiveFacts } from "../predictive-facts";
 import type { SanitizedChart, SanitizedPredictive } from "../sanitize";
+import { REPORT_CHART, REPORT_RAW_CHART } from "./report-fixture";
 
 // A hand-built SanitizedChart fixture carrying ONLY the astrological fields the
 // sanitizer emits, plus a smuggled identifier so we can prove the facts block
@@ -372,6 +374,143 @@ describe("buildChartFactsBlock — engine predictive context", () => {
   });
 });
 
+describe("predictiveFacts", () => {
+  const [SATURN] = PREDICTIVE.strength!.shadbala;
+  const [CAREER] = PREDICTIVE.domains!;
+  const [INGRESS] = PREDICTIVE.transits!.timeline;
+
+  it("is the block's own facts, without the frame meant for the in-app AI", () => {
+    const facts = predictiveFacts(PREDICTIVE);
+    expect(buildPredictiveFactsBlock(PREDICTIVE)).toContain(facts);
+    expect(facts).toContain("Sade Sati: ACTIVE");
+    expect(facts).not.toContain("ENGINE TIMING CONTEXT");
+    expect(facts).not.toMatch(/only dates you may cite/i);
+  });
+
+  it("is empty when nothing was calculated", () => {
+    expect(predictiveFacts(undefined)).toBe("");
+    expect(predictiveFacts({})).toBe("");
+  });
+
+  it("gives every planet its sign today, its house from the ascendant and its house from the Moon", () => {
+    const facts = predictiveFacts(REPORT_CHART.predictive);
+    const placements = Object.values(REPORT_RAW_CHART.transit_context!.gochara.placements);
+    expect(placements).toHaveLength(9);
+    for (const { graha, sign, house_from_lagna: lagna, house_from_moon: moon, is_retrograde } of placements) {
+      const retrograde = is_retrograde ? ", retrograde" : "";
+      expect(facts).toContain(`- ${graha}: ${sign} — house ${lagna} from Lagna, house ${moon} from Moon${retrograde}\n`);
+    }
+  });
+
+  it("puts a planet's houses straight after that planet when a line names two", () => {
+    const facts = predictiveFacts(REPORT_CHART.predictive);
+    expect(facts).toContain("- rahu: Aquarius — house 9 from Lagna, house 7 from Moon");
+    expect(facts).toContain("- mercury: Gemini — house 1 from Lagna, house 11 from Moon");
+    expect(facts).toContain(
+      "- Dasha-transit fusion: maha lord rahu transits house 7 from Moon / house 9 from Lagna; antar lord mercury;",
+    );
+  });
+
+  it("prints figures with two decimals at most, as the screens do", () => {
+    const facts = predictiveFacts({
+      strength: { sav_total: 337, shadbala: [{ ...SATURN!, total_rupas: 8.61135483580618, required_rupas: 6.5 }] },
+      domains: [{ ...CAREER!, key_graha_rupas: 8.61135483580618 }],
+    });
+    expect(facts).toContain("saturn 8.61 rupas (required 6.5, meets minimum)");
+    expect(facts).toContain("key graha saturn, 8.61 rupas");
+    expect(facts).not.toContain("8.611");
+  });
+
+  it.each([
+    ["mars.station.retrograde", "mars station retrograde"],
+    ["dasha.antar.mercury_to_ketu", "dasha antar mercury to ketu"],
+    ["sade_sati.peak.start", "sade sati peak start"],
+  ])("tells the engine's event %s in words, and only once", (descriptor, words) => {
+    const event = { ...INGRESS!, from_sign: null, to_sign: null, descriptor };
+    const facts = predictiveFacts({ transits: { ...PREDICTIVE.transits!, timeline: [event] } });
+    expect(facts.split("\n")).toContain(`- 2030-03: ${words} (challenging)`);
+  });
+
+  it("adds the sign that a planet comes from, which the engine's event does not name", () => {
+    const event = { ...INGRESS!, from_sign: "Aquarius", to_sign: "Pisces", descriptor: "saturn.ingress.pisces" };
+    const facts = predictiveFacts({ transits: { ...PREDICTIVE.transits!, timeline: [event] } });
+    expect(facts.split("\n")).toContain("- 2030-03: saturn ingress pisces, from Aquarius (challenging)");
+  });
+
+  it.each([
+    ["transit", "career.transit.saturn.ingress.aries", "saturn ingress aries"],
+    ["dasha", "career.dasha.dasha.antar.mercury_to_ketu", "dasha antar mercury to ketu"],
+  ])("tells a life area's own %s event once, without naming the life area again", (source, descriptor, words) => {
+    const window = { ...CAREER!.windows[0]!, source, descriptor };
+    const facts = predictiveFacts({ domains: [{ ...CAREER!, windows: [window] }] });
+    expect(facts.split("\n")).toContain(`  - 2030-03: ${words} (supportive)`);
+  });
+
+  describe("the dates of a life area", () => {
+    const window = { ...CAREER!.windows[0]!, descriptor: "career.transit.saturn.ingress.aries" };
+    const other = { ...window, month: "2031-08", trigger: "jupiter", descriptor: "career.transit.jupiter.ingress.leo" };
+    const timeline = [
+      { ...INGRESS!, descriptor: "saturn.ingress.aries" },
+      { ...INGRESS!, month: "2031-08", graha: "jupiter", descriptor: "jupiter.ingress.leo" },
+    ];
+    const transits = { ...PREDICTIVE.transits!, timeline };
+    const areas = ["career", "family"].map((domain) => ({
+      ...CAREER!,
+      domain,
+      windows: [window, other].map((w) => ({ ...w, descriptor: w.descriptor.replace("career", domain) })),
+    }));
+
+    it("are named by month and planet, because the transit list above tells the event", () => {
+      const facts = predictiveFacts({ transits, domains: areas });
+      expect(facts.match(/^ {2}dated changes, listed above: 2030-03 saturn; 2031-08 jupiter$/gm)).toHaveLength(2);
+      expect(facts.match(/saturn ingress aries/g)).toHaveLength(1);
+      expect(facts.match(/jupiter ingress leo/g)).toHaveLength(1);
+    });
+
+    it("say which one is a change of period, when the same planet also moves that month", () => {
+      const event = { ...INGRESS!, kind: "dasha_change", graha: null, descriptor: "dasha.antar.moon_to_saturn" };
+      const change = { ...window, source: "dasha", kind: "dasha_change", descriptor: `career.dasha.${event.descriptor}` };
+      const facts = predictiveFacts({
+        transits: { ...transits, timeline: [...timeline, event] },
+        domains: [{ ...areas[0]!, windows: [window, change] }],
+      });
+      expect(facts).toContain("  dated changes, listed above: 2030-03 saturn; 2030-03 period change to saturn");
+    });
+
+    it("are told in full when that list does not have the event", () => {
+      const facts = predictiveFacts({ transits: { ...transits, timeline: timeline.slice(0, 1) }, domains: areas.slice(0, 1) });
+      expect(facts).toContain("  dated changes, listed above: 2030-03 saturn\n");
+      expect(facts).toContain("  - 2031-08: jupiter ingress leo (supportive)");
+    });
+  });
+
+  it.each([
+    ["lagna", "jupiter return on natal lagna around"],
+    ["natal_saturn", "jupiter return on natal saturn around"],
+  ])("names the natal point %s in words", (natal_point, words) => {
+    const transits = { ...PREDICTIVE.transits!, slow_hits: [{ ...PREDICTIVE.transits!.slow_hits[0]!, natal_point }] };
+    expect(predictiveFacts({ transits })).toContain(words);
+  });
+
+  it("leaves out planets that are in their own sign in no chart", () => {
+    const none = { graha: "sun", own_sign_count: 0, charts_in_own_sign: [] };
+    const vargas = PREDICTIVE.vargas!;
+    const facts = predictiveFacts({
+      vargas: { ...vargas, shadvarga_own_sign: [none, ...vargas.shadvarga_own_sign] },
+    });
+    expect(facts).toContain("jupiter in own sign in 3 charts (D1, D9, D12)");
+    expect(facts).not.toContain("sun in own sign");
+  });
+
+  it("says a note that several life areas share only once", () => {
+    const facts = predictiveFacts({
+      domains: [CAREER!, { ...CAREER!, domain: "family" }, { ...CAREER!, domain: "health", strength_note: "Another note." }],
+    });
+    expect(facts.match(/Saturn meets its Shadbala minimum\./g)).toHaveLength(1);
+    expect(facts).toContain("Another note.");
+  });
+});
+
 // Planets carrying the engine's lordship fields (`houses_ruled`,
 // `is_yogakaraka`) — required, typed PlanetPosition fields since the
 // yoga-integrity contract landed.
@@ -413,13 +552,12 @@ describe("buildChartFactsBlock — engine house lordships (graceful absence)", (
   });
 });
 
-// The founder fixture's SANITIZED dasha tree (month precision, exactly as
-// sanitizeChartForLlm emits it from the regenerated golden): Saturn maha
-// 2017-02 → 2036-02, currently in its Venus antar (2023-12 → 2027-01), with
-// the Venus antar's 9 pratyantardashas attached.
-const FOUNDER_DASHAS: NonNullable<SanitizedChart["dashas"]> = {
+// A sample SANITIZED dasha tree (month precision, in the shape sanitizeChartForLlm
+// emits): Saturn maha 2017-02 → 2036-02, currently in its Venus antar
+// (2023-12 → 2027-01), with the Venus antar's 9 pratyantardashas attached.
+const SAMPLE_DASHAS: NonNullable<SanitizedChart["dashas"]> = {
   maha_dasha_sequence: [
-    { lord: "moon", duration_years: 2.865518, status: "past" },
+    { lord: "moon", duration_years: 6.25, status: "past" },
     { lord: "mars", duration_years: 7, status: "past" },
     { lord: "rahu", duration_years: 18, status: "past" },
     { lord: "jupiter", duration_years: 16, status: "past" },
@@ -490,20 +628,20 @@ const FOUNDER_DASHAS: NonNullable<SanitizedChart["dashas"]> = {
   ],
 };
 
-const TREE_CHART: SanitizedChart = { ...CHART, dashas: FOUNDER_DASHAS };
+const TREE_CHART: SanitizedChart = { ...CHART, dashas: SAMPLE_DASHAS };
 
 describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
   it("includes remaining dated antardashas when the current maha is the final row", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...TREE_CHART,
-      dashas: { ...FOUNDER_DASHAS, maha_dasha_sequence: FOUNDER_DASHAS.maha_dasha_sequence.slice(0, 5) },
+      dashas: { ...SAMPLE_DASHAS, maha_dasha_sequence: SAMPLE_DASHAS.maha_dasha_sequence.slice(0, 5) },
     })).toBe(true);
   });
 
   it("includes the next dated maha when there are no remaining antardashas", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...TREE_CHART,
-      dashas: { ...FOUNDER_DASHAS, current_antar: { lord: "jupiter", months_remaining: 1 } },
+      dashas: { ...SAMPLE_DASHAS, current_antar: { lord: "jupiter", months_remaining: 1 } },
     })).toBe(true);
   });
 
@@ -511,8 +649,8 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...TREE_CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
-        maha_dasha_sequence: FOUNDER_DASHAS.maha_dasha_sequence.slice(0, 5),
+        ...SAMPLE_DASHAS,
+        maha_dasha_sequence: SAMPLE_DASHAS.maha_dasha_sequence.slice(0, 5),
         current_antar: { lord: "jupiter", months_remaining: 1 },
       },
     })).toBe(false);
@@ -522,8 +660,8 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...TREE_CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
-        maha_dasha_sequence: FOUNDER_DASHAS.maha_dasha_sequence.slice(0, 5),
+        ...SAMPLE_DASHAS,
+        maha_dasha_sequence: SAMPLE_DASHAS.maha_dasha_sequence.slice(0, 5),
         current_maha: null,
         current_antar: null,
       },
@@ -534,7 +672,7 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         maha_dasha_sequence: [
           { lord: "saturn", status: "current (9 years remaining)" },
           { lord: "mercury", status: "future (starts in 9 years)" },
@@ -544,7 +682,7 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         maha_dasha_sequence: [{ lord: "saturn", status: "current (9 years remaining)" }],
       },
     })).toBe(false);
@@ -557,7 +695,7 @@ describe("hasUpcomingRoadAheadWindows — engine-owned eligibility", () => {
     expect(hasUpcomingRoadAheadWindows({
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         maha_dasha_sequence: [
           { lord: "saturn", status: "current (9 years remaining)", antar_sequence: antarSequence },
           { lord: "mercury", status: "future (starts in 9 years)" },
@@ -619,9 +757,9 @@ describe("buildChartFactsBlock — engine-dated current + upcoming periods", () 
       as_of: { date: "2026-01-01", basis: "chart" },
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         // Saturn (the current maha) is now the final row — no next maha exists.
-        maha_dasha_sequence: FOUNDER_DASHAS.maha_dasha_sequence.slice(0, 5),
+        maha_dasha_sequence: SAMPLE_DASHAS.maha_dasha_sequence.slice(0, 5),
       },
     };
     const block = buildChartFactsBlock(truncated);
@@ -645,7 +783,7 @@ describe("buildChartFactsBlock — engine-dated current + upcoming periods", () 
       as_of: { date: "2026-01-01", basis: "chart" },
       ...CHART,
       dashas: {
-        ...FOUNDER_DASHAS,
+        ...SAMPLE_DASHAS,
         current_antar: null,
         current_pratyantar: null,
         // The engine emits pratyantar_sequence null exactly when current_antar
@@ -682,5 +820,19 @@ describe("buildChartFactsBlock — engine-dated current + upcoming periods", () 
     ].join("\n");
     expect(buildChartFactsBlock(CHART)).toBe(expected);
     expect(buildChartFactsBlock(CHART)).not.toContain("engine-dated");
+  });
+});
+
+describe("buildChartFactsBlock - house ordinals", () => {
+  it.each([
+    [1, "1st house"],
+    [2, "2nd house"],
+    [3, "3rd house"],
+    [4, "4th house"],
+    [11, "11th house"],
+    [12, "12th house"],
+  ])("writes house %i as %s", (house, expected) => {
+    const mars = { ...CHART.planets.mars, house };
+    expect(buildChartFactsBlock({ ...CHART, planets: { mars } })).toContain(`(${expected})`);
   });
 });

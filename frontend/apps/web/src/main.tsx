@@ -91,31 +91,28 @@ function Shell({ children }: { children: React.ReactNode }) {
 async function bootstrap(): Promise<void> {
   const page = document.getElementById('root')!
   const root = ReactDOM.createRoot(page)
+  /** Draws over what is on the page and leaves an early reader where they are. */
+  const draw = (view: React.ReactNode) => {
+    keepReadersPlace(page)
+    root.render(<Shell>{view}</Shell>)
+  }
   const hydration = initializePortableState()
   // SQLite on OPFS is the only store. While the browser refuses it, hydration
-  // waits for "Check again"; render the block screen now instead of a blank
-  // page, and render the app once the user has allowed storage (no reload).
-  if ((await startupOutcome(hydration)) === 'blocked') {
-    root.render(
-      <Shell>
-        <BlockedStartup />
-      </Shell>,
-    )
-  }
+  // waits for "Check again"; show the public pages (and the storage message on
+  // the chart pages) now, and the app if that opens storage in this page.
+  const blocked = (await startupOutcome(hydration)) === 'blocked'
+  if (blocked) draw(<BlockedStartup />)
   if (!(await prepareState(hydration))) {
-    root.render(<Shell><BlockedStartup /></Shell>)
+    if (!blocked) draw(<BlockedStartup />)
     return
   }
-  keepReadersPlace(page)
-  root.render(
-    <Shell>
-      {/* Core state and profile ownership are ready before any engine work. */}
-      <AlmaMeshRuntimeProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </AlmaMeshRuntimeProvider>
-    </Shell>,
+  draw(
+    // Core state and profile ownership are ready before any engine work.
+    <AlmaMeshRuntimeProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </AlmaMeshRuntimeProvider>,
   )
 }
 

@@ -11,6 +11,7 @@ export {
   chartAnalysisInstant,
   todayAnalysisInstant,
   periodAnalysisInstant,
+  monthOf,
 } from "./sanitize";
 export type { AnalysisInstant, PeriodRange, SanitizedAsOf } from "./sanitize";
 export { pinRelative, pinnedPeriodRules, type PinRelative, type PinnedPrompt } from "./period-pin";
@@ -37,6 +38,7 @@ export type {
 
 export {
   buildPredictiveFactsBlock,
+  predictiveFacts,
   PREDICTIVE_BLOCK_START,
   PREDICTIVE_BLOCK_END,
   buildReportFactsBlock,
@@ -146,6 +148,7 @@ export {
   CLOUD_CHAT_BUDGET,
   TOOLS_LINE,
 } from "./prompt";
+export { navamsaBlock, planetBlock } from "./facts";
 export type { ViewMode, ChatRectificationContext, ChatPromptBudget, ThreadFacts, ThreadHome, ThreadTrip } from "./prompt";
 
 export {
