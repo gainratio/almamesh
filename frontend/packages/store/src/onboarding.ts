@@ -362,11 +362,14 @@ export const onboardingStoreCreator: StateCreator<OnboardingStore> = (set, get) 
 export const useOnboardingStore = create<OnboardingStore>()(onboardingStoreCreator);
 
 /**
- * Setup belongs to the person it was typed for, so it starts over when another person takes
- * over. Two changes of the active person are not that: the people on this device being read
- * from the disk, and the first person being created, out of this setup, while their chart is made.
+ * Setup belongs to the person it was typed for, so it starts over, under their name, when
+ * another person takes over. Two changes of the active person are not that: the people on
+ * this device being read from the disk, and the first person being created, out of this
+ * setup, while their chart is made.
  */
 useProfilesStore.subscribe((now, before) => {
-  const { isLoading: makingChart, reset } = useOnboardingStore.getState();
-  if (before.hydrated && !makingChart && now.activeProfileId !== before.activeProfileId) reset();
+  const { isLoading: makingChart, reset, setName } = useOnboardingStore.getState();
+  if (!before.hydrated || makingChart || now.activeProfileId === before.activeProfileId) return;
+  reset();
+  setName(now.getActiveProfile()?.name ?? '');
 });

@@ -32,6 +32,7 @@ const labels = () => screen.getAllByText((_, element) => element?.tagName === 'L
 
 describe('BirthDateFields', () => {
   afterEach(async () => {
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
     await setLanguage('en');
   });
@@ -55,6 +56,7 @@ describe('BirthDateFields', () => {
 
   it.each([
     ['5', 'November', '90', 'Write the year with four digits.'],
+    ['5', 'November', '1990-11-05', 'Write the year with four digits.'],
     ['31', 'April', '1990', 'April 1990 has 30 days.'],
     ['29', 'February', '1990', 'February 1990 has 28 days.'],
     ['5', 'November', '2990', 'This day is in the future.'],
@@ -66,6 +68,21 @@ describe('BirthDateFields', () => {
     await user.type(year, typedYear);
     expect(dayNow()).toBe('');
     expect(screen.getByText(sentence)).toBeTruthy();
+  });
+
+  describe.each(['typed', 'pasted'])('a whole date %s into the day box', (how) => {
+    it.each(['1/2', '1 2', '1/2/1990', '2.5.1980', '1980-03-04', '4 March 1980'])(
+      '"%s" stays there and is refused, never cut down to another day',
+      async (text) => {
+        const { user, dayNow, day, month, year } = show();
+        await user.click(day);
+        await (how === 'typed' ? user.keyboard(text) : user.paste(text));
+        await user.selectOptions(month, 'March');
+        await user.type(year, '1980');
+        expect([day.value, dayNow()]).toEqual([text, '']);
+        expect(screen.getByText('Write the day with one or two digits.')).toBeTruthy();
+      },
+    );
   });
 
   it('say nothing while they are all empty', async () => {
@@ -100,7 +117,8 @@ describe('BirthDateFields', () => {
     ['es', ['enero', 'mayo', 'noviembre'], 'El mes de abril de 1990 tiene 30 días.'],
     ['pt', ['janeiro', 'maio', 'novembro'], 'O mês de abril de 1990 tem 30 dias.'],
     ['hi', ['जनवरी', 'मई', 'नवंबर'], 'अप्रैल 1990 में 30 दिन होते हैं।'],
-  ] as const)('names the months in %s', async (language, [january, may, november], sentence) => {
+  ] as const)('names the months in %s, also on an American clock', async (language, [january, may, november], sentence) => {
+    vi.stubEnv('TZ', 'America/Los_Angeles');
     await setLanguage(language);
     const { user, day, month, year } = show();
     const names = [...(month as HTMLSelectElement).options].map((option) => option.text);

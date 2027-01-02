@@ -8,10 +8,10 @@
 export const DATE_PARTS = ['day', 'month', 'year'] as const;
 export type DatePart = (typeof DATE_PARTS)[number];
 
-/** The fields as typed: digits for the day and the year, '1' to '12' for the month. */
+/** The fields as typed. The month is picked from a list, so it is '1' to '12' or empty. */
 export type DateFields = Readonly<Record<DatePart, string>>;
 
-export type DateProblem = 'missing' | 'year_digits' | 'too_early' | 'no_such_day' | 'future';
+export type DateProblem = 'day_digits' | 'missing' | 'year_digits' | 'too_early' | 'no_such_day' | 'future';
 
 export type DateReading =
   | { readonly isoDay: string; readonly problem: null }
@@ -20,9 +20,9 @@ export type DateReading =
 /** The planet tables (DE421) begin in July 1899, so this is the first whole year a chart can have. */
 export const FIRST_YEAR = 1900;
 
-/** How many digits each typed field takes. */
-export const DAY_DIGITS = 2;
-export const YEAR_DIGITS = 4;
+/** A day has one or two digits (none is not wrong yet, only missing), a year has four. */
+const DAY = /^\d{0,2}$/;
+const YEAR = /^\d{4}$/;
 
 /** The clock furthest ahead on Earth, UTC+14. */
 const FURTHEST_AHEAD_MS = 14 * 60 * 60 * 1000;
@@ -30,11 +30,12 @@ const FURTHEST_AHEAD_MS = 14 * 60 * 60 * 1000;
 /** The first of the Unicode digits ०–९. */
 const DEVANAGARI_ZERO = 0x0966;
 
-/** The digits in what was typed. Those of a Hindi keyboard count as digits too. */
-export function digitsOf(typed: string): string {
-  return typed
-    .replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - DEVANAGARI_ZERO))
-    .replace(/\D/g, '');
+/**
+ * What a field keeps: what was typed, with the numerals of a Hindi keyboard as 0-9. Nothing
+ * inside or after it is dropped, or "1/2" and "1 2" would turn into the 12th.
+ */
+export function withPlainDigits(typed: string): string {
+  return typed.trimStart().replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - DEVANAGARI_ZERO));
 }
 
 /** How many days the typed month has in the typed year. */
@@ -52,9 +53,12 @@ function latestToday(now: number): string {
 
 export function readDateFields(fields: DateFields, now = Date.now()): DateReading {
   const refuse = (problem: DateProblem): DateReading => ({ isoDay: '', problem });
-  const { day, month, year } = fields;
+  const { month } = fields;
+  const day = fields.day.trimEnd(); // a space after the number does no harm
+  const year = fields.year.trimEnd();
+  if (!DAY.test(day)) return refuse('day_digits');
   if (day === '' || month === '' || year === '') return refuse('missing');
-  if (year.length !== YEAR_DIGITS) return refuse('year_digits');
+  if (!YEAR.test(year)) return refuse('year_digits');
   if (Number(year) < FIRST_YEAR) return refuse('too_early');
   if (Number(day) < 1 || Number(day) > daysInMonth(fields)) return refuse('no_such_day');
   const isoDay = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;

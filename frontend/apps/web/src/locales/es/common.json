@@ -230,6 +230,7 @@
     "month": "Mes",
     "year": "Año",
     "missing": "Falta completar: {{parts}}.",
+    "day_digits": "Escribe el día con una o dos cifras.",
     "year_digits": "Escribe el año con cuatro cifras.",
     "too_early": "El año debe ser {{first}} o posterior.",
     "no_such_day": "El mes de {{month}} tiene {{days}} días.",

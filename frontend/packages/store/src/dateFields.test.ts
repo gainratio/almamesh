@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { type DateFields, daysInMonth, digitsOf, fieldsOf, readDateFields } from './dateFields';
+import { type DateFields, daysInMonth, fieldsOf, readDateFields, withPlainDigits } from './dateFields';
 
 /** New Year's Day 2027, 15:00 in New Jersey: already 2 January in India. */
 const NOW = Date.parse('2027-01-01T20:00:00Z');
@@ -23,8 +23,20 @@ describe('three date fields', () => {
     }
   });
 
-  it('are no date while the year has fewer than four digits', () => {
-    for (const year of ['1', '90', '199']) {
+  it('refuse anything in the day box that is not one or two digits, at once', () => {
+    for (const text of ['1/2', '1 2', '1980-03-04', '4 March 1980', '19800304', '005', '5/', '-5', '5e0']) {
+      for (const fields of [typed(text, '', ''), typed(text, '3', '1980')]) {
+        expect(readDateFields(fields, NOW)).toEqual({ isoDay: '', problem: 'day_digits' });
+      }
+    }
+  });
+
+  it('do not mind a space after the number', () => {
+    expect(dayOf(typed('5 ', '11', '1990 '))).toBe('1990-11-05');
+  });
+
+  it('are no date until the year has exactly four digits', () => {
+    for (const year of ['1', '90', '199', '19900', '19 0', '1e3', '-199', '1990-03-04']) {
       expect(readDateFields(typed('5', '11', year), NOW)).toEqual({ isoDay: '', problem: 'year_digits' });
     }
   });
@@ -70,14 +82,19 @@ describe('the fields for a stored day', () => {
   });
 });
 
-describe('what is typed into a number field', () => {
-  it('keeps the digits only', () => {
-    expect(digitsOf('5/')).toBe('5');
-    expect(digitsOf('05')).toBe('05');
-    expect(digitsOf('Nov')).toBe('');
+describe('what is typed into a field', () => {
+  it('stays as typed: 1/2 and 1 2 must not become 12', () => {
+    for (const text of ['05', '5/', '1/2', '1 2', '1 ', '1980-03-04', '4 March 1980']) {
+      expect(withPlainDigits(text)).toBe(text);
+    }
   });
 
-  it('reads the numerals a Hindi keyboard types', () => {
-    expect(digitsOf('१९९०')).toBe('1990');
+  it('leaves a field with nothing but a space empty', () => {
+    expect(withPlainDigits(' ')).toBe('');
+    expect(withPlainDigits(' 5')).toBe('5');
+  });
+
+  it('may be in the numerals of a Hindi keyboard', () => {
+    expect(withPlainDigits('१९९०')).toBe('1990');
   });
 });

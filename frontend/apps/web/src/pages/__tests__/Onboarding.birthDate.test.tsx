@@ -56,6 +56,17 @@ describe('Onboarding, birth date', () => {
     expect(useOnboardingStore.getState().getFormattedBirthData()).toBeNull();
   });
 
+  it.each(['typed', 'pasted'])('does not go on with 19 March when "1980-03-04" is %s into the day box', async (how) => {
+    const user = atTheDateStep();
+    await user.click(screen.getByLabelText('Day'));
+    await (how === 'typed' ? user.keyboard('1980-03-04') : user.paste('1980-03-04'));
+    await user.selectOptions(screen.getByLabelText('Month'), 'March');
+    await user.type(screen.getByLabelText('Year'), '1980');
+    expect(useOnboardingStore.getState().getFormattedBirthData()).toBeNull();
+    expect(continueButton().disabled).toBe(true);
+    expect(screen.getByText('Write the day with one or two digits.')).toBeTruthy();
+  });
+
   it('repeats the date in words on the time step, as it stands in the fields', async () => {
     const user = atTheDateStep();
     await user.type(screen.getByLabelText('Day'), '5');

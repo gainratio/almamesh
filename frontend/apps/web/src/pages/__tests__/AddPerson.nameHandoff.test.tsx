@@ -12,7 +12,7 @@
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { useState, type ReactElement } from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fieldsOf, useLanguageStore, useOnboardingStore, useProfilesStore } from '@almamesh/store';
@@ -94,10 +94,11 @@ function renderWizard(): ReturnType<typeof render> {
   );
 }
 
-function seedActivePerson(name: string): string {
-  const id = useProfilesStore.getState().createProfile(name);
-  useProfilesStore.getState().setActiveProfile(id);
-  return id;
+/** A person who already was the active one when the app opened: read from the disk. */
+function seedActivePerson(name: string): void {
+  useProfilesStore.setState({ hydrated: false });
+  useProfilesStore.getState().createProfile(name);
+  useProfilesStore.setState({ hydrated: true });
 }
 
 describe('adding a person hands the name to the onboarding wizard', () => {
@@ -171,9 +172,9 @@ describe('adding a person hands the name to the onboarding wizard', () => {
  * the wizard (a different store, `name: ''`) used to ask for it again.
  *
  * The seed is at the wizard's own mount, and fires ONLY when the wizard's name
- * is empty: the onboarding store has no persistence and `reset()` runs only
- * after a chart is generated, so a non-empty name is always one THIS session
- * typed and must never be overwritten.
+ * is empty: the onboarding store has no persistence and starts over whenever
+ * another person takes over, so a non-empty name is always this person's, or
+ * one typed for them, and must never be overwritten.
  */
 describe('the onboarding wizard seeds its name from the active person', () => {
   beforeEach(() => {
@@ -212,6 +213,17 @@ describe('the onboarding wizard seeds its name from the active person', () => {
 
     expect(wizardNameInput().value).toBe('');
     expect(useOnboardingStore.getState().data.name).toBe('');
+  });
+
+  it('goes on with the name of another person who takes over while it is open', async () => {
+    seedActivePerson('Ravi');
+    const kiran = useProfilesStore.getState().createProfile('Kiran');
+    renderWizard();
+    await screen.findByTestId('name-input');
+
+    act(() => useProfilesStore.getState().setActiveProfile(kiran));
+
+    expect(wizardNameInput().value).toBe('Kiran');
   });
 
   it('leaves the name empty when nobody is active', async () => {
