@@ -544,7 +544,7 @@ describe('buildRectificationPdf — legacy record without aggregate confidence',
     expect(slice.events.rows).toHaveLength(1);
     // Date-only event dates print as the WRITTEN calendar date (no UTC-reparse
     // day rollback west of GMT).
-    expect(slice.events.rows[0].cells[0]).toBe('06/20/2015');
+    expect(slice.events.rows[0].cells[0]).toBe('June 20, 2015');
     expect(slice.events.rows[0].cells[1]).toBe('Marriage');
     expect(slice.events.rows[0].cells[2]).toBe('Married in Bengaluru');
     // Raw margin stays hidden; this legacy fixture has no confidencePct, so the

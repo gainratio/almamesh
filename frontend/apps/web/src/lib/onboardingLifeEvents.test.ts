@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import type { ProviderConfig } from '@almamesh/llm';
 import type { Language } from '@almamesh/store';
 
-import { describeLifeEvent, deterministicallyStructureNarrative } from './onboardingLifeEvents';
+import {
+  describeLifeEvent,
+  deterministicallyStructureNarrative,
+  prepareOnboardingLifeEvents,
+} from './onboardingLifeEvents';
 
 /** What was understood, one line per event: "marriage | 2018-06-01 month | I got married in June 2018". */
 function understood(text: string, language: Language = 'en'): string[] {
@@ -131,6 +136,22 @@ describe('deterministicallyStructureNarrative', () => {
 
     expect(performance.now() - started).toBeLessThan(50);
     expect(events.length).toBeGreaterThan(100);
+  });
+});
+
+describe('prepareOnboardingLifeEvents', () => {
+  it('without AI, reads the short month names of the app language', async () => {
+    const config: ProviderConfig = {
+      engine: 'openai-http',
+      model: 'llama3.1',
+      privacyMode: 'local_only',
+      baseUrl: 'http://localhost:11434/v1',
+    };
+    const options = { aiConfigured: false, config, language: 'pt' } as const;
+
+    const [wedding] = await prepareOnboardingLifeEvents('Casei em out. 2018.', options);
+
+    expect(wedding).toMatchObject({ date: '2018-10-01', precision: 'month' });
   });
 });
 
