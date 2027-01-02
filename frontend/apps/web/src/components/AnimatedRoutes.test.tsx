@@ -9,8 +9,8 @@
  * down ("requestAnimationFrame is not defined") and failed CI at random.
  */
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { Link, MemoryRouter, Route } from 'react-router-dom';
-import { afterEach, describe, expect, it } from 'vitest';
+import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { describeLiveTimers, liveTimers, type LiveTimer } from '../test/liveTimers';
 import { getScrollTrigger, isGSAPLoaded, loadGSAP } from '../animations/storytelling/lazyLoad';
 import { AnimatedRoutes } from './AnimatedRoutes';
@@ -67,5 +67,69 @@ describe('AnimatedRoutes teardown', () => {
     await navigateToB();
 
     expect(ScrollTrigger.getAll()).toHaveLength(0);
+  });
+});
+
+/** The public pages are outside the app's routes, as in App.tsx. */
+function renderPublicPageAndApp(openedPage: string) {
+  render(
+    <MemoryRouter initialEntries={[openedPage]}>
+      <Routes>
+        <Route path="/welcome" element={<Link to="/privacy">Privacy</Link>} />
+        <Route
+          path="*"
+          element={
+            <AnimatedRoutes>
+              <Route path="/privacy" element={<Link to="/terms">Terms</Link>} />
+              <Route path="/terms" element={<p>the terms</p>} />
+            </AnimatedRoutes>
+          }
+        />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+function preferReducedMotion(): void {
+  vi.spyOn(window, 'matchMedia').mockImplementation(
+    (media) => Object.assign(new EventTarget(), { matches: true, media }) as unknown as MediaQueryList,
+  );
+}
+
+describe('AnimatedRoutes opens a page at the top', () => {
+  const FAR_DOWN = 500;
+
+  async function follow(linkText: string, arrival: string): Promise<void> {
+    window.scrollTo(0, FAR_DOWN);
+    fireEvent.click(screen.getByText(linkText));
+    expect(await screen.findByText(arrival)).toBeTruthy();
+  }
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('when a link on a public page leads into the app', async () => {
+    renderPublicPageAndApp('/welcome');
+    await follow('Privacy', 'Terms');
+    expect(window.scrollY).toBe(0);
+  });
+
+  it('when a link leads from one page of the app to the next', async () => {
+    renderPublicPageAndApp('/privacy');
+    await follow('Terms', 'the terms');
+    expect(window.scrollY).toBe(0);
+  });
+
+  it('when the reader has switched motion off, so no page fades out', async () => {
+    preferReducedMotion();
+    renderPublicPageAndApp('/privacy');
+    await follow('Terms', 'the terms');
+    expect(window.scrollY).toBe(0);
+  });
+
+  it('but leaves a reloaded page where the browser puts it', () => {
+    window.scrollTo(0, FAR_DOWN);
+    renderPublicPageAndApp('/privacy');
+    expect(screen.getByText('Terms')).toBeTruthy();
+    expect(window.scrollY).toBe(FAR_DOWN);
   });
 });

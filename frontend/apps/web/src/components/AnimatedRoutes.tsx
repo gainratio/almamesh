@@ -1,7 +1,8 @@
 import { AnimatePresence } from 'framer-motion';
 import { Routes, useLocation } from 'react-router-dom';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useStartWhereLinkPoints } from '../hooks/useStartWhereLinkPoints';
 // Not the storytelling barrel: importing ScrollTrigger enables it, which runs a
 // 250 ms interval for the life of the page even though no route uses it.
 import { killLoadedScrollTriggers } from '../animations/storytelling/lazyLoad';
@@ -22,6 +23,15 @@ interface AnimatedRoutesProps {
    * Recommended for storytelling pages with GSAP animations.
    */
   cleanupScrollTriggers?: boolean;
+}
+
+/**
+ * One page of the app, shown from its top. Outside `<Routes location>` on purpose:
+ * inside it the router calls every navigation a "Pop", and the hook does nothing.
+ */
+function AppPage({ children }: { children: ReactNode }): ReactNode {
+  useStartWhereLinkPoints();
+  return children;
 }
 
 /**
@@ -75,20 +85,18 @@ export function AnimatedRoutes({
     window.scrollTo(0, 0);
   };
 
+  const page = (
+    <AppPage key={location.pathname}>
+      <Routes location={location}>{children}</Routes>
+    </AppPage>
+  );
+
   // Skip AnimatePresence for users who prefer reduced motion
-  if (reducedMotion) {
-    return (
-      <Routes location={location} key={location.pathname}>
-        {children}
-      </Routes>
-    );
-  }
+  if (reducedMotion) return page;
 
   return (
     <AnimatePresence mode={mode} onExitComplete={handleExitComplete}>
-      <Routes location={location} key={location.pathname}>
-        {children}
-      </Routes>
+      {page}
     </AnimatePresence>
   );
 }
