@@ -74,6 +74,9 @@ All notable changes to AlmaMesh are documented here. Format follows
   nothing while the date is not right, and says in one sentence what is missing. What
   you typed for one person is no longer in the form of the next one, in Settings or in
   setup.
+- **An emptied birth time no longer counts.** If you cleared the time in setup, the
+  Continue button stayed on and the chart used the time that had been there. Setup now
+  waits for a whole time, or for "I don't know".
 - **"Year only" and "Month only" mean that year and that month.** The birth-time
   check compares your birth time with dated events from your life. For an event
   "in 2018" it looked from July 2017 to July 2018, so a wedding in November 2018

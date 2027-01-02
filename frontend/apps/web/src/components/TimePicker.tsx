@@ -12,7 +12,7 @@ dayjs.extend(customParseFormat);
 
 interface TimePickerProps {
   value: string; // HH:mm format
-  onChange: (time: string) => void; // Returns HH:mm format
+  onChange: (time: string) => void; // HH:mm, or '' while there is no whole time
   className?: string;
 }
 
@@ -186,15 +186,11 @@ const timeToDayjs = (timeStr: string): Dayjs | null => {
  * Accepts and returns time as string in "HH:mm" format (24-hour)
  * Displays in 12-hour AM/PM format for user convenience
  *
- * The picker holds an internal DRAFT Dayjs value and only propagates
- * complete, valid times ("HH:mm") to the parent. That fixes a
- * controlled-component desync: the old fully-controlled wiring echoed every
- * emission back as the controlled `value` (re-parsed into a fresh Dayjs
- * identity each render, with incomplete/cleared states propagating '' into
- * the store), forcing MUI to resync its sections mid-edit; the forced
- * re-render swallowed the first Continue click after typing the time.
- * jsdom/happy-dom's synchronous flush hides the race; the Playwright probe
- * against a preview build reproduces it.
+ * The box renders from its own DRAFT and tells the page what it holds: "HH:mm"
+ * for a whole time, '' for anything less, and only when that changes. The
+ * page's echo never comes back into the box. It once did: MUI rebuilt its
+ * sections in the middle of typing, and the first press on Continue was lost.
+ * (happy-dom's synchronous flush hides that race; a real browser shows it.)
  */
 export function TimePicker({ value, onChange, className }: TimePickerProps) {
   // Draft buffer: the field renders from this, never from a mid-edit echo.
@@ -216,14 +212,12 @@ export function TimePicker({ value, onChange, className }: TimePickerProps) {
 
   const handleChange = (newValue: Dayjs | null) => {
     setDraft(newValue);
-    // Only complete, valid times propagate up. MUI emits null for any
-    // incomplete state (mid-typing, a cleared section, a full clear) —
-    // those stay in the draft and the parent keeps the last committed time.
-    if (newValue !== null && newValue.isValid()) {
-      const time = newValue.format('HH:mm');
-      lastEmitted.current = time;
-      onChange(time);
-    }
+    // '' takes an emptied time away from the page, so nobody goes on with one
+    // that is no longer on the screen.
+    const time = newValue?.isValid() ? newValue.format('HH:mm') : '';
+    if (time === lastEmitted.current) return;
+    lastEmitted.current = time;
+    onChange(time);
   };
 
   return (

@@ -1,27 +1,14 @@
 /**
- * TimePicker — typed-commit characterization + draft-buffer contract.
+ * TimePicker: what the page is told while a time is typed, changed and emptied.
  *
- * CONTEXT: the onboarding birth-TIME field had a controlled-component desync:
- * a fully-controlled MUI X sectioned field being re-fed its own mid-edit
- * emissions as the controlled `value`. Every emission round-trips through an
- * "HH:mm" string and back into a freshly-constructed Dayjs (new identity),
- * and incomplete/cleared states propagate '' upward, which Onboarding commits
- * straight into the store and feeds back as the controlled value. The forced
- * mid-edit section resync re-render swallowed the first Continue click after
- * typing the time (a live driver needed one retry — the known "Next-blur"
- * quirk).
+ * The box buffers what is being typed in a draft of its own. The page hears
+ * "HH:mm" once there is a whole time and '' once there is none any more, and
+ * its own value coming back never disturbs what is on the screen. That echo
+ * used to make MUI rebuild its sections mid-edit, and the first press on
+ * Continue after typing a time was lost.
  *
- * FIX: the picker buffers in-progress edits in an internal draft Dayjs and
- * only propagates complete, valid times ("HH:mm");
- * the parent value is synced into the draft only when it differs from the
- * last value the picker itself emitted.
- *
- * HONESTY NOTE: this suite does NOT reproduce the real-browser race
- * (userEvent typing is effectively synchronous here). What it CAN pin is
- * the draft-buffer contract: no incomplete emission ever reaches the
- * parent, partial edits are not clobbered, external resets sync down, and
- * a clear stays local. The real-browser race is covered by the Playwright
- * probe against a preview build (scratchpad probe-time.mjs).
+ * HONESTY NOTE: that race does not show here (userEvent typing is effectively
+ * synchronous). It takes a real browser against a preview build.
  */
 // i18n must be initialized before any component that calls useTranslation
 import '../../i18n/config';
@@ -35,8 +22,14 @@ import { TimePicker } from '../TimePicker';
 const HH_MM = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 /** Mirrors Onboarding's wiring: every emission is committed to state. */
-function Harness({ onCommit }: { onCommit: (t: string) => void }): React.ReactElement {
-  const [value, setValue] = useState('');
+function Harness({
+  initial = '',
+  onCommit,
+}: {
+  initial?: string;
+  onCommit: (t: string) => void;
+}): React.ReactElement {
+  const [value, setValue] = useState(initial);
   return (
     <TimePicker
       value={value}
@@ -89,21 +82,19 @@ describe('TimePicker — draft buffer contract', () => {
     expect(emissions[emissions.length - 1]).toBe('10:30');
   });
 
-  it('a partial edit (cleared minute section) does not emit and is not clobbered by the parent value', async () => {
+  it('an emptied minute leaves the page without a time, and what is left stays on the screen', async () => {
     const user = userEvent.setup();
     const emissions: string[] = [];
-    render(<TimePicker value="10:30" onChange={(t) => emissions.push(t)} />);
+    render(<Harness initial="10:30" onCommit={(t) => emissions.push(t)} />);
     expect(hiddenValue()).toBe('10:30 AM');
 
-    // Focus the minutes section and clear it — MUI emits null (incomplete);
-    // the picker must hold the partial state in the draft, not push it up.
     const field = screen.getByRole('group');
     await user.click(field);
     await user.keyboard('{ArrowRight}{Backspace}');
 
-    expect(emissions).toHaveLength(0);
-    // The in-progress edit stays on screen: hour/meridiem intact, minutes
-    // cleared — the (unchanged) parent value did NOT resync over the draft.
+    // Told once: 10:30 is no longer in the box, so nobody may go on with it.
+    expect(emissions).toEqual(['']);
+    // The page's empty value did not wipe the hour and AM that are still there.
     expect(hiddenValue()).toBe('10:mm AM');
   });
 
@@ -120,23 +111,19 @@ describe('TimePicker — draft buffer contract', () => {
     expect(hiddenValue()).toBe('');
   });
 
-  it('a full clear stays local and retyping commits the new time', async () => {
+  it('an emptied box leaves the page without a time until a whole one is typed', async () => {
     const user = userEvent.setup();
     const emissions: string[] = [];
-    render(<TimePicker value="10:30" onChange={(t) => emissions.push(t)} />);
+    render(<Harness initial="10:30" onCommit={(t) => emissions.push(t)} />);
 
     // Clear all three sections (hours, minutes, meridiem).
     const field = screen.getByRole('group');
     await user.click(field);
     await user.keyboard('{Backspace}{ArrowRight}{Backspace}{ArrowRight}{Backspace}');
+    expect(emissions).toEqual(['']);
 
-    // Clearing never reaches the parent — the committed time is retained
-    // upstream.
-    expect(emissions).toHaveLength(0);
-
-    // Retyping a fresh time commits it — recovery after a clear works.
     await user.keyboard('{ArrowLeft}{ArrowLeft}0245p');
     expect(hiddenValue()).toBe('02:45 PM');
-    expect(emissions[emissions.length - 1]).toBe('14:45');
+    expect(emissions).toEqual(['', '14:45']);
   });
 });
