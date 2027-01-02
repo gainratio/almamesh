@@ -10,6 +10,9 @@
  * from its own stored birth as of now (`reanchorChart`), and every surface
  * follows together. No AI is involved, and nothing runs without an engine.
  *
+ * A chart saved before the engine learned its newest yogas is recomputed too, and
+ * so is every family member's, so a returning visitor sees them without doing anything.
+ *
  * At most one attempt per chart per day: a failed recompute leaves the chart as
  * it was (still self-consistent) and is retried tomorrow, never in a loop.
  *
@@ -22,13 +25,16 @@
 import { useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
-import { safeWarn } from '@almamesh/shared-types';
+import type { AyanamsaType } from '@almamesh/browser/types';
+import { safeWarn, YOGA_CATALOG_VERSION } from '@almamesh/shared-types';
 import {
   newChartReferenceInstant,
   reanchorChart,
   useAyanamsaStore,
   useChartLibraryStore,
   useProfilesStore,
+  type ReanchorDeps,
+  type StoredChart,
 } from '@almamesh/store';
 
 import {
@@ -76,6 +82,66 @@ function endWait(waits: Waits, attempt: string): void {
   waits.get(attempt)?.();
 }
 
+/** The chart may lack yogas that the engine has learned since it was saved. */
+function missesNewYogas(stored: StoredChart): boolean {
+  return (stored.sidereal_chart?.yoga_catalog_version ?? 0) < YOGA_CATALOG_VERSION;
+}
+
+function usesAnotherAyanamsa(stored: StoredChart, ayanamsa: AyanamsaType): boolean {
+  return (stored.sidereal_chart?.snapshot?.ayanamsa ?? 'LAHIRI').toUpperCase() !== ayanamsa;
+}
+
+/** One recompute. `onlyYogas`: the chart is up to date apart from the new yogas. */
+interface Attempt {
+  readonly chartId: string;
+  readonly onlyYogas: boolean;
+  readonly key: string;
+}
+
+function attemptFor(
+  chartId: string,
+  onlyYogas: boolean,
+  today: string,
+  ayanamsa: AyanamsaType,
+): Attempt {
+  return { chartId, onlyYogas, key: `${chartId}|${today}|${ayanamsa}${onlyYogas ? '|yogas' : ''}` };
+}
+
+/** Attempts by key. A `spent` one is not made again today. */
+interface Attempts {
+  readonly running: Set<string>;
+  readonly spent: Set<string>;
+}
+
+/**
+ * Recompute one chart as of now; resolves true when it was saved. An attempt is
+ * spent when it failed, and also when it was only for new yogas: an older engine
+ * would give back the same chart for ever. Other successes are never recorded, so
+ * toggling LAHIRI->KP->LAHIRI works.
+ */
+async function recompute(
+  { chartId, onlyYogas, key }: Attempt,
+  { running, spent }: Attempts,
+  deps: Pick<ReanchorDeps, 'engine' | 'ayanamsaType'>,
+): Promise<boolean> {
+  running.add(key);
+  try {
+    const saved = await reanchorChart(chartId, {
+      ...deps,
+      library: useChartLibraryStore.getState(),
+      referenceInstant: newChartReferenceInstant(),
+    });
+    if (onlyYogas) spent.add(key);
+    return saved;
+  } catch (reason) {
+    spent.add(key);
+    safeWarn('chart.reanchor_failed', reason);
+    return false;
+  } finally {
+    running.delete(key);
+  }
+}
+
 export function useChartReanchor(): void {
   const engineCtx = useOptionalChartEngine();
   const engine = engineCtx?.engine ?? null;
@@ -87,44 +153,16 @@ export function useChartReanchor(): void {
   const charts = useChartLibraryStore((s) => s.charts);
   const chart = selectPrimaryStoredChart(charts, activeProfileId);
   const today = useDailyReferenceInstant(viewerTimeZone());
-  const storedAyanamsa = (chart?.sidereal_chart?.snapshot?.ayanamsa ?? 'LAHIRI').toUpperCase();
-  const ayanamsaChanged = chart !== undefined && storedAyanamsa !== ayanamsa;
-  const storedYogas = chart?.sidereal_chart?.yogas ?? [];
-  const missingYogaActivation =
-    chart !== undefined &&
-    chart.sidereal_chart?.snapshot != null &&
-    storedYogas.length > 0 &&
-    storedYogas.some((yoga) => yoga.dasha_activation == null);
-  // A chart that records no instant at all (the oldest backups), uses a
-  // different ayanamsa than the active preference, or predates deterministic
-  // yoga-dasha activation is behind too.
-  const behind =
+  // A chart that records no instant at all (the oldest backups), or uses a
+  // different ayanamsa than the active preference, is behind too.
+  const outdated =
     chart !== undefined &&
     (!storedChartRecordsInstant(chart) ||
       storedChartReferenceDay(chart, today) < today ||
-      ayanamsaChanged ||
-      missingYogaActivation);
-  // Secondary/family charts whose stored snapshot ayanamsa lags behind the active
-  // preference (or whose yogas predate deterministic dasha_activation) also need
-  // re-anchoring so Mesh/Match PDF plates never mix ayanamsas or omit activation.
-  const staleSecondaryIds = Object.values(charts)
-    .filter((c) => {
-      if (c.chart_id === chart?.chart_id) return false;
-      const secAyanamsa = (c.sidereal_chart?.snapshot?.ayanamsa ?? 'LAHIRI').toUpperCase();
-      const secYogas = c.sidereal_chart?.yogas ?? [];
-      const secMissingAct =
-        c.sidereal_chart?.snapshot != null &&
-        secYogas.length > 0 &&
-        secYogas.some((yoga) => yoga.dasha_activation == null);
-      return secAyanamsa !== ayanamsa || secMissingAct;
-    })
-    .map((c) => c.chart_id);
-  const staleSecondaryKey = staleSecondaryIds.join(',');
-  // Per attempt (`chartId|day|ayanamsa`): active wait, in-flight attempts, and
-  // FAILED attempts (never record successes so toggling LAHIRI->KP->LAHIRI works).
+      usesAnotherAyanamsa(chart, ayanamsa));
+  const onlyYogas = chart !== undefined && !outdated && missesNewYogas(chart);
   const waits = useRef<Waits>(new Map());
-  const attempted = useRef(new Set<string>());
-  const failed = useRef(new Set<string>());
+  const attempts = useRef<Attempts>({ running: new Set(), spent: new Set() });
   useEffect(() => {
     const active = waits.current;
     return () => {
@@ -134,79 +172,54 @@ export function useChartReanchor(): void {
 
   const chartId = chart?.chart_id;
   useEffect(() => {
-    if (chartId === undefined || !behind) {
+    if (chartId === undefined || !(outdated || onlyYogas)) {
       return;
     }
-    const attempt = `${chartId}|${today}|${ayanamsa}${missingYogaActivation ? '|yoga-act' : ''}`;
-    if (failed.current.has(attempt)) {
+    const attempt = attemptFor(chartId, onlyYogas, today, ayanamsa);
+    if (attempts.current.spent.has(attempt.key)) {
       return;
     }
     // Chat waits from the moment a re-anchor is DUE, not from when the engine
     // is up to run it, and again whenever the recompute starts (or a remount
     // happens) with no wait active: an answer streamed across the recompute
     // would be discarded.
-    beginWait(waits.current, attempt, chartId);
+    beginWait(waits.current, attempt.key, chartId);
     if (!engine) {
       if (!engineError) startBootstrap?.();
       return;
     }
-    if (attempted.current.has(attempt)) {
+    if (attempts.current.running.has(attempt.key)) {
       return;
     }
-    attempted.current.add(attempt);
-    const deps = {
-      engine,
-      library: useChartLibraryStore.getState(),
-      referenceInstant: newChartReferenceInstant(),
-      ayanamsaType: ayanamsa,
-    };
-    reanchorChart(chartId, deps)
-      .then((saved) => {
-        if (saved) {
-          void queryClient.invalidateQueries({ queryKey: ['primary-chart'] });
-        }
-      })
-      .catch((reason: unknown) => {
-        failed.current.add(attempt);
-        safeWarn('chart.reanchor_failed', reason);
-      })
-      .finally(() => {
-        attempted.current.delete(attempt);
-        endWait(waits.current, attempt);
-      });
+    void recompute(attempt, attempts.current, { engine, ayanamsaType: ayanamsa }).then((saved) => {
+      if (saved) {
+        void queryClient.invalidateQueries({ queryKey: ['primary-chart'] });
+      }
+      endWait(waits.current, attempt.key);
+    });
   }, [
     engine,
     engineError,
     startBootstrap,
     chartId,
-    behind,
-    missingYogaActivation,
+    outdated,
+    onlyYogas,
     today,
     ayanamsa,
     queryClient,
   ]);
 
-  // Re-anchor any secondary/family charts whose stored ayanamsa differs.
+  // Secondary/family charts are recomputed when their ayanamsa lags behind the
+  // preference, so Mesh/Match PDF plates never mix ayanamsas, and for new yogas.
   useEffect(() => {
-    if (!engine || !staleSecondaryKey) return;
-    const ids = staleSecondaryKey.split(',').filter(Boolean);
-    for (const id of ids) {
-      const attempt = `${id}|${today}|${ayanamsa}`;
-      if (attempted.current.has(attempt) || failed.current.has(attempt)) continue;
-      attempted.current.add(attempt);
-      reanchorChart(id, {
-        engine,
-        library: useChartLibraryStore.getState(),
-        referenceInstant: newChartReferenceInstant(),
-        ayanamsaType: ayanamsa,
-      })
-        .catch((reason: unknown) => {
-          failed.current.add(attempt);
-          safeWarn('chart.reanchor_failed', reason);
-        })
-        .finally(() => {
-          attempted.current.delete(attempt);
-        });
+    if (!engine) return;
+    for (const stored of Object.values(charts)) {
+      const onlyYogas = !usesAnotherAyanamsa(stored, ayanamsa);
+      if (stored.chart_id === chartId || (onlyYogas && !missesNewYogas(stored))) continue;
+      const attempt = attemptFor(stored.chart_id, onlyYogas, today, ayanamsa);
+      const { running, spent } = attempts.current;
+      if (running.has(attempt.key) || spent.has(attempt.key)) continue;
+      void recompute(attempt, attempts.current, { engine, ayanamsaType: ayanamsa });
     }
-  }, [engine, staleSecondaryKey, today, ayanamsa]);
+  }, [engine, charts, chartId, today, ayanamsa]);
 }

@@ -13,6 +13,13 @@ export type YogaTradition = 'classical' | 'modern';
 /** `cancels`: the yoga no longer counts. `softens`: it counts for less. */
 export type YogaCancellationEffect = 'cancels' | 'softens';
 
+/**
+ * Which list of yogas this app's engine knows: `CATALOG_VERSION` in
+ * `backend/src/almamesh/yogas/catalog.py`. A saved chart with a lower number, or
+ * with none, may be missing yogas, so the app works it out again.
+ */
+export const YOGA_CATALOG_VERSION = 1;
+
 /** The parts of a yoga that decide its heading. */
 export interface GroupableYoga {
   readonly category: string;

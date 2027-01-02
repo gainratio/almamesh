@@ -12,12 +12,14 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { SiderealChart } from '@almamesh/browser/types';
+import { YOGA_CATALOG_VERSION } from '@almamesh/shared-types';
 import { useChartLibraryStore, useProfilesStore, type StoredChart } from '@almamesh/store';
 
 import golden from '../../../../../../backend/tests/fixtures/chart_golden_de421.json';
 import { ChartEngineContext, type ChartEngineContextValue } from '../../providers/chartEngineContext';
 import { REANCHOR_WAIT_LIMIT_MS, useChartReanchor } from '../useChartReanchor';
 import { useChartReanchorStatus } from '../../lib/chartReanchorStatus';
+import { CATALOG } from '../../test/yogaFixtures';
 
 const ENGINE_CHART = (golden as Record<string, SiderealChart>)['1990-01-15T12:00:00+00:00']!;
 /** The same chart as stored before snapshots: only `calculation_timestamp` records its instant. */
@@ -232,6 +234,74 @@ describe('useChartReanchor', () => {
     await Promise.resolve();
     expect(generateChart).not.toHaveBeenCalled();
     expect(storedInstant()).toBe('2026-10-07T17:00:00.000Z');
+  });
+
+  describe('when the engine has learned new yogas since', () => {
+    const { yoga_catalog_version: _version, ...WITHOUT_THE_NEW_YOGAS } = PRE_SNAPSHOT_CHART;
+    const calculatedNow: SiderealChart = {
+      ...ENGINE_CHART,
+      snapshot: { ...ENGINE_CHART.snapshot!, reference_date: TODAY.toISOString() },
+    };
+    const savedToday = (chart: Omit<SiderealChart, 'snapshot'>, id = 'chart-1'): StoredChart =>
+      ({
+        ...chartCalculatedOn('2026-10-07T17:00:00.000Z'),
+        chart_id: id,
+        is_primary: id === 'chart-1',
+        sidereal_chart: chart,
+      }) as StoredChart;
+    const catalogVersion = (id: string): number | undefined =>
+      useChartLibraryStore.getState().getChart(id)?.sidereal_chart?.yoga_catalog_version;
+    const settled = (): Promise<unknown> => new Promise((resolve) => setTimeout(resolve, 20));
+
+    it('knows which list of yogas the engine has', () => {
+      expect(YOGA_CATALOG_VERSION).toBe(CATALOG.version);
+    });
+
+    it('works out a saved chart again, even one calculated today', async () => {
+      useChartLibraryStore.setState({
+        charts: { 'chart-1': savedToday(WITHOUT_THE_NEW_YOGAS) },
+        hydrated: true,
+      });
+      const generateChart = vi.fn(async () => calculatedNow);
+      renderReanchor(engineCtx(generateChart));
+
+      await waitFor(() => expect(catalogVersion('chart-1')).toBe(YOGA_CATALOG_VERSION));
+      await settled();
+      expect(generateChart).toHaveBeenCalledTimes(1);
+      expect(storedInstant()).toBe(TODAY.toISOString());
+    });
+
+    it('works out a family member’s saved chart again too', async () => {
+      useChartLibraryStore.setState({
+        charts: {
+          'chart-1': savedToday(PRE_SNAPSHOT_CHART),
+          'chart-2': savedToday(WITHOUT_THE_NEW_YOGAS, 'chart-2'),
+        },
+        hydrated: true,
+      });
+      const generateChart = vi.fn(async () => calculatedNow);
+      renderReanchor(engineCtx(generateChart));
+
+      await waitFor(() => expect(catalogVersion('chart-2')).toBe(YOGA_CATALOG_VERSION));
+      await settled();
+      expect(generateChart).toHaveBeenCalledTimes(1);
+    });
+
+    it('asks once, not in a loop, when the engine itself is an older one', async () => {
+      const old = WITHOUT_THE_NEW_YOGAS as SiderealChart;
+      useChartLibraryStore.setState({
+        charts: { 'chart-1': savedToday(old), 'chart-2': savedToday(old, 'chart-2') },
+        hydrated: true,
+      });
+      const generateChart = vi.fn(async () => old);
+      const mounted = mountReanchor();
+      mounted.bringUpEngine(engineCtx(generateChart));
+      await waitFor(() => expect(generateChart).toHaveBeenCalledTimes(2));
+      await settled();
+      mounted.bringUpEngine(engineCtx(generateChart));
+      await settled();
+      expect(generateChart).toHaveBeenCalledTimes(2);
+    });
   });
 
   it('waits for the engine, and does nothing without one', () => {
