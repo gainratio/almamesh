@@ -10,8 +10,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import '../../../../i18n/config';
 import { buildEnsurePredictiveInput } from '../../../../lib/predictive';
-import { ASSISTANT_CHART } from '../../../../test/assistantFixtures';
-import { assistantFileText, buildAssistantFile } from '../../../assistant-pdf/assistantFile';
+import { ASSISTANT_CHART, assistantFileText } from '../../../../test/assistantFixtures';
+import { buildAssistantFile } from '../../../assistant-pdf/assistantFile';
 
 vi.mock('../../../../lib/downloadAssistantPdf', () => ({ downloadAssistantPdf: vi.fn(async () => undefined) }));
 vi.mock('../../../../providers/chartEngineContext', () => ({ useOptionalChartEngine: vi.fn() }));

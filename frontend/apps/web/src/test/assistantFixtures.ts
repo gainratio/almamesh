@@ -11,7 +11,7 @@ import {
   REPORT_RAW_CHART,
 } from '../../../../packages/llm/src/__tests__/report-fixture';
 import type { AssistantFileInput } from '../components/assistant-pdf/assistantFile';
-import type { AssistantBirthDetails } from '../components/assistant-pdf/types';
+import type { AssistantBirthDetails, AssistantFile } from '../components/assistant-pdf/types';
 
 export const ASSISTANT_CHART = REPORT_RAW_CHART;
 
@@ -30,6 +30,11 @@ export const BIRTH_DETAILS: AssistantBirthDetails = {
   timeZone: 'Asia/Kolkata',
   place: 'Delhi, India',
 };
+
+/** The file as plain text: what a person or a program should get back out of the PDF. */
+export function assistantFileText({ title, sections }: AssistantFile): string {
+  return [title, ...sections.map(({ heading, lines }) => [heading, ...lines].join('\n'))].join('\n\n');
+}
 
 /** The size the yoga catalog is growing toward on a single chart. */
 export const MANY_YOGAS = 40;

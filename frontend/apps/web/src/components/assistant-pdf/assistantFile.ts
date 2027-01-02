@@ -50,8 +50,3 @@ export function buildAssistantFile({ t, birthDetails, ...facts }: AssistantFileI
     ],
   };
 }
-
-/** The file as plain text: what a person or a program should get back out of the PDF. */
-export function assistantFileText({ title, sections }: AssistantFile): string {
-  return [title, ...sections.map(({ heading, lines }) => [heading, ...lines].join('\n'))].join('\n\n');
-}

@@ -11,6 +11,7 @@ import {
   ASSISTANT_INPUT,
   BIRTH_DETAILS,
   MANY_YOGAS,
+  assistantFileText,
   chartWithManyYogas,
 } from '../../../test/assistantFixtures';
 import { glyphSafe } from '../../report-pdf/glyphSafe';
@@ -22,7 +23,7 @@ import {
   normalizePdfText,
   type InspectedPdf,
 } from '../../report-pdf/__tests__/pdfPoppler';
-import { assistantFileText, buildAssistantFile, type AssistantFileInput } from '../assistantFile';
+import { buildAssistantFile, type AssistantFileInput } from '../assistantFile';
 import { renderAssistantPdf } from '../renderAssistantPdf';
 import type { AssistantFile } from '../types';
 

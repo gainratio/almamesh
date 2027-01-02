@@ -6,9 +6,10 @@ import {
   ASSISTANT_INPUT,
   BIRTH_DETAILS,
   MANY_YOGAS,
+  assistantFileText,
   chartWithManyYogas,
 } from '../../../test/assistantFixtures';
-import { assistantFileText, buildAssistantFile, type AssistantFileInput } from '../assistantFile';
+import { buildAssistantFile, type AssistantFileInput } from '../assistantFile';
 
 const textOf = (input: AssistantFileInput): string => assistantFileText(buildAssistantFile(input));
 const TEXT = textOf(ASSISTANT_INPUT);
