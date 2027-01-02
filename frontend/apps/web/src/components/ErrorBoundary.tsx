@@ -7,6 +7,7 @@ import { isRollbackRefusal, lastEngineBootFailure } from '../lib/engineLifecycle
 import { RollbackResetGuard } from './RollbackResetGuard';
 import { incompleteDatabases, ResetIncompleteNotice } from './ResetIncompleteNotice';
 import { isChunkLoadError } from '../lib/chunkError';
+import { claimReload } from '../lib/claimReload';
 import { isDocumentLeaving } from '../lib/documentLeaving';
 import { reloadForUpdate } from '../lib/swSelfHeal';
 
@@ -52,25 +53,8 @@ class ErrorBoundaryBase extends Component<Props, State> {
     // after that the update card's manual reload button is the fallback.
     // A chunk the visitor's own navigation cancelled (WebKit) is not stale;
     // reloading would replace that navigation.
-    if (isChunkLoadError(error) && !isDocumentLeaving() && !this.chunkHealAttempted()) {
-      this.markChunkHealAttempted();
+    if (isChunkLoadError(error) && !isDocumentLeaving() && claimReload(EB_CHUNK_HEAL_KEY)) {
       void reloadForUpdate();
-    }
-  }
-
-  chunkHealAttempted(): boolean {
-    try {
-      return sessionStorage.getItem(EB_CHUNK_HEAL_KEY) === '1';
-    } catch {
-      return false;
-    }
-  }
-
-  markChunkHealAttempted(): void {
-    try {
-      sessionStorage.setItem(EB_CHUNK_HEAL_KEY, '1');
-    } catch {
-      // Best-effort; a missing guard only risks one extra reload.
     }
   }
 

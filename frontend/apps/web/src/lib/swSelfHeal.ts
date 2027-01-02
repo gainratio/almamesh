@@ -18,6 +18,7 @@
  */
 
 import { isChunkLoadError } from './chunkError';
+import { claimReload } from './claimReload';
 import { isDocumentLeaving } from './documentLeaving';
 import { safeWarn } from '@almamesh/shared-types';
 
@@ -28,23 +29,6 @@ const RESTORE_RELOAD_KEY = 'almamesh:restore-reload';
 
 /** Separate one-shot budget for the global chunk-error recovery path. */
 const CHUNK_HEAL_KEY = 'almamesh:chunk-reload:global';
-
-function healAlreadyAttempted(key: string): boolean {
-  try {
-    return sessionStorage.getItem(key) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function markHealAttempted(key: string): void {
-  try {
-    sessionStorage.setItem(key, '1');
-  } catch {
-    // Best-effort: private-mode sessionStorage can throw; a missing guard only
-    // risks one extra reload, never data loss.
-  }
-}
 
 /**
  * Mark the next page boot as an intentional data-restore reload. The restore
@@ -146,9 +130,6 @@ async function performServiceWorkerHeal(): Promise<void> {
     if (!navigator.serviceWorker.controller) {
       return;
     }
-    if (healAlreadyAttempted(HEAL_KEY)) {
-      return;
-    }
     if (!(await isPrecacheStablyMissing())) {
       return;
     }
@@ -156,10 +137,9 @@ async function performServiceWorkerHeal(): Promise<void> {
       return;
     }
     // A reload now would replace the visitor's own navigation (see documentLeaving).
-    if (isDocumentLeaving()) {
+    if (isDocumentLeaving() || !claimReload(HEAL_KEY)) {
       return;
     }
-    markHealAttempted(HEAL_KEY);
     await unregisterAllServiceWorkers();
     await clearShellCaches();
     window.location.reload();
@@ -211,12 +191,10 @@ export async function recoverSeveredServiceWorkerChannel(): Promise<boolean> {
   try {
     if (!('serviceWorker' in navigator) || typeof caches === 'undefined') return false;
     if (!navigator.serviceWorker.controller) return false;
-    if (healAlreadyAttempted(CHANNEL_RELOAD_KEY)) return false;
     if (!(await hasHealthyPrecache())) return false;
     if (!(await isControllerChannelSevered())) return false;
     // A navigation away also cancels these loads; it is not a severed channel.
-    if (isDocumentLeaving()) return false;
-    markHealAttempted(CHANNEL_RELOAD_KEY);
+    if (isDocumentLeaving() || !claimReload(CHANNEL_RELOAD_KEY)) return false;
     window.location.reload();
     return true;
   } catch (err) {
@@ -258,16 +236,12 @@ export function installChunkErrorRecovery(target: Window = window): void {
     if (!isChunkLoadError(reason)) {
       return;
     }
-    if (healAlreadyAttempted(CHUNK_HEAL_KEY)) {
-      return;
-    }
     // WebKit cancels chunk loads when the visitor navigates away; that is not
     // a stale shell, and a reload here would replace their navigation.
-    if (isDocumentLeaving()) {
+    if (isDocumentLeaving() || !claimReload(CHUNK_HEAL_KEY)) {
       return;
     }
     preventDefault?.();
-    markHealAttempted(CHUNK_HEAL_KEY);
     void reloadForUpdate();
   };
 
