@@ -12,7 +12,7 @@ import { endsBeforeBirthYear } from '@almamesh/llm';
 import type { ChatThreadAsOf, LocationDetails } from '@almamesh/shared-types';
 
 import type { PlaceLookup } from '../../../lib/geo/placeLookup';
-import { asOfFromDraft, rangeOfDraft, sheetDefaults, sheetYears, type PinGranularity, type SheetDraft } from '../../../lib/timeTravelSheet';
+import { asOfFromDraft, formatPinLabel, rangeOfDraft, sheetDefaults, sheetYears, type PinGranularity, type SheetDraft } from '../../../lib/timeTravelSheet';
 import { birthPlaceOf, prefillTripPlace, type TripPin } from '../../../lib/tripPlacePrefill';
 import { useCurrentPlace } from '../../../hooks/useCurrentPlace';
 import { PlacePicker, lookupPlaceLazily } from './PlacePicker';
@@ -158,10 +158,16 @@ export function TimeTravelSheet(props: TimeTravelSheetProps) {
       </div>
       <div role="tabpanel" id="time-travel-panel" aria-labelledby={`time-travel-tab-id-${draft.granularity}`}>
       {draft.granularity === 'day' && (
-        <input type="date" aria-label={t('time_travel.sheet.day_label')} data-testid="time-travel-day" value={draft.day}
-          min={`${years[0]}-01-01`} max={`${years.at(-1)}-12-31`}
-          onChange={(event) => setDraft({ ...draft, day: event.target.value })}
-          className="mt-2 rounded-lg border border-ui-border bg-background-primary px-3 py-2 text-base sm:text-sm text-text-primary" />
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <input type="date" aria-label={t('time_travel.sheet.day_label')} aria-describedby="time-travel-day-in-words" data-testid="time-travel-day" value={draft.day}
+            min={`${years[0]}-01-01`} max={`${years.at(-1)}-12-31`}
+            onChange={(event) => setDraft({ ...draft, day: event.target.value })}
+            className="rounded-lg border border-ui-border bg-background-primary px-3 py-2 text-base sm:text-sm text-text-primary" />
+          {/* The box is in the browser's language and puts the day or the month first; the words can't be misread. */}
+          <span id="time-travel-day-in-words" className="text-sm text-text-primary">
+            {range && formatPinLabel({ ...range, granularity: 'day' }, i18n.language)}
+          </span>
+        </div>
       )}
       {draft.granularity === 'month' && (
         <div className="mt-2 flex gap-2">

@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { chatAsOfProblem, useProfilesStore } from '@almamesh/store';
 
-import '../../../../i18n/config';
+import i18n from '../../../../i18n/config';
 import { TimeTravelSheet } from '../TimeTravelSheet';
 
 /** 2026-10-13: the birth place is a suggestion the person confirms; a test that relies on it taps it. */
@@ -158,6 +158,23 @@ describe('TimeTravelSheet', () => {
         place: { label: 'Bogotá, Colombia', timezone: 'America/Bogota', latitude: 4.711, longitude: -74.0721 },
       }),
     );
+  });
+
+  // The browser's own date box is in the browser's language, so 06/12 can be two days.
+  it.each([
+    ['en', 'June 12, 2026'],
+    // Newer browsers put a comma after the month.
+    ['hi', /^12 जून,? 2026$/],
+  ] as const)('says the chosen day in words, in the language of the app: %s', async (language, words) => {
+    await i18n.changeLanguage(language);
+    renderSheet();
+    fireEvent.click(screen.getByTestId('time-travel-tab-day'));
+    const day = screen.getByTestId('time-travel-day');
+    fireEvent.change(day, { target: { value: '2026-06-12' } });
+    expect(screen.getByText(words)).toBeTruthy();
+    fireEvent.change(day, { target: { value: '' } });
+    expect(screen.queryByText(words)).toBeNull();
+    await i18n.changeLanguage('en');
   });
 
   // Contract reversed 2026-10-13: the birth place is never a silent default, on Day either.
